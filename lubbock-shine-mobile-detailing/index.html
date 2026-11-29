@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lubbock Shine Mobile Detailing</title>
+<meta name="description" content="Mobile car detailing in Lubbock, TX. Full details, interiors, headlights and paint, done at your home or work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Look: West Texas night sky over polished black paint. Graphite + caprock gold, a slow sunburst "shine" behind the headline, and twinkling glints. */
+:root {
+  --night: #121012;
+  --night-2: #1d1a1c;
+  --gold: #f2b632;
+  --gold-2: #ffd977;
+  --gold-ink: #241800;
+  --bg: #fbf7ef;
+  --surface: #ffffff;
+  --fg: #1d1a1c;
+  --muted: #6b6259;
+  --line: #e9dfcf;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141113; --surface: #1d191b; --fg: #f3ede3; --muted: #b1a796; --line: #332d2a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141113; --surface: #1d191b; --fg: #f3ede3; --muted: #b1a796; --line: #332d2a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--gold); color: var(--gold-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #f7f1e6; background: radial-gradient(70% 90% at 75% 15%, #3a2c1a 0%, transparent 60%), linear-gradient(180deg, var(--night-2), var(--night)); isolation: isolate; }
+.burst { position: absolute; width: 1400px; height: 1400px; right: -520px; top: -560px; z-index: -1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(242,182,50,.10) 0deg 4deg, transparent 4deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 62%); mask: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: spin 90s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.glints { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.glint { position: absolute; width: 14px; height: 14px; opacity: 0; animation: twinkle 4.5s ease-in-out infinite; }
+.glint::before, .glint::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--gold-2); border-radius: 2px; transform: translate(-50%,-50%); }
+.glint::before { width: 2px; height: 100%; }
+.glint::after { width: 100%; height: 2px; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3); } 45% { opacity: .95; transform: scale(1); } 60% { opacity: 0; } }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 700 .95rem/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand-text small { display: block; font: 500 .62rem/1.2 var(--body); letter-spacing: .28em; color: var(--gold); margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .92rem/1 var(--body); text-decoration: none; color: #e3d9c8; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--gold-ink); background: var(--gold); }
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+h1 { font: 900 clamp(2.3rem, 7.2vw, 5rem)/1.02 var(--display); letter-spacing: -.02em; margin: 1rem 0 1.3rem; max-width: 13ch; text-wrap: balance; }
+h1 em { font-style: normal; color: transparent; background: linear-gradient(95deg, var(--gold) 0%, var(--gold-2) 30%, #fff8e1 45%, var(--gold-2) 55%, var(--gold) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; animation: gleam 6s ease-in-out infinite; }
+@keyframes gleam { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.lede { font-size: 1.15rem; max-width: 48ch; color: #d9cfbf; margin: 0 0 2.1rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.45rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-gold { background: var(--gold); color: var(--gold-ink); box-shadow: 0 10px 30px rgba(242,182,50,.3); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(242,182,50,.42); }
+.btn-line { color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+.btn-line:hover { background: rgba(255,255,255,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2.6rem; }
+.chips span { font: 500 .88rem/1 var(--body); padding: .55rem .9rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #eadfcd; }
+.sub-h1 { font-size: clamp(2.1rem, 6vw, 4rem); margin-bottom: 0; }
+
+/* Sections */
+section { padding-block: 4.6rem; }
+h2 { font: 700 clamp(1.6rem, 3.8vw, 2.5rem)/1.1 var(--display); letter-spacing: -.015em; margin: .7rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #b57f00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--gold); } }
+:root[data-theme="dark"] .kicker { color: var(--gold); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.6rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.svc { background: var(--surface); padding: 1.7rem 1.5rem; display: flex; flex-direction: column; gap: .45rem; position: relative; transition: background .2s ease; }
+.svc:hover { background: color-mix(in srgb, var(--gold) 8%, var(--surface)); }
+.svc .num { font: 700 .78rem/1 var(--display); color: #b57f00; letter-spacing: .1em; }
+.svc h3 { font: 700 1.08rem/1.25 var(--display); margin: .3rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.dark-band { background: var(--night); color: #f3ede3; }
+.dark-band .kicker { color: var(--gold); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2.2rem; }
+.step { border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 1.6rem; background: rgba(255,255,255,.03); }
+.step b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font: 900 1.05rem/1 var(--display); margin-bottom: 1rem; }
+.step h3 { font: 700 1.05rem/1.3 var(--display); margin: 0 0 .35rem; }
+.step p { margin: 0; color: #cfc4b2; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 3rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; margin-top: .9rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(135deg, #2a2018, var(--night)); color: #fff; border-radius: 24px; padding: clamp(2rem, 5vw, 3.6rem); display: grid; gap: 1.1rem; isolation: isolate; }
+.book::after { content: ""; position: absolute; width: 520px; height: 520px; right: -200px; bottom: -260px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(242,182,50,.35), transparent 65%); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #d9cfbf; max-width: 52ch; }
+.phone { font: 900 clamp(1.6rem, 5vw, 2.5rem)/1 var(--display); color: var(--gold-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: #b57f00; font-weight: 700; text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a, :root:not([data-theme="light"]) .svc .num { color: var(--gold); } }
+:root[data-theme="dark"] .info dd a, :root[data-theme="dark"] .svc .num { color: var(--gold); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .82rem; } .links a { padding: .55rem .6rem; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  .burst, .glint, h1 em { animation: none; }
+  .glint { opacity: .5; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Lubbock Shine Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="burst" aria-hidden="true"></div>
+  <div class="glints" aria-hidden="true">
+    <span class="glint" style="left:62%;top:22%;animation-delay:.2s"></span>
+    <span class="glint" style="left:84%;top:48%;animation-delay:1.6s"></span>
+    <span class="glint" style="left:72%;top:76%;animation-delay:2.9s;width:10px;height:10px"></span>
+    <span class="glint" style="left:92%;top:14%;animation-delay:3.7s;width:18px;height:18px"></span>
+    <span class="glint" style="left:48%;top:88%;animation-delay:1s;width:9px;height:9px"></span>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Lubbock Shine Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="#f2b632"/>
+          <path d="M24 8l3.2 12.8L40 24l-12.8 3.2L24 40l-3.2-12.8L8 24l12.8-3.2z" fill="#121012"/>
+          <circle cx="24" cy="24" r="3" fill="#f2b632"/>
+        </svg>
+        <span class="brand-text">Lubbock Shine<small>MOBILE DETAILING</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Lubbock, TX</div>
+      <h1>Bring back the <em>shine.</em> We bring the detail to you.</h1>
+      <p class="lede">Full inside-and-out details, interior deep cleans, headlight restoration and paint care, done at your home or work anywhere in Lubbock.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="tel:+18062079171">Call or text (806) 207-9171</a>
+        <a class="btn btn-line" href="#contact">Contact &amp; booking</a>
+      </div>
+      <div class="chips">
+        <span>We come to you</span>
+        <span>Interior &amp; exterior</span>
+        <span>Lubbock &amp; surrounding areas</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Lubbock Shine</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Detailing for every part of your vehicle</h2>
+      <p class="intro rise">From a quick exterior wash to a complete reset inside and out, every job is done by hand at your driveway or parking spot.</p>
+      <div class="services rise">
+        <article class="svc"><span class="num">01</span><h3>Complete detailing package</h3><p>The exterior washed, waxed and polished while the interior gets a full deep clean.</p></article>
+        <article class="svc"><span class="num">02</span><h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass cleaned until the cabin feels new again.</p></article>
+        <article class="svc"><span class="num">03</span><h3>Exterior car wash</h3><p>A careful hand wash that clears West Texas dust and road grime off paint, wheels and glass.</p></article>
+        <article class="svc"><span class="num">04</span><h3>Headlight restoration</h3><p>Cloudy, yellowed lenses cleared up for a better look and better night driving.</p></article>
+        <article class="svc"><span class="num">05</span><h3>Paint restoration &amp; scratch removal</h3><p>Light scratches and dull paint brought back toward a deep, glossy finish.</p></article>
+        <article class="svc"><span class="num">06</span><h3>Engine cleaning &amp; protection</h3><p>A clean engine bay, plus protection to help paint and surfaces stay looking good.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Clean car, no trip across town</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Reach out</h3><p>Call, text or email with your vehicle and the service you want.</p></div>
+        <div class="step rise"><b>2</b><h3>We pull up</h3><p>Lubbock Shine comes to your home or workplace with everything needed.</p></div>
+        <div class="step rise"><b>3</b><h3>Enjoy the shine</h3><p>Walk back out to a spotless vehicle. You never had to leave.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">When we're out detailing</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday – Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr><td>Saturday – Sunday</td><td>Call or text to ask</td></tr>
+        </table>
+        <p class="note rise">Hours can change with the schedule, so call or text to confirm a time.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Lubbock and nearby</h2>
+        <p class="area rise">Based in <strong>Lubbock, TX</strong>, serving homes, apartments and workplaces across the city and surrounding areas. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote on your vehicle, or send an email and we'll get back to you.</p>
+        <a class="phone" href="tel:+18062079171">(806) 207-9171</a>
+        <div class="ctas"><a class="btn btn-gold" href="mailto:lubbockdetailing@gmail.com">Email us →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#f2b632" stroke-width="2" stroke-dasharray="4 5"/><path d="M24 11l2.6 10.4L37 24l-10.4 2.6L24 37l-2.6-10.4L11 24l10.4-2.6z" fill="#f2b632"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs around Lubbock are on the way: interiors brought back, headlights cleared up and paint with the shine restored.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#f2b632" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#f2b632" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full pricing for washes, interiors, complete details and add-ons is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Lubbock Shine by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone &amp; text</dt><dd><a href="tel:+18062079171">(806) 207-9171</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:lubbockdetailing@gmail.com">lubbockdetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Lubbock, TX</dd></div>
+          <div><dt>Service area</dt><dd>Lubbock and surrounding areas. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/lubbockshinemobiledetailing/" target="_blank" rel="noopener">facebook.com/lubbockshinemobiledetailing →</a></dd></div>
+          <div><dt>Yelp</dt><dd><a href="https://www.yelp.com/biz/lubbock-shine-mobile-detailing-lubbock" target="_blank" rel="noopener">Lubbock Shine on Yelp →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.5rem">Weekdays 8 to 6</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday – Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr><td>Saturday – Sunday</td><td>Call or text to ask</td></tr>
+        </table>
+        <div class="kicker" style="margin-top:2.2rem">Services</div>
+        <p class="area">Complete detailing package · Interior detailing · Exterior car wash · Headlight restoration · Paint restoration · Scratch removal · Engine cleaning · Protection</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Lubbock Shine Mobile Detailing · Lubbock, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Lubbock Shine'], pricing: ['Pricing', 'Lubbock Shine'], contact: ['Contact', 'Lubbock, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
