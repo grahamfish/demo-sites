@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Martinez Auto Detail</title>
+<meta name="description" content="Ceramic coating, paint correction and mobile detailing in Katy and Houston, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Graphite garage + ember red. Hero: a polisher pad orbits the panel and erases swirl marks as it goes. */
+:root {
+  --char: #17171a;
+  --char-2: #222227;
+  --bg: #eeece8;
+  --surface: #f8f7f4;
+  --fg: #19191c;
+  --muted: #64625d;
+  --line: #d6d2ca;
+  --ember: #e2412b;
+  --ember-2: #ff7a3d;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121214; --surface: #1b1b1f; --fg: #f1efea; --muted: #a8a49c; --line: #2d2d33; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #121214; --surface: #1b1b1f; --fg: #f1efea; --muted: #a8a49c; --line: #2d2d33; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ember-2); outline-offset: 3px; }
+
+.ribbon { background: var(--char); color: #f1efea; border-bottom: 3px solid var(--ember); font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #f4f1ec; background: linear-gradient(180deg, var(--char-2), var(--char)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.3rem 4.2rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font: 400 1.45rem/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.brand b { font-weight: 400; color: var(--ember-2); }
+.logo { width: 44px; height: 44px; flex: none; }
+.links { display: flex; flex-wrap: wrap; }
+.links a { text-decoration: none; font: 700 .82rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: .7rem .8rem; color: #bdb8af; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: #fff; border-bottom-color: var(--ember); }
+
+.kicker { display: inline-flex; align-items: center; gap: .6rem; font: 700 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--ember-2); }
+.kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+h1 { font: 400 clamp(3rem, 10vw, 7.2rem)/.9 var(--display); text-transform: uppercase; letter-spacing: .005em; margin: 1rem 0 1.3rem; max-width: 11ch; }
+h1 .o { -webkit-text-stroke: 1.5px #f4f1ec; color: transparent; }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #c9c4bb; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 700 .92rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 1.05rem 1.4rem; transition: background .15s ease, transform .15s ease; }
+.btn-ember { background: var(--ember); color: #fff; }
+.btn-ember:hover { background: #c7321e; transform: translateY(-2px); }
+.btn-out { border: 2px solid rgba(244,241,236,.45); color: #f4f1ec; }
+.btn-out:hover { border-color: #fff; }
+.strip { display: flex; flex-wrap: wrap; gap: 0; margin-top: 2.8rem; border-top: 1px solid rgba(255,255,255,.14); }
+.strip span { flex: 1 1 160px; padding: 1rem 1rem 0 0; font: 400 1.15rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #e9e5dd; }
+.strip small { display: block; font: 500 .8rem/1.3 var(--body); text-transform: none; letter-spacing: 0; color: #9f9a91; margin-top: .3rem; }
+.sub-h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); margin-bottom: 0; }
+
+section { padding-block: 4.6rem; }
+.sec-k { font: 700 .76rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--ember); }
+h2 { font: 400 clamp(2.1rem, 5.5vw, 3.6rem)/.95 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: var(--line); border: 2px solid var(--line); }
+.svc { background: var(--surface); padding: 1.8rem 1.5rem; position: relative; transition: background .2s ease; }
+.svc::after { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--ember); transition: width .3s ease; }
+.svc:hover::after { width: 100%; }
+.svc .tagn { font: 400 2.6rem/1 var(--display); color: var(--line); }
+.svc h3 { font: 400 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: .6rem 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.dark { background: var(--char); color: #f1efea; }
+.dark .intro { color: #b3aea5; }
+.dark .sec-k { color: var(--ember-2); }
+.rows { display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.15); }
+.row { display: grid; grid-template-columns: 5rem 1fr 1.4fr; gap: 1.5rem; align-items: baseline; padding: 1.4rem 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+.row .n { font: 400 2.4rem/1 var(--display); color: var(--ember-2); }
+.row h3 { font: 400 1.5rem/1.05 var(--display); text-transform: uppercase; margin: 0; }
+.row p { margin: 0; color: #b3aea5; }
+@media (max-width: 700px) { .row { grid-template-columns: 3.2rem 1fr; } .row p { grid-column: 2; } }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl td { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.tbl td:last-child { text-align: right; color: var(--muted); }
+.area p { color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pills span { font: 700 .8rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: .6rem .8rem; border: 2px solid var(--fg); }
+
+.book { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; background: var(--ember); color: #fff; padding: clamp(1.8rem, 5vw, 3.4rem); }
+@media (max-width: 760px) { .book { grid-template-columns: 1fr; } }
+.book h2 { margin-top: 0; }
+.book p { margin: 0; max-width: 46ch; color: #ffe5dc; }
+.book .phone { display: block; font: 400 clamp(2rem, 6vw, 3.2rem)/1 var(--display); text-decoration: none; margin-bottom: 1rem; }
+.btn-char { background: var(--char); color: #fff; }
+
+.soon { text-align: center; display: grid; justify-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 84px; height: 84px; margin-bottom: .6rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info a { color: var(--ember); font-weight: 700; text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand { font-size: 1.2rem; } }
+
+footer { background: var(--char); color: #a8a49c; padding-block: 2rem; font-size: .86rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .55s ease, transform .55s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-18px); }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .btn, .svc::after { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Martinez Auto Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="swirl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Martinez Auto Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#e2412b" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#f4f1ec" stroke-width="1.4" stroke-dasharray="2 3"/><path d="M13 31 V17 l6 8 l5-8 l5 8 l6-8 v14" fill="none" stroke="#f4f1ec" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Martinez <b>Auto Detail</b></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <span class="kicker">Katy · Houston, TX</span>
+      <h1>Swirls out. <span class="o">Gloss</span> in.</h1>
+      <p class="lede">Ceramic coating, paint correction and mobile detailing across Katy and Houston. Martinez Auto Detail brings the polisher to you.</p>
+      <div class="ctas">
+        <a class="btn btn-ember" href="tel:+17136148254">Call (713) 614-8254</a>
+        <a class="btn btn-out" href="#contact">Get a quote</a>
+      </div>
+      <div class="strip">
+        <span>Ceramic coating<small>Long-lasting gloss and protection</small></span>
+        <span>Paint correction<small>Swirls and haze polished out</small></span>
+        <span>Mobile detailing<small>Done at your place</small></span>
+      </div>
+    </div>
+
+    <div data-view-part="sub" hidden>
+      <span class="kicker" id="sub-eyebrow">Martinez Auto Detail</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-k rise">Services</div>
+      <h2 class="rise">Paint work done right</h2>
+      <p class="intro rise">From a full mobile detail to paint correction and ceramic coating, Martinez handles the whole job.</p>
+      <div class="svc-grid">
+        <article class="svc rise"><div class="tagn">01</div><h3>Ceramic coating</h3><p>A hard, glossy layer that makes washing easier and helps protect paint from sun and grime.</p></article>
+        <article class="svc rise"><div class="tagn">02</div><h3>Paint correction</h3><p>Machine polishing that removes swirl marks, light scratches and haze to bring back clarity.</p></article>
+        <article class="svc rise"><div class="tagn">03</div><h3>Mobile detailing</h3><p>Interior and exterior detailing at your home or work in Katy and Houston.</p></article>
+        <article class="svc rise"><div class="tagn">04</div><h3>Tint and PPF</h3><p>Window tint and paint protection film are also offered. Ask what fits your vehicle.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-k rise">How it works</div>
+      <h2 class="rise">From quote to gloss</h2>
+      <p class="intro rise">Simple and direct, start to finish.</p>
+      <div class="rows">
+        <div class="row rise"><span class="n">01</span><h3>Reach out</h3><p>Call, text, email or message on Facebook or Instagram with your vehicle and what you want done.</p></div>
+        <div class="row rise"><span class="n">02</span><h3>Get a plan</h3><p>Martinez recommends the right service, whether that's a detail, a correction, a coating or all three.</p></div>
+        <div class="row rise"><span class="n">03</span><h3>Watch it shine</h3><p>The work gets done and you get your car back looking its best.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-k rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <table class="tbl rise" aria-label="Scheduling">
+          <tr><td>Scheduling</td><td>Call or text</td></tr>
+          <tr><td>Availability</td><td>By appointment</td></tr>
+          <tr><td>Mobile detailing</td><td>At your location</td></tr>
+        </table>
+      </div>
+      <div class="area">
+        <div class="sec-k rise">Service area</div>
+        <h2 class="rise">Katy and Houston</h2>
+        <p class="rise">Based in Katy, TX, serving Katy and the greater Houston area. Not sure if you're in range? Just ask.</p>
+        <div class="pills rise"><span>Katy</span><span>Houston</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div>
+          <div class="sec-k" style="color:#ffe5dc">Ready to book</div>
+          <h2>Get your car corrected</h2>
+          <p>Call or text for a quote on a detail, paint correction or ceramic coating.</p>
+        </div>
+        <div>
+          <a class="phone" href="tel:+17136148254">(713) 614-8254</a>
+          <a class="btn btn-char" href="mailto:lucasjm10@gmail.com">Email Martinez</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#e2412b" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M14 24a10 10 0 0 1 20 0" fill="none" stroke="#ff7a3d" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-k">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Fifty-fifty shots of corrected paint and fresh coatings from around Katy and Houston are on the way.</p>
+      <a class="btn btn-ember" href="#contact">Get a quote →</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="none" stroke="#e2412b" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M16 19h16M16 25h16M16 31h9" stroke="#ff7a3d" stroke-width="2.6" stroke-linecap="square"/></svg>
+      <div class="sec-k">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for detailing, paint correction and ceramic coating is coming. Every car is different, so call or text for a quote in the meantime.</p>
+      <a class="btn btn-ember" href="tel:+17136148254">Call for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-k">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email, Facebook or Instagram.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+17136148254">(713) 614-8254</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:lucasjm10@gmail.com">lucasjm10@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Katy, TX</dd></div>
+          <div><dt>Service area</dt><dd>Katy and the greater Houston area</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/martinez.mobileautodetail/" target="_blank" rel="noopener">facebook.com/martinez.mobileautodetail →</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/martinez.autodetail/" target="_blank" rel="noopener">@martinez.autodetail →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-k">Hours</div>
+        <h2 style="font-size:2rem">By appointment</h2>
+        <p class="intro" style="margin-bottom:1.6rem">Call or text to schedule.</p>
+        <div class="sec-k">Services</div>
+        <p class="intro">Ceramic coating · Paint correction · Mobile detailing · Window tint · Paint protection film</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Martinez Auto Detail · Katy, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Martinez Auto Detail'], pricing: ['Pricing', 'Martinez Auto Detail'], contact: ['Contact', 'Katy · Houston, TX'] };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c = document.getElementById('swirl'), ctx = c && c.getContext ? c.getContext('2d') : null;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, marks = [], t = 0;
+
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    size();
+  }
+
+  // Swirl marks: little arcs scattered over the "panel". A pad orbits and polishes them away; they slowly return.
+  function size() {
+    if (!ctx) return;
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = Math.max(1, W * dpr); c.height = Math.max(1, H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(260, W * H / 2600)); marks = [];
+    for (var i = 0; i < n; i++) marks.push({ x: Math.random() * W, y: Math.random() * H, r: 8 + Math.random() * 34, a: Math.random() * 6.28, s: .6 + Math.random() * 1.6, life: 1 });
+    if (reduce) frame();
+  }
+  function pad() {
+    var cx = W * .72, cy = H * .5, rx = Math.min(W * .26, 340), ry = H * .3;
+    return { x: cx + Math.cos(t) * rx, y: cy + Math.sin(t * 1.7) * ry, r: Math.max(46, Math.min(90, W * .07)) };
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    var p = pad();
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      var dx = m.x - p.x, dy = m.y - p.y;
+      if (!reduce) {
+        if (dx * dx + dy * dy < p.r * p.r * 1.2) m.life = Math.max(0, m.life - .12);
+        else m.life = Math.min(1, m.life + .0016);
+      }
+      if (m.life < .02) continue;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (.09 * m.life) + ')';
+      ctx.lineWidth = .8;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, m.a, m.a + m.s); ctx.stroke();
+    }
+    // pad glow + ring
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+    g.addColorStop(0, 'rgba(255,122,61,.16)'); g.addColorStop(1, 'rgba(255,122,61,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.2, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = 'rgba(226,65,43,.55)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .62, t * 6, t * 6 + 6.283); ctx.stroke(); ctx.setLineDash([]);
+    if (!reduce) { t += .006; requestAnimationFrame(frame); }
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('resize', size);
+  route();
+  if (ctx && !reduce) requestAnimationFrame(frame);
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

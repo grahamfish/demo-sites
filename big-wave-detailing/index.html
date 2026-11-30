@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Big Wave Detailing</title>
+<meta name="description" content="Mobile car wash and detailing in Corpus Christi and the Coastal Bend. Darla comes to your driveway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #fbf6ee; --surface: #ffffff; --fg: #10313a; --muted: #5a6f74; --line: #eadfcd;
+  --accent: #ff6b4a; --accent-ink: #2a0b03; --accent-text: #d9482a;
+  --ribbon-bg: #10313a; --ribbon-fg: #ffe9d6;
+  --hero-fg: #10313a; --hero-bg: linear-gradient(180deg, #ffd9b0 0%, #ffc39a 30%, #9fd8d4 72%, #4fb3b0 100%);
+  --nav-hover: rgba(16,49,58,.08);
+  --book-bg: linear-gradient(135deg, #0f6e73, #10313a); --book-fg: #f4fbfa;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Nunito Sans", system-ui, sans-serif;
+  --pill: 999px; --radius-btn: 999px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1f25; --surface: #102a31; --fg: #eaf5f4; --muted: #9db8bb; --line: #1d3d45; --accent-text: #ff8a6e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0b1f25; --surface: #102a31; --fg: #eaf5f4; --muted: #9db8bb; --line: #1d3d45; --accent-text: #ff8a6e; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+img, svg { max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); background: var(--hero-bg); }
+.hero .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: inherit; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font-family: var(--display); line-height: 1; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: var(--pill); opacity: .88; }
+.links a:hover { opacity: 1; background: var(--nav-hover); }
+.links a[aria-current="page"] { opacity: 1; color: var(--accent-ink); background: var(--accent); }
+h1, h2, h3 { font-family: var(--display); overflow-wrap: break-word; text-wrap: balance; }
+.lede { font-size: 1.12rem; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius-btn); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2 { margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 700 2.6rem/1 var(--display); color: var(--accent-text); }
+.step h3 { margin: 0; font-size: 1.2rem; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > *, .contact > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-text); font-weight: 600; }
+.appt { background: var(--surface); border: 1px dashed var(--line); padding: 1.3rem 1.4rem; color: var(--muted); }
+.appt strong { color: var(--fg); display: block; font-size: 1.1rem; margin-bottom: .3rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); background: var(--surface); padding: .35rem .75rem; border-radius: var(--pill); font-size: .9rem; }
+.book { padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; background: var(--book-bg); color: var(--book-fg); }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; opacity: .85; }
+.phone { font: 700 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); font-variant-numeric: tabular-nums; text-decoration: none; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.hero-sub { padding-block: 1.5rem 3rem; }
+.sub-h1 { margin: .6rem 0 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; font-size: .85rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+.hero { padding-bottom: 7rem; }
+.hero-sub { padding-bottom: 1rem; }
+.sun { position: absolute; z-index: 0; width: clamp(160px, 28vw, 340px); aspect-ratio: 1; border-radius: 50%; right: 6%; top: 18%;
+  background: radial-gradient(circle at 40% 40%, #fff4d6, #ffb36b 55%, #ff8a57); box-shadow: 0 0 80px 20px rgba(255,170,110,.45); animation: bob 9s ease-in-out infinite; }
+@media (max-width: 640px) { .sun { width: 150px; right: -40px; top: auto; bottom: 120px; opacity: .8; } }
+@keyframes bob { 50% { transform: translateY(14px); } }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 150px; z-index: 1; overflow: hidden; }
+.waves .wave { position: absolute; bottom: 0; left: 0; width: 200%; max-width: none; height: 100%; }
+.w1 { height: 140px; opacity: .55; animation: roll 16s linear infinite; }
+.w2 { height: 110px; opacity: .75; animation: roll 11s linear infinite reverse; }
+.w3 { height: 80px; animation: roll 7s linear infinite; }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.brand-text { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.brand-text em { font-style: normal; color: #d9482a; }
+.eyebrow { font: 700 .8rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #0f6e73; }
+h1 { font-weight: 800; font-size: clamp(2.7rem, 7.5vw, 5.4rem); line-height: .95; letter-spacing: -.035em; margin: 1rem 0 1.2rem; max-width: 13ch; }
+h1 .curl { color: #d9482a; display: inline-block; animation: tilt 4s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes tilt { 50% { transform: rotate(-3deg) translateY(-3px); } }
+.hero .lede { color: #23474f; }
+.btn-primary { box-shadow: 0 10px 24px rgba(255,107,74,.35); }
+.btn-ghost { background: rgba(255,255,255,.55); color: #10313a; border: 1px solid rgba(16,49,58,.18); backdrop-filter: blur(4px); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; padding: 0; list-style: none; }
+.facts li { background: rgba(255,255,255,.6); border-radius: 999px; padding: .4rem .85rem; font-size: .9rem; font-weight: 600; }
+h2 { font-weight: 800; font-size: clamp(1.9rem, 4.4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; }
+.svc { border-radius: 22px; }
+.svc h3 { font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; }
+.book { border-radius: 28px; position: relative; overflow: hidden; }
+.book .sec-eyebrow { color: #ffb39f; }
+.sub-h1 { font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.4rem); letter-spacing: -.03em; line-height: 1; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Big Wave Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div><div class="waves" aria-hidden="true"><svg class="wave w1" viewBox="0 0 2000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" style="fill:#2a9d9a"/><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" transform="translate(1000 0)" style="fill:#2a9d9a"/></svg><svg class="wave w2" viewBox="0 0 2000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" style="fill:#0f6e73"/><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" transform="translate(1000 0)" style="fill:#0f6e73"/></svg><svg class="wave w3" viewBox="0 0 2000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" style="fill:var(--bg)"/><path d="M0 40 C 150 0 350 80 500 40 C 650 0 850 80 1000 40 L1000 120 L0 120 Z" transform="translate(1000 0)" style="fill:var(--bg)"/></svg></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Big Wave Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#10313a"/><circle cx="31" cy="17" r="6" fill="#ffb36b"/><path d="M5 31c5-9 13-12 19-7 3 2.6 2 6-1 6 3 3 9 2 12-2 2.5-3 5-3 8-1v6a20 20 0 0 1-37 0z" fill="#ff6b4a"/><path d="M8 37c6 3 12 3 16 1 4 2 10 2 16-1" stroke="#9fd8d4" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="brand-text">Big <em>Wave</em> Detailing</span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile car wash &amp; detailing &middot; Corpus Christi, TX</div>
+      <h1>Ride the <span class="curl">wave</span> of a clean car.</h1>
+      <p class="lede">From a quick wash to a full detail, Darla brings the whole setup to your driveway. Sand, salt, pet hair and spilled coffee: handled.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+13617790670">Call or text (361) 779-0670</a>
+        <a class="btn btn-ghost" href="#contact">Contact Darla</a>
+      </div>
+      <ul class="facts"><li>We come to you</li><li>Owner-operated by Darla</li><li>Mon to Fri, 9 to 5:30</li></ul>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Big Wave Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Quick wash to full detail</h2>
+      <p class="intro rise">Every job is done by hand at your home. Mix and match what your car needs, or go for the full inside-and-out treatment.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Wash and wax</h3><p>A careful hand wash followed by wax for a glossy, protected finish that sheds Gulf salt and road grime.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l2 5H5z"/><path d="M7 18v2M17 18v2"/></svg><h3>Carpet and seat shampoo</h3><p>Deep shampoo for carpets, mats and cloth seats to lift stains, sand and everyday spills.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6M12 20c-2-2 2-4 0-6s2-4 0-6M16 20c-2-2 2-4 0-6s2-4 0-6"/></svg><h3>Steam cleaning</h3><p>Hot steam for vents, cup holders, consoles and the corners a vacuum can't reach.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 1.5-1.5 2-4 2s-4-.5-4-2z"/></svg><h3>Pet hair removal</h3><p>Fur pulled out of carpet, seats and cargo areas so the car feels like yours again.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M6 9h12M6 14h12"/></svg><h3>Leather clean and condition</h3><p>Gentle cleaning for leather seats, then conditioning to keep them soft.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h3l2-3h5l2 3h3v7H4z"/><path d="M2 12v3M22 12v3M9 13h6"/></svg><h3>Engine bay cleaning</h3><p>Grease and dust cleaned off the engine bay for a tidy look under the hood.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20"/></svg><h3>Wheel detailing</h3><p>Brake dust and grime scrubbed off wheels and tires, faces and barrels.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a6 6 0 0 1 0 12H9V6z"/><path d="M3 9h3M3 12h3M3 15h3"/></svg><h3>Headlight restoration</h3><p>Cloudy, yellowed headlights cleared up for a sharper look and better night visibility.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps"><div class="step rise"><h3>Call or text Darla</h3><p>Tell her what you drive and what it needs. Weekdays are best; weekends can work with 7 to 14 days' notice.</p></div><div class="step rise"><h3>She comes to you</h3><p>Darla pulls up at your home with everything needed. She works in residential areas with access to power and water.</p></div><div class="step rise"><h3>Enjoy the clean</h3><p>Walk out to a car that looks and smells fresh. No drop-off, no waiting room.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Weekdays on the road</h2>
+        <table class="hours rise" aria-label="Business hours"><tr><td>Monday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Tuesday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Wednesday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Thursday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Friday</td><td>9:00 am to 5:30 pm</td></tr><tr class="off"><td>Saturday</td><td>Closed</td></tr><tr class="off"><td>Sunday</td><td>Closed</td></tr></table><p class="area" style="margin-top:1rem">Weekend appointments are sometimes possible with 7 to 14 days' notice.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Across the Coastal Bend</h2>
+        <p class="area rise">Based in <strong>Corpus Christi, TX</strong> and serving residential areas around the bay. Some outlying areas may need a deposit when you schedule.</p>
+        <ul class="chips rise"><li>Corpus Christi</li><li>Flour Bluff</li><li>Calallen</li><li>Annaville</li><li>Portland</li><li>Robstown</li><li>Ingleside</li><li>Aransas Pass</li><li>Port Aransas</li><li>Rockport</li><li>Alice</li><li>Kingsville</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready for a fresh car?</div>
+        <h2>Book your detail with Darla</h2>
+        <p>Call or text for availability and a quote on your vehicle, or send a message on Facebook.</p>
+        <a class="phone" href="tel:+13617790670">(361) 779-0670</a>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.facebook.com/bigwavedetailing/" target="_blank" rel="noopener">Message on Facebook &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs around Corpus Christi are on the way: shampooed carpets, restored headlights and paint with the shine back.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing for washes, interior work and full details is coming soon. Until then, call or text Darla for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">The quickest way to book is a call or text. Email and Facebook messages work too.</p>
+        <dl class="info"><div><dt>Owner</dt><dd>Darla</dd></div><div><dt>Phone and text</dt><dd><a href="tel:+13617790670">(361) 779-0670</a></dd></div><div><dt>Email</dt><dd><a href="mailto:Bigwavedetailing@gmail.com">Bigwavedetailing@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Corpus Christi, TX</dd></div><div><dt>Service area</dt><dd>Corpus Christi, Flour Bluff, Calallen, Annaville, Portland, Robstown, Ingleside, Aransas Pass, Port Aransas, Rockport, Alice and Kingsville. Residential areas with access to power and water.</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/bigwavedetailing/" target="_blank" rel="noopener">facebook.com/bigwavedetailing &rarr;</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bigwavedetailing/" target="_blank" rel="noopener">@bigwavedetailing &rarr;</a></dd></div><div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@bigwavedetailing" target="_blank" rel="noopener">@bigwavedetailing &rarr;</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Monday to Friday</h2>
+        <table class="hours" aria-label="Business hours"><tr><td>Monday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Tuesday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Wednesday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Thursday</td><td>9:00 am to 5:30 pm</td></tr><tr><td>Friday</td><td>9:00 am to 5:30 pm</td></tr><tr class="off"><td>Saturday</td><td>Closed</td></tr><tr class="off"><td>Sunday</td><td>Closed</td></tr></table><p class="area" style="margin-top:1rem">Weekend appointments are sometimes possible with 7 to 14 days' notice.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Wash and wax &middot; Carpet and seat shampoo &middot; Steam cleaning &middot; Pet hair removal &middot; Leather clean and condition &middot; Engine bay cleaning &middot; Wheel detailing &middot; Headlight restoration</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Big Wave Detailing &middot; Corpus Christi, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ["Our work", 'Big Wave Detailing'], pricing: ["Pricing", 'Big Wave Detailing'], contact: ["Contact", 'Corpus Christi, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.documentElement.setAttribute('data-view', v);
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+</script>
+</body>
+</html>

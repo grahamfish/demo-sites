@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Turbo Mobile Detailing</title>
+<meta name="description" content="Mobile auto detailing in Bryan and College Station, TX. From a basic wash to a complete interior and exterior detail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #eef0f3; --surface: #ffffff; --fg: #17191d; --muted: #596069; --line: #d6dae0;
+  --accent: #f2b134; --accent-ink: #2b1700; --accent-text: #8a1c2b;
+  --ribbon-bg: #f2b134; --ribbon-fg: #2b1700;
+  --hero-fg: #fff6f2; --hero-bg: radial-gradient(90% 120% at 100% 0%, #8a1c2b 0%, transparent 60%), linear-gradient(120deg, #2a0a10, #4a0d18 60%, #1a070b);
+  --nav-hover: rgba(255,255,255,.1);
+  --book-bg: linear-gradient(120deg, #2a0a10, #5a1020); --book-fg: #fff6f2;
+  --display: "Chakra Petch", system-ui, sans-serif; --body: "Barlow", system-ui, sans-serif;
+  --pill: 6px; --radius-btn: 6px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121317; --surface: #1b1d22; --fg: #eef0f3; --muted: #a4abb5; --line: #2b2e35; --accent-text: #f2b134; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #121317; --surface: #1b1d22; --fg: #eef0f3; --muted: #a4abb5; --line: #2b2e35; --accent-text: #f2b134; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+img, svg { max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); background: var(--hero-bg); }
+.hero .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: inherit; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font-family: var(--display); line-height: 1; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: var(--pill); opacity: .88; }
+.links a:hover { opacity: 1; background: var(--nav-hover); }
+.links a[aria-current="page"] { opacity: 1; color: var(--accent-ink); background: var(--accent); }
+h1, h2, h3 { font-family: var(--display); overflow-wrap: break-word; text-wrap: balance; }
+.lede { font-size: 1.12rem; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius-btn); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2 { margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 700 2.6rem/1 var(--display); color: var(--accent-text); }
+.step h3 { margin: 0; font-size: 1.2rem; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > *, .contact > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-text); font-weight: 600; }
+.appt { background: var(--surface); border: 1px dashed var(--line); padding: 1.3rem 1.4rem; color: var(--muted); }
+.appt strong { color: var(--fg); display: block; font-size: 1.1rem; margin-bottom: .3rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); background: var(--surface); padding: .35rem .75rem; border-radius: var(--pill); font-size: .9rem; }
+.book { padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; background: var(--book-bg); color: var(--book-fg); }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; opacity: .85; }
+.phone { font: 700 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); font-variant-numeric: tabular-nums; text-decoration: none; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.hero-sub { padding-block: 1.5rem 3rem; }
+.sub-h1 { margin: .6rem 0 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; font-size: .85rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero .wrap { padding-bottom: 4rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .gauge { max-width: 240px; } }
+.brand-text { font-weight: 700; font-style: italic; font-size: 1.3rem; text-transform: uppercase; letter-spacing: .02em; }
+.brand-text span { color: #f2b134; }
+.eyebrow { font: 600 .8rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: #f2b134; }
+h1 { font-weight: 700; font-style: italic; text-transform: uppercase; font-size: clamp(2.6rem, 7.4vw, 5.2rem); line-height: .95; margin: 1rem 0 1.3rem; letter-spacing: -.01em; }
+h1 .zoom { display: inline-block; animation: zoom 1s cubic-bezier(.2,.9,.2,1) both; }
+h1 .zoom:nth-child(2) { animation-delay: .15s; color: #f2b134; }
+@keyframes zoom { from { transform: translateX(-60px) skewX(-18deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.hero .lede { color: #f0d6d6; }
+.btn-primary { box-shadow: 0 10px 26px rgba(242,177,52,.3); font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.gauge { width: 100%; max-width: 380px; justify-self: center; }
+.gauge .needle { transform-origin: 150px 150px; animation: rev 4.5s cubic-bezier(.5,0,.3,1) infinite; }
+@keyframes rev { 0% { transform: rotate(-120deg); } 35% { transform: rotate(95deg); } 45% { transform: rotate(80deg); } 55% { transform: rotate(100deg); } 100% { transform: rotate(-120deg); } }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.2rem; font-size: .95rem; color: #f0d6d6; }
+.facts b { color: #fff; }
+h2 { font-weight: 700; font-style: italic; text-transform: uppercase; font-size: clamp(1.9rem, 4.6vw, 2.9rem); line-height: 1; }
+.svc { border-radius: 8px; position: relative; overflow: hidden; }
+.svc::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, #8a1c2b, #f2b134); transition: width .35s ease; }
+.svc:hover::after { width: 100%; }
+.svc h3 { font-weight: 700; font-size: 1.25rem; text-transform: uppercase; }
+.step::before { font-style: italic; }
+.step h3 { font-weight: 700; text-transform: uppercase; }
+.book { border-radius: 10px; }
+.book .sec-eyebrow { color: #f2b134; }
+.phone { color: #fff; font-style: italic; }
+.sub-h1 { font-weight: 700; font-style: italic; text-transform: uppercase; font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Turbo Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="streaks" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Turbo Mobile Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h32l-6 40H2z" fill="#f2b134"/><path d="M14 30a12 12 0 1 1 22 0" fill="none" stroke="#2a0a10" stroke-width="3.2" stroke-linecap="round"/><path d="M25 30l7-9" stroke="#8a1c2b" stroke-width="3.2" stroke-linecap="round"/><circle cx="25" cy="30" r="3" fill="#2a0a10"/></svg><span class="brand-text"><span>Turbo</span> Mobile Detailing</span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing &middot; Bryan / College Station</div>
+          <h1><span class="zoom">Full detail.</span> <span class="zoom">Zero detours.</span></h1>
+          <p class="lede">We bring the wash bay to you. From a basic wash to a complete interior and exterior detail, done at your home, apartment or office around Bryan and College Station.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+19794500278">Call (979) 450-0278</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+          <div class="facts"><span><b>We come to you</b> in Bryan / CS</span><span><b>Wash to full detail</b> packages</span></div>
+        </div>
+        <svg class="gauge" viewBox="0 0 300 260" aria-hidden="true">
+          <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#f2b134"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
+          <path d="M45 210 A120 120 0 1 1 255 210" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M45 210 A120 120 0 1 1 255 210" fill="none" stroke="url(#arc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <g fill="#f0d6d6" font-family="Chakra Petch, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+            <text x="66" y="172">WASH</text><text x="150" y="70">DETAIL</text><text x="236" y="172">SHINE</text>
+          </g>
+          <g class="needle"><path d="M150 150 L150 48" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="150" cy="150" r="14" fill="#f2b134"/><circle cx="150" cy="150" r="5" fill="#2a0a10"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Turbo Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Pick your package</h2>
+      <p class="intro rise">Packages run from a quick exterior wash all the way to a complete inside-and-out detail. Tell us what your vehicle needs and we'll match the right one.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Basic wash</h3><p>A hand wash and dry for paint, glass, wheels and tires. The quick refresh.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Exterior detail</h3><p>A deeper clean for the outside of your vehicle that brings back the shine.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l2 5H5z"/><path d="M7 18v2M17 18v2"/></svg><h3>Interior detail</h3><p>Vacuum, seats, carpets, dash, console and glass cleaned up for a fresh cabin.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><h3>Complete interior and exterior</h3><p>The full package: inside and out, top to bottom, at your door.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps, no detours</h2>
+      <div class="steps"><div class="step rise"><h3>Call or message</h3><p>Reach us by phone, email or Facebook and tell us about your vehicle.</p></div><div class="step rise"><h3>We roll up</h3><p>We come to your home, apartment or office in Bryan or College Station.</p></div><div class="step rise"><h3>Back on the road</h3><p>Your car is cleaned on the spot. No drop-off, no ride needed.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Scheduled around you</h2>
+        <div class="appt rise"><strong>By appointment</strong>Appointments are set when you book. Call (979) 450-0278 or send a message to find a time that works.</div>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Bryan and College Station</h2>
+        <p class="area rise">Based in <strong>College Station, TX 77840</strong> and serving the whole Bryan/College Station area at homes, apartments and workplaces.</p>
+        <ul class="chips rise"><li>College Station</li><li>Bryan</li><li>Texas A&amp;M area</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready to roll</div>
+        <h2>Book your detail</h2>
+        <p>Call, email or message us on Facebook with your vehicle and the package you want.</p>
+        <a class="phone" href="tel:+19794500278">(979) 450-0278</a>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:mobiledetailingcs@gmail.com">Email us &rarr;</a> <a class="btn btn-ghost" href="https://www.facebook.com/TurboMobileDetailing/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Bryan and College Station are coming soon: washes, interiors and complete details.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing from basic wash to complete detail is on the way. Until then, call or message for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, email or send a Facebook message. We'll get back to you with a time and a quote.</p>
+        <dl class="info"><div><dt>Phone</dt><dd><a href="tel:+19794500278">(979) 450-0278</a></dd></div><div><dt>Email</dt><dd><a href="mailto:mobiledetailingcs@gmail.com">mobiledetailingcs@gmail.com</a></dd></div><div><dt>Based in</dt><dd>College Station, TX 77840</dd></div><div><dt>Service area</dt><dd>Bryan and College Station. We come to your home, apartment or workplace.</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/TurboMobileDetailing/" target="_blank" rel="noopener">facebook.com/TurboMobileDetailing &rarr;</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <div class="appt"><strong>By appointment</strong>Appointments are set when you book. Call (979) 450-0278 or send a message to find a time that works.</div>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Basic wash &middot; Exterior detail &middot; Interior detail &middot; Complete interior and exterior</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Turbo Mobile Detailing &middot; College Station, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ["Our work", 'Turbo Mobile Detailing'], pricing: ["Pricing", 'Turbo Mobile Detailing'], contact: ["Contact", 'College Station, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.documentElement.setAttribute('data-view', v);
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+(function () {
+  var c = document.getElementById('streaks');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, s = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mk(init) { return { x: init ? Math.random() * W : -300 * Math.random(), y: Math.random() * H, l: 60 + Math.random() * 220, v: 4 + Math.random() * 10, a: .05 + Math.random() * .22, gold: Math.random() < .25 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < s.length; i++) {
+      var p = s[i];
+      if (!window.__reduce) { p.x += p.v; if (p.x - p.l > W) s[i] = mk(false); }
+      var g = ctx.createLinearGradient(p.x - p.l, 0, p.x, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, p.gold ? 'rgba(242,177,52,' + p.a + ')' : 'rgba(255,220,220,' + p.a + ')');
+      ctx.strokeStyle = g; ctx.lineWidth = p.gold ? 2 : 1.2; ctx.beginPath(); ctx.moveTo(p.x - p.l, p.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    if (!window.__reduce) requestAnimationFrame(draw);
+  }
+  size();
+  for (var k = 0; k < Math.round(Math.min(80, W * H / 7000)); k++) s.push(mk(true));
+  window.addEventListener('resize', size);
+  draw();
+})();
+
+</script>
+</body>
+</html>

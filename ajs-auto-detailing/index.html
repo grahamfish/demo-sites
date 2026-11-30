@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AJ's Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing in Conroe, TX, done right at your home or work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Pineywoods palette: deep pine green, warm cream, a bright lime "clean streak". Hero: a squeegee wipe reveals a clean car. */
+:root {
+  --pine: #12301f;
+  --pine-2: #1c4430;
+  --cream: #f6f1e4;
+  --bg: #f6f1e4;
+  --surface: #fffdf7;
+  --fg: #182519;
+  --muted: #5b6a5c;
+  --line: #e2dac6;
+  --lime: #c8f051;
+  --lime-ink: #142208;
+  --display: "Bricolage Grotesque", Georgia, sans-serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1a12; --surface: #13261a; --fg: #eef2e6; --muted: #a3b3a3; --line: #23402d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0d1a12; --surface: #13261a; --fg: #eef2e6; --muted: #a3b3a3; --line: #23402d; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { background: var(--pine); color: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px),
+  radial-gradient(70% 90% at 100% 0%, var(--pine-2), transparent 70%); pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 3.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 800 1.2rem/1 var(--display); letter-spacing: -.01em; }
+.brand em { font-style: normal; color: var(--lime); }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { text-decoration: none; font: 600 .9rem/1 var(--body); padding: .6rem .85rem; border-radius: 8px; color: #d7e0cf; }
+.links a:hover { background: rgba(255,255,255,.07); color: #fff; }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; align-items: center; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.tag { display: inline-block; font: 600 .78rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--lime); border: 1px solid rgba(200,240,81,.4); padding: .45rem .7rem; border-radius: 6px; }
+h1 { font: 800 clamp(2.5rem, 6.8vw, 4.9rem)/.98 var(--display); letter-spacing: -.03em; margin: 1rem 0 1.1rem; text-wrap: balance; }
+h1 .u { background: linear-gradient(transparent 62%, rgba(200,240,81,.45) 62% 88%, transparent 88%); }
+.lede { font-size: 1.12rem; max-width: 44ch; color: #cbd6c4; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 700 1rem/1 var(--body); padding: 1rem 1.35rem; border-radius: 10px; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-line { border: 1.5px solid rgba(246,241,228,.4); color: var(--cream); }
+
+/* Wipe stage */
+.stage { position: relative; aspect-ratio: 5 / 3.4; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #24513a, #173826); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dirt { clip-path: inset(0 0 0 0); animation: wipe 6s cubic-bezier(.6,.05,.3,1) infinite; }
+.blade { position: absolute; top: -6%; bottom: -6%; width: 14px; left: 0; background: linear-gradient(90deg, rgba(200,240,81,.0), var(--lime) 50%, rgba(200,240,81,0)); filter: drop-shadow(0 0 12px rgba(200,240,81,.7)); animation: blade 6s cubic-bezier(.6,.05,.3,1) infinite; transform: rotate(8deg); }
+@keyframes wipe { 0%, 8% { clip-path: inset(0 0 0 0); } 55%, 82% { clip-path: inset(0 0 0 100%); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes blade { 0%, 8% { left: -4%; opacity: 1; } 55% { left: 101%; opacity: 1; } 56%, 100% { left: 101%; opacity: 0; } }
+.glint { animation: glint 6s ease-in-out infinite; opacity: 0; }
+@keyframes glint { 0%, 55% { opacity: 0; } 65%, 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.stage-cap { position: absolute; left: 14px; bottom: 12px; font: 600 .78rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #cfe4c2; background: rgba(0,0,0,.3); padding: .45rem .6rem; border-radius: 6px; }
+
+.sub-h1 { font-size: clamp(2.3rem, 6vw, 4rem); margin-bottom: .2rem; }
+.hero-sub .lede { margin: 0; }
+
+section { padding-block: 4.4rem; }
+.kick { font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #5f8f1c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kick { color: var(--lime); } }
+:root[data-theme="dark"] .kick { color: var(--lime); }
+h2 { font: 800 clamp(1.9rem, 4.4vw, 2.9rem)/1.02 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.svc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 2px solid var(--fg); }
+.svc { padding: 1.5rem 1.2rem 1.6rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; align-items: start; }
+.svc .n { font: 800 1.5rem/1 var(--display); color: var(--muted); }
+.svc h3 { font: 700 1.25rem/1.15 var(--display); margin: 0 0 .3rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--pine); color: var(--cream); }
+.band .intro { color: #c3cfbb; }
+.band .kick { color: var(--lime); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+.step { border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 1.5rem; }
+.step b { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--lime); color: var(--lime-ink); font: 800 1rem/1 var(--display); margin-bottom: .8rem; }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .35rem; }
+.step p { margin: 0; color: #c3cfbb; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; }
+.card p { color: var(--muted); margin: 0 0 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips span { font: 600 .86rem/1 var(--body); padding: .55rem .75rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+
+.book { background: var(--lime); color: var(--lime-ink); border-radius: 24px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: center; }
+@media (max-width: 760px) { .book { grid-template-columns: 1fr; } }
+.book h2 { margin-top: 0; }
+.book p { margin: 0; max-width: 48ch; }
+.book .phone { font: 800 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); text-decoration: none; display: block; margin-bottom: .9rem; }
+.btn-dark { background: var(--pine); color: var(--cream); }
+
+.soon { text-align: center; display: grid; justify-items: center; padding-block: 1.5rem; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 86px; height: 86px; margin-bottom: .6rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info a { font-weight: 600; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand { font-size: 1.05rem; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .dirt, .blade, .glint { animation: none; }
+  .dirt { clip-path: inset(0 0 0 100%); }
+  .glint { opacity: 1; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for AJ's Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="AJ's Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#c8f051"/><path d="M11 33 L19 14 h4 l8 19 h-4.6 l-1.7-4.4 h-7.6 L15.4 33z M20.4 25 h5 l-2.5-6.6z" fill="#12301f"/><path d="M33 14 h4 v13.5 c0 4-2.4 6-6 6 c-.9 0-1.7-.1-2.4-.4 l.7-3.4 c.4.1.9.2 1.4.2 c1.6 0 2.3-.8 2.3-2.7z" fill="#12301f"/></svg>
+        <span>AJ's <em>Auto</em> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid" data-view-part="home">
+      <div>
+        <span class="tag">Mobile detailing · Conroe, TX</span>
+        <h1>We bring the <span class="u">detail shop</span> to your driveway.</h1>
+        <p class="lede">AJ's Auto Detailing does mobile detailing right at your home or work in Conroe. Stay put, keep your day, and come back to a clean car.</p>
+        <div class="ctas">
+          <a class="btn btn-lime" href="tel:+19362326226">Call (936) 232-6226</a>
+          <a class="btn btn-line" href="#contact">Send a message</a>
+        </div>
+      </div>
+      <div class="stage" role="img" aria-label="Animation of a squeegee wiping a dusty car clean">
+        <svg viewBox="0 0 500 340" aria-hidden="true">
+          <defs>
+            <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e4"/><stop offset="1" stop-color="#cfd8c8"/></linearGradient>
+            <pattern id="dust" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#9b8a63"/><circle cx="3" cy="4" r="1.6" fill="#7d6d49"/><circle cx="10" cy="9" r="2" fill="#86764f"/><circle cx="6" cy="12" r="1" fill="#6f603f"/></pattern>
+            <clipPath id="carShape"><path d="M60 230 q0-30 30-36 l50-8 l52-46 q14-12 34-12 h96 q22 0 36 14 l42 44 l38 8 q32 7 32 36 v22 h-410z"/></clipPath>
+          </defs>
+          <ellipse cx="250" cy="282" rx="210" ry="14" fill="rgba(0,0,0,.25)"/>
+          <g>
+            <path d="M60 230 q0-30 30-36 l50-8 l52-46 q14-12 34-12 h96 q22 0 36 14 l42 44 l38 8 q32 7 32 36 v22 h-410z" fill="url(#paint)"/>
+            <path d="M205 146 q8-8 22-8 h44 v46 h-96z M283 138 h20 q14 0 24 10 l34 36 h-78z" fill="#20443a"/>
+            <path class="glint" d="M90 214 h330" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <g class="dirt">
+            <g clip-path="url(#carShape)"><rect x="40" y="120" width="440" height="150" fill="url(#dust)" opacity=".92"/></g>
+            <path d="M205 146 q8-8 22-8 h44 v46 h-96z M283 138 h20 q14 0 24 10 l34 36 h-78z" fill="#4a4a36" opacity=".85"/>
+          </g>
+          <circle cx="150" cy="262" r="30" fill="#1b1f1b"/><circle cx="150" cy="262" r="13" fill="#9aa596"/>
+          <circle cx="370" cy="262" r="30" fill="#1b1f1b"/><circle cx="370" cy="262" r="13" fill="#9aa596"/>
+        </svg>
+        <div class="blade" aria-hidden="true"></div>
+        <span class="stage-cap">Before → after</span>
+      </div>
+    </div>
+
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">AJ's Auto Detailing</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kick rise">Services</div>
+      <h2 class="rise">Detailing that comes to you</h2>
+      <p class="intro rise">Everything happens where your car is already parked, whether that's the driveway at home or the lot at work.</p>
+      <div class="svc-list">
+        <div class="svc rise"><span class="n">01</span><div><h3>Mobile detailing</h3><p>Full detailing service done on-site, so you never have to drive to a shop or wait around.</p></div></div>
+        <div class="svc rise"><span class="n">02</span><div><h3>At your home</h3><p>Book a time and AJ's comes to your driveway or curb anywhere around Conroe.</p></div></div>
+        <div class="svc rise"><span class="n">03</span><div><h3>At your work</h3><p>Get your car cleaned in the parking lot while you're on the clock. It's ready when your shift ends.</p></div></div>
+        <div class="svc rise"><span class="n">04</span><div><h3>Inside and out</h3><p>Interior and exterior attention for daily drivers, family cars and trucks. Ask about your vehicle when you call.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kick rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <p class="intro rise">No drop-off, no ride home, no waiting room.</p>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Call or message</h3><p>Reach out by phone, text, email or Facebook and tell us about your vehicle.</p></div>
+        <div class="step rise"><b>2</b><h3>Pick a spot and time</h3><p>Home or work, whatever is easiest. We'll set a time that fits your day.</p></div>
+        <div class="step rise"><b>3</b><h3>Come back to clean</h3><p>We do the work on-site while you go about your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="kick">Hours</div>
+        <h2>By appointment</h2>
+        <p>Times are set when you book. Call or text (936) 232-6226 to check what's open this week.</p>
+        <div class="chips"><span>Call or text to schedule</span><span>Home or work</span></div>
+      </div>
+      <div class="card rise">
+        <div class="kick">Service area</div>
+        <h2>Conroe and nearby</h2>
+        <p>Based in Conroe, TX. Mobile service at homes and workplaces around town. Outside Conroe? Ask, we may still come to you.</p>
+        <div class="chips"><span>Conroe</span><span>Homes</span><span>Workplaces</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div>
+          <div class="kick" style="color:var(--lime-ink)">Ready when you are</div>
+          <h2>Book your detail</h2>
+          <p>Call or text to set up a time. Prefer to write? Email or message AJ's on Facebook.</p>
+        </div>
+        <div>
+          <a class="phone" href="tel:+19362326226">(936) 232-6226</a>
+          <a class="btn btn-dark" href="#contact">All contact options →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="6" fill="none" stroke="#5f8f1c" stroke-width="2.4"/><path d="M24 10v28" stroke="#5f8f1c" stroke-width="2.4" stroke-dasharray="3 3"/><circle cx="14" cy="22" r="3" fill="#9b8a63"/><circle cx="34" cy="22" r="3" fill="#c8f051"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real AJ's jobs around Conroe are on the way. Check back soon to see the difference.</p>
+      <a class="btn btn-lime" href="#contact">Book a detail →</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 L24 8 h16 v16 L24 40z" fill="none" stroke="#5f8f1c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="33" cy="15" r="3" fill="#c8f051"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full pricing is coming. Until then, call or text for a quick quote on your vehicle.</p>
+      <a class="btn btn-lime" href="tel:+19362326226">Call for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kick">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Phone, text, email or Facebook. Whatever is easiest for you.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19362326226">(936) 232-6226</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Marco.273hc@gmail.com">Marco.273hc@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Conroe, TX</dd></div>
+          <div><dt>Service area</dt><dd>Conroe and nearby. Mobile service at your home or work.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/AJs-Auto-detailing-100065218414173/" target="_blank" rel="noopener">AJ's Auto Detailing on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="kick">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p>Call or text to schedule a time that works for you.</p>
+        <div class="kick" style="margin-top:1.4rem">Services</div>
+        <p>Mobile detailing · At your home · At your work · Interior and exterior</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© AJ's Auto Detailing · Conroe, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "AJ's Auto Detailing"], pricing: ['Pricing', "AJ's Auto Detailing"], contact: ['Contact', 'Conroe, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

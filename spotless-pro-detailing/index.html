@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spotless Pro Detailing</title>
+<meta name="description" content="Mobile detail and car wash serving Houston, Spring, Katy, The Woodlands and nearby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Fresh-rinse light theme: soft sky, coral accent, soft-serif display. Hero: iridescent soap bubbles drift up and pop. */
+:root {
+  --sky: #e6f4fb;
+  --sky-2: #cfe9f6;
+  --bg: #fbfdfe;
+  --surface: #ffffff;
+  --fg: #12324a;
+  --muted: #557086;
+  --line: #dbe9f1;
+  --coral: #ff6b5b;
+  --coral-ink: #3a0c06;
+  --deep: #0f3f63;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #08192a; --surface: #0e2438; --fg: #e8f3fa; --muted: #9bb6ca; --line: #1c3a54; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #08192a; --surface: #0e2438; --fg: #e8f3fa; --muted: #9bb6ca; --line: #1c3a54; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--deep); color: #e6f4fb; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #12324a; background: linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 100%); }
+.bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bubble { position: absolute; bottom: -120px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,0) 14%),
+              conic-gradient(from 40deg, rgba(255,140,170,.35), rgba(120,210,255,.35), rgba(170,255,200,.3), rgba(255,220,120,.32), rgba(255,140,170,.35));
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), inset -6px -8px 18px rgba(255,255,255,.4);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 70%); mask: radial-gradient(circle, transparent 52%, #000 70%);
+  animation: float var(--d, 12s) linear var(--delay, 0s) infinite; opacity: .9; }
+.bubble::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.9) 0 6%, transparent 12%); }
+@keyframes float {
+  0% { transform: translate(0, 0) scale(.85); opacity: 0; }
+  8% { opacity: .9; }
+  50% { transform: translate(var(--sway, 30px), -55vh) scale(1); }
+  88% { opacity: .9; transform: translate(calc(var(--sway, 30px) * -.5), -92vh) scale(1.02); }
+  92% { opacity: 0; transform: translate(calc(var(--sway, 30px) * -.5), -95vh) scale(1.35); }
+  100% { opacity: 0; transform: translate(0, -95vh) scale(1.35); }
+}
+.hero .wrap { position: relative; padding-block: 1.3rem 4.4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 700 1.3rem/1 var(--display); letter-spacing: -.01em; color: var(--deep); }
+.brand i { font-style: italic; font-weight: 600; color: var(--coral); }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; background: rgba(255,255,255,.6); border-radius: 14px; padding: .25rem; }
+.links a { text-decoration: none; font: 700 .88rem/1 var(--body); padding: .6rem .85rem; border-radius: 10px; color: #3c5b72; }
+.links a:hover { background: #fff; }
+.links a[aria-current="page"] { background: var(--deep); color: #fff; }
+
+.hero-copy { max-width: 720px; }
+.pill { display: inline-flex; align-items: center; gap: .5rem; font: 700 .8rem/1 var(--body); color: var(--deep); background: #fff; padding: .5rem .8rem; border-radius: 999px; box-shadow: 0 4px 14px rgba(15,63,99,.08); }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+h1 { font: 700 clamp(2.6rem, 7.2vw, 5.2rem)/1 var(--display); letter-spacing: -.025em; margin: 1.1rem 0 1.2rem; color: var(--deep); text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 500; color: var(--coral); }
+.lede { font-size: 1.15rem; max-width: 48ch; color: #3c5b72; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 700 1rem/1 var(--body); padding: 1rem 1.4rem; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-coral { background: var(--coral); color: #fff; box-shadow: 0 10px 24px rgba(255,107,91,.32); }
+.btn-white { background: #fff; color: var(--deep); box-shadow: 0 6px 18px rgba(15,63,99,.1); }
+.sub-h1 { font-size: clamp(2.4rem, 6.5vw, 4.2rem); margin-bottom: 0; }
+
+.wave { display: block; width: 100%; height: 48px; margin-top: -1px; }
+.wave path { fill: var(--bg); }
+
+section { padding-block: 4.2rem; }
+.k { font: 700 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.8rem)/1.08 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 1.6rem; box-shadow: 0 6px 24px rgba(15,63,99,.05); transition: transform .2s ease; }
+.svc:hover { transform: translateY(-4px); }
+.svc .ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #ffe8e4; color: var(--coral); margin-bottom: 1rem; }
+.svc .ic svg { width: 24px; height: 24px; }
+.svc h3 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.soft { background: var(--sky); color: #12324a; }
+.soft .intro { color: #3c5b72; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; position: relative; }
+.tl { position: relative; padding-top: 3.4rem; }
+.tl::before { content: attr(data-n); position: absolute; top: 0; left: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--deep); font: 700 1.1rem/1 var(--display); box-shadow: 0 0 0 6px rgba(255,255,255,.5); }
+.tl h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .35rem; color: var(--deep); }
+.tl p { margin: 0; color: #3c5b72; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 1.8rem; }
+.box p { color: var(--muted); margin: 0 0 1rem; }
+.towns { display: flex; flex-wrap: wrap; gap: .45rem; }
+.towns span { font: 600 .86rem/1 var(--body); padding: .5rem .75rem; border-radius: 999px; background: var(--sky); color: var(--deep); }
+
+.book { border-radius: 30px; padding: clamp(2rem, 5vw, 3.4rem); background: var(--deep); color: #e6f4fb; display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); box-shadow: 40px 60px 0 -20px rgba(255,255,255,.06); }
+.book h2 { margin: 0; color: #fff; }
+.book p { margin: 0; color: #b9d6e8; max-width: 52ch; }
+.book .phone { font: 700 clamp(1.8rem, 5.5vw, 2.7rem)/1 var(--display); text-decoration: none; color: #fff; }
+.book .k { color: #ffb3a9; }
+
+.soon { text-align: center; display: grid; justify-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 88px; height: 88px; margin-bottom: .6rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info a { color: var(--coral); text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand { font-size: 1.1rem; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1.3); }
+.js .rise.pending { opacity: .001; transform: translateY(24px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .bubble { animation: none; opacity: .5; bottom: auto; top: var(--rest, 40%); }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Spotless Pro Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="bubbles" aria-hidden="true">
+    <span class="bubble" style="left:6%;width:54px;height:54px;--d:13s;--delay:-2s;--sway:40px;--rest:30%"></span>
+    <span class="bubble" style="left:18%;width:26px;height:26px;--d:10s;--delay:-6s;--sway:-25px;--rest:60%"></span>
+    <span class="bubble" style="left:58%;width:90px;height:90px;--d:16s;--delay:-1s;--sway:-40px;--rest:20%"></span>
+    <span class="bubble" style="left:70%;width:38px;height:38px;--d:11s;--delay:-8s;--sway:30px;--rest:55%"></span>
+    <span class="bubble" style="left:82%;width:64px;height:64px;--d:14s;--delay:-4s;--sway:-30px;--rest:35%"></span>
+    <span class="bubble" style="left:90%;width:22px;height:22px;--d:9s;--delay:-3s;--sway:18px;--rest:70%"></span>
+    <span class="bubble" style="left:44%;width:30px;height:30px;--d:12s;--delay:-10s;--sway:26px;--rest:75%"></span>
+    <span class="bubble" style="left:32%;width:46px;height:46px;--d:15s;--delay:-12s;--sway:-34px;--rest:15%"></span>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Spotless Pro Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="26" r="16" fill="#0f3f63"/><circle cx="34" cy="13" r="8" fill="none" stroke="#ff6b5b" stroke-width="2.6"/><circle cx="31.5" cy="10.5" r="1.8" fill="#ff6b5b"/><path d="M14 31c1.5 2 3.6 3 6 3 3.6 0 6-2 6-4.6 0-5.6-11.6-3.4-11.6-8.6 0-2.4 2.3-4 5.4-4 2.2 0 4 .8 5.2 2.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span>Spotless <i>Pro</i> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy" data-view-part="home">
+      <span class="pill">Mobile detail and car wash · Greater Houston</span>
+      <h1>Spotless, <em>without</em> leaving home.</h1>
+      <p class="lede">Spotless Pro Detailing is a mobile detail and car wash service based in the Klein and Spring area, serving Houston, Katy, The Woodlands and the towns around them.</p>
+      <div class="ctas">
+        <a class="btn btn-coral" href="tel:+18324584932">Call or text (832) 458-4932</a>
+        <a class="btn btn-white" href="mailto:spotlessprodetailing@gmail.com">Email to schedule</a>
+      </div>
+    </div>
+
+    <div data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow">Spotless Pro Detailing</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 200 0, 400 48, 600 24 S 1000 0, 1200 26 V48 H0z"/></svg>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="k rise">Services</div>
+      <h2 class="rise">A clean car, delivered</h2>
+      <p class="intro rise">Spotless Pro comes to your driveway, office or apartment lot so you can skip the car wash line.</p>
+      <div class="svc-grid">
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div><h3>Mobile car wash</h3><p>A thorough wash done at your place, so your car is clean without a trip across town.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div><h3>Mobile detailing</h3><p>Deeper cleaning for the inside and outside of your vehicle, done on-site.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>We come to you</h3><p>Home, work or wherever your car is parked across the north and west Houston area.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <div class="k rise">How it works</div>
+      <h2 class="rise" style="color:var(--deep)">Booking is easy</h2>
+      <p class="intro rise">Reach out however you like: call, text or email.</p>
+      <div class="timeline">
+        <div class="tl rise" data-n="1"><h3>Get in touch</h3><p>Call, text or email with your vehicle and where it's parked.</p></div>
+        <div class="tl rise" data-n="2"><h3>Pick a time</h3><p>Settle on a day and time that works for you.</p></div>
+        <div class="tl rise" data-n="3"><h3>Enjoy a clean car</h3><p>Spotless Pro shows up and gets to work. You don't have to go anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="box rise">
+        <div class="k">Hours</div>
+        <h2>By appointment</h2>
+        <p>Call or text (832) 458-4932 to find a time that works. Email works too.</p>
+      </div>
+      <div class="box rise">
+        <div class="k">Service area</div>
+        <h2>Houston and beyond</h2>
+        <p>Based in the Klein and Spring area. Mobile service across:</p>
+        <div class="towns"><span>Houston</span><span>Spring</span><span>Cypress</span><span>Tomball</span><span>The Woodlands</span><span>Humble</span><span>Conroe</span><span>Magnolia</span><span>Willis</span><span>Katy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="k">Ready when you are</div>
+        <h2>Schedule your wash or detail</h2>
+        <p>Call or text, or send an email with your vehicle and location.</p>
+        <a class="phone" href="tel:+18324584932">(832) 458-4932</a>
+        <div class="ctas"><a class="btn btn-coral" href="mailto:spotlessprodetailing@gmail.com">Email Spotless Pro</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="26" r="14" fill="none" stroke="#0f3f63" stroke-width="2.2" stroke-dasharray="4 4"/><circle cx="34" cy="12" r="7" fill="none" stroke="#ff6b5b" stroke-width="2.2"/></svg>
+      <div class="k">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes and details from around Houston will be posted here soon.</p>
+      <a class="btn btn-coral" href="#contact">Schedule a wash →</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="10" fill="none" stroke="#0f3f63" stroke-width="2.2" stroke-dasharray="4 4"/><path d="M16 20h16M16 26h16M16 32h9" stroke="#ff6b5b" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="k">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Wash and detail pricing is on the way. Until then, call, text or email for a quote on your vehicle.</p>
+      <a class="btn btn-coral" href="tel:+18324584932">Call or text for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="k">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email. Whatever is easiest.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+18324584932">(832) 458-4932</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:spotlessprodetailing@gmail.com">spotlessprodetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Klein / Spring area, Houston, TX</dd></div>
+          <div><dt>Service area</dt><dd>Houston, Spring, Cypress, Tomball, The Woodlands, Humble, Conroe, Magnolia, Willis, Katy and surrounding areas</dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <div class="k">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p>Call, text or email to schedule.</p>
+        <div class="k" style="margin-top:1.4rem">Services</div>
+        <p>Mobile car wash · Mobile detailing · We come to you</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Spotless Pro Detailing · Houston, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Spotless Pro Detailing'], pricing: ['Pricing', 'Spotless Pro Detailing'], contact: ['Contact', 'Houston, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
