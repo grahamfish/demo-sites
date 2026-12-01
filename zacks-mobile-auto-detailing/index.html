@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zack's Mobile Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing in Killeen and Copperas Cove, TX. Full interior details and free quotes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: night-garage look. Near-black with a crimson racing accent; the hero headline sits under a sweeping shop-light that scans across it, with a service ticker underneath. */
+:root {
+  --night: #0d0e12;
+  --night-2: #16181f;
+  --crimson: #ff2e4d;
+  --crimson-ink: #ffffff;
+  --chalk: #f2f2f4;
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --fg: #15161b;
+  --muted: #5b5e69;
+  --line: #e0e1e6;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1015; --surface: #181a21; --fg: #eeeef2; --muted: #a0a3ae; --line: #262832; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1015; --surface: #181a21; --fg: #eeeef2; --muted: #a0a3ae; --line: #262832; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--chalk); color: #15161b; font: 600 .8rem/1.35 var(--body); text-align: center; border-bottom: 3px solid var(--crimson); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { background: var(--night); color: var(--chalk); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(70% 55% at 50% 0%, rgba(255,46,77,.18), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 100% 48px; pointer-events: none; }
+.hero .wrap { position: relative; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--chalk); }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 800 .95rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.brand-text span { display: block; font: 600 .66rem/1 var(--body); letter-spacing: .3em; color: var(--crimson); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: .25rem; }
+.links a { font: 600 .88rem/1 var(--body); text-decoration: none; color: #c4c6ce; padding: .6rem .85rem; border-radius: 7px; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { background: var(--crimson); color: #fff; }
+
+.stage { text-align: center; padding-block: 3.2rem 3rem; position: relative; }
+.pill { display: inline-flex; align-items: center; gap: .55rem; font: 600 .8rem/1 var(--body); color: #d8d9de; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .55rem .9rem; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 0 0 rgba(255,46,77,.6); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(255,46,77,0); } 100% { box-shadow: 0 0 0 0 rgba(255,46,77,0); } }
+h1 { font: 800 clamp(2.3rem, 8.4vw, 6.2rem)/.98 var(--display); text-transform: uppercase; letter-spacing: -.03em; margin: 1.4rem auto 1.4rem; max-width: 13ch; position: relative; }
+.scan { position: relative; display: inline-block; }
+.scan .base { color: #4a4d59; }
+.scan .lit { position: absolute; inset: 0; color: #fff;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, transparent 35%, #000 47%, #000 53%, transparent 65%, transparent 100%);
+          mask-image: linear-gradient(100deg, transparent 0%, transparent 35%, #000 47%, #000 53%, transparent 65%, transparent 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; animation: scan 4.2s ease-in-out infinite; }
+@keyframes scan { 0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+h1 .red { color: var(--crimson); }
+.lede { font-size: 1.12rem; color: #b9bbc4; max-width: 50ch; margin: 0 auto 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.45rem; border-radius: 10px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--crimson); color: #fff; box-shadow: 0 0 0 1px rgba(255,46,77,.5), 0 12px 30px -10px rgba(255,46,77,.7); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,46,77,.7), 0 16px 34px -10px rgba(255,46,77,.85); }
+.btn-ghost { color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
+.btn-ghost:hover { background: rgba(255,255,255,.13); }
+
+.ticker { border-top: 1px solid rgba(255,255,255,.1); overflow: hidden; position: relative; }
+.ticker-track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+.ticker-track span { font: 700 .82rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: #8e909b; padding: 1.15rem 1.6rem; white-space: nowrap; }
+.ticker-track span::after { content: "✦"; color: var(--crimson); margin-left: 3.2rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+section { padding-block: 4.5rem; }
+.label { font: 700 .74rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--crimson); }
+h2 { font: 800 clamp(1.7rem, 4.2vw, 2.7rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: -.02em; margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.feature { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.2rem; }
+.big { background: var(--night-2); color: var(--chalk); border-radius: 18px; padding: clamp(1.6rem, 4vw, 2.6rem); position: relative; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; }
+.big svg.seat { position: absolute; right: -10px; top: -10px; width: 220px; height: 220px; opacity: .9; }
+.big h3 { font: 800 1.7rem/1.05 var(--display); text-transform: uppercase; margin: 0 0 .6rem; position: relative; }
+.big p { color: #b9bbc4; margin: 0; max-width: 40ch; position: relative; }
+.stack { display: grid; gap: 1.2rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color .2s ease, transform .2s ease; }
+.tile:hover { border-color: var(--crimson); transform: translateX(4px); }
+.tile svg { width: 32px; height: 32px; flex: none; color: var(--crimson); }
+.tile h3 { font: 700 1.05rem/1.2 var(--display); text-transform: uppercase; margin: 0 0 .3rem; }
+.tile p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--night); color: var(--chalk); }
+.band .intro { color: #a7a9b3; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; counter-reset: s; }
+.step { border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 1.5rem; background: rgba(255,255,255,.03); }
+.step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 800 2.4rem/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--crimson); }
+.step h3 { font: 700 1.05rem/1.2 var(--display); text-transform: uppercase; margin: .8rem 0 .3rem; }
+.step p { margin: 0; color: #a7a9b3; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; margin-top: 1rem; }
+.week div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-align: center; padding: .8rem .2rem; font: 700 .72rem/1 var(--display); text-transform: uppercase; }
+.week div i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); margin: .55rem auto 0; }
+.small { color: var(--muted); font-size: .95rem; margin-top: 1rem; }
+
+.cta { background: var(--crimson); color: #fff; border-radius: 22px; padding: clamp(2rem, 5vw, 3.2rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.cta::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 240px; height: 240px; border: 30px solid rgba(255,255,255,.12); border-radius: 50%; }
+.cta h2, .cta p { margin: 0; position: relative; }
+.cta p { max-width: 52ch; color: #ffe3e7; }
+.cta .num { font: 800 clamp(1.6rem, 6vw, 2.8rem)/1 var(--display); color: #fff; text-decoration: none; position: relative; }
+.cta .btn { background: #0d0e12; color: #fff; position: relative; }
+.cta .ctas { justify-content: flex-start; }
+
+.sub { text-align: left; padding-block: 2rem 2.8rem; }
+.sub h1 { margin: .8rem 0 0; font-size: clamp(2.2rem, 7vw, 4.4rem); max-width: none; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 1rem; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 76px; height: 76px; margin-bottom: 1rem; color: var(--crimson); }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; gap: .6rem; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.info dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info a { color: var(--crimson); text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 820px) { .feature { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .info > div { grid-template-columns: 1fr; gap: .2rem; }
+  .links a { padding: .55rem .6rem; font-size: .84rem; }
+  .week { gap: .2rem; }
+  .week div { font-size: .6rem; padding: .7rem 0; }
+}
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .scan .lit, .ticker-track, .pill i { animation: none; }
+  .scan .lit { -webkit-mask-image: none; mask-image: none; }
+  .rise, .btn, .tile { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Zack's Mobile Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Zack's Mobile Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="#ff2e4d"/>
+          <path d="M13 14h22L17 34h18" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M31 9l1.2 2.8L35 13l-2.8 1.2L31 17l-1.2-2.8L27 13l2.8-1.2z" fill="#0d0e12"/>
+        </svg>
+        <span class="brand-text">Zack's Mobile<span>Auto Detailing</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="stage" data-view-part="home">
+      <span class="pill"><i></i>Mobile detailing · Killeen &amp; Copperas Cove, TX</span>
+      <h1><span class="scan"><span class="base">Spotless inside.</span><span class="lit" aria-hidden="true">Spotless inside.</span></span> <span class="red">We come to you.</span></h1>
+      <p class="lede">Full interior details and auto detailing done right where your car is parked. Send a message for a free quote.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19032726840">Call (903) 272-6840</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/zacks.mad/" target="_blank" rel="noopener">Message on Facebook</a>
+      </div>
+    </div>
+    <div class="sub" data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow"><i></i>Zack's Mobile Auto Detailing</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="ticker" data-view-part="home" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Full interior details</span><span>Mobile auto detailing</span><span>Free quotes</span><span>Killeen</span><span>Copperas Cove</span><span>We come to you</span>
+      <span>Full interior details</span><span>Mobile auto detailing</span><span>Free quotes</span><span>Killeen</span><span>Copperas Cove</span><span>We come to you</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Built around the interior</h2>
+      <p class="intro rise">Zack's specialty is the full interior detail: the part of the car you actually sit in every day.</p>
+      <div class="feature">
+        <article class="big rise">
+          <svg class="seat" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="120" cy="80" r="70" fill="rgba(255,46,77,.12)"/>
+            <path d="M95 40c0-10 8-16 18-16h14c10 0 16 8 15 18l-6 66H101z" fill="none" stroke="#ff2e4d" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M88 108h62c8 0 12 6 11 13l-3 15H82l-2-15c-1-7 1-13 8-13z" fill="none" stroke="#ff2e4d" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M92 136l-6 30M150 136l6 30" stroke="#ff2e4d" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <h3>Full interior detail</h3>
+          <p>A top-to-bottom clean of the cabin: seats, carpets, mats, dash, console, door panels and glass.</p>
+        </article>
+        <div class="stack">
+          <article class="tile rise">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16v-3l-2.5-4h-11L4 13z"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/><path d="M12 3v3M7 5l1.5 2M17 5l-1.5 2"/></svg>
+            <div><h3>Mobile auto detailing</h3><p>Detailing brought to your driveway, apartment lot or workplace.</p></div>
+          </article>
+          <article class="tile rise">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+            <div><h3>Free quotes</h3><p>Message or call with your vehicle and get a free quote before you book.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">Three steps. No car wash line.</h2>
+      <p class="intro rise">Your car gets cleaned while you get on with your day.</p>
+      <div class="steps">
+        <div class="step rise"><h3>Ask for a quote</h3><p>Call, text, email or message on Facebook. Quotes are free.</p></div>
+        <div class="step rise"><h3>Zack's comes to you</h3><p>Pick a time and place in Killeen or Copperas Cove and the detail comes to you.</p></div>
+        <div class="step rise"><h3>Climb back in</h3><p>Sit down in a clean, fresh interior without leaving home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="label rise">Hours</div>
+        <h2 class="rise">Open every day</h2>
+        <div class="week rise" aria-label="Open Monday through Sunday, by appointment">
+          <div>Mon<i></i></div><div>Tue<i></i></div><div>Wed<i></i></div><div>Thu<i></i></div><div>Fri<i></i></div><div>Sat<i></i></div><div>Sun<i></i></div>
+        </div>
+        <p class="small rise">Booked by appointment. Reach out to set a time that works for you.</p>
+      </div>
+      <div>
+        <div class="label rise">Service area</div>
+        <h2 class="rise">Killeen &amp; Copperas Cove</h2>
+        <p class="intro rise" style="margin:0">Mobile service around <strong>Killeen</strong> and <strong>Copperas Cove, TX</strong>. Somewhere nearby? Ask and find out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta rise">
+        <div class="label" style="color:#fff">Ready when you are</div>
+        <h2>Get your free quote</h2>
+        <p>Call, text or email with your vehicle and what it needs, and Zack's will get back to you with a quote.</p>
+        <a class="num" href="tel:+19032726840">(903) 272-6840</a>
+        <div class="ctas"><a class="btn" href="mailto:ZMCdetailing@gmail.com">Email for a quote</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M14 30l7-8 5 5 3-3 5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="17" r="3" fill="currentColor"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos from real interiors around Killeen and Copperas Cove are on the way. Until then, check out recent work on Facebook.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://www.facebook.com/zacks.mad/" target="_blank" rel="noopener">See Facebook</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing is on the way. For now, quotes are free: call, text or email with your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a free quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Zack's by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a class="sel" href="tel:+19032726840">(903) 272-6840</a></dd></div>
+          <div><dt>Email</dt><dd><a class="sel" href="mailto:ZMCdetailing@gmail.com">ZMCdetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Killeen and Copperas Cove, TX</dd></div>
+          <div><dt>Service area</dt><dd>Killeen, Copperas Cove and nearby. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>Every day, by appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/zacks.mad/" target="_blank" rel="noopener">facebook.com/zacks.mad</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="label">Services</div>
+        <h2 style="font-size:1.4rem">What we do</h2>
+        <p style="color:var(--muted)">Full interior details · Mobile auto detailing · Free quotes</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Zack's Mobile Auto Detailing · Killeen, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Zack\'s Mobile Auto Detailing'], pricing: ['Pricing', 'Zack\'s Mobile Auto Detailing'], contact: ['Contact', 'Killeen & Copperas Cove, TX'] };
+  var views = ['home', 'work', 'pricing', 'contact'];
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (views.indexOf(v) < 0) v = 'home';
+    views.forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-view-part="home"]'), function (el) { el.hidden = v !== 'home'; });
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) {
+      document.getElementById('sub-title').textContent = titles[v][0];
+      var eb = document.getElementById('sub-eyebrow'); eb.innerHTML = '<i></i>'; eb.appendChild(document.createTextNode(titles[v][1]));
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
