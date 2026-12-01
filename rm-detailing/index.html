@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R&amp;M Detailing</title>
+<meta name="description" content="Mobile auto detailing from Garland, TX, across the Dallas-Fort Worth area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* R&M: gloss-black panel with crimson accents, wide geometric type, and a canvas of orbital polisher swirls. */
+:root {
+  --black: #0c0c0e;
+  --black-2: #17171b;
+  --red: #e2283b;
+  --red-ink: #ffffff;
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --fg: #111114;
+  --muted: #5f6068;
+  --line: #dedee3;
+  --display: "Syne", "Arial Black", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e0e11; --surface: #18181c; --fg: #f0f0f3; --muted: #a4a5ad; --line: #2a2a30; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e0e11; --surface: #18181c; --fg: #f0f0f3; --muted: #a4a5ad; --line: #2a2a30; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 30px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.ribbon { background: #1d1d22; color: #f2f2f4; font: 500 .8rem/1.35 var(--body); text-align: center; border-bottom: 3px solid var(--red); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(80% 90% at 75% 40%, #232329 0%, var(--black) 70%); color: #f3f3f5; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.brand svg { width: 52px; height: 36px; flex: none; }
+.brand-text { font: 800 1.15rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text b { color: var(--red); }
+.links { display: flex; flex-wrap: wrap; gap: .1rem; }
+.links a { text-decoration: none; font: 600 .88rem/1 var(--body); padding: .65rem .85rem; color: #bdbec6; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+
+.tag { display: inline-flex; align-items: center; gap: .5rem; font: 600 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #d8d8de; }
+.tag::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+h1 { font: 800 clamp(2.5rem, 8vw, 5.6rem)/.98 var(--display); letter-spacing: -.02em; margin: 1.1rem 0 1.3rem; max-width: 14ch; }
+h1 .red { color: var(--red); position: relative; display: inline-block; }
+h1 .red::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .08em; background: var(--red); transform-origin: left; animation: wipe 4.5s cubic-bezier(.6,0,.2,1) .6s infinite; }
+@keyframes wipe { 0% { transform: scaleX(0); } 30%, 80% { transform: scaleX(1); transform-origin: left; } 81% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+.lede { max-width: 46ch; font-size: 1.12rem; color: #c4c5cc; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 600 1rem/1 var(--body); padding: 1rem 1.45rem; border-radius: 2px; transition: transform .15s ease, background .15s ease; }
+.btn-red { background: var(--red); color: var(--red-ink); }
+.btn-red:hover { transform: translateY(-2px); background: #f03447; }
+.btn-dark { border: 1px solid rgba(255,255,255,.3); color: #fff; }
+.btn-dark:hover { background: rgba(255,255,255,.08); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; margin-top: 2.8rem; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); max-width: 640px; }
+.stats div { background: rgba(12,12,14,.7); padding: .9rem 1rem; font-size: .9rem; color: #c4c5cc; }
+.stats b { display: block; color: #fff; font: 700 1rem/1.3 var(--display); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(1.9rem, 4.6vw, 3rem)/1.02 var(--display); letter-spacing: -.015em; margin: .7rem 0 1rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font: 600 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--red); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.panel { padding: 1.8rem 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; position: relative; }
+.panel .n { font: 800 .8rem/1 var(--display); color: var(--red); letter-spacing: .1em; }
+.panel h3 { font: 700 1.3rem/1.15 var(--display); margin: .7rem 0 .45rem; }
+.panel p { margin: 0; color: var(--muted); }
+.panel::after { content: ""; position: absolute; left: 0; top: 0; width: 0; height: 3px; background: var(--red); transition: width .35s ease; }
+.panel:hover::after { width: 100%; }
+
+.dark { background: var(--black); color: #eeeef1; }
+.dark .intro, .dark p { color: #b5b6be; }
+.track { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.track div { border-top: 2px solid #2d2d34; padding-top: 1.1rem; position: relative; }
+.track div::before { content: ""; position: absolute; top: -2px; left: 0; width: 46px; height: 2px; background: var(--red); }
+.track h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .35rem; color: #fff; }
+.track p { margin: 0; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.box { border-left: 3px solid var(--red); padding: .2rem 0 .2rem 1.2rem; color: var(--muted); }
+.box strong { color: var(--fg); }
+
+.cta { display: grid; gap: 1rem; padding: clamp(2rem, 5vw, 3.4rem); background: linear-gradient(120deg, var(--black) 0%, var(--black-2) 60%, #3a0d14 100%); color: #f3f3f5; }
+.cta > * { margin: 0; }
+.cta p { color: #c4c5cc; max-width: 50ch; }
+.cta .phone { font: 800 clamp(1.8rem, 6vw, 3rem)/1 var(--display); color: #fff; text-decoration: none; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-bottom: 0; }
+.soon { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 76px; height: 76px; margin-bottom: 1rem; color: var(--red); }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+.contact > * { min-width: 0; }
+dl.info { margin: 0; border-top: 1px solid var(--line); }
+dl.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+dl.info dt { font: 600 .76rem/1.7 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+dl.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+dl.info dd a { color: var(--red); font-weight: 600; text-decoration: none; }
+@media (max-width: 480px) { dl.info > div { grid-template-columns: 1fr; gap: .1rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.in { transition: opacity .6s ease, transform .6s ease; }
+.js .in.off { opacity: .001; transform: translateX(-16px); }
+@media (prefers-reduced-motion: reduce) {
+  h1 .red::after { animation: none; transform: scaleX(1); }
+  .js .in.off { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for R&amp;M Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="swirl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="R&amp;M Detailing home">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M2 34L14 2h36L38 34z" fill="#e2283b"/><path d="M14 27l4.5-18h7.5c3.6 0 5 2.6 4 5.6-.7 2.2-2.4 3.4-4.4 3.7L28.5 27h-3.8l-2.6-8.2h-2.2L18 27z" fill="#fff"/><path d="M33 27l4.5-18h2.8l1.7 8.5 5.6-8.5" stroke="#0c0c0e" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand-text">R<b>&amp;</b>M Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="tag">Mobile auto detailing · Garland, TX</div>
+      <h1>Gloss you can see <span class="red">from the curb.</span></h1>
+      <p class="lede">R&amp;M Detailing brings mobile auto detailing to driveways across the Dallas-Fort Worth area. Text or call to schedule your appointment.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="sms:+19726701395">Text 972-670-1395</a>
+        <a class="btn btn-dark" href="https://www.instagram.com/r.m_detailing/" target="_blank" rel="noopener">See our Instagram →</a>
+      </div>
+      <div class="stats">
+        <div><b>Mobile</b>We come to you</div>
+        <div><b>Garland based</b>Serving DFW</div>
+        <div><b>Text or call</b>To book a time</div>
+      </div>
+    </div>
+    <div data-part="sub" hidden>
+      <div class="tag" id="sub-tag">R&amp;M Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow in">What we do</div>
+      <h2 class="in">Mobile detailing across DFW</h2>
+      <p class="intro in">Skip the drive and the waiting room. R&amp;M brings the detail to your home or workplace.</p>
+      <div class="panels">
+        <article class="panel in"><div class="n">01</div><h3>Mobile auto detailing</h3><p>Your vehicle detailed on site, wherever it's parked in the Dallas-Fort Worth area.</p></article>
+        <article class="panel in"><div class="n">02</div><h3>Text to book</h3><p>Send a text to 972-670-1395 with your vehicle and a time, and get scheduled.</p></article>
+        <article class="panel in"><div class="n">03</div><h3>Results on Instagram</h3><p>Follow @r.m_detailing to see recent jobs from around DFW.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="eyebrow in">How it works</div>
+      <h2 class="in">Booked in a text</h2>
+      <div class="track">
+        <div class="in"><h3>Text or call</h3><p>Reach R&amp;M at 972-670-1395 and pick a day.</p></div>
+        <div class="in"><h3>We pull up</h3><p>R&amp;M comes to your driveway, office or parking spot.</p></div>
+        <div class="in"><h3>You're done</h3><p>Walk back out to a freshly detailed vehicle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cols">
+      <div>
+        <div class="eyebrow in">Hours</div>
+        <h2 class="in">By appointment</h2>
+        <p class="box in"><strong>Text or call 972-670-1395</strong> to schedule your appointment. Times are set with you directly.</p>
+      </div>
+      <div>
+        <div class="eyebrow in">Service area</div>
+        <h2 class="in">Garland and all of DFW</h2>
+        <p class="box in">Based in <strong>Garland, TX</strong> and serving the <strong>Dallas-Fort Worth area</strong>. Ask if you're not sure you're covered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta in">
+        <div class="tag">Ready when you are</div>
+        <h2>Schedule your detail today</h2>
+        <p>Text or call R&amp;M Detailing to set up your appointment.</p>
+        <a class="phone" href="tel:+19726701395">972-670-1395</a>
+        <div class="ctas"><a class="btn btn-red" href="sms:+19726701395">Send a text →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><path d="M24 12a12 12 0 1 1-11 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 18a6 6 0 1 1-5.6 3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">A gallery of R&amp;M jobs is on the way. Until then, recent work is on <a href="https://www.instagram.com/r.m_detailing/" target="_blank" rel="noopener">Instagram @r.m_detailing</a>.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is coming. For now, text or call 972-670-1395 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Text or call to schedule, or reach out by email or social.</p>
+        <dl class="info">
+          <div><dt>Text or call</dt><dd><a href="tel:+19726701395">972-670-1395</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Alexandhugodetailing@gmail.com">Alexandhugodetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Garland, TX</dd></div>
+          <div><dt>Service area</dt><dd>Dallas-Fort Worth area. Mobile, we come to you.</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/r.m_detailing/" target="_blank" rel="noopener">@r.m_detailing →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/RM-Detailing/100071438693839/" target="_blank" rel="noopener">R&amp;M Detailing on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="eyebrow">Hours</div>
+        <h2 style="font-size:1.8rem">By appointment</h2>
+        <p class="box">Text or call to schedule your appointment. <strong>Service:</strong> mobile auto detailing.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© R&amp;M Detailing · Garland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var titles = { work: ['Our work', 'R&M Detailing'], pricing: ['Pricing', 'R&M Detailing'], contact: ['Contact', 'Garland, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-tag').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.in'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('off'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('off'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('off')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('off'); }); }, 4000);
+  }
+
+  // Orbital polisher: concentric swirl arcs that rotate and fade like holograms on fresh paint.
+  var c = document.getElementById('swirl');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, t = 0, pads = [];
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pads = [
+      { x: W * 0.78, y: H * 0.42, r: Math.min(W, H) * 0.42, s: 1 },
+      { x: W * 0.95, y: H * 0.9, r: Math.min(W, H) * 0.28, s: -1.4 }
+    ];
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var p = 0; p < pads.length; p++) {
+      var pd = pads[p];
+      for (var i = 0; i < 18; i++) {
+        var rr = pd.r * (0.25 + i / 22);
+        var start = t * 0.004 * pd.s * (1 + i * 0.05) + i * 0.9;
+        var len = 0.5 + (i % 4) * 0.35;
+        var red = i % 5 === 0;
+        ctx.strokeStyle = red ? 'rgba(226,40,59,0.30)' : 'rgba(255,255,255,' + (0.05 + (i % 3) * 0.025) + ')';
+        ctx.lineWidth = red ? 1.6 : 1;
+        ctx.beginPath(); ctx.arc(pd.x, pd.y, rr, start, start + len); ctx.stroke();
+      }
+    }
+    t++;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>

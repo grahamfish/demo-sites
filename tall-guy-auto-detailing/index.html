@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tall Guy Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing based in McKinney, TX, serving the DFW Metroplex and North Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Tall Guy: tall condensed type, rising foam columns in the hero, charcoal + electric lime on a warm concrete page. */
+:root {
+  --night: #15181b;
+  --night-2: #1f2428;
+  --lime: #c8f03c;
+  --lime-ink: #182000;
+  --bg: #f3f1ec;
+  --surface: #ffffff;
+  --fg: #16191c;
+  --muted: #5d625f;
+  --line: #dcd8cf;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101315; --surface: #181c1f; --fg: #eceee9; --muted: #a2a8a3; --line: #2a3034; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101315; --surface: #181c1f; --fg: #eceee9; --muted: #a2a8a3; --line: #2a3034; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--night); color: #f4f6f1; }
+.columns { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2.2%; padding-inline: 2%; pointer-events: none; opacity: .55; }
+.columns span { flex: 1; height: var(--h); background: linear-gradient(to top, rgba(200,240,60,.0), rgba(200,240,60,.16) 60%, rgba(200,240,60,.32)); border-radius: 999px 999px 0 0; transform-origin: bottom; animation: rise var(--d) ease-in-out var(--delay) infinite alternate; }
+@keyframes rise { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand svg { width: 34px; height: 46px; flex: none; }
+.brand-text { font: 900 1.35rem/0.9 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.brand-text small { display: block; font: 700 .7rem/1.2 var(--body); letter-spacing: .22em; color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { text-decoration: none; font: 700 .88rem/1 var(--body); padding: .6rem .8rem; border-radius: 6px; color: #cfd4cc; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+
+.kicker { font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
+h1 { font: 900 clamp(3.4rem, 13vw, 8.6rem)/.84 var(--display); text-transform: uppercase; margin: 1rem 0 1.4rem; letter-spacing: -.005em; }
+h1 .tall { display: inline-block; color: var(--lime); transform-origin: bottom; animation: stretch 3.6s ease-in-out 1s infinite; }
+@keyframes stretch { 0%, 70%, 100% { transform: scaleY(1); } 80% { transform: scaleY(1.12); } 90% { transform: scaleY(.97); } }
+.lede { max-width: 44ch; font-size: 1.12rem; color: #cfd5cd; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 800 1rem/1 var(--body); padding: 1rem 1.4rem; border-radius: 6px; transition: transform .15s ease, background .15s ease; }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-lime:hover { transform: translateY(-2px); }
+.btn-line { border: 2px solid rgba(255,255,255,.35); color: #fff; }
+.btn-line:hover { background: rgba(255,255,255,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.4rem; }
+.chips span { font: 600 .85rem/1 var(--body); padding: .55rem .8rem; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #e3e7df; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 900 clamp(2.2rem, 6vw, 3.6rem)/.92 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; }
+.label { font: 800 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #5f7a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .label { color: var(--lime); } }
+:root[data-theme="dark"] .label { color: var(--lime); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem 1.5rem; border-top: 6px solid var(--lime); }
+.card h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: 0 0 .5rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.step { display: flex; gap: 1rem; align-items: flex-start; }
+.step b { flex: none; display: grid; place-items: center; width: 3rem; height: 4.4rem; background: var(--night); color: var(--lime); font: 900 2rem/1 var(--display); border-radius: 6px; }
+.step h3 { margin: 0 0 .3rem; font: 800 1.35rem/1 var(--display); text-transform: uppercase; }
+.step p { margin: 0; color: var(--muted); }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
+.note p { margin: 0 0 .6rem; color: var(--muted); }
+.note p:last-child { margin: 0; }
+.note strong { color: var(--fg); }
+
+.book { background: var(--night); color: #f1f4ee; border-radius: 10px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 320px; border-radius: 999px; background: rgba(200,240,60,.12); transform: rotate(18deg); }
+.book > * { position: relative; z-index: 1; margin: 0; }
+.book p { color: #c8cec5; max-width: 52ch; }
+.big-phone { font: 900 clamp(2.2rem, 8vw, 3.6rem)/1 var(--display); color: var(--lime); text-decoration: none; letter-spacing: .02em; }
+
+.sub-title { font-size: clamp(3rem, 11vw, 6.4rem); margin-bottom: 0; }
+.soon { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 64px; height: 88px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+.contact > * { min-width: 0; }
+dl.info { margin: 0; }
+dl.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+dl.info dt { font: 700 .78rem/1.6 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+dl.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+dl.info dd a { color: inherit; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { dl.info > div { grid-template-columns: 1fr; gap: .15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.up { transition: opacity .6s ease, transform .6s ease; }
+.js .up.wait { opacity: .001; transform: translateY(22px); }
+@media (prefers-reduced-motion: reduce) {
+  .columns span, h1 .tall { animation: none; }
+  .js .up.wait { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Tall Guy Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="columns" aria-hidden="true" id="columns"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Tall Guy Auto Detailing home">
+        <svg viewBox="0 0 34 46" aria-hidden="true"><rect x="0" y="0" width="34" height="46" rx="6" fill="#c8f03c"/><path d="M8 9h18M17 9v28" stroke="#15181b" stroke-width="5" stroke-linecap="round"/><path d="M11 37h12" stroke="#15181b" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="brand-text">Tall Guy<small>Auto Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="kicker">Mobile detailing · McKinney, TX</div>
+      <h1>Stand<br><span class="tall">tall</span> clean.</h1>
+      <p class="lede">A mobile detailer based in McKinney and now serving the DFW Metroplex and North Texas. Book a time online or send a text, and your vehicle gets detailed where it's parked.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="https://book.squareup.com/appointments/4as95vgw5k4bt6/location/L3MQTMK6MVBXD/services" target="_blank" rel="noopener">Book online →</a>
+        <a class="btn btn-line" href="sms:+12145293479">Text 214-529-3479</a>
+      </div>
+      <div class="chips">
+        <span>We come to you</span>
+        <span>McKinney based</span>
+        <span>DFW Metroplex + North TX</span>
+      </div>
+    </div>
+    <div data-part="sub" hidden>
+      <div class="kicker" id="sub-kicker">Tall Guy Auto Detailing</div>
+      <h1 class="sub-title" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label up">What we do</div>
+      <h2 class="up">Detailing that shows up at your door</h2>
+      <p class="intro up">Tall Guy Auto Detailing is a mobile service. There's no shop to drive to and no waiting room to sit in.</p>
+      <div class="grid">
+        <article class="card up"><h3>Mobile auto detailing</h3><p>Your car, truck or SUV detailed at your home or workplace.</p></article>
+        <article class="card up"><h3>Online booking</h3><p>See open times and reserve your spot through the Square booking page, any hour of the day.</p></article>
+        <article class="card up"><h3>Text to schedule</h3><p>Prefer to talk it through? Text 214-529-3479 to set up a time or ask what your vehicle needs.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="label up">How it works</div>
+      <h2 class="up">Three steps, zero driving</h2>
+      <div class="steps">
+        <div class="step up"><b>1</b><div><h3>Book or text</h3><p>Pick a time online or send a text with your vehicle and location.</p></div></div>
+        <div class="step up"><b>2</b><div><h3>We roll up</h3><p>Tall Guy comes to your driveway, parking spot or office lot.</p></div></div>
+        <div class="step up"><b>3</b><div><h3>You drive off clean</h3><p>Get on with your day while the detail gets done.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="label up">Hours</div>
+        <h2 class="up">By appointment</h2>
+        <div class="note up">
+          <p><strong>Open times are listed live</strong> on the online booking page.</p>
+          <p>Or text <strong>214-529-3479</strong> to check availability for your day.</p>
+        </div>
+      </div>
+      <div>
+        <div class="label up">Service area</div>
+        <h2 class="up">McKinney to the whole Metroplex</h2>
+        <div class="note up">
+          <p>Based in <strong>McKinney, TX</strong> and now serving the <strong>DFW Metroplex and the North Texas area</strong>.</p>
+          <p>Not sure you're in range? Send a text and ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book up">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Reserve a time online, or text Tall Guy directly to schedule.</p>
+        <a class="big-phone" href="tel:+12145293479">214-529-3479</a>
+        <div class="ctas"><a class="btn btn-lime" href="https://book.squareup.com/appointments/4as95vgw5k4bt6/location/L3MQTMK6MVBXD/services" target="_blank" rel="noopener">Open booking page →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 64 88" aria-hidden="true"><rect x="2" y="2" width="60" height="84" rx="10" fill="none" stroke="#c8f03c" stroke-width="3" stroke-dasharray="6 6"/><path d="M18 26h28M32 26v38" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Tall Guy jobs from around McKinney and DFW are on the way.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 64 88" aria-hidden="true"><rect x="2" y="2" width="60" height="84" rx="10" fill="none" stroke="#c8f03c" stroke-width="3" stroke-dasharray="6 6"/><path d="M16 32h32M16 44h32M16 56h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is coming. Until then, check the booking page or text 214-529-3479 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or text, call or email.</p>
+        <dl class="info">
+          <div><dt>Text or call</dt><dd><a href="tel:+12145293479">214-529-3479</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:tallguydetails@gmail.com">tallguydetails@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>McKinney, TX</dd></div>
+          <div><dt>Service area</dt><dd>DFW Metroplex and North Texas. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://book.squareup.com/appointments/4as95vgw5k4bt6/location/L3MQTMK6MVBXD/services" target="_blank" rel="noopener">Square booking page →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/tallguyautodetail/" target="_blank" rel="noopener">facebook.com/tallguyautodetail →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="label">Hours</div>
+        <h2 style="font-size:2rem">By appointment</h2>
+        <div class="note">
+          <p>Live availability is on the booking page. You can also text to find a time.</p>
+          <p><strong>Service:</strong> mobile auto detailing at your home or workplace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Tall Guy Auto Detailing · McKinney, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var col = document.getElementById('columns');
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement('span');
+    s.style.setProperty('--h', (45 + Math.random() * 55) + '%');
+    s.style.setProperty('--d', (2.4 + Math.random() * 2.6).toFixed(2) + 's');
+    s.style.setProperty('--delay', (-Math.random() * 4).toFixed(2) + 's');
+    col.appendChild(s);
+  }
+  var titles = { work: ['Our work', 'Tall Guy Auto Detailing'], pricing: ['Pricing', 'Tall Guy Auto Detailing'], contact: ['Contact', 'McKinney, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-kicker').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var items = Array.prototype.slice.call(document.querySelectorAll('.up'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('wait'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('wait')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('wait'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
