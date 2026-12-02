@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alpha Pro Mobile Detailing</title>
+<meta name="description" content="Fully mobile auto detailing in Dallas, TX. Alpha Pro goes beyond the basics and comes to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+/* Alpha Pro: graphite garage floor, molten amber accents, tall condensed sport type. Hero: a big alpha mark that draws itself while a work-light streak sweeps the panel. */
+:root {
+  --graphite: #15171b;
+  --graphite-2: #23262c;
+  --steel: #9aa1ab;
+  --bg: #f3f1ec;
+  --surface: #ffffff;
+  --fg: #17191d;
+  --muted: #5f6570;
+  --line: #e0ddd5;
+  --amber: #ffb020;
+  --amber-deep: #e08a00;
+  --amber-ink: #1d1200;
+  --display: "Teko", "Arial Narrow", Impact, sans-serif;
+  --body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #111215; --surface: #1a1c21; --fg: #eeece7; --muted: #a2a7b0; --line: #2c2f36; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #111215; --surface: #1a1c21; --fg: #eeece7; --muted: #a2a7b0; --line: #2c2f36; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.62 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.ribbon { background: var(--amber); color: var(--amber-ink); font: 500 .82rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 80px),
+  linear-gradient(170deg, var(--graphite-2), var(--graphite) 70%); }
+.hero::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,214,140,.14), transparent); transform: skewX(-18deg); animation: streak 7s ease-in-out 1.2s infinite; pointer-events: none; }
+@keyframes streak { 0% { left: -40%; } 45%, 100% { left: 130%; } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.3rem 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; font: 600 1.7rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding-top: .2rem; }
+.brand span { color: var(--amber); }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0; }
+.links a { font: 500 1.35rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #c8ccd3; padding: .55rem .8rem .35rem; border-bottom: 3px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--amber); border-bottom-color: var(--amber); }
+
+.hero-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.tag { display: inline-block; font: 600 1.15rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); background: var(--amber); padding: .4rem .7rem .2rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+h1 { font: 700 clamp(3.4rem, 10vw, 7.2rem)/.84 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 1.1rem 0 1.2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--amber); }
+.lede { font-size: 1.12rem; color: #c8ccd3; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1.35rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: .95rem 1.5rem .7rem; transition: transform .15s ease, background .2s ease; clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%); }
+.btn-primary { background: var(--amber); color: var(--amber-ink); }
+.btn-primary:hover { background: #ffc24d; transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.btn-ghost:hover { background: rgba(255,255,255,.15); }
+.mark { width: 100%; max-width: 340px; justify-self: center; }
+.mark .draw { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 2.4s cubic-bezier(.6,.1,.2,1) .3s forwards; }
+.mark .ring { transform-origin: 120px 120px; animation: spin 40s linear infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.strip { display: flex; flex-wrap: wrap; gap: 0; margin-top: 2.8rem; border-top: 1px solid rgba(255,255,255,.14); }
+.strip span { flex: 1 1 180px; padding: 1rem 1rem 0 0; color: #c8ccd3; font-size: .93rem; }
+.strip b { display: block; font: 600 1.5rem/1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+
+section { padding-block: 4.5rem; }
+.kicker { font: 600 1.2rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--amber-deep); }
+h2 { font: 700 clamp(2.4rem, 6vw, 3.8rem)/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: .5rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.svc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid var(--fg); }
+.svc { padding: 1.6rem 1.4rem 1.6rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 3rem 1fr; gap: .9rem; align-items: start; transition: background .2s ease; }
+.svc:hover { background: linear-gradient(90deg, rgba(255,176,32,.12), transparent); }
+.svc .num { font: 700 2.4rem/1 var(--display); color: var(--amber-deep); }
+.svc h3 { font: 600 1.7rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: .15rem 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.dark-band { background: var(--graphite); color: #fff; }
+.dark-band .intro { color: #b5bac2; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.step { background: var(--graphite-2); padding: 1.6rem; border-left: 4px solid var(--amber); }
+.step small { font: 600 1.1rem/1 var(--display); letter-spacing: .16em; color: var(--amber); text-transform: uppercase; }
+.step h3 { font: 600 1.8rem/1 var(--display); text-transform: uppercase; margin: .4rem 0 .4rem; }
+.step p { margin: 0; color: #b5bac2; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { background: var(--amber); color: var(--amber-ink); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1rem; clip-path: polygon(0 0, 100% 0, 100% 88%, 96% 100%, 0 100%); }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 54ch; }
+.book .phone { font: 700 clamp(2.4rem, 7vw, 3.6rem)/1 var(--display); letter-spacing: .03em; }
+.book .btn-primary { background: var(--graphite); color: #fff; }
+.book .btn-primary:hover { background: #000; }
+
+.hero-sub { padding-block: 0; }
+.sub-h1 { font-size: clamp(3.2rem, 9vw, 6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2.5rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; color: var(--amber-deep); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; border-top: 2px solid var(--fg); }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 600 1.15rem/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--amber-deep); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .mark { max-width: 200px; justify-self: start; order: -1; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand { font-size: 1.45rem; } .links a { font-size: 1.2rem; padding-inline: .55rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-18px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .mark .ring { animation: none; }
+  .mark .draw { animation: none; stroke-dashoffset: 0; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Alpha Pro Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Alpha Pro Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h40v28L32 44H4z" fill="#ffb020"/><path d="M30 14c-2 9-6 18-12 18-4 0-6-3-6-7s2.5-8 7-8c5 0 7 6 9 11l2 4" fill="none" stroke="#15171b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text">Alpha <span>Pro</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">Fully mobile · Dallas, TX</span>
+          <h1>Beyond the <em>basics.</em></h1>
+          <p class="lede">Alpha Pro Mobile Detailing takes the time to leave your car spotless, and comes to you to do it. Quality is the top priority on every job.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://alphaprodetailing.square.site" target="_blank" rel="noopener">Book online</a>
+            <a class="btn btn-ghost" href="tel:+12146740382">Call (214) 674-0382</a>
+          </div>
+        </div>
+        <svg class="mark" viewBox="0 0 240 240" aria-hidden="true">
+          <g class="ring"><circle cx="120" cy="120" r="108" fill="none" stroke="rgba(255,176,32,.35)" stroke-width="2" stroke-dasharray="3 9"/></g>
+          <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+          <path class="draw" d="M158 72c-6 34-20 82-52 82-17 0-27-13-27-30 0-19 13-36 33-36 22 0 32 28 40 50l9 22" fill="none" stroke="#ffb020" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="strip">
+        <span><b>Fully mobile</b>Ready to come to you</span>
+        <span><b>Book online</b>Pick a time on Square</span>
+        <span><b>Dallas, TX</b>Home, work or wherever you park</span>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">Alpha Pro Mobile Detailing</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">What you get</div>
+      <h2 class="rise">An amazing final product</h2>
+      <p class="intro rise">Alpha Pro's promise is simple: go beyond the basics and take the time to leave your car spotless, right where it's parked.</p>
+      <div class="svc-list">
+        <article class="svc rise"><span class="num">01</span><div><h3>Mobile detailing</h3><p>Professional detailing done at your home or workplace in Dallas. No drop-off, no waiting room.</p></div></article>
+        <article class="svc rise"><span class="num">02</span><div><h3>Spotless results</h3><p>Every job gets the time it needs. The goal is a car that's spotless when you walk back out to it.</p></div></article>
+        <article class="svc rise"><span class="num">03</span><div><h3>Easy online booking</h3><p>See what's available and reserve a time online through Alpha Pro's Square booking page.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <div class="kicker rise" style="color:var(--amber)">How it works</div>
+      <h2 class="rise">Booked, detailed, done</h2>
+      <p class="intro rise">Three steps from dirty to spotless, without leaving your driveway.</p>
+      <div class="steps">
+        <div class="step rise"><small>Step 1</small><h3>Book a time</h3><p>Reserve online or call or text (214) 674-0382.</p></div>
+        <div class="step rise"><small>Step 2</small><h3>We roll up</h3><p>Alpha Pro is fully mobile and comes to your location.</p></div>
+        <div class="step rise"><small>Step 3</small><h3>Drive spotless</h3><p>Walk out to a clean car and get on with your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By reservation</h2>
+        <p class="area rise">Open times are listed on the online booking page. Need something that isn't shown? Call or text and ask.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Dallas and nearby</h2>
+        <p class="area rise">Based in <strong>Dallas, TX</strong> and fully mobile. Not sure if you're in range? Call or text with your location.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker" style="color:var(--amber-ink)">Ready to roll</div>
+        <h2>Book your detail</h2>
+        <p>Reserve a time online in a minute, or call or text Alpha Pro directly with any questions.</p>
+        <div class="phone sel">(214) 674-0382</div>
+        <div class="ctas"><a class="btn btn-primary" href="https://alphaprodetailing.square.site" target="_blank" rel="noopener">Book online</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M30 15c-2 8-5 16-10 16-3.5 0-5.5-2.7-5.5-6s2.2-7 6-7c4.5 0 6.5 5.5 8 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos from real Alpha Pro jobs around Dallas will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://alphaprodetailing.square.site" target="_blank" rel="noopener">Book online</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M15 18h18M15 24h18M15 30h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. For now, check the online booking page or call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+12146740382">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach Alpha Pro by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd class="sel">(214) 674-0382</dd></div>
+          <div><dt>Email</dt><dd class="sel">alphapromobiledetailing@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Dallas, TX</dd></div>
+          <div><dt>Service</dt><dd>Fully mobile. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://alphaprodetailing.square.site" target="_blank" rel="noopener">alphaprodetailing.square.site</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Alpha-Pro-Mobile-Detailing/61557219230801/" target="_blank" rel="noopener">Alpha Pro Mobile Detailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:2.2rem">By reservation</h2>
+        <p class="area">Available times are shown on the booking page.</p>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile auto detailing · Online booking · Dallas and nearby</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Alpha Pro Mobile Detailing · Dallas, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Alpha Pro Mobile Detailing'], pricing: ['Pricing', 'Alpha Pro Mobile Detailing'], contact: ['Contact', 'Dallas, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
