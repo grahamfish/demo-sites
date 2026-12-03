@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A-Spec Precision</title>
+<meta name="description" content="Mobile detailing and pressure washing in Pearland, TX for cars, vans, trucks, bikes, RVs and planes. We come to your home or work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: graphite "spec sheet" look. Blueprint grid hero with a laser scan line measuring a vehicle outline. */
+:root {
+  --graphite: #121417;
+  --graphite-2: #1b1f24;
+  --bg: #eef0f2;
+  --surface: #ffffff;
+  --fg: #15181c;
+  --muted: #5b636d;
+  --line: #d4d8dd;
+  --accent: #b8f53a;      /* laser lime */
+  --accent-ink: #11160a;
+  --accent-deep: #5e8f00; /* readable lime on light */
+  --display: "Michroma", "Eurostile", system-ui, sans-serif;
+  --body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d0f12; --surface: #161a1f; --fg: #e9ecef; --muted: #9aa3ad; --line: #262c33; --accent-deep: #b8f53a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0d0f12; --surface: #161a1f; --fg: #e9ecef; --muted: #9aa3ad; --line: #262c33; --accent-deep: #b8f53a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.ribbon { background: var(--accent); color: var(--accent-ink); font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #f2f4f5; background: var(--graphite); }
+.hero::before { content: ""; position: absolute; inset: 0; background-image:
+  linear-gradient(rgba(184,245,58,.07) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(184,245,58,.07) 1px, transparent 1px),
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; }
+.hero .wrap { position: relative; padding-block: 1.4rem 3.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: #fff; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 400 .95rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.brand-text b { color: var(--accent); font-weight: 400; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .88rem/1 var(--body); text-decoration: none; color: #c9ced4; padding: .6rem .8rem; border-radius: 4px; letter-spacing: .02em; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 2.5rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: .6rem; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+h1 { font: 400 clamp(1.9rem, 5.2vw, 3.6rem)/1.08 var(--display); letter-spacing: -.01em; margin: 1.1rem 0 1.2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.1rem; max-width: 46ch; color: #bfc6cd; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .98rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 4px; letter-spacing: .02em; transition: transform .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.07); }
+.spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 2.4rem; border-top: 1px solid rgba(255,255,255,.14); }
+.spec div { padding: .9rem .8rem .2rem 0; }
+.spec dt { font: 600 .68rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #8d969f; }
+.spec dd { margin: .45rem 0 0; font-weight: 600; color: #fff; font-size: .95rem; }
+
+/* Scanner graphic */
+.scanner { position: relative; aspect-ratio: 4 / 3; border: 1px solid rgba(184,245,58,.3); border-radius: 6px; background: rgba(0,0,0,.25); overflow: hidden; }
+.scanner svg.car { position: absolute; inset: 12% 8%; width: 84%; height: 76%; }
+.scanner .outline { fill: none; stroke: #e6eaee; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 3.2s ease-out .3s forwards; }
+.scanner .dim { stroke: rgba(184,245,58,.7); stroke-width: 1; fill: none; }
+.scanner .dimtext { fill: var(--accent); font: 400 9px var(--display); letter-spacing: .1em; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.beam { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--accent); box-shadow: 0 0 14px 3px rgba(184,245,58,.55); animation: scan 4.2s cubic-bezier(.55,0,.45,1) infinite alternate; }
+.beam::after { content: ""; position: absolute; top: 0; bottom: 0; right: 2px; width: 90px; background: linear-gradient(90deg, transparent, rgba(184,245,58,.14)); }
+@keyframes scan { from { transform: translateX(0); } to { transform: translateX(calc(var(--w, 400px) - 2px)); } }
+.corner { position: absolute; width: 16px; height: 16px; border-color: var(--accent); border-style: solid; }
+.c1 { top: 10px; left: 10px; border-width: 2px 0 0 2px; } .c2 { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.c3 { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; } .c4 { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+.readout { position: absolute; left: 14px; bottom: 12px; font: 400 .62rem/1.4 var(--display); color: #9fa8b1; letter-spacing: .12em; }
+.readout b { color: var(--accent); font-weight: 400; }
+
+/* Sections */
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.45rem, 3.4vw, 2.2rem)/1.15 var(--display); margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--accent-deep); font: 700 .74rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.svc { background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.6rem 1.5rem 1.8rem; position: relative; transition: background .2s ease; }
+.svc:hover { background: color-mix(in srgb, var(--surface) 92%, var(--accent)); }
+.svc .no { font: 400 .7rem/1 var(--display); color: var(--muted); letter-spacing: .14em; }
+.svc svg { width: 32px; height: 32px; color: var(--accent-deep); display: block; margin: 1rem 0 .8rem; }
+.svc h3 { font: 700 1.15rem/1.2 var(--body); margin: 0 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.step { border-left: 2px solid var(--accent-deep); padding-left: 1.1rem; }
+.step .k { font: 400 .72rem/1 var(--display); letter-spacing: .16em; color: var(--accent-deep); }
+.step h3 { font: 700 1.12rem/1.25 var(--body); margin: .6rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); background: var(--surface); padding: .4rem .75rem; border-radius: 3px; font-size: .88rem; font-weight: 600; }
+
+.book { background: var(--graphite); color: #fff; border-radius: 6px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; border: 1px solid rgba(184,245,58,.25); border-radius: 50%; box-shadow: 0 0 0 30px rgba(184,245,58,.04), 0 0 0 60px rgba(184,245,58,.03); }
+.book h2 { margin: 0; color: #fff; }
+.book .sec-eyebrow { color: var(--accent); }
+.book p { margin: 0; color: #bcc4cb; max-width: 52ch; }
+.phone { font: 400 clamp(1.4rem, 4.6vw, 2.2rem)/1 var(--display); color: var(--accent); user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent-deep); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .scanner { max-width: 520px; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .8rem; } .spec { grid-template-columns: 1fr 1fr; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .beam { animation: none; left: 50%; }
+  .scanner .outline { animation: none; stroke-dashoffset: 0; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for A-Spec Precision by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="A-Spec Precision home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="4" fill="none" stroke="#b8f53a" stroke-width="2"/><path d="M11 36 22 11h4l11 25" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M8 26h32" stroke="#b8f53a" stroke-width="2.4"/><circle cx="24" cy="26" r="2.6" fill="#b8f53a"/></svg>
+        <span class="brand-text">A-Spec <b>Precision</b></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing · Pearland, TX</div>
+          <h1>Detailed to <em>spec.</em> Done where you park.</h1>
+          <p class="lede">Professional mobile detailing for cars, vans, trucks, bikes, RVs and even planes, plus pressure washing. We bring the quality work to your job or to the comfort of your home.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+17135404575">Call (713) 540-4575</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch →</a>
+          </div>
+          <dl class="spec">
+            <div><dt>Where</dt><dd>Your home or work</dd></div>
+            <div><dt>Hours</dt><dd>8 AM to 8 PM daily</dd></div>
+            <div><dt>Vehicles</dt><dd>Cars to planes</dd></div>
+          </dl>
+        </div>
+        <div class="scanner" id="scanner" aria-hidden="true">
+          <svg class="car" viewBox="0 0 320 180">
+            <path class="outline" d="M20 128h18m48 0h138m48 0h28c6 0 8-4 8-10v-14c0-8-6-12-14-14l-46-8-38-30c-6-5-12-7-20-7H120c-9 0-16 3-22 9L72 80l-34 6c-10 2-18 8-18 18v24"/>
+            <path class="outline" d="M104 78l20-20c3-3 7-4 11-4h28v24zM178 54h20c6 0 10 2 14 6l18 18h-52z"/>
+            <circle class="outline" cx="62" cy="128" r="22"/><circle class="outline" cx="248" cy="128" r="22"/>
+            <path class="dim" d="M20 162h280M20 156v12M300 156v12"/>
+            <text class="dimtext" x="132" y="176">FULL DETAIL</text>
+            <path class="dim" d="M312 46v104M306 46h12M306 150h12"/>
+          </svg>
+          <div class="beam"></div>
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+          <div class="readout">SCAN · <b>PEARLAND TX</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">A-Spec Precision</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">If it has wheels or wings, we detail it</h2>
+      <p class="intro rise">One mobile setup for daily drivers, work vans, motorcycles, campers and aircraft, plus pressure washing while we're there.</p>
+      <div class="services">
+        <article class="svc rise"><span class="no">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M5 16l1.6-5h10.8L19 16M8 11l1.2-3h5.6L16 11"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg>
+          <h3>Cars and SUVs</h3><p>Inside-and-out detailing that brings your daily driver back to clean.</p></article>
+        <article class="svc rise"><span class="no">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>
+          <h3>Vans and trucks</h3><p>Work vans and pickups cleaned up without pulling them off the job.</p></article>
+        <article class="svc rise"><span class="no">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h5l4.5 7M12 9l-1-3h3"/></svg>
+          <h3>Motorcycles</h3><p>Careful hand detailing for bikes, from paint and chrome to wheels.</p></article>
+        <article class="svc rise"><span class="no">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="10" rx="1.5"/><path d="M18 12h3v4h-3M5 9h4v3H5z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="14" cy="17.5" r="1.5"/></svg>
+          <h3>RVs and campers</h3><p>Big rigs washed and detailed right where they're parked.</p></article>
+        <article class="svc rise"><span class="no">05</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l8-1 4-7h2l-2 7 6 .5c1 .1 1.5.6 1.5 1s-.5.9-1.5 1l-6 .5 2 7h-2l-4-7-8-1z"/></svg>
+          <h3>Aircraft</h3><p>Yes, planes too. Call or text to talk through your aircraft.</p></article>
+        <article class="svc rise"><span class="no">06</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h7l2 2h3M15 11l6-3M15 11l6 0M15 11l6 3"/><path d="M5 9v9h4V9"/></svg>
+          <h3>Pressure washing</h3><p>Professional pressure washing, available alongside your detail. Ask what we can clean.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps, zero driving</h2>
+      <div class="steps">
+        <div class="step rise"><span class="k">STEP 01</span><h3>Call or text</h3><p>Tell us the vehicle, where it's parked and what it needs.</p></div>
+        <div class="step rise"><span class="k">STEP 02</span><h3>We roll up</h3><p>We come to your workplace or home, any day of the week.</p></div>
+        <div class="step rise"><span class="k">STEP 03</span><h3>Inspect and go</h3><p>Walk out to a vehicle that's been detailed with care.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Open seven days</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Tuesday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Wednesday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Thursday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Friday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Saturday</td><td>8 AM to 8 PM</td></tr>
+          <tr><td>Sunday</td><td>8 AM to 8 PM</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Pearland and nearby</h2>
+        <p class="area rise">Based in <strong>Pearland, TX</strong>. We bring the work to your place of employment or to your home. Not sure if you're in range? Call or text and ask.</p>
+        <ul class="chips rise"><li>Your home</li><li>Your workplace</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote on your car, truck, bike, RV or plane.</p>
+        <div class="phone">(713) 540-4575</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+17135404575">Call now</a><a class="btn btn-ghost" href="sms:+17135404575">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M24 6v36" stroke="currentColor" stroke-width="2.4"/><path d="M12 30l6-7 5 5M27 30l5-8 6 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Side-by-side photos of real jobs around Pearland are on the way: cars, trucks, bikes, RVs and more.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M14 17h20M14 24h20M14 31h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Every vehicle is different, so pricing is being put together. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email and we'll set up a time that works for you.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(713) 540-4575</dd></div>
+          <div><dt>Email</dt><dd class="sel">aspecprecisiontom@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Pearland, TX 77581</dd></div>
+          <div><dt>Service area</dt><dd>Pearland and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/A-Spec-Precision-100064087722786/" target="_blank" rel="noopener">A-Spec Precision on Facebook →</a></dd></div>
+          <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/a-spec-precision-pearland-tx/" target="_blank" rel="noopener">A Spec Precision on Nextdoor →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.4rem">Open seven days</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday to Sunday</td><td>8 AM to 8 PM</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile detailing for cars, vans, trucks, motorcycles, RVs and planes · Pressure washing</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© A-Spec Precision · Pearland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'A-Spec Precision'], pricing: ['Pricing', 'A-Spec Precision'], contact: ['Contact', 'Pearland, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    sizeScanner();
+  }
+  function sizeScanner() {
+    var s = document.getElementById('scanner');
+    if (s && s.offsetWidth) s.style.setProperty('--w', s.offsetWidth + 'px');
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('resize', sizeScanner);
+  route();
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

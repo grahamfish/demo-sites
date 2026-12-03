@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>4 Wheel Mobile Car Wash</title>
+<meta name="description" content="Mobile car wash in Laredo, TX. Basic and detailed washes, interior vacuuming, wax and engine washes. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sunny Laredo border-town energy. Cream and turquoise, chunky type, a rolling tire with suds floating off it. Bilingual touches. */
+:root {
+  --ink: #17262f;
+  --bg: #fff6e4;
+  --surface: #fffdf7;
+  --fg: #17262f;
+  --muted: #5c6870;
+  --line: #f0dfbd;
+  --teal: #0097a0;
+  --teal-deep: #006e75;
+  --sun: #ffc928;
+  --coral: #f2552c;
+  --accent-ink: #1a1405;
+  --display: "Bowlby One", "Arial Black", system-ui, sans-serif;
+  --body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1c22; --surface: #16272f; --fg: #fbf2df; --muted: #a9b8be; --line: #24404a; --teal-deep: #3fd0d8; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1c22; --surface: #16272f; --fg: #fbf2df; --muted: #a9b8be; --line: #24404a; --teal-deep: #3fd0d8; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 500 1.04rem/1.6 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--ink); color: var(--sun); font: 700 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--teal); color: #fff; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: repeating-linear-gradient(90deg, var(--sun) 0 40px, transparent 40px 70px), var(--ink); background-size: 70px 4px, 100% 100%; background-repeat: repeat-x, no-repeat; background-position: 0 9px, 0 0; animation: road 1.2s linear infinite; }
+@keyframes road { to { background-position: -70px 9px, 0 0; } }
+.hero .wrap { position: relative; padding-block: 1.3rem 4.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.05rem/1 var(--display); letter-spacing: .01em; }
+.brand-text span { color: var(--sun); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 800 .9rem/1 var(--body); text-decoration: none; color: #e6fbfb; padding: .6rem .85rem; border-radius: 12px; }
+.links a:hover { background: rgba(255,255,255,.14); }
+.links a[aria-current="page"] { background: var(--sun); color: var(--accent-ink); }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.tag { display: inline-flex; gap: .5rem; align-items: center; background: var(--sun); color: var(--accent-ink); font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: .5rem .8rem; border-radius: 8px; transform: rotate(-2deg); }
+h1 { font: 400 clamp(2.4rem, 7.4vw, 5rem)/.98 var(--display); margin: 1.1rem 0 1rem; text-wrap: balance; text-shadow: 4px 4px 0 var(--teal-deep); }
+h1 span { color: var(--sun); }
+.es { font: 700 1.05rem/1.4 var(--body); color: #c9f3f3; margin: 0 0 .4rem; }
+.lede { font-size: 1.12rem; max-width: 44ch; margin: 0 0 1.8rem; color: #f0fdfd; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 14px; border: 3px solid var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
+.btn-primary { background: var(--sun); color: var(--accent-ink); box-shadow: 5px 5px 0 var(--ink); }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.btn-ghost { background: #fff; color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+
+/* Rolling tire + suds */
+.tirebox { position: relative; aspect-ratio: 1; max-width: 360px; width: 100%; justify-self: center; }
+.tire { position: absolute; inset: 8%; animation: roll 3s linear infinite; }
+@keyframes roll { to { transform: rotate(360deg); } }
+.bub { position: absolute; bottom: 20%; width: var(--s, 22px); height: var(--s, 22px); border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 14%, rgba(255,255,255,.25) 34%, rgba(255,255,255,.08) 70%); border: 1.5px solid rgba(255,255,255,.7); animation: float var(--d, 4s) ease-in infinite; animation-delay: var(--dl, 0s); opacity: 0; }
+@keyframes float { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--x, -20px), -260px) scale(1.1); opacity: 0; } }
+
+/* Sections */
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.8rem, 4.4vw, 2.7rem)/1.05 var(--display); margin: .6rem 0 .9rem; text-wrap: balance; }
+.sec-eyebrow { display: inline-block; color: var(--coral); font: 800 .8rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border: 3px solid var(--ink); border-radius: 18px; padding: 1.4rem 1.4rem 1.6rem; box-shadow: 6px 6px 0 var(--teal); transition: transform .15s ease, box-shadow .15s ease; }
+:root[data-theme="dark"] .svc { border-color: var(--line); }
+.svc:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--sun); }
+.svc svg { width: 40px; height: 40px; color: var(--teal-deep); }
+.svc h3 { font: 400 1.2rem/1.1 var(--display); margin: .7rem 0 .2rem; }
+.svc .es-s { font-weight: 700; font-size: .85rem; color: var(--coral); margin: 0 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.band { background: var(--sun); color: var(--accent-ink); }
+.band .sec-eyebrow { color: var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 1.8rem; }
+.step { background: #fffaf0; border: 3px solid var(--ink); border-radius: 18px; padding: 1.4rem; }
+.step .n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--teal); color: #fff; font: 400 1.2rem/1 var(--display); border: 3px solid var(--ink); }
+.step h3 { font: 400 1.15rem/1.15 var(--display); margin: .8rem 0 .3rem; color: var(--ink); }
+.step p { margin: 0; color: #4a4330; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.card { background: var(--surface); border: 3px solid var(--ink); border-radius: 18px; padding: 1.6rem; }
+:root[data-theme="dark"] .card { border-color: var(--line); }
+.card p { color: var(--muted); margin: 0 0 .6rem; }
+.card strong { color: var(--fg); }
+.big { font: 400 clamp(1.4rem, 4.5vw, 2rem)/1.1 var(--display); color: var(--teal-deep); margin: .2rem 0 .6rem; user-select: all; }
+
+.book { background: var(--coral); color: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; box-shadow: 10px 10px 0 var(--ink); }
+.book h2 { margin: 0; }
+.book .sec-eyebrow { color: var(--sun); }
+.book p { margin: 0; max-width: 52ch; color: #fff1ea; }
+.phone { font: 400 clamp(1.7rem, 6vw, 2.8rem)/1 var(--display); user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; color: var(--teal-deep); margin-bottom: 1rem; }
+.soon .ctas { justify-content: center; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 2px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--teal-deep); font-weight: 800; text-decoration: none; }
+.sel { user-select: all; }
+
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .tirebox { max-width: 240px; order: -1; justify-self: start; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .tirebox { max-width: 180px; } }
+
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.js .rise.pending { opacity: .001; transform: translateY(24px) scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .tire, .bub, .hero::after { animation: none; }
+  .bub { opacity: .7; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for 4 Wheel Mobile Car Wash by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="4 Wheel Mobile Car Wash home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#17262f"/><circle cx="24" cy="24" r="14" fill="#ffc928"/><circle cx="24" cy="24" r="22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><text x="24" y="31" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="20" fill="#17262f">4</text><circle cx="39" cy="10" r="4" fill="#fff" opacity=".9"/><circle cx="43" cy="17" r="2.4" fill="#fff" opacity=".8"/></svg>
+        <span class="brand-text">4 Wheel <span>Mobile</span> Car Wash</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">Laredo, TX · Mobile car wash</span>
+          <h1>We come to you. <span>No need to move!</span></h1>
+          <p class="es">Lavado básico, lavado detallado, cera, lavado de motor y mucho más.</p>
+          <p class="lede">Basic and detailed washes, interior vacuuming, wax and engine washes at affordable prices, right where your car is parked.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+19564805208">Call (956) 480-5208</a>
+            <a class="btn btn-ghost" href="#contact">Contact / Contacto</a>
+          </div>
+        </div>
+        <div class="tirebox" aria-hidden="true">
+          <svg class="tire" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="96" fill="#17262f"/>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="#2c3f4a" stroke-width="10" stroke-dasharray="10 8"/>
+            <circle cx="100" cy="100" r="60" fill="#dfe9ec"/>
+            <circle cx="100" cy="100" r="54" fill="#b9c9ce"/>
+            <g stroke="#dfe9ec" stroke-width="12" stroke-linecap="round">
+              <path d="M100 52v96M52 100h96M66 66l68 68M134 66l-68 68"/>
+            </g>
+            <circle cx="100" cy="100" r="22" fill="#ffc928" stroke="#17262f" stroke-width="4"/>
+            <text x="100" y="112" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="32" fill="#17262f">4</text>
+          </svg>
+          <span class="bub" style="left:12%;--s:26px;--d:4.2s;--dl:0s;--x:-30px"></span>
+          <span class="bub" style="left:30%;--s:16px;--d:3.6s;--dl:.8s;--x:10px"></span>
+          <span class="bub" style="left:55%;--s:30px;--d:4.8s;--dl:1.6s;--x:-16px"></span>
+          <span class="bub" style="left:74%;--s:18px;--d:3.9s;--dl:.4s;--x:24px"></span>
+          <span class="bub" style="left:44%;--s:12px;--d:3.2s;--dl:2.2s;--x:-8px"></span>
+          <span class="bub" style="left:84%;--s:24px;--d:4.5s;--dl:2.8s;--x:-34px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">4 Wheel Mobile Car Wash</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services · Servicios</div>
+      <h2 class="rise">Clean inside and out</h2>
+      <p class="intro rise">Pick the wash your car needs. Everything is done at your home or work around Laredo.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Basic wash</h3><p class="es-s">Lavado básico</p><p>A quick, careful exterior wash to get the dust and grime off.</p></article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M5 16l1.6-5h10.8L19 16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/><path d="M9 6l1 1.5M14 5v2M18 6.5l-1 1.2"/></svg>
+          <h3>Detailed wash</h3><p class="es-s">Lavado detallado</p><p>An exterior detailed wash for when your car needs more than a rinse.</p></article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h9a3 3 0 0 0 3-3V6M16 6h4M8 18V9h8"/><circle cx="20" cy="6" r="1"/></svg>
+          <h3>Interior vacuuming</h3><p class="es-s">Aspirado interior</p><p>Seats, floors and mats vacuumed so the inside feels fresh too.</p></article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Wax</h3><p class="es-s">Cera</p><p>A coat of wax to bring back the shine and help protect the paint.</p></article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="14" height="9" rx="1.5"/><path d="M18 11h2v3h-2M8 8V6h6v2M7 12h2M11 12h2"/></svg>
+          <h3>Engine wash</h3><p class="es-s">Lavado de motor</p><p>Grease and dust cleaned out from under the hood.</p></article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <h3>We come to you</h3><p class="es-s">Vamos a tu casa</p><p>No driving, no waiting in line. We bring the wash to your car.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works · Cómo funciona</div>
+      <h2 class="rise">Clean car in three steps</h2>
+      <div class="steps">
+        <div class="step rise"><span class="n">1</span><h3>Call or text</h3><p>Tell us which wash you want and where the car is.</p></div>
+        <div class="step rise"><span class="n">2</span><h3>We pull up</h3><p>We come to your home or work around Laredo.</p></div>
+        <div class="step rise"><span class="n">3</span><h3>You stay put</h3><p>Keep doing your thing while your car gets clean.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="sec-eyebrow">Hours · Horario</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p>Call or text to check open times. We'll fit you in as soon as we can.</p>
+        <div class="big">(956) 480-5208</div>
+      </div>
+      <div class="card rise">
+        <div class="sec-eyebrow">Service area</div>
+        <h2 style="font-size:1.6rem">All around Laredo</h2>
+        <p>Based in <strong>Laredo, TX</strong>. We wash cars at homes and workplaces across the city.</p>
+        <p>Not sure if we reach you? Ask when you call. / ¿No sabes si llegamos? Pregúntanos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Book a wash · Agenda tu lavado</div>
+        <h2>Ready for a clean ride?</h2>
+        <p>Call or text for a time and a quote. Se habla español.</p>
+        <div class="phone">(956) 480-5208</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19564805208">Call now</a><a class="btn btn-ghost" href="sms:+19564805208">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="8" fill="currentColor"/><circle cx="37" cy="10" r="3" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon · Muy pronto</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes around Laredo are on the way: dusty cars made shiny, clean interiors and fresh engine bays.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a wash →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon · Muy pronto</div>
+      <h2>Wash prices</h2>
+      <p class="intro">Prices for basic washes, detailed washes, wax and engine washes are on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch · Contáctanos</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email. Se habla español.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(956) 480-5208</dd></div>
+          <div><dt>Email</dt><dd class="sel">alanda2727@icloud.com</dd></div>
+          <div><dt>Based in</dt><dd>Laredo, TX 78043</dd></div>
+          <div><dt>Service area</dt><dd>Laredo. We come to your home or workplace.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Call or text for open times.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/4wheelmobilecarwashlrd/" target="_blank" rel="noopener">4 Wheel Mobile Car Wash on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="sec-eyebrow">Services · Servicios</div>
+        <h2 style="font-size:1.5rem">What we do</h2>
+        <p>Basic wash · Detailed wash · Interior vacuuming · Wax · Engine wash</p>
+        <p>Lavado básico · Lavado detallado · Aspirado interior · Cera · Lavado de motor</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 4 Wheel Mobile Car Wash · Laredo, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Nuestro trabajo'], pricing: ['Pricing', 'Precios'], contact: ['Contact', 'Laredo, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
