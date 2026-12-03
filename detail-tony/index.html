@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Detail Tony</title>
+<meta name="description" content="Mobile and in-shop detailing, paint correction, window tint and PPF in Plano, TX. By appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Look: bold street poster. Paper white and jet black with a signal-red accent; a tint film wipes across the hero and a service ticker runs underneath. */
+:root {
+  --paper: #f3f2ef;
+  --surface: #ffffff;
+  --fg: #0c0c0c;
+  --muted: #5a5a58;
+  --line: #d6d4cf;
+  --jet: #0c0c0c;
+  --red: #e8202a;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #0f0f0f; --surface: #181818; --fg: #f1f0ec; --muted: #a3a29e; --line: #2c2c2c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #0f0f0f; --surface: #181818; --fg: #f1f0ec; --muted: #a3a29e; --line: #2c2c2c; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.ribbon { background: var(--red); color: #fff; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--jet); color: #f1f0ec; }
+.tint { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(115deg, transparent 0 30%, rgba(255,255,255,.07) 30% 31%, transparent 31% 100%),
+              linear-gradient(115deg, #1b1b1b 0 50%, #050505 50% 100%);
+  background-size: 300% 100%, 300% 100%; animation: film 7s cubic-bezier(.7,0,.3,1) infinite; }
+@keyframes film { 0% { background-position: 100% 0, 100% 0; } 55%, 100% { background-position: 0% 0, 0% 0; } }
+.glare { position: absolute; top: -50%; bottom: -50%; width: 120px; left: -200px; z-index: 0; pointer-events: none; transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: glare 7s ease-in-out infinite; }
+@keyframes glare { 0%, 40% { left: -200px; } 75%, 100% { left: 110%; } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.3rem 3rem; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 400 1.6rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.brand-text span { color: var(--red); }
+.links { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid #3a3a3a; }
+.links a { font: 700 .82rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #cfcdc8; padding: .7rem .85rem; }
+.links a + a { border-left: 1px solid #3a3a3a; }
+.links a:hover { color: #fff; background: #1c1c1c; }
+.links a[aria-current="page"] { background: #f1f0ec; color: var(--jet); }
+
+.label { display: inline-block; font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; background: var(--red); color: #fff; padding: .45rem .6rem; }
+h1 { font: 400 clamp(3.2rem, 13vw, 9rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .005em; margin: 1rem 0 1.4rem; }
+h1 .out { color: transparent; -webkit-text-stroke: 2px #f1f0ec; }
+h1 .red { color: var(--red); }
+.hero-row { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: end; }
+@media (min-width: 860px) { .hero-row { grid-template-columns: 1.3fr 1fr; } }
+.lede { font-size: 1.1rem; color: #c9c7c2; max-width: 42ch; margin: 0; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .95rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.4rem; border: 2px solid currentColor; transition: transform .15s ease, background .15s ease, color .15s ease; }
+.btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-red:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #f1f0ec; }
+.btn-line { color: #f1f0ec; }
+.btn-line:hover { background: #f1f0ec; color: var(--jet); }
+
+.ticker { border-top: 1px solid #2a2a2a; background: #050505; color: #f1f0ec; overflow: hidden; position: relative; z-index: 1; }
+.ticker .track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+.ticker span { font: 400 1.3rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; padding: 1rem 1.4rem; white-space: nowrap; }
+.ticker span::after { content: "✕"; color: var(--red); margin-left: 2.8rem; font-size: .9rem; vertical-align: .2em; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.sub-h1 { font-size: clamp(3rem, 11vw, 6.5rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+.kick { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+h2 { font: 400 clamp(2.2rem, 6vw, 3.8rem)/.95 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); }
+.cell { border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 1.6rem; background: var(--surface); transition: background .2s ease, color .2s ease; }
+.cell:hover { background: var(--fg); color: var(--paper); }
+.cell:hover p { color: inherit; opacity: .8; }
+.cell .n { font: 400 1rem/1 var(--display); color: var(--red); letter-spacing: .1em; }
+.cell h3 { font: 400 1.7rem/1 var(--display); text-transform: uppercase; margin: .8rem 0 .5rem; letter-spacing: .02em; }
+.cell p { margin: 0; color: var(--muted); }
+
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
+.checks li { display: flex; gap: .8rem; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.checks li::before { content: ""; width: 14px; height: 14px; background: var(--red); flex: none; transform: rotate(45deg); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+.step h3 { font: 400 1.6rem/1 var(--display); text-transform: uppercase; margin: 0 0 .4rem; }
+.step h3 b { color: var(--red); font-weight: 400; margin-right: .4rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.dark { background: var(--jet); color: #f1f0ec; }
+.dark .intro { color: #b4b2ad; }
+.book { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: end; }
+.phone { font: 400 clamp(2.4rem, 9vw, 4.6rem)/1 var(--display); letter-spacing: .02em; user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 90px; height: 90px; margin-bottom: 1rem; }
+.soon .btn-red:hover { box-shadow: 4px 4px 0 var(--fg); }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; border-top: 2px solid var(--fg); }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 700 .76rem/1.5 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: .1rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+
+footer { padding-block: 2.2rem; color: var(--muted); font-size: .86rem; border-top: 2px solid var(--fg); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .5s ease, clip-path .7s cubic-bezier(.7,0,.3,1); }
+.js .rise.pending { opacity: .001; clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .tint, .glare, .ticker .track { animation: none; }
+  .rise, .cell, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; clip-path: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Detail Tony by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="tint" aria-hidden="true"></div>
+  <div class="glare" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Detail Tony home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" fill="#e8202a"/>
+          <path d="M10 13h28v6H27v18h-6V19H10z" fill="#fff"/>
+          <path d="M30 31l8-8v8z" fill="#0c0c0c"/>
+        </svg>
+        <span class="brand-text">Detail <span>Tony</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <span class="label">Plano, TX · Appointments only</span>
+      <h1>Wash.<br><span class="out">Correct.</span><br><span class="red">Tint.</span></h1>
+      <div class="hero-row">
+        <p class="lede">Mobile and in-shop detailing, paint correction, window tint and PPF. Tony works by appointment, so your vehicle gets his full attention.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="tel:+12143265855">Call (214) 326-5855</a>
+          <a class="btn btn-line" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <span class="label" id="sub-eyebrow">Detail Tony</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Mobile detailing</span><span>In-shop detailing</span><span>Paint correction</span><span>Window tint</span><span>PPF</span><span>Mini details</span><span>Maintenance plans</span>
+      <span>Mobile detailing</span><span>In-shop detailing</span><span>Paint correction</span><span>Window tint</span><span>PPF</span><span>Mini details</span><span>Maintenance plans</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kick rise">Services</div>
+      <h2 class="rise">Everything your vehicle needs</h2>
+      <p class="intro rise">At your place or in the shop. Call or text to set an appointment.</p>
+      <div class="grid rise">
+        <article class="cell"><div class="n">01</div><h3>Mobile detailing</h3><p>Tony comes to your home or office with everything needed to clean your vehicle on site.</p></article>
+        <article class="cell"><div class="n">02</div><h3>In-shop detailing</h3><p>Bring your vehicle in for detailing work that's best done under a roof.</p></article>
+        <article class="cell"><div class="n">03</div><h3>Paint correction</h3><p>Polishing that removes swirls and dull spots so the paint looks sharp again.</p></article>
+        <article class="cell"><div class="n">04</div><h3>Window tint</h3><p>Tint installs for cooler cabins, privacy and a cleaner look.</p></article>
+        <article class="cell"><div class="n">05</div><h3>PPF</h3><p>Paint protection film installs to guard against chips and scratches.</p></article>
+        <article class="cell"><div class="n">06</div><h3>Maintenance plan</h3><p>A monthly membership that keeps your vehicle clean and saves you money over one-off visits.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap mini">
+      <div>
+        <div class="kick rise">The mini detail</div>
+        <h2 class="rise">A quick reset, inside and out</h2>
+        <p class="intro rise">Perfect between full details. Ask Tony about current pricing.</p>
+      </div>
+      <ul class="checks rise">
+        <li>Exterior hand wash</li>
+        <li>Tire dressing</li>
+        <li>Interior wipe-down</li>
+        <li>Vacuuming</li>
+        <li>Window cleaning</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="kick rise">How it works</div>
+      <h2 class="rise">Book. Detail. Drive.</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step rise"><h3><b>1</b>Book</h3><p>Call, text or email to set an appointment. Appointments only.</p></div>
+        <div class="step rise"><h3><b>2</b>Detail</h3><p>Tony works at your location, or you drop the vehicle at the shop.</p></div>
+        <div class="step rise"><h3><b>3</b>Drive</h3><p>Pick up a clean, protected vehicle and get back on the road.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap book">
+      <div class="rise">
+        <div class="kick">Plano and nearby</div>
+        <h2>Set your appointment</h2>
+        <p class="intro" style="margin:0">Based in <strong>Plano, TX</strong>, with mobile service around the area. Call or text for availability.</p>
+      </div>
+      <div class="rise">
+        <div class="phone">(214) 326-5855</div>
+        <div class="ctas" style="margin-top:1rem"><a class="btn btn-red" href="tel:+12143265855">Call or text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#e8202a" stroke-width="2" stroke-dasharray="5 4"/><path d="M10 34L24 14l14 20z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Plano are on the way: corrected paint, fresh tint, PPF installs and clean interiors.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#e8202a" stroke-width="2" stroke-dasharray="5 4"/><path d="M14 17h20M14 24h20M14 31h12" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for details, correction, tint, PPF and maintenance plans is on the way. Until then, call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kick">Get in touch</div>
+        <h2>Book an appointment</h2>
+        <p class="intro">Appointments only. Reach Tony by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd class="sel">(214) 326-5855</dd></div>
+          <div><dt>Email</dt><dd class="sel">Tonydetail01@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Plano, TX</dd></div>
+          <div><dt>Service</dt><dd>Mobile around Plano, plus in-shop work</dd></div>
+          <div><dt>Hours</dt><dd>By appointment only</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Detail-Tony/100063690211308/" target="_blank" rel="noopener">Detail Tony →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kick">Services</div>
+        <ul class="checks" style="margin-top:1rem">
+          <li>Mobile detailing</li>
+          <li>In-shop detailing</li>
+          <li>Mini details</li>
+          <li>Paint correction</li>
+          <li>Window tint</li>
+          <li>PPF</li>
+          <li>Monthly maintenance membership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Detail Tony · Plano, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Detail Tony'], pricing: ['Pricing', 'Detail Tony'], contact: ['Contact', 'Plano, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

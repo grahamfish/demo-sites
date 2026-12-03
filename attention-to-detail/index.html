@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Attention To Detail</title>
+<meta name="description" content="Detailing, paint correction and ceramic coating in San Marcos, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Look: ceramic coating. Near-black paint with a slow, iridescent oil-slick sheen moving under glass, soft pastel highlights. */
+:root {
+  --night: #0d0c12;
+  --night-2: #17151f;
+  --bg: #f6f4f9;
+  --surface: #ffffff;
+  --fg: #16141d;
+  --muted: #625e70;
+  --line: #e2deea;
+  --iris: #8b6cff;
+  --mint: #5ee0c3;
+  --peach: #ffb38a;
+  --accent-ink: #0d0c12;
+  --display: "Syne", system-ui, sans-serif;
+  --body: "Manrope", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f0e15; --surface: #18161f; --fg: #eeebf5; --muted: #a39fb3; --line: #2a2735; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f0e15; --surface: #18161f; --fg: #eeebf5; --muted: #a39fb3; --line: #2a2735; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--iris); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: linear-gradient(90deg, var(--mint), var(--iris) 50%, var(--peach)); color: var(--accent-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--night); color: #f4f2fa; isolation: isolate; }
+.slick { position: absolute; width: 900px; height: 900px; left: 50%; top: 50%; margin: -450px 0 0 -450px; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 0deg, #2a1f5e, #5ee0c3, #1b2c4f, #8b6cff, #ffb38a, #2a1f5e, #5ee0c3, #2a1f5e);
+  filter: blur(80px) saturate(1.2); opacity: .55; border-radius: 50%; animation: spin 22s linear infinite; }
+.slick.two { width: 520px; height: 520px; margin: -260px 0 0 -260px; left: 78%; top: 30%; opacity: .45; animation-duration: 14s; animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13,12,18,.2), rgba(13,12,18,.75) 85%); }
+.hero .wrap { padding-block: 1.4rem 4.5rem; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #f4f2fa; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 800 1.1rem/1 var(--display); letter-spacing: -.01em; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: .3rem; border-radius: 999px; backdrop-filter: blur(8px); }
+.links a { font: 600 .86rem/1 var(--body); text-decoration: none; color: #cfcbe0; padding: .55rem .85rem; border-radius: 999px; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { background: #f4f2fa; color: var(--night); }
+
+.hero-home { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.pill { font: 600 .8rem/1 var(--body); letter-spacing: .06em; padding: .5rem .9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); color: #dcd8ea; }
+h1 { font: 800 clamp(2.6rem, 9vw, 6.2rem)/.95 var(--display); letter-spacing: -.03em; margin: 1.3rem 0 1.3rem; max-width: 14ch; text-wrap: balance; }
+h1 .gloss { background: linear-gradient(90deg, var(--mint), #c9bcff 40%, var(--peach) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 1.15rem; color: #cdc9dc; max-width: 48ch; margin: 0 0 2.2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: #f4f2fa; color: var(--night); box-shadow: 0 0 0 0 rgba(139,108,255,.0); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,108,255,.45); }
+.btn-ghost { color: #f4f2fa; border: 1px solid rgba(255,255,255,.3); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.droplets { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; margin-top: 2.8rem; font-size: .92rem; color: #bdb8cf; }
+.droplets span::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .5rem; background: linear-gradient(135deg, var(--mint), var(--iris)); vertical-align: .05em; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-bottom: 0; }
+.hero-sub { text-align: center; }
+
+section { padding-block: 4.8rem; }
+.kicker { font: 700 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--iris); }
+h2 { font: 800 clamp(1.9rem, 4.6vw, 3rem)/1.02 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.card { position: relative; background: var(--surface); border-radius: 22px; padding: 1.8rem; border: 1px solid var(--line); overflow: hidden; transition: transform .25s ease; }
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--iris), var(--peach)); }
+.card:hover { transform: translateY(-4px); }
+.card .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(94,224,195,.2), rgba(139,108,255,.25)); color: var(--iris); }
+.card .ico svg { width: 24px; height: 24px; }
+.card h3 { font: 700 1.3rem/1.15 var(--display); margin: 1rem 0 .4rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.feature { background: var(--night); color: #eeebf5; border-radius: 28px; padding: clamp(2rem, 5vw, 3.6rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; align-items: center; position: relative; overflow: hidden; }
+.feature .intro { color: #bdb8cf; margin-bottom: 0; }
+.feature blockquote { margin: 0; font: 700 clamp(1.4rem, 3.4vw, 2rem)/1.2 var(--display); letter-spacing: -.01em; }
+.feature blockquote span { background: linear-gradient(90deg, var(--mint), var(--peach)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.feature small { display: block; margin-top: .8rem; color: #8f8aa3; font: 500 .85rem/1.4 var(--body); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: s; }
+.step { padding: 1.4rem; border-radius: 18px; border: 1px dashed var(--line); }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font: 800 1.1rem/1 var(--display); background: linear-gradient(135deg, var(--mint), var(--iris)); color: var(--night); margin-bottom: .8rem; }
+.step h3 { font: 700 1.15rem/1.2 var(--display); margin: 0 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.book { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.book p { color: var(--muted); max-width: 50ch; margin: 0; }
+.phone { font: 800 clamp(1.8rem, 6vw, 3rem)/1 var(--display); letter-spacing: -.01em; user-select: all; }
+.book .btn-primary { background: var(--night); color: #f4f2fa; }
+.book .btn-ghost { color: var(--fg); border-color: var(--line); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.orb { width: 96px; height: 96px; border-radius: 50%; margin-bottom: 1.2rem; background: conic-gradient(from 90deg, var(--mint), var(--iris), var(--peach), var(--mint)); animation: spin 8s linear infinite; position: relative; }
+.orb::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--bg); }
+.soon .btn-primary { background: var(--night); color: #f4f2fa; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: .4rem 1.4rem; }
+.info > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--iris); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+.svc-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .6rem; }
+.svc-list li { padding: .9rem 1.1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(22px); filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) {
+  .slick, .orb { animation: none; }
+  .rise, .card, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Attention To Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="slick" aria-hidden="true"></div>
+  <div class="slick two" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Attention To Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee0c3"/><stop offset=".55" stop-color="#8b6cff"/><stop offset="1" stop-color="#ffb38a"/></linearGradient></defs>
+          <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg)" stroke-width="3"/>
+          <circle cx="24" cy="24" r="7" fill="url(#lg)"/>
+          <circle cx="21.5" cy="21.5" r="2" fill="#fff" opacity=".9"/>
+        </svg>
+        <span class="brand-text">Attention To Detail</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-home" data-view-part="home">
+      <span class="pill">Detailing · San Marcos, TX</span>
+      <h1>Paint that looks <span class="gloss">wet.</span> Protection that lasts.</h1>
+      <p class="lede">Detailing, paint correction and ceramic coating for drivers in San Marcos who want a deep, locked-in shine.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+15127508920">Call (512) 750-8920</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="droplets"><span>Ceramic coating</span><span>Paint correction</span><span>Detailing</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow">Attention To Detail</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Clean, correct, protect</h2>
+      <p class="intro rise">Each step builds on the last. Ask about any one of them, or put them together for the full treatment.</p>
+      <div class="cards">
+        <article class="card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Detailing</h3>
+          <p>A careful clean inside and out to get your vehicle ready for whatever comes next.</p>
+        </article>
+        <article class="card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Paint correction</h3>
+          <p>Polishing that takes out swirls and dullness so the paint is clear and glossy again.</p>
+        </article>
+        <article class="card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Ceramic coating</h3>
+          <p>A hard, slick layer of protection over your paint that locks in the shine.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="feature rise">
+        <div>
+          <div class="kicker" style="color:var(--mint)">Why ceramic</div>
+          <h2 style="margin-bottom:.6rem">Think of it as wax on steroids</h2>
+          <p class="intro">Paired with a paint correction, a ceramic coating adds an extra layer of protection and keeps that deep shine locked in. Message to ask whether it's right for your vehicle.</p>
+        </div>
+        <blockquote><span>“Wax on steroids.”</span><small>How Attention To Detail describes ceramic coating</small></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Three steps to a better finish</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step rise"><h3>Reach out</h3><p>Call, text, email or message on Facebook and tell us about your vehicle.</p></div>
+        <div class="step rise"><h3>Pick a plan</h3><p>Choose a detail, a correction, a coating, or the full combination.</p></div>
+        <div class="step rise"><h3>Enjoy the shine</h3><p>Pick up a vehicle that looks wet and stays protected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">By appointment</div>
+        <h2>Serving San Marcos and nearby</h2>
+        <p>Based in <strong>San Marcos, TX</strong>. Hours are by appointment, so reach out to find a time that works.</p>
+        <div class="phone">(512) 750-8920</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+15127508920">Call or text</a>
+          <a class="btn btn-ghost" href="#contact">All contact info</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of corrected paint, fresh coatings and clean interiors from around San Marcos will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for detailing, paint correction and ceramic coating is on the way. Every vehicle is different, so call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Ask about your vehicle</h2>
+        <p class="intro">Reach out by phone, text, email or Facebook message.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd class="sel">(512) 750-8920</dd></div>
+          <div><dt>Email</dt><dd class="sel">danpearson87@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>San Marcos, TX</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/attentiontodetailaustin/" target="_blank" rel="noopener">Attention To Detail →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.7rem">What we do</h2>
+        <ul class="svc-list">
+          <li>Detailing</li>
+          <li>Paint correction</li>
+          <li>Ceramic coating</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Attention To Detail · San Marcos, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Attention To Detail'], pricing: ['Pricing', 'Attention To Detail'], contact: ['Contact', 'San Marcos, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

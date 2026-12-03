@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Precision Auto Mobile Detailing</title>
+<meta name="description" content="Veteran owned and operated mobile detailing in Round Rock and the Greater Austin Metro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Look: field-instrument precision. Olive drab, sand and brass, with a ruled measuring grid and a scanning laser line across the hero. */
+:root {
+  --olive: #232a1a;
+  --olive-2: #2f3923;
+  --sand: #f1ece0;
+  --surface: #fbf9f3;
+  --fg: #1f2418;
+  --muted: #5d6450;
+  --line: #d8d1bf;
+  --brass: #c8a43c;
+  --brass-ink: #1d1806;
+  --laser: #e4573d;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sand: #15190f; --surface: #1c2215; --fg: #ece7d8; --muted: #a9ae98; --line: #343d28; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --sand: #15190f; --surface: #1c2215; --fg: #ece7d8; --muted: #a9ae98; --line: #343d28; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--sand); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.ribbon { background: var(--brass); color: var(--brass-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--olive); color: #f3efe2; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(200,164,60,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(200,164,60,.09) 1px, transparent 1px);
+  background-size: 40px 40px; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--laser) 30%, #ffb3a3 50%, var(--laser) 70%, transparent);
+  box-shadow: 0 0 18px 3px rgba(228,87,61,.55); animation: scan 6s ease-in-out infinite; }
+@keyframes scan { 0% { top: 8%; opacity: 0; } 10% { opacity: 1; } 50% { top: 92%; } 90% { opacity: 1; } 100% { top: 8%; opacity: 0; } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 3.6rem; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: #f3efe2; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 800 1.15rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.brand-text small { display: block; font: 500 .68rem/1.2 var(--mono); letter-spacing: .12em; color: var(--brass); margin-top: .25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .82rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; color: #d4cfbd; padding: .6rem .75rem; border: 1px solid transparent; }
+.links a:hover { border-color: rgba(200,164,60,.45); color: #fff; }
+.links a[aria-current="page"] { color: var(--brass-ink); background: var(--brass); }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.35fr 1fr; } }
+.coord { font: 500 .78rem/1 var(--mono); letter-spacing: .14em; color: var(--brass); text-transform: uppercase; }
+h1 { font: 800 clamp(2.7rem, 9vw, 6rem)/.9 var(--display); text-transform: uppercase; margin: .9rem 0 1.2rem; letter-spacing: .01em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--brass); }
+.lede { font-size: 1.12rem; color: #d8d3c2; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1.05rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, background .15s ease; }
+.btn-primary { background: var(--brass); color: var(--brass-ink); }
+.btn-primary:hover { transform: translateY(-2px); background: #d8b54c; }
+.btn-ghost { color: #f3efe2; border: 1px solid rgba(243,239,226,.35); }
+.btn-ghost:hover { background: rgba(243,239,226,.08); }
+
+/* Hero gauge */
+.gauge { position: relative; max-width: 340px; width: 100%; margin-inline: auto; }
+.gauge svg { width: 100%; height: auto; display: block; }
+.gauge .sweep { transform-origin: 150px 150px; animation: needle 5s ease-in-out infinite; }
+@keyframes needle { 0%,100% { transform: rotate(-60deg); } 50% { transform: rotate(52deg); } }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(200,164,60,.3); margin-top: 1rem; border: 1px solid rgba(200,164,60,.3); }
+.readout div { background: var(--olive-2); padding: .7rem .5rem; text-align: center; font: 500 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #bfbaa6; }
+.readout b { display: block; font: 800 1.1rem/1.1 var(--display); color: #f3efe2; letter-spacing: .04em; }
+
+.sub-h1 { font-size: clamp(2.5rem, 8vw, 4.8rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+.tag { font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: .6rem; }
+.tag::before { content: ""; width: 26px; height: 2px; background: var(--brass); }
+h2 { font: 800 clamp(2rem, 5vw, 3.1rem)/1 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.lvl { padding: 1.8rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; }
+.lvl .num { font: 800 3.4rem/1 var(--display); color: var(--brass); }
+.lvl h3 { font: 700 1.35rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em; margin: .5rem 0 .4rem; }
+.lvl p { margin: 0; color: var(--muted); font-size: .96rem; }
+.lvl .meta { margin-top: 1rem; font: 500 .74rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+
+.band { background: var(--olive); color: #ece7d8; }
+.band .tag { color: #bfbaa6; }
+.band .intro { color: #c4bfac; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.step { border-top: 2px solid var(--brass); padding-top: 1rem; }
+.step span { font: 500 .78rem/1 var(--mono); color: var(--brass); letter-spacing: .12em; }
+.step h3 { font: 700 1.4rem/1.15 var(--display); text-transform: uppercase; margin: .5rem 0 .3rem; }
+.step p { margin: 0; color: #c4bfac; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: .92rem; }
+.hours td { padding: .75rem 0; border-bottom: 1px dashed var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); font-size: .92rem; margin-top: 1rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; padding: 0; list-style: none; }
+.chips li { font: 500 .78rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); padding: .55rem .7rem; background: var(--surface); }
+
+.book { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--brass); padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: var(--muted); max-width: 54ch; }
+.phone { font: 800 clamp(1.8rem, 6vw, 2.8rem)/1 var(--display); letter-spacing: .04em; user-select: all; }
+.book .btn-ghost { color: var(--fg); border-color: var(--line); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon .tag::after { content: ""; width: 26px; height: 2px; background: var(--brass); }
+.soon-mark { width: 84px; height: 84px; color: var(--brass); margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 500 .74rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; font-weight: 600; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.2rem; color: var(--muted); font: 500 .8rem/1.5 var(--mono); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .gauge .sweep { animation: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Precision Auto Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Precision Auto Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="none" stroke="#c8a43c" stroke-width="2"/>
+          <circle cx="24" cy="24" r="12" fill="none" stroke="#f3efe2" stroke-width="2"/>
+          <path d="M24 6v10M24 32v10M6 24h10M32 24h10" stroke="#c8a43c" stroke-width="2.4"/>
+          <circle cx="24" cy="24" r="3" fill="#e4573d"/>
+        </svg>
+        <span class="brand-text">Precision Auto<small>Mobile Detailing · TX</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="coord">Round Rock, TX · Greater Austin Metro</div>
+          <h1>Detailed to <em>spec.</em> Delivered to your door.</h1>
+          <p class="lede">Veteran owned and operated mobile detailing. Lawrence brings the equipment to your home or office and works through your vehicle level by level, inside and out.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://booking.page/en/company/page/precisionautomobiledetailingtx" target="_blank" rel="noopener">Book online →</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 300 300">
+            <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(200,164,60,.35)" stroke-width="1"/>
+            <circle cx="150" cy="150" r="104" fill="none" stroke="rgba(243,239,226,.2)" stroke-width="1" stroke-dasharray="2 8"/>
+            <g stroke="#c8a43c" stroke-width="2">
+              <path d="M150 22v16M150 262v16M22 150h16M262 150h16"/>
+              <path d="M59.5 59.5l11 11M229.5 229.5l11 11M240.5 59.5l-11 11M59.5 240.5l11-11"/>
+            </g>
+            <g class="sweep"><path d="M150 150L150 40" stroke="#e4573d" stroke-width="3" stroke-linecap="round"/></g>
+            <circle cx="150" cy="150" r="9" fill="#e4573d"/>
+            <text x="150" y="205" text-anchor="middle" fill="#f3efe2" font-family="Saira Condensed, sans-serif" font-weight="800" font-size="28" letter-spacing="3">PAMD-TX</text>
+          </svg>
+          <div class="readout">
+            <div><b>Mobile</b>We come to you</div>
+            <div><b>7 days</b>A week</div>
+            <div><b>Vet</b>Owned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="coord" id="sub-eyebrow">Precision Auto Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="tag rise">Service levels</div>
+      <h2 class="rise">Pick the level your vehicle needs</h2>
+      <p class="intro rise">Every job is done by hand at your location. Not sure which level fits? Call or text and Lawrence will help you choose.</p>
+      <div class="levels rise">
+        <article class="lvl"><div class="num">01</div><h3>Level 1 Detail</h3><p>A thorough clean that freshens up a vehicle that's been kept up. Great for regular upkeep.</p><div class="meta">About 2 hours</div></article>
+        <article class="lvl"><div class="num">02</div><h3>Level 2 Detail</h3><p>A deeper pass inside and out for vehicles that need more attention.</p><div class="meta">About 3 hours</div></article>
+        <article class="lvl"><div class="num">03</div><h3>Level 3 Detail</h3><p>The most complete service, for a full reset of your car, truck or SUV.</p><div class="meta">About 3 hours</div></article>
+      </div>
+      <p class="note rise">Heavy pet hair, leaves or dirt may take extra time. Ask when you book.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="tag rise">How it works</div>
+      <h2 class="rise">Three steps. Zero driving.</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step rise"><span>STEP 01</span><h3>Book a time</h3><p>Choose a service and time on the online booking page, or call or text.</p></div>
+        <div class="step rise"><span>STEP 02</span><h3>Lawrence arrives</h3><p>He comes to your home or workplace anywhere in the Greater Austin Metro.</p></div>
+        <div class="step rise"><span>STEP 03</span><h3>Inspect and go</h3><p>Walk out to a clean vehicle. You never had to leave your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="tag rise">Hours</div>
+        <h2 class="rise">On the clock</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Sunday</td><td>11:00 AM – 5:00 PM</td></tr>
+        </table>
+        <p class="note rise">Early Sunday appointments before 11:00 AM are available. Just ask.</p>
+      </div>
+      <div>
+        <div class="tag rise">Service area</div>
+        <h2 class="rise">Round Rock and the Austin Metro</h2>
+        <p class="area rise">Based in <strong>Round Rock, TX</strong> and serving the <strong>Greater Austin Metro</strong> and surrounding areas. Driveways, apartment lots and office parking lots all work.</p>
+        <ul class="chips rise"><li>Round Rock</li><li>Austin</li><li>Greater Austin Metro</li><li>Surrounding areas</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="tag">Ready to book</div>
+        <h2>Get on the schedule</h2>
+        <p>Book a time online, or call or text Lawrence directly with questions about your vehicle.</p>
+        <div class="phone">(808) 728-0534</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://booking.page/en/company/page/precisionautomobiledetailingtx" target="_blank" rel="noopener">Book online →</a>
+          <a class="btn btn-ghost" href="#contact">All contact info</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 10v6M24 32v6M10 24h6M32 24h6" stroke="currentColor" stroke-width="2.4"/></svg>
+      <div class="tag">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Round Rock and Austin are on the way: interiors reset, paint brought back and trucks cleaned out.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M14 17h20M14 24h20M14 31h12" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div class="tag">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A clear price sheet for each service level is coming. Until then, call or text for a quote on your vehicle, or see current options on the booking page.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="tag">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach Lawrence by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Owner</dt><dd>Lawrence Rutt</dd></div>
+          <div><dt>Phone / text</dt><dd class="sel">(808) 728-0534</dd></div>
+          <div><dt>Email</dt><dd class="sel">PAMDTX@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Round Rock, TX 78665</dd></div>
+          <div><dt>Service area</dt><dd>Greater Austin Metro and surrounding areas. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://booking.page/en/company/page/precisionautomobiledetailingtx" target="_blank" rel="noopener">Booking page →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/lr103/" target="_blank" rel="noopener">facebook.com/lr103 →</a></dd></div>
+          <div><dt>About</dt><dd>US Army retired, veteran owned and operated</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="tag">Hours</div>
+        <h2 style="font-size:1.8rem">Seven days</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Mon – Sat</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Sunday</td><td>11:00 AM – 5:00 PM</td></tr>
+        </table>
+        <p class="note">Early Sunday appointments available on request.</p>
+        <div class="tag" style="margin-top:2rem">Services</div>
+        <p class="area">Level 1 Detail · Level 2 Detail · Level 3 Detail · Interior and exterior · Mobile service at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Precision Auto Mobile Detailing TX · Round Rock, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Precision Auto Mobile Detailing'], pricing: ['Pricing', 'Precision Auto Mobile Detailing'], contact: ['Contact', 'Round Rock, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
