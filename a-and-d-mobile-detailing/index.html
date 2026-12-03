@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A &amp; D Mobile Detailing</title>
+<meta name="description" content="Mobile car wash and detailing in Amarillo and Canyon, TX. Quick, clean and convenient. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: bright Panhandle morning. Light sky-to-sand hero with soap bubbles drifting up, chunky rounded grotesque, tomato-red accents. */
+:root {
+  --sky: #cfe8ef;
+  --sand: #fbe9d2;
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --fg: #2a1d17;
+  --muted: #6f5d52;
+  --line: #f0dfcc;
+  --red: #e0442b;
+  --red-ink: #ffffff;
+  --teal: #11707a;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1512; --surface: #241c18; --fg: #f8ece0; --muted: #c4ad9c; --line: #3a2d26; --teal: #5cc4cf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1512; --surface: #241c18; --fg: #f8ece0; --muted: #c4ad9c; --line: #3a2d26; --teal: #5cc4cf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: #2a1d17; color: #fbe9d2; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero: light, always (has its own fixed colors) */
+.hero { position: relative; overflow: hidden; color: #2a1d17; background: linear-gradient(180deg, #bfe1ea 0%, #e3f0ee 45%, #fde7cf 100%); }
+.sun { position: absolute; width: 520px; height: 520px; right: -140px; bottom: -300px; border-radius: 50%; background: radial-gradient(circle, #ffb36b 0%, #ff8a4c 40%, rgba(255,138,76,0) 70%); opacity: .55; pointer-events: none; }
+.bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bubbles i { position: absolute; bottom: -80px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 10%, rgba(255,255,255,.25) 30%, rgba(17,112,122,.08) 70%, rgba(17,112,122,.2) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); animation: float linear infinite; }
+@keyframes float {
+  0% { transform: translate(0, 0) scale(.8); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(24px, -55vh) scale(1); }
+  100% { transform: translate(-10px, -120vh) scale(1.05); opacity: 0; }
+}
+.hero .wrap { position: relative; padding-block: 1.3rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 800 1.3rem/1 var(--display); letter-spacing: -.02em; }
+.brand-text span { color: #e0442b; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; background: rgba(255,255,255,.6); padding: .3rem; border-radius: 999px; }
+.links a { font: 700 .9rem/1 var(--body); text-decoration: none; padding: .6rem .9rem; border-radius: 999px; color: #2a1d17; }
+.links a:hover { background: rgba(255,255,255,.9); }
+.links a[aria-current="page"] { background: #e0442b; color: #fff; }
+
+.badge { display: inline-flex; align-items: center; gap: .5rem; background: #fff; border-radius: 999px; padding: .45rem .9rem; font: 700 .82rem/1 var(--body); color: #11707a; box-shadow: 0 4px 14px rgba(17,112,122,.12); }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2bb673; }
+h1 { font: 800 clamp(2.7rem, 9vw, 6.2rem)/.95 var(--display); letter-spacing: -.035em; margin: 1.2rem 0 1.3rem; max-width: 13ch; text-wrap: balance; }
+h1 .pop { color: #e0442b; display: inline-block; animation: wobble 4s ease-in-out 1s infinite; transform-origin: 50% 80%; }
+@keyframes wobble { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-3deg) scale(1.04); } 95% { transform: rotate(2deg); } }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #4d3a30; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.45rem; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-red { background: #e0442b; color: #fff; box-shadow: 0 6px 0 #a92c17; }
+.btn-red:hover { transform: translateY(2px); box-shadow: 0 4px 0 #a92c17; }
+.btn-white { background: #fff; color: #2a1d17; box-shadow: 0 6px 0 #e6cdb3; }
+.btn-white:hover { transform: translateY(2px); box-shadow: 0 4px 0 #e6cdb3; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.4rem; }
+.chips span { background: rgba(255,255,255,.7); border-radius: 999px; padding: .45rem .85rem; font: 600 .88rem/1 var(--body); }
+
+/* Sections */
+section { padding-block: 4.6rem; }
+h2 { font: 800 clamp(2rem, 5vw, 3.2rem)/1 var(--display); letter-spacing: -.03em; margin: .5rem 0 1rem; text-wrap: balance; }
+.kicker { color: var(--red); font: 700 .85rem/1 var(--body); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 1.5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: rotate(-1deg) translateY(-3px); border-color: var(--red); }
+.svc .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #fde3d0; color: #c2361f; margin-bottom: .9rem; }
+.svc:nth-child(even) .ic { background: #d4eef1; color: #11707a; }
+.svc .ic svg { width: 28px; height: 28px; }
+.svc h3 { font: 800 1.3rem/1.1 var(--display); margin: 0 0 .4rem; letter-spacing: -.02em; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+.svc.star { border-color: var(--red); }
+.svc.star .tag { display: inline-block; font: 700 .72rem/1 var(--body); background: var(--red); color: #fff; padding: .35rem .6rem; border-radius: 999px; margin-bottom: .7rem; }
+
+.band { background: var(--surface); border-block: 2px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.step b { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font: 800 1.3rem/1 var(--display); }
+.step h3 { font: 800 1.2rem/1.2 var(--display); margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.8rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .75rem 0; border-bottom: 2px dashed var(--line); }
+.hours td:last-child { text-align: right; font-weight: 700; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.towns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.towns span { background: var(--teal); color: #fff; font: 700 .92rem/1 var(--body); padding: .6rem 1rem; border-radius: 999px; }
+
+.book { background: #e0442b; color: #fff; border-radius: 28px; padding: clamp(2rem, 5vw, 3.6rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; width: 260px; height: 260px; right: -60px; top: -80px; border-radius: 50%; border: 36px solid rgba(255,255,255,.12); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #ffe2d8; max-width: 50ch; }
+.book .kicker { color: #ffd5c8; }
+.phone { font: 800 clamp(2rem, 7vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; }
+.phone a { text-decoration: none; }
+.book .btn-white { box-shadow: 0 6px 0 #a92c17; }
+
+/* Sub */
+.sub-h1 { font-size: clamp(2.6rem, 8vw, 4.8rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: .4rem 1.3rem; }
+.info > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 2px dashed var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: 1.1rem; } .links a { padding: .55rem .7rem; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.js .rise.pending { opacity: .001; transform: translateY(24px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .bubbles, h1 .pop { animation: none; }
+  .bubbles i { animation: none; display: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for A &amp; D Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="A and D Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="14" fill="#e0442b"/>
+          <circle cx="35" cy="13" r="5" fill="#fff" opacity=".35"/>
+          <circle cx="39.5" cy="21" r="2.6" fill="#fff" opacity=".35"/>
+          <text x="22" y="32" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="17" fill="#fff" letter-spacing="-1">A&amp;D</text>
+          <path d="M9 37.5c5 2.6 10 2.6 15 0s10-2.6 15 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">A &amp; D <span>Mobile</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <span class="badge">Completely mobile · Amarillo &amp; Canyon</span>
+      <h1>Quick. Clean. <span class="pop">Convenient.</span></h1>
+      <p class="lede">Mobile car washes and full interior and exterior detailing, done right where you park. We bring the business to you, wherever you are.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="tel:+18065675278">Call (806) 567-5278</a>
+        <a class="btn btn-white" href="#contact">Contact us</a>
+      </div>
+      <div class="chips">
+        <span>Open 7 days</span>
+        <span>Hand washing</span>
+        <span>Engine bay cleaning</span>
+      </div>
+    </div>
+
+    <div data-view-part="sub" hidden>
+      <span class="badge" id="sub-eyebrow">A &amp; D Mobile Detailing</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">What we do</div>
+      <h2 class="rise">Inside, outside and under the hood</h2>
+      <p class="intro rise">Every job is done by hand at your home or work. Tell us what your vehicle needs and we'll take care of it.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="15.5" cy="7" r="2"/><circle cx="15" cy="14.5" r="4"/></svg></div>
+          <h3>Mobile car wash</h3><p>A careful hand wash, wheels and tires, and a clean, spot-free dry.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6a3 3 0 0 1 3-3h1V5a2 2 0 0 1 4 0v6h1a3 3 0 0 1 3 3v6z"/></svg></div>
+          <h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass, cleaned up so the cabin feels fresh.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.5L12 15l-5 2.9 1.2-5.5L4 8.6 9.6 8z"/></svg></div>
+          <h3>Exterior &amp; protection</h3><p>Bug and sap removal, paint and exterior protection to keep the shine.</p>
+        </article>
+        <article class="svc star rise">
+          <span class="tag">Premier package</span>
+          <h3>Inside, out &amp; engine bay</h3><p>Full interior and exterior detailing plus engine bay cleaning, all in one visit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">We come to you</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><div><h3>Call or text</h3><p>Tell us your vehicle, what it needs and where it's parked.</p></div></div>
+        <div class="step rise"><b>2</b><div><h3>We pull up</h3><p>We roll up to your driveway, office or apartment lot.</p></div></div>
+        <div class="step rise"><b>3</b><div><h3>You drive clean</h3><p>No lines, no waiting room. Just a clean ride when we're done.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">Seven days a week</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday to Friday</td><td>7 AM – 6 PM</td></tr>
+          <tr><td>Saturday</td><td>7 AM – 8 PM</td></tr>
+          <tr><td>Sunday</td><td>7 AM – 8 PM</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Amarillo &amp; Canyon</h2>
+        <p class="area rise">Proudly serving the <strong>Amarillo</strong> and <strong>Canyon</strong> communities. Not sure if you're in range? Give us a call and ask.</p>
+        <div class="towns rise"><span>Amarillo</span><span>Canyon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your wash or detail</h2>
+        <p>Call or text for an appointment or a quote. Ask for Augie.</p>
+        <div class="phone"><a href="tel:+18065675278">(806) 567-5278</a></div>
+        <div class="ctas"><a class="btn btn-white" href="sms:+18065675278">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="14" fill="none" stroke="#e0442b" stroke-width="2" stroke-dasharray="4 5"/><circle cx="18" cy="20" r="5" fill="#11707a" opacity=".8"/><circle cx="29" cy="28" r="7" fill="#e0442b" opacity=".85"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before &amp; after gallery</h2>
+      <p class="intro">Photos of real A &amp; D jobs around Amarillo and Canyon will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="14" fill="none" stroke="#e0442b" stroke-width="2" stroke-dasharray="4 5"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#11707a" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages &amp; prices</h2>
+      <p class="intro">Full pricing is on the way. For now, call or text for a quick quote on your car, truck or SUV.</p>
+      <div class="ctas"><a class="btn btn-red" href="tel:+18065675278">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email. We're completely mobile and come to you.</p>
+        <dl class="info">
+          <div><dt>Ask for</dt><dd>Augie</dd></div>
+          <div><dt>Phone &amp; text</dt><dd><a href="tel:+18065675278">(806) 567-5278</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">isaiahdetail21@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Amarillo, TX 79106</dd></div>
+          <div><dt>Service area</dt><dd>Amarillo and Canyon. We come to your home or work.</dd></div>
+          <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/a-d-mobile-carwash-detailing-amarillo-tx/" target="_blank" rel="noopener">A &amp; D Mobile Detailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.8rem">Open every day</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday to Friday</td><td>7 AM – 6 PM</td></tr>
+          <tr><td>Saturday</td><td>7 AM – 8 PM</td></tr>
+          <tr><td>Sunday</td><td>7 AM – 8 PM</td></tr>
+        </table>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile car wash · Hand washing · Interior detailing · Exterior detailing · Bug and sap removal · Paint and exterior protection · Engine bay cleaning</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© A &amp; D Mobile Detailing · Amarillo &amp; Canyon, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'A & D Mobile Detailing'], pricing: ['Pricing', 'A & D Mobile Detailing'], contact: ['Contact', 'Amarillo & Canyon, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Soap bubbles drifting up through the hero.
+  var box = document.getElementById('bubbles');
+  if (box && !reduce) {
+    for (var i = 0; i < 18; i++) {
+      var b = document.createElement('i');
+      var s = 14 + Math.random() * 56;
+      b.style.width = b.style.height = s + 'px';
+      b.style.left = (Math.random() * 96) + '%';
+      b.style.animationDuration = (9 + Math.random() * 10) + 's';
+      b.style.animationDelay = (-Math.random() * 18) + 's';
+      box.appendChild(b);
+    }
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

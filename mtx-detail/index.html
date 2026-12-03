@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MTX Detail</title>
+<meta name="description" content="Mobile detailing serving the Midland and Odessa, Texas area. MTX Detail comes to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: Permian Basin grit. Graphite and caliche dust with a high-vis lime squeegee pass wiping the hero clean; angular techy type and cut corners. */
+:root {
+  --graphite: #16181a;
+  --graphite-2: #202326;
+  --caliche: #c9b99a;
+  --lime: #c6f432;
+  --lime-ink: #141a00;
+  --bg: #eeece6;
+  --surface: #f9f8f4;
+  --fg: #16181a;
+  --muted: #5d6166;
+  --line: #d6d3ca;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111314; --surface: #1a1d1f; --fg: #eceae4; --muted: #9da2a7; --line: #2c3033;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111314; --surface: #1a1d1f; --fg: #eceae4; --muted: #9da2a7; --line: #2c3033;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.62 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #eceae4; background: var(--graphite); }
+.clean { position: absolute; inset: 0; background:
+  radial-gradient(60% 80% at 75% 20%, #34393e 0%, transparent 70%),
+  linear-gradient(135deg, #1b1e21, #0f1112); }
+.clean::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.06) 50%, transparent 60%); }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: wipe 7s cubic-bezier(.7,0,.3,1) .4s infinite; clip-path: inset(0 0 0 0); }
+.blade { position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: var(--lime); box-shadow: 0 0 24px rgba(198,244,50,.55); animation: blade 7s cubic-bezier(.7,0,.3,1) .4s infinite; pointer-events: none; }
+@keyframes wipe {
+  0% { clip-path: inset(0 0 0 0); }
+  45% { clip-path: inset(0 0 0 100%); }
+  80% { clip-path: inset(0 0 0 100%); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes blade {
+  0% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(calc(100vw + 10px)); opacity: 1; }
+  46%, 100% { transform: translateX(calc(100vw + 10px)); opacity: 0; }
+}
+.hero .wrap { position: relative; padding-block: 1.3rem 4.2rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.35rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #b9bcc0; padding: .6rem .8rem; clip-path: var(--cut); }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--lime-ink); background: var(--lime); }
+
+.tagline { display: inline-flex; gap: .6rem; align-items: center; font: 600 .8rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+.tagline::before { content: ""; width: 28px; height: 2px; background: var(--lime); }
+h1 { font: 700 clamp(2.7rem, 8.6vw, 6rem)/.95 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 1rem 0 1.3rem; max-width: 12ch; text-wrap: balance; }
+h1 .hl { color: var(--lime); }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #c3c6ca; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .95rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.5rem; clip-path: var(--cut); transition: filter .15s ease, transform .15s ease; }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-lime:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.btn-dark { background: rgba(255,255,255,.1); color: #fff; }
+.btn-dark:hover { background: rgba(255,255,255,.18); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,.12); margin-top: 3rem; max-width: 720px; }
+.stats div { background: var(--graphite); padding: 1rem 1.1rem; }
+.stats b { display: block; font: 700 1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: #fff; }
+.stats span { font-size: .88rem; color: #9da2a7; }
+
+/* Sections */
+section { padding-block: 4.6rem; }
+h2 { font: 700 clamp(2rem, 5vw, 3.1rem)/1 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.label { font: 600 .78rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: inline-flex; gap: .55rem; align-items: center; }
+.label::before { content: ""; width: 10px; height: 10px; background: var(--lime); box-shadow: 0 0 0 2px var(--fg); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); padding: 1.6rem; clip-path: var(--cut); border-left: 4px solid var(--lime); position: relative; transition: transform .2s ease; }
+.svc:hover { transform: translateY(-4px); }
+.svc .code { font: 600 .78rem/1 var(--display); letter-spacing: .14em; color: var(--muted); }
+.svc h3 { font: 700 1.35rem/1.1 var(--display); text-transform: uppercase; margin: .7rem 0 .45rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--graphite-2); color: #eceae4; }
+.band .label { color: #9da2a7; }
+.band .label::before { box-shadow: none; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; margin-top: 2rem; }
+.step { padding: 1.4rem 1.4rem 1.4rem 0; border-top: 2px solid rgba(255,255,255,.12); position: relative; }
+.step::before { content: ""; position: absolute; top: -2px; left: 0; width: 48px; height: 2px; background: var(--lime); }
+.step small { font: 600 .8rem/1 var(--display); letter-spacing: .2em; color: var(--lime); }
+.step h3 { font: 700 1.25rem/1.2 var(--display); text-transform: uppercase; margin: .6rem 0 .4rem; }
+.step p { margin: 0; color: #a9adb2; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.map { margin-top: 1.2rem; background: var(--surface); padding: 1.2rem; clip-path: var(--cut); }
+.map svg { width: 100%; height: auto; display: block; color: var(--fg); }
+.map .dot { fill: var(--lime); stroke: var(--fg); stroke-width: 2; }
+.map .ping { fill: none; stroke: #8fbf00; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+
+.book { background: var(--graphite); color: #eceae4; padding: clamp(2rem, 5vw, 3.6rem); clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 32px 100%, 0 calc(100% - 32px)); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #b3b7bb; max-width: 52ch; }
+.book .label { color: #9da2a7; }
+.book .label::before { box-shadow: none; }
+.phone { font: 700 clamp(2rem, 7vw, 3.2rem)/1 var(--display); color: var(--lime); letter-spacing: .02em; }
+.phone a { text-decoration: none; }
+
+/* Sub */
+.sub-h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon .label { justify-content: center; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; color: var(--fg); }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 600 .78rem/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; letter-spacing: .06em; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .55s ease, transform .55s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-18px); }
+@media (prefers-reduced-motion: reduce) {
+  .dust, .blade { animation: none; }
+  .dust { display: none; }
+  .blade { display: none; }
+  .map .ping { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for MTX Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="clean" aria-hidden="true"></div>
+  <svg class="dust" aria-hidden="true" preserveAspectRatio="none">
+    <filter id="grit"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .79  0 0 0 0 .72  0 0 0 0 .6  0 0 0 1.4 -.62"/></filter>
+    <filter id="haze"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .6 -.15"/></filter>
+    <rect width="100%" height="100%" filter="url(#haze)"/>
+    <rect width="100%" height="100%" filter="url(#grit)"/>
+  </svg>
+  <div class="blade" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="MTX Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 4h32l8 8v32H12l-8-8z" fill="#c6f432"/>
+          <path d="M11 34V15l6.5 9 6.5-9v19" fill="none" stroke="#141a00" stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="square"/>
+          <path d="M28 15l9 19M37 15l-9 19" stroke="#141a00" stroke-width="3.4" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-text">MTX <span>Detail</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <div class="tagline">Mobile detailing · Midland / Odessa</div>
+      <h1>Wipe off the <span class="hl">Basin.</span></h1>
+      <p class="lede">Caliche dust, road grime and work-week mess, cleaned off at your place. MTX Detail is a mobile detailing service for the Midland and Odessa area. We come to you.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="tel:+14322120220">Call (432) 212-0220</a>
+        <a class="btn btn-dark" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div><b>Mobile</b><span>At your home or work</span></div>
+        <div><b>Midland</b><span>Home base</span></div>
+        <div><b>Odessa</b><span>Covered too</span></div>
+      </div>
+    </div>
+
+    <div data-view-part="sub" hidden>
+      <div class="tagline" id="sub-eyebrow">MTX Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Inside and out</h2>
+      <p class="intro rise">Detailing done by hand, on site. Call or text with your vehicle and what it needs, and we'll set it up.</p>
+      <div class="services">
+        <article class="svc rise"><div class="code">01 / EXT</div><h3>Exterior detail</h3><p>Hand wash, wheels and tires, and dust and grime cleared off the paint.</p></article>
+        <article class="svc rise"><div class="code">02 / INT</div><h3>Interior detail</h3><p>Vacuum, carpets, seats, dash and glass, so the cab feels clean again.</p></article>
+        <article class="svc rise"><div class="code">03 / FULL</div><h3>Full detail</h3><p>Interior and exterior together in one visit, at your place.</p></article>
+        <article class="svc rise"><div class="code">04 / TRK</div><h3>Trucks &amp; SUVs</h3><p>Work trucks and family rigs welcome. Ask about yours when you book.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">Three steps. No drive.</h2>
+      <div class="steps">
+        <div class="step rise"><small>STEP 01</small><h3>Reach out</h3><p>Call, text or email with your vehicle and a time that works.</p></div>
+        <div class="step rise"><small>STEP 02</small><h3>We show up</h3><p>MTX Detail comes to your driveway or job site in Midland or Odessa.</p></div>
+        <div class="step rise"><small>STEP 03</small><h3>Drive clean</h3><p>Get back in a vehicle that's been cleaned inside and out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="label rise">Service area</div>
+        <h2 class="rise">Midland / Odessa</h2>
+        <p class="area rise">Based in <strong>Midland, TX</strong> and serving the <strong>Midland and Odessa</strong> area. Outside town? Call and ask.</p>
+        <div class="map rise" aria-hidden="true">
+          <svg viewBox="0 0 400 140">
+            <path d="M20 96 H380" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" opacity=".5"/>
+            <text x="200" y="124" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-size="12" fill="currentColor" opacity=".6" letter-spacing="3">I-20</text>
+            <circle class="ping" cx="110" cy="70" r="10"/>
+            <circle class="dot" cx="110" cy="70" r="8"/>
+            <text x="110" y="44" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="16" fill="currentColor">ODESSA</text>
+            <circle class="ping" cx="290" cy="62" r="10" style="animation-delay:1.2s"/>
+            <circle class="dot" cx="290" cy="62" r="8"/>
+            <text x="290" y="36" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="16" fill="currentColor">MIDLAND</text>
+            <path d="M120 69 C170 58 230 56 280 62" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="label rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="area rise">Call or text to check the next open time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="label">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text MTX Detail for an appointment or a quote on your vehicle.</p>
+        <div class="phone"><a href="tel:+14322120220">(432) 212-0220</a></div>
+        <div class="ctas"><a class="btn btn-lime" href="sms:+14322120220">Send a text</a><a class="btn btn-dark" href="https://www.facebook.com/MTXDetail/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h32l8 8v32H12l-8-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M14 31l7-9 5 6 4-4 5 7z" fill="#8fbf00"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before / after gallery</h2>
+      <p class="intro">Photos of real MTX Detail jobs from around Midland and Odessa will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h32l8 8v32H12l-8-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#8fbf00" stroke-width="3" stroke-linecap="square"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages &amp; pricing</h2>
+      <p class="intro">Package pricing is on the way. Until then, call or text for a quick quote on your car, truck or SUV.</p>
+      <div class="ctas"><a class="btn btn-lime" href="tel:+14322120220">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask</h2>
+        <p class="intro">Reach MTX Detail by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+14322120220">(432) 212-0220</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">mtxdetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Midland, TX</dd></div>
+          <div><dt>Service area</dt><dd>Midland / Odessa area. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/MTXDetail/" target="_blank" rel="noopener">facebook.com/MTXDetail</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="label">Hours</div>
+        <h2 style="font-size:1.7rem">By appointment</h2>
+        <p class="area">Call or text to book the next open time.</p>
+        <div class="label" style="margin-top:2rem">Services</div>
+        <p class="area">Exterior detailing · Interior detailing · Full details · Cars, trucks &amp; SUVs</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© MTX Detail · Midland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'MTX Detail'], pricing: ['Pricing', 'MTX Detail'], contact: ['Contact', 'Midland / Odessa, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
