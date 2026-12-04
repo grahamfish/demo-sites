@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Expert Mobile Detailing by Bonnie</title>
+<meta name="description" content="Mobile car and boat detailing in Austin, TX. Bonnie comes to you, seven days a week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: Hill Country lake morning. Deep lake teal hero with slow rolling wave lines and a drifting hull reflection; warm limestone page below. Editorial serif. */
+:root {
+  --lake: #0d3b40;
+  --lake-2: #145159;
+  --foam: #e7f3ef;
+  --bg: #fbf7ef;          /* limestone */
+  --surface: #ffffff;
+  --fg: #1d2a2b;
+  --muted: #5e6b69;
+  --line: #eadfcb;
+  --accent: #e0a43a;      /* late-sun gold */
+  --accent-ink: #2a1a02;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c1a1b; --surface: #112426; --fg: #eaf2ef; --muted: #9fb3b0; --line: #21393b; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0c1a1b; --surface: #112426; --fg: #eaf2ef; --muted: #9fb3b0; --line: #21393b; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--accent); color: var(--accent-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: var(--foam); background: linear-gradient(180deg, #0a2f34 0%, var(--lake) 45%, var(--lake-2) 100%); }
+.hero .waves { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; width: 100%; pointer-events: none; }
+.hero .waves path { fill: none; stroke: rgba(231,243,239,.16); stroke-width: 1.4; }
+.hero .waves .w1 { animation: drift 14s linear infinite; }
+.hero .waves .w2 { animation: drift 20s linear infinite reverse; stroke: rgba(224,164,58,.22); }
+.hero .waves .w3 { animation: drift 26s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+.sun { position: absolute; width: 340px; height: 340px; border-radius: 50%; right: -80px; top: -60px; background: radial-gradient(circle, rgba(224,164,58,.55) 0%, rgba(224,164,58,.12) 45%, transparent 70%); animation: breathe 9s ease-in-out infinite; pointer-events: none; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .8; } }
+.hero .wrap { position: relative; padding-block: 1.5rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 700 1.15rem/1.05 var(--display); }
+.brand-text small { display: block; font: 700 .68rem/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .9rem/1 var(--body); text-decoration: none; color: #cfe3de; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 800 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 900 clamp(2.5rem, 7.5vw, 5.2rem)/1 var(--display); letter-spacing: -.02em; margin: 1rem 0 1.2rem; max-width: 13ch; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #c8ddd8; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(224,164,58,.3); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { color: #fff; border: 1.5px solid rgba(231,243,239,.35); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.4rem; font-size: .94rem; color: #b6cfca; }
+.facts b { color: #fff; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.8rem)/1.08 var(--display); letter-spacing: -.01em; margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: #a8721a; font: 800 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-eyebrow { color: var(--accent); } }
+:root[data-theme="dark"] .sec-eyebrow { color: var(--accent); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 2rem; position: relative; overflow: hidden; }
+.card svg.ic { width: 54px; height: 54px; color: var(--lake-2); }
+.card h3 { font: 700 1.6rem/1.1 var(--display); margin: 1rem 0 .5rem; }
+.card p { margin: 0; color: var(--muted); }
+.card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; border: 2px solid var(--line); transition: transform .4s ease; }
+.card:hover::after { transform: scale(1.25); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.chip { font: 700 .85rem/1 var(--body); padding: .55rem .85rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+
+.band { background: var(--lake); color: var(--foam); }
+.band .sec-eyebrow { color: var(--accent); }
+.band .intro { color: #b6cfca; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.step { border-top: 1.5px solid rgba(231,243,239,.25); padding-top: 1.2rem; }
+.step span { font: 500 italic 2.4rem/1 var(--display); color: var(--accent); }
+.step h3 { font: 700 1.3rem/1.2 var(--display); margin: .6rem 0 .4rem; color: #fff; }
+.step p { margin: 0; color: #b6cfca; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { background: radial-gradient(120% 120% at 100% 0%, var(--lake-2), var(--lake)); color: #fff; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c8ddd8; max-width: 52ch; }
+.book .sec-eyebrow { color: var(--accent); }
+.phone { font: 900 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); font-variant-numeric: tabular-nums; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; color: var(--lake-2); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--lake-2); text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a, :root:not([data-theme="light"]) .card svg.ic, :root:not([data-theme="light"]) .soon-mark { color: #7fc3b8; } }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero .waves path, .sun { animation: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Expert Mobile Detailing by Bonnie by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="waves" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0 120 Q100 90 200 120 T400 120 T600 120 T800 120 T1000 120 T1200 120 T1400 120 T1600 120 T1800 120 T2000 120"/>
+    <path class="w2" d="M0 170 Q100 140 200 170 T400 170 T600 170 T800 170 T1000 170 T1200 170 T1400 170 T1600 170 T1800 170 T2000 170"/>
+    <path class="w3" d="M0 220 Q100 195 200 220 T400 220 T600 220 T800 220 T1000 220 T1200 220 T1400 220 T1600 220 T1800 220 T2000 220"/>
+    <path class="w1" d="M0 265 Q100 245 200 265 T400 265 T600 265 T800 265 T1000 265 T1200 265 T1400 265 T1600 265 T1800 265 T2000 265"/>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Expert Mobile Detailing by Bonnie home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#e0a43a"/><path d="M10 27h28l-4 7H14z" fill="#0d3b40"/><path d="M17 27l3-8h9l4 8" fill="none" stroke="#0d3b40" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-text">Expert Mobile Detailing<small>by Bonnie</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Cars &amp; boats · Austin, TX</div>
+      <h1>Detailing that comes <em>to the driveway</em> and the dock.</h1>
+      <p class="lede">Professional automotive and boat detailing, brought to you. Bonnie handles the work at your place, so your car or boat comes back clean without a trip across town.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+15125004682">Call or text Bonnie</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts">
+        <span><b>Mobile</b>, we come to you</span>
+        <span><b>Cars, trucks and boats</b></span>
+        <span><b>Open 7 days</b>, 9 AM to 7 PM</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Expert Mobile Detailing by Bonnie</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">What Bonnie details</div>
+      <h2 class="rise">On the road or on the water</h2>
+      <p class="intro rise">Two kinds of vehicles, one careful approach. Tell Bonnie what you've got and where it's parked.</p>
+      <div class="duo">
+        <article class="card rise">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31h36v-5l-5-2-5-7H17l-6 7-5 2z"/><circle cx="14" cy="32" r="4" fill="var(--surface)"/><circle cx="34" cy="32" r="4" fill="var(--surface)"/></svg>
+          <h3>Automotive detailing</h3>
+          <p>Cars, trucks and SUVs detailed by hand at your home or workplace, inside and out.</p>
+        </article>
+        <article class="card rise">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 28h36l-5 8H12z"/><path d="M22 28V8l12 16H22"/><path d="M4 41c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0 5-2 8 0"/></svg>
+          <h3>Boat detailing</h3>
+          <p>Lake season or end of season, boats get the same hands-on attention as cars do.</p>
+        </article>
+      </div>
+      <div class="chips rise" aria-label="Good to know">
+        <span class="chip">Mobile service</span>
+        <span class="chip">Before-and-after photos</span>
+        <span class="chip">Seven days a week</span>
+        <span class="chip">Austin, TX</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><span>i.</span><h3>Call or text</h3><p>Tell Bonnie what you need detailed and when works for you.</p></div>
+        <div class="step rise"><span>ii.</span><h3>Bonnie comes to you</h3><p>Your driveway, your office lot or wherever the boat is parked.</p></div>
+        <div class="step rise"><span>iii.</span><h3>Enjoy the shine</h3><p>Walk out to a clean vehicle. No waiting room required.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Open every day</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Tuesday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Wednesday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Thursday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Friday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Saturday</td><td>9 AM – 7 PM</td></tr>
+          <tr><td>Sunday</td><td>9 AM – 7 PM</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Austin and nearby</h2>
+        <p class="area rise">Based in <strong>Austin, TX</strong>. Bonnie comes to homes, workplaces and boat storage around the area. Not sure if you're in range? Just call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text Bonnie for a time and a quote on your car, truck or boat.</p>
+        <div class="phone">(512) 500-4682</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+15125004682">Call now</a><a class="btn btn-ghost" href="sms:+15125004682">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M12 28c3-2 5-2 8 0s5 2 8 0 5-2 8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 21c3-2 5-2 8 0s5 2 8 0 5-2 8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Bonnie's before-and-after photos of cars, trucks and boats from around Austin will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for car and boat detailing is on the way. Until then, call or text Bonnie for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Bonnie directly by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Owner</dt><dd>Bonnie</dd></div>
+          <div><dt>Phone and text</dt><dd class="sel">(512) 500-4682</dd></div>
+          <div><dt>Email</dt><dd class="sel">tbsmobiledetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Austin, TX</dd></div>
+          <div><dt>Service area</dt><dd>Austin and nearby. Mobile, we come to you.</dd></div>
+          <div><dt>Find us on</dt><dd><a href="https://nextdoor.com/pages/expert-mobile-detailing-by-bonnie-austin-tx/" target="_blank" rel="noopener">Nextdoor →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Seven days a week</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday – Sunday</td><td>9 AM – 7 PM</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Automotive detailing · Boat detailing · Mobile service at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Expert Mobile Detailing by Bonnie · Austin, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Expert Mobile Detailing by Bonnie'], pricing: ['Pricing', 'Expert Mobile Detailing by Bonnie'], contact: ['Contact', 'Austin, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

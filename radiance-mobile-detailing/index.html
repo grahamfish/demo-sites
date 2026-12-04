@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radiance Mobile Detailing</title>
+<meta name="description" content="Mobile detailing in Sugar Land, TX. We come to your home or office to give your car that new shine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: Gulf Coast sunrise. Soft peach-to-violet hero with slowly turning sun rays behind a glowing disc; airy, rounded, friendly page with pill shapes. */
+:root {
+  --plum: #3b1f4a;
+  --plum-2: #57306b;
+  --coral: #ff6b4a;
+  --peach: #ffb38a;
+  --bg: #fff8f3;
+  --surface: #ffffff;
+  --fg: #2a1832;
+  --muted: #6d5a72;
+  --line: #f3e0d6;
+  --accent: #ff6b4a;
+  --accent-ink: #ffffff;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #170d1c; --surface: #221428; --fg: #f8ecf2; --muted: #bfa9c4; --line: #36233e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #170d1c; --surface: #221428; --fg: #f8ecf2; --muted: #bfa9c4; --line: #36233e; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--plum); color: #ffe3d4; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(170deg, #ffb38a 0%, #ff8466 30%, #b2477a 65%, var(--plum) 100%); }
+.rays { position: absolute; left: 50%; top: 105%; width: 1800px; height: 1800px; margin: -900px 0 0 -900px; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.13) 0deg 6deg, transparent 6deg 18deg); border-radius: 50%; animation: turn 80s linear infinite; pointer-events: none; -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%); mask: radial-gradient(circle, #000 20%, transparent 62%); }
+@keyframes turn { to { transform: rotate(360deg); } }
+.disc { position: absolute; left: 50%; bottom: -170px; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; background: radial-gradient(circle, #fff3d6 0%, #ffd29a 40%, rgba(255,179,138,0) 70%); animation: glow 6s ease-in-out infinite; pointer-events: none; }
+@keyframes glow { 50% { transform: scale(1.1); opacity: .85; } }
+.hero .wrap { position: relative; padding-block: 1.4rem 7rem; text-align: center; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; text-align: left; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 800 1.2rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text small { display: block; font: 500 .72rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; background: rgba(59,31,74,.25); padding: .3rem; border-radius: 999px; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #fff; padding: .55rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.15); }
+.links a[aria-current="page"] { background: #fff; color: var(--plum); }
+.eyebrow { display: inline-block; font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; background: rgba(255,255,255,.2); padding: .5rem .9rem; border-radius: 999px; }
+h1 { font: 800 clamp(2.6rem, 8vw, 5.6rem)/.95 var(--display); letter-spacing: -.035em; margin: 1.2rem auto 1.2rem; max-width: 14ch; text-wrap: balance; }
+.lede { font-size: 1.18rem; max-width: 46ch; margin: 0 auto 2rem; color: #fff1ea; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .18s ease, box-shadow .18s ease; }
+.btn-primary { background: #fff; color: var(--plum); box-shadow: 0 12px 30px rgba(59,31,74,.3); }
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.6); }
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+.btn-coral { background: var(--coral); color: #fff; box-shadow: 0 10px 26px rgba(255,107,74,.3); }
+.btn-coral:hover { transform: translateY(-2px); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(1.9rem, 4.5vw, 2.9rem)/1.02 var(--display); letter-spacing: -.025em; margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: #d4472a; font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-eyebrow { color: var(--peach); } }
+:root[data-theme="dark"] .sec-eyebrow { color: var(--peach); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.quote { text-align: center; padding-block: 3.5rem 1rem; }
+.quote p { font: 700 clamp(1.5rem, 3.6vw, 2.2rem)/1.2 var(--display); letter-spacing: -.02em; max-width: 26ch; margin: 0 auto; }
+.quote p span { background: linear-gradient(90deg, var(--coral), #b2477a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.quote small { display: block; margin-top: .8rem; color: var(--muted); }
+
+.pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.pill { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 1.6rem; display: grid; gap: .5rem; transition: transform .25s ease, box-shadow .25s ease; }
+.pill:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(178,71,122,.14); }
+.pill .dot { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--peach), var(--coral)); color: #fff; }
+.pill .dot svg { width: 26px; height: 26px; }
+.pill h3 { font: 700 1.3rem/1.15 var(--display); margin: .4rem 0 0; }
+.pill p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: linear-gradient(160deg, var(--plum-2), var(--plum)); color: #fff; border-radius: 40px; margin-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.band .sec-eyebrow { color: var(--peach); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.step { background: rgba(255,255,255,.07); border-radius: 24px; padding: 1.5rem; }
+.step b { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--coral); font: 800 1rem/1 var(--display); }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: .8rem 0 .3rem; }
+.step p { margin: 0; color: #e7d6ec; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: #d4472a; font-weight: 700; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { text-align: center; background: linear-gradient(170deg, #ffb38a, #ff8466 45%, #b2477a); color: #fff; border-radius: 40px; padding: clamp(2.2rem, 6vw, 4rem); display: grid; gap: 1rem; justify-items: center; }
+.book h2 { margin: 0; }
+.book .sec-eyebrow { color: #fff; opacity: .9; }
+.book p { margin: 0; max-width: 48ch; color: #fff3ec; }
+.phone { font: 800 clamp(1.9rem, 6vw, 3rem)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: .5rem 1.4rem; }
+.info > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.05rem; } .band { border-radius: 28px; } }
+
+.rise { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.js .rise.pending { opacity: .001; transform: translateY(24px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .rays, .disc { animation: none; }
+  .rise, .btn, .pill { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Radiance Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="disc" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Radiance Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#3b1f4a"/><g stroke="#ffb38a" stroke-width="2.4" stroke-linecap="round"><path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36"/></g><circle cx="24" cy="24" r="8" fill="#ff6b4a"/><path d="M20.5 22.5a4.5 4.5 0 0 1 4-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-text">Radiance<small>Mobile Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <span class="eyebrow">Mobile detailing · Sugar Land, TX</span>
+      <h1>That new-car shine, every time.</h1>
+      <p class="lede">We come to your home or office and detail your car, truck or SUV right where it's parked. Radiance brings the shine to you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+18323614101">Call (832) 361-4101</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <span class="eyebrow" id="sub-eyebrow">Radiance Mobile Detailing</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <div class="wrap quote">
+    <p class="rise">"We come to your home or office to give your car <span>that new shine</span>... every time!"</p>
+    <small class="rise">Radiance Mobile Detailing</small>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Every kind of vehicle</h2>
+      <p class="intro rise">Radiance details all kinds of vehicles, from the daily driver to the work truck, at your home or workplace.</p>
+      <div class="pills">
+        <article class="pill rise">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></span>
+          <h3>Full detail package</h3>
+          <p>Inside and out, the complete treatment to bring back that new-car look.</p>
+        </article>
+        <article class="pill rise">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></span>
+          <h3>Washes</h3>
+          <p>A hand wash at your door when the car just needs to look sharp again.</p>
+        </article>
+        <article class="pill rise">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg></span>
+          <h3>Trucks and SUVs</h3>
+          <p>Big vehicles welcome. Trucks get the same careful detail as everything else.</p>
+        </article>
+        <article class="pill rise">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span>
+          <h3>Home or office</h3>
+          <p>Fully mobile. We come to your driveway or your workplace parking lot.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Shine in three steps</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Call or email</h3><p>Tell us about your vehicle and where it'll be parked.</p></div>
+        <div class="step rise"><b>2</b><h3>We come to you</h3><p>Radiance shows up at your home or office at the time you picked.</p></div>
+        <div class="step rise"><b>3</b><h3>See the shine</h3><p>Get back to your day and come out to a car that looks new again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Weekdays, nine to five</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>9 AM – 5 PM</td></tr>
+          <tr><td>Tuesday</td><td>9 AM – 5 PM</td></tr>
+          <tr><td>Wednesday</td><td>9 AM – 5 PM</td></tr>
+          <tr><td>Thursday</td><td>9 AM – 5 PM</td></tr>
+          <tr><td>Friday</td><td>9 AM – 5 PM</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Sugar Land and nearby</h2>
+        <p class="area rise">Based in <strong>Sugar Land, TX</strong>, coming to homes and offices around town. A perfect fit for a car that sits in the office lot all day. Not sure if you're in range? Call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call Nathan for a time and a quote on your vehicle.</p>
+        <div class="phone">(832) 361-4101</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+18323614101">Call now</a><a class="btn btn-ghost" href="mailto:radiancemobiledetail@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="8" fill="#ffb38a"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of vehicles detailed around Sugar Land will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-coral" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#b2477a" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for washes and full details is on the way. Until then, call or email for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-coral" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Nathan directly by phone or email.</p>
+        <dl class="info">
+          <div><dt>Owner</dt><dd>Nathan</dd></div>
+          <div><dt>Phone</dt><dd class="sel">(832) 361-4101</dd></div>
+          <div><dt>Email</dt><dd class="sel">radiancemobiledetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Sugar Land, TX 77479</dd></div>
+          <div><dt>Service area</dt><dd>Sugar Land and nearby. We come to your home or office.</dd></div>
+          <div><dt>Find us on</dt><dd><a href="https://nextdoor.com/pages/radiance-mobile-detailing-sugar-land-tx/" target="_blank" rel="noopener" style="color:#d4472a;font-weight:700;text-decoration:none">Nextdoor →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Monday to Friday</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday – Friday</td><td>9 AM – 5 PM</td></tr>
+          <tr class="off"><td>Saturday – Sunday</td><td>Closed</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Full detail package · Washes · Trucks and SUVs · All vehicle types · At your home or office</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Radiance Mobile Detailing · Sugar Land, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Radiance Mobile Detailing'], pricing: ['Pricing', 'Radiance Mobile Detailing'], contact: ['Contact', 'Sugar Land, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
