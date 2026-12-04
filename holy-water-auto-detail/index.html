@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Holy Water Auto Detail</title>
+<meta name="description" content="Auto detailing in Corpus Christi, TX. Interior and exterior detailing. Call or text to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: bright Gulf-coast light. Pale aqua hero with slow rotating light rays from above and ripples spreading out from a single falling drop. Carved Roman capitals for the name, airy geometric body text. */
+:root {
+  --sea: #0b6e7a;
+  --sea-2: #0a4f59;
+  --aqua: #7fd8d6;
+  --foam: #eafaf8;
+  --halo: #f3c969;
+  --bg: #fbfdfd;
+  --surface: #ffffff;
+  --fg: #0d2a2f;
+  --muted: #4f6b70;
+  --line: #d6ecea;
+  --accent: #0b6e7a;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #071a1d; --surface: #0c2428; --fg: #e4f5f3; --muted: #9dbcbf; --line: #1a3a3f; --accent: #6fd3cf; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #071a1d; --surface: #0c2428; --fg: #e4f5f3; --muted: #9dbcbf; --line: #1a3a3f; --accent: #6fd3cf; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.04rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--halo); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--sea-2); color: #eafaf8; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #0d2a2f; background: linear-gradient(180deg, #ffffff 0%, var(--foam) 45%, #c9efec 100%); }
+.rays { position: absolute; left: 50%; top: -60%; width: 220vmax; height: 220vmax; margin-left: -110vmax; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(243,201,105,.20) 0deg 4deg, rgba(255,255,255,0) 4deg 14deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 18%, transparent 34%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 18%, transparent 34%);
+  animation: spin 80s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pool { position: absolute; left: 50%; bottom: 28px; width: 1px; height: 1px; pointer-events: none; }
+.drop { position: absolute; left: -5px; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--sea); animation: fall 4s cubic-bezier(.5,0,1,1) infinite; }
+@keyframes fall { 0% { transform: translateY(-90px); opacity: 0; } 10% { opacity: .8; } 38% { transform: translateY(0); opacity: .8; } 40%, 100% { transform: translateY(0); opacity: 0; } }
+.ring { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 2px solid rgba(11,110,122,.5); border-radius: 50%; transform: translate(-50%, -50%) scaleY(.28); animation: ripple 4s ease-out infinite; opacity: 0; }
+.ring:nth-child(3) { animation-delay: .35s; } .ring:nth-child(4) { animation-delay: .7s; }
+@keyframes ripple { 0%, 38% { width: 0; height: 0; opacity: 0; } 40% { opacity: .9; } 100% { width: 640px; height: 640px; opacity: 0; } }
+.hero .wrap { position: relative; padding-block: 1.3rem 6.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--sea-2); }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.1rem/1.05 var(--display); letter-spacing: .06em; }
+.brand-text small { display: block; font: 500 .62rem/1 var(--body); letter-spacing: .3em; color: var(--sea); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .92rem/1 var(--body); text-decoration: none; color: #2b4a4f; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { background: rgba(11,110,122,.08); }
+.links a[aria-current="page"] { background: var(--sea); color: #fff; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.eyebrow { font: 600 .76rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--sea); }
+h1 { font: 900 clamp(2.4rem, 7vw, 5rem)/1.04 var(--display); letter-spacing: .01em; color: var(--sea-2); margin: 1.1rem 0 1.1rem; max-width: 16ch; text-wrap: balance; }
+h1 span { color: var(--sea); position: relative; }
+.motto { font: 300 italic 1.25rem/1.4 var(--body); color: #2b4a4f; margin: 0 0 .6rem; }
+.lede { font-size: 1.1rem; max-width: 46ch; color: #3e5c61; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-sea { background: var(--sea); color: #fff; box-shadow: 0 10px 26px rgba(11,110,122,.28); }
+.btn-sea:hover { transform: translateY(-2px); }
+.btn-halo { background: #fff; color: var(--sea-2); border: 1px solid #b7dfdc; }
+.btn-halo:hover { border-color: var(--sea); }
+.sub .wrap { padding-bottom: 4rem; }
+
+section { padding-block: 4.8rem; }
+h2 { font: 700 clamp(1.8rem, 4.2vw, 2.7rem)/1.1 var(--display); letter-spacing: .01em; margin: .7rem 0 1rem; text-wrap: balance; }
+.kicker { color: var(--accent); font: 600 .74rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.c { text-align: center; }
+.c .intro { margin-inline: auto; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 2rem 1.6rem; text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+.svc:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,110,122,.12); }
+.svc svg { width: 46px; height: 46px; color: var(--accent); }
+.svc h3 { font: 700 1.15rem/1.25 var(--display); margin: .9rem 0 .4rem; letter-spacing: .02em; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: linear-gradient(180deg, var(--sea), var(--sea-2)); color: #e8f8f6; }
+.band .kicker { color: var(--halo); }
+.band .intro { color: #bfe3e0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 1rem; text-align: left; }
+.step { padding-left: 1.2rem; border-left: 2px solid rgba(243,201,105,.6); }
+.step b { font: 700 .9rem/1 var(--display); color: var(--halo); letter-spacing: .12em; }
+.step h3 { font: 700 1.2rem/1.25 var(--display); margin: .6rem 0 .4rem; }
+.step p { margin: 0; color: #cdeae7; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; }
+.tile p { margin: 0; color: var(--muted); }
+.tile strong { color: var(--fg); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { position: relative; overflow: hidden; background: var(--foam); border: 1px solid #c3e6e3; border-radius: 26px; padding: clamp(2rem, 5vw, 3.6rem); display: grid; gap: 1rem; text-align: center; justify-items: center; color: var(--fg); }
+.book::before { content: ""; position: absolute; left: 50%; top: -160px; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(243,201,105,.35), transparent 70%); }
+.book > * { position: relative; }
+.book h2 { margin: 0; color: var(--sea-2); }
+.book p { margin: 0; color: #3e5c61; max-width: 50ch; }
+.phone { font: 900 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); color: var(--sea-2); user-select: all; letter-spacing: .02em; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; color: var(--accent); }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .76rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .95rem; } .links a { padding: .55rem .6rem; } }
+
+.rise { transition: opacity .9s ease, transform .9s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(14px); }
+@media (prefers-reduced-motion: reduce) {
+  .rays, .drop, .ring { animation: none !important; }
+  .drop, .ring { display: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Holy Water Auto Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="top">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="pool" aria-hidden="true"><span class="drop"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Holy Water Auto Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="8" rx="11" ry="3.4" fill="none" stroke="#f3c969" stroke-width="2.6"/><path d="M24 13c6 7.5 10 12.6 10 17.4a10 10 0 0 1-20 0C14 25.6 18 20.5 24 13z" fill="#0b6e7a"/><path d="M19.5 31a5 5 0 0 0 4.5 4.5" stroke="#eafaf8" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-text">Holy Water<small>Auto Detail</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="center" data-view-part="home">
+      <div class="eyebrow">Auto detailing &middot; Corpus Christi, TX</div>
+      <h1>A clean car, <span>blessed</span> and shining.</h1>
+      <p class="motto">&ldquo;Clean the hell out of your car.&rdquo;</p>
+      <p class="lede">Interior and exterior detailing in Corpus Christi. Salt air, beach sand and everyday mess, washed away.</p>
+      <div class="ctas">
+        <a class="btn btn-sea" href="tel:+13614428702">Call (361) 442-8702</a>
+        <a class="btn btn-halo" href="#contact">Book a detail &rarr;</a>
+      </div>
+    </div>
+    <div class="center" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Holy Water Auto Detail</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap c">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Inside and out</h2>
+      <p class="intro rise">Tell us what your vehicle needs and we'll take care of the rest.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior detail</h3>
+          <p>Hand wash, wheels, tires and glass, with salt and sand rinsed off and the shine brought back.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6"/><path d="M8 11V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/></svg>
+          <h3>Interior detail</h3>
+          <p>Vacuum, seats, carpets, dash and panels cleaned, so the cabin feels fresh again.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Full detail</h3>
+          <p>Inside and out together for the complete reset.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Three simple steps</h2>
+      <p class="intro rise">Getting on the schedule is quick.</p>
+      <div class="steps">
+        <div class="step rise"><b>I</b><h3>Call or message</h3><p>Reach out by phone, text or Facebook with your vehicle and what it needs.</p></div>
+        <div class="step rise"><b>II</b><h3>Pick a time</h3><p>Set up a day and time that fits your week.</p></div>
+        <div class="step rise"><b>III</b><h3>Drive away clean</h3><p>Get back into a vehicle that looks and feels cared for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <div class="tile rise"><p>Appointments are set up directly. <strong>Call or text (361) 442-8702</strong> to find the next open time.</p></div>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Corpus Christi</h2>
+        <p class="area rise">Serving drivers in <strong>Corpus Christi, TX</strong> and nearby. Ask when you call if you're outside the city.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote and the next available time, or send a message on Facebook.</p>
+        <div class="phone">(361) 442-8702</div>
+        <div class="ctas"><a class="btn btn-sea" href="tel:+13614428702">Call now</a><a class="btn btn-halo" href="sms:+13614428702">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 5"/><path d="M24 12c4.5 5.6 7.3 9.3 7.3 12.8a7.3 7.3 0 0 1-14.6 0c0-3.5 2.8-7.2 7.3-12.8z" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Corpus Christi jobs are on the way: sandy interiors cleaned out and salt-dulled paint brought back to a shine.</p>
+      <div class="ctas"><a class="btn btn-sea" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, call or text with your vehicle for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-sea" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Holy Water Auto Detail by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(361) 442-8702</dd></div>
+          <div><dt>Email</dt><dd class="sel">Gerardochavarin921@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Corpus Christi, TX</dd></div>
+          <div><dt>Service area</dt><dd>Corpus Christi and nearby</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61559263343716" target="_blank" rel="noopener">Holy Water Auto Detail &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p class="area">Call or text to check availability.</p>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="area">Exterior detailing &middot; Interior detailing &middot; Full inside-and-out details</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Holy Water Auto Detail &middot; Corpus Christi, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Holy Water Auto Detail'], pricing: ['Pricing', 'Holy Water Auto Detail'], contact: ['Contact', 'Corpus Christi, TX'] };
+  var hero = document.getElementById('top');
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('sub', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

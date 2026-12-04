@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A's Brothers Detail</title>
+<meta name="description" content="Mobile car detailing in El Paso, TX. Interior and exterior detailing. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap">
+<style>
+/* Layout: El Paso desert dusk. Centered hero over a sunset sky, a slowly rising sun and layered Franklin-Mountain ridgelines drifting at different speeds. Rounded, friendly geometry. */
+:root {
+  --plum: #2a1240;
+  --plum-2: #4a1d5e;
+  --magenta: #d8457a;
+  --sun: #ffa53b;
+  --sand: #f7e6cf;
+  --bg: #fff8ef;
+  --surface: #ffffff;
+  --fg: #26152f;
+  --muted: #6c5a73;
+  --line: #f0dcc8;
+  --accent: #d8457a;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #170b22; --surface: #22122f; --fg: #f8ecf4; --muted: #c3aecb; --line: #3a2448; --accent: #ff6f9c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #170b22; --surface: #22122f; --fg: #f8ecf4; --muted: #c3aecb; --line: #3a2448; --accent: #ff6f9c; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+
+.ribbon { background: var(--sun); color: #2a1240; font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, var(--plum) 0%, var(--plum-2) 38%, #a8336a 66%, #f07a4a 88%, #ffb35c 100%); }
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.sun { position: absolute; left: 50%; bottom: 60px; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffcf6b 40%, #ff9a3b 70%, rgba(255,154,59,0) 72%); filter: blur(.5px); animation: rise 9s ease-in-out infinite alternate; }
+@keyframes rise { from { transform: translateY(40px); opacity: .85; } to { transform: translateY(-10px); opacity: 1; } }
+.star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .2; } }
+.ridge { position: absolute; left: 0; bottom: -1px; width: 200%; height: auto; }
+.ridge.r1 { animation: drift 60s linear infinite; opacity: .55; }
+.ridge.r2 { animation: drift 38s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero .wrap { position: relative; padding-block: 1.3rem 9.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 900 1.05rem/1 var(--display); letter-spacing: .01em; }
+.brand-text span { color: var(--sun); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; background: rgba(255,255,255,.1); border-radius: 999px; padding: .25rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #f5e3f0; padding: .55rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.12); }
+.links a[aria-current="page"] { background: #fff; color: var(--plum); }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.pill { font: 800 .74rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); padding: .5rem .9rem; border-radius: 999px; }
+h1 { font: 900 clamp(2.2rem, 6.8vw, 4.8rem)/1.02 var(--display); letter-spacing: -.02em; margin: 1.2rem 0 1.2rem; max-width: 15ch; text-wrap: balance; }
+h1 span { color: #ffd27a; }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #f8dbe8; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-sun { background: var(--sun); color: #2a1240; box-shadow: 0 10px 30px rgba(255,165,59,.4); }
+.btn-sun:hover { transform: translateY(-2px); }
+.btn-glass { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.btn-glass:hover { background: rgba(255,255,255,.22); }
+.sub .wrap { padding-bottom: 7rem; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 700 clamp(1.7rem, 4vw, 2.5rem)/1.12 var(--display); letter-spacing: -.015em; margin: .7rem 0 1rem; text-wrap: balance; }
+.kicker { color: var(--accent); font: 800 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 1.8rem; position: relative; overflow: hidden; }
+.svc::before { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,165,59,.35), transparent 70%); }
+.svc .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, var(--magenta), var(--sun)); color: #fff; }
+.svc .ico svg { width: 28px; height: 28px; }
+.svc h3 { font: 700 1.15rem/1.25 var(--display); margin: 1rem 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: var(--sand); color: #2a1240; }
+.band .intro { color: #6b5160; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.step { background: #fff; border-radius: 26px; padding: 1.6rem; }
+.step b { font: 900 2.2rem/1 var(--display); background: linear-gradient(135deg, var(--magenta), var(--sun)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.step h3 { font: 700 1.05rem/1.3 var(--display); margin: .7rem 0 .4rem; }
+.step p { margin: 0; color: #6b5160; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.bubble { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 1.6rem; }
+.bubble p { margin: 0; color: var(--muted); }
+.bubble strong { color: var(--fg); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { background: linear-gradient(135deg, var(--plum), #8a2a66 70%, #e0613f); color: #fff; border-radius: 32px; padding: clamp(2rem, 5vw, 3.6rem); display: grid; gap: 1.1rem; text-align: center; justify-items: center; }
+.book .kicker { color: #ffd27a; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #f6d6e6; max-width: 50ch; }
+.phone { font: 900 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+.btn-plum { background: var(--plum); color: #fff; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: .4rem 1.4rem; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 800; text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) {
+  .info > div { grid-template-columns: 1fr; gap: .2rem; }
+  .brand-text { font-size: .9rem; }
+  .links a { padding: .5rem .65rem; }
+  .sun { width: 160px; height: 160px; margin-left: -80px; }
+  .hero .wrap { padding-bottom: 7.5rem; }
+}
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .star, .ridge { animation: none !important; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for A's Brothers Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <span class="star" style="left:8%;top:12%"></span><span class="star" style="left:18%;top:30%;animation-delay:.6s"></span>
+    <span class="star" style="left:33%;top:8%;animation-delay:1.2s"></span><span class="star" style="left:62%;top:16%;animation-delay:.3s"></span>
+    <span class="star" style="left:78%;top:9%;animation-delay:1.8s"></span><span class="star" style="left:90%;top:26%;animation-delay:.9s"></span>
+    <span class="star" style="left:46%;top:22%;animation-delay:2.2s"></span>
+    <svg class="ridge r1" viewBox="0 0 2400 200" preserveAspectRatio="none" style="height:150px"><path d="M0 200V120l120-50 90 40 140-80 160 70 110-30 140 60 150-90 130 50 160-30 100 40 V200zM1200 200V120l120-50 90 40 140-80 160 70 110-30 140 60 150-90 130 50 160-30 100 40V200z" fill="#5a1f55"/></svg>
+    <svg class="ridge r2" viewBox="0 0 2400 200" preserveAspectRatio="none" style="height:110px"><path d="M0 200V140l160-40 120 30 180-70 140 60 200-30 140 40 120-20 140 30V200zM1200 200V140l160-40 120 30 180-70 140 60 200-30 140 40 120-20 140 30V200z" fill="#2a1240"/></svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="A's Brothers Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8457a"/><stop offset="1" stop-color="#ffa53b"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg)"/><path d="M10 34l8-20 8 20M13 27h10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34l8-20 8 20M25 27h10" fill="none" stroke="#2a1240" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text">A's Brothers <span>Detail</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="center" data-view-part="home">
+      <span class="pill">Mobile detailing &middot; El Paso, TX</span>
+      <h1>We bring the <span>shine</span> to your driveway.</h1>
+      <p class="lede">Interior and exterior detailing anywhere in El Paso. Desert dust and everyday mess, handled at your home or work.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="tel:+19153053865">Call (915) 305-3865</a>
+        <a class="btn btn-glass" href="#contact">Book a detail &rarr;</a>
+      </div>
+    </div>
+    <div class="center" data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow">A's Brothers Detail</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Inside, outside, on your schedule</h2>
+      <p class="intro rise">Every job is done on site. Pick the inside, the outside, or both.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Exterior detailing</h3>
+          <p>Hand wash, wheels and tires, glass and trim, so the dust comes off and the shine comes back.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6"/><path d="M8 11V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/></svg></div>
+          <h3>Interior detailing</h3>
+          <p>Vacuum, seats, carpets, dash, console and door panels cleaned for a fresh cabin.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>We go to you</h3>
+          <p>Home, apartment or workplace. No drop-off and no waiting around.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Clean car in three steps</h2>
+      <p class="intro rise">Simple and quick to set up.</p>
+      <div class="steps">
+        <div class="step rise"><b>01</b><h3>Reach out</h3><p>Call, text or message on Facebook with your vehicle and what you need.</p></div>
+        <div class="step rise"><b>02</b><h3>We pull up</h3><p>At the time and place you choose, ready to work.</p></div>
+        <div class="step rise"><b>03</b><h3>Enjoy the drive</h3><p>Get back in a clean, fresh vehicle without losing your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <div class="bubble rise"><p>Times are set up directly. <strong>Call or text (915) 305-3865</strong> for the next opening.</p></div>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">All around El Paso</h2>
+        <p class="area rise">Mobile service across <strong>El Paso, TX</strong>. Not sure you're covered? Send a text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote and the next available time, or message A's Brothers Detail on Facebook.</p>
+        <div class="phone">(915) 305-3865</div>
+        <div class="ctas"><a class="btn btn-sun" href="tel:+19153053865">Call now</a><a class="btn btn-glass" href="sms:+19153053865">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="14" fill="none" stroke="#d8457a" stroke-width="2.2" stroke-dasharray="4 4"/><circle cx="24" cy="27" r="7" fill="#ffa53b"/><path d="M8 36l9-8 7 5 8-9 8 12" fill="none" stroke="#2a1240" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real El Paso jobs are on the way: dusty exteriors brought back and interiors cleaned top to bottom.</p>
+      <div class="ctas"><a class="btn btn-plum" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="14" fill="none" stroke="#d8457a" stroke-width="2.2" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#2a1240" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. For now, call or text with your vehicle for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-plum" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach us by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(915) 305-3865</dd></div>
+          <div><dt>Email</dt><dd class="sel">abrothersdetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>El Paso, TX</dd></div>
+          <div><dt>Service area</dt><dd>El Paso. Mobile service at your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/As-Brothers-Detail/100085441916109/" target="_blank" rel="noopener">A's Brothers Detail &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.5rem">By appointment</h2>
+        <p class="area">Call or text to check availability.</p>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="area">Exterior detailing &middot; Interior detailing &middot; Mobile service across El Paso</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; A's Brothers Detail &middot; El Paso, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "A's Brothers Detail"], pricing: ['Pricing', "A's Brothers Detail"], contact: ['Contact', 'El Paso, TX'] };
+  var hero = document.getElementById('top');
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('sub', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
