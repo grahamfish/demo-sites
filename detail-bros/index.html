@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Detail Bros</title>
+<meta name="description" content="Auto detailing in Abilene, Texas and the Big Country. Call or text Detail Bros to set up a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Big Country sunset. A warm sky with the sun rising over flat-topped mesas, slab-serif signage type, and sand-and-adobe content panels below. */
+:root {
+  --dusk: #2a1712;
+  --clay: #c4532d;
+  --clay-deep: #9c3c1d;
+  --sun: #f6b54a;
+  --sky-1: #f7c27a;
+  --sky-2: #ec8a55;
+  --sky-3: #b4483a;
+  --bg: #f6ecdc;
+  --surface: #fffaf1;
+  --fg: #2a1a12;
+  --muted: #6e5a4b;
+  --line: #e6d4ba;
+  --display: "Alfa Slab One", Rockwell, Georgia, serif;
+  --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a110d; --surface: #241812; --fg: #f3e6d4; --muted: #c0a993; --line: #3a2a20; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1a110d; --surface: #241812; --fg: #f3e6d4; --muted: #c0a993; --line: #3a2a20; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--dusk); color: #f6dcb8; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: var(--dusk); background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%); }
+.scene { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none; }
+.scene svg { position: absolute; bottom: 0; left: 50%; width: max(1400px, 100%); height: 100%; transform: translateX(-50%); }
+.sun { transform-origin: 700px 260px; animation: rise 3.2s cubic-bezier(.2,.7,.2,1) both, glow 6s ease-in-out 3.2s infinite; }
+@keyframes rise { from { transform: translateY(120px); } to { transform: translateY(0); } }
+@keyframes glow { 50% { opacity: .82; } }
+.heat { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(-60px); } }
+.hero .wrap { position: relative; padding-block: 1.4rem 0; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--dusk); }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.25rem/1 var(--display); letter-spacing: .01em; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; background: rgba(255,250,241,.45); padding: .25rem; border-radius: 999px; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; padding: .55rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.5); }
+.links a[aria-current="page"] { background: var(--dusk); color: #f6dcb8; }
+
+.hero-home { padding-bottom: clamp(9rem, 22vw, 15rem); max-width: 720px; }
+.eyebrow { font: 700 .76rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--clay-deep); }
+.hero .eyebrow { color: var(--dusk); opacity: .8; }
+h1 { font: 400 clamp(2.5rem, 7.4vw, 5.2rem)/.98 var(--display); margin: .9rem 0 1.1rem; text-wrap: balance; }
+.lede { font-size: 1.15rem; max-width: 46ch; margin: 0 0 2rem; color: #3b2219; font-weight: 500; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; transition: transform .15s ease, background .15s; }
+.btn-primary { background: var(--dusk); color: #f6dcb8; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,250,241,.55); color: var(--dusk); }
+.btn-ghost:hover { background: rgba(255,250,241,.8); }
+.btn-clay { background: var(--clay); color: #fff8ee; }
+.btn-clay:hover { background: var(--clay-deep); transform: translateY(-2px); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.8rem, 4.2vw, 2.6rem)/1.05 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.tile { background: var(--surface); border-radius: 18px 18px 18px 4px; padding: 1.7rem; border: 1px solid var(--line); transition: transform .2s; }
+.tile:hover { transform: rotate(-.6deg) translateY(-3px); }
+.tile svg { width: 40px; height: 40px; color: var(--clay); }
+.tile h3 { font: 400 1.3rem/1.15 var(--display); margin: .8rem 0 .4rem; }
+.tile p { margin: 0; color: var(--muted); }
+
+.adobe { background: var(--clay); color: #fff4e4; }
+.adobe .eyebrow { color: #ffd9a8; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--sun); color: var(--dusk); font: 400 1.5rem/1 var(--display); margin-bottom: .9rem; }
+.step h3 { font: 700 1.15rem/1.2 var(--body); margin: 0 0 .35rem; }
+.step p { margin: 0; color: #ffe6cc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.note { color: var(--muted); margin: 0; }
+.note strong { color: var(--fg); }
+
+.book { background: var(--dusk); color: #f6dcb8; border-radius: 24px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, var(--sun), transparent 70%); opacity: .35; }
+.book > * { position: relative; }
+.book h2 { margin: 0; color: #fff4e4; }
+.book p { margin: 0; max-width: 52ch; }
+.book .eyebrow { color: var(--sun); }
+.phone { font: 400 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); color: #fff4e4; user-select: all; }
+
+.sub { padding-bottom: 6rem; }
+.sub h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 80px; height: 80px; color: var(--clay); margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: .4rem 1.3rem; }
+.info > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px dashed var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--clay); }
+.sel { user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.1rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .heat { animation: none; }
+  .rise, .tile, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Detail Bros by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice">
+      <circle class="sun" cx="700" cy="260" r="120" fill="#fbd27c"/>
+      <g class="heat" fill="none" stroke="rgba(255,240,210,.45)" stroke-width="3" stroke-linecap="round">
+        <path d="M200 150 q40 -14 80 0 t80 0"/><path d="M980 120 q40 -14 80 0 t80 0"/><path d="M1180 190 q30 -10 60 0 t60 0"/>
+      </g>
+      <path d="M0 300 L120 300 L150 250 L330 250 L360 300 L560 300 L590 270 L760 270 L780 300 L1000 300 L1040 230 L1240 230 L1280 300 L1400 300 L1400 420 L0 420 Z" fill="#8e3a28"/>
+      <path d="M0 350 Q350 320 700 345 T1400 335 L1400 420 L0 420 Z" fill="#5a2418"/>
+      <path d="M0 390 Q400 370 760 388 T1400 380 L1400 420 L0 420 Z" fill="#2a1712"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Detail Bros home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#2a1712"/>
+          <path d="M9 30h30" stroke="#f6b54a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M14 30a10 10 0 0 1 20 0" fill="#f6b54a"/>
+          <text x="24" y="40.5" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="8" fill="#f6dcb8">DB</text>
+        </svg>
+        <span class="brand-text">Detail Bros</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Auto detailing · Abilene, TX</div>
+      <h1>A Big Country shine for your ride.</h1>
+      <p class="lede">Auto detailing for Abilene drivers. Call or text Detail Bros, tell us about your vehicle, and we'll set up a time.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+13258644693">Call (325) 864-4693</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+    </div>
+
+    <div class="sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Detail Bros</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow rise">What we do</div>
+      <h2 class="rise">Clean cars around the Big Country</h2>
+      <p class="intro rise">Detail Bros is a local Abilene detailing outfit. Reach out by phone, text or email and we'll talk through what your vehicle needs.</p>
+      <div class="trio">
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Auto detailing</h3>
+          <p>Detailing for everyday cars, trucks and SUVs around Abilene.</p>
+        </article>
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <h3>Quick quotes</h3>
+          <p>Call or text with your vehicle and what you're after, and get a straight answer.</p>
+        </article>
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <h3>Local to Abilene</h3>
+          <p>Serving Abilene and the surrounding Big Country.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="adobe">
+    <div class="wrap">
+      <div class="eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Reach out</h3><p>Call, text or email Detail Bros with your vehicle and what it needs.</p></div>
+        <div class="step rise"><h3>Pick a time</h3><p>We'll find a time that works for your schedule.</p></div>
+        <div class="step rise"><h3>Enjoy the shine</h3><p>Get back a clean ride you'll want to show off.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow rise">Hours</div>
+        <h2 class="rise">Call to schedule</h2>
+        <p class="note rise">Times are set up <strong>by appointment</strong>. Call or text <strong>(325) 864-4693</strong> to check availability.</p>
+      </div>
+      <div>
+        <div class="eyebrow rise">Service area</div>
+        <h2 class="rise">Abilene and the Big Country</h2>
+        <p class="note rise">Based in <strong>Abilene, TX</strong>. Outside town? Call and ask whether we can make it work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="eyebrow">Ready to roll</div>
+        <h2>Get your detail on the books</h2>
+        <p>Call or text Detail Bros for a quote and the next open time.</p>
+        <div class="phone">(325) 864-4693</div>
+        <div class="ctas"><a class="btn btn-clay" href="tel:+13258644693">Call now →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 34a12 12 0 0 1 24 0" fill="currentColor" opacity=".85"/><path d="M24 8v6M10 14l4 4M38 14l-4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Detail Bros jobs from around Abilene are on the way.</p>
+      <div class="ctas"><a class="btn btn-clay" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16h18M15 23h18M15 30h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">The full price list is coming. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-clay" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Call, text or email</h2>
+        <p class="intro">The fastest way to book is a call or text. Email works too.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+13258644693">(325) 864-4693</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">Sdoles9718@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Abilene, TX</dd></div>
+          <div><dt>Service area</dt><dd>Abilene and the Big Country</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/DetailBros19" target="_blank" rel="noopener">Detail Bros on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="eyebrow">Services</div>
+        <h2 style="font-size:1.6rem">Auto detailing</h2>
+        <p class="note">Detailing for cars, trucks and SUVs in Abilene. Ask about the full service list when you call.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Detail Bros · Abilene, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Detail Bros'], pricing: ['Pricing', 'Detail Bros'], contact: ['Contact', 'Abilene, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

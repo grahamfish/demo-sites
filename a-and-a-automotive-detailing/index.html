@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A&amp;A Automotive Detailing</title>
+<meta name="description" content="Auto detailing in Abilene, Texas. Call or email A&amp;A Automotive Detailing to set up a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: bright studio. Paper-white page, ink-black type and an electric violet accent; the hero centres on a spinning polisher pad that buffs a glossy swirl. */
+:root {
+  --ink: #111018;
+  --violet: #5b3df5;
+  --violet-2: #8f7bff;
+  --violet-ink: #ffffff;
+  --mint: #2fd4a7;
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --fg: #15141c;
+  --muted: #5d5c6e;
+  --line: #e3e2ef;
+  --display: "Red Hat Display", system-ui, sans-serif;
+  --body: "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d0c14; --surface: #16151f; --fg: #eeedf6; --muted: #a6a4ba; --line: #2a2838; --violet: #8f7bff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0d0c14; --surface: #16151f; --fg: #eeedf6; --muted: #a6a4ba; --line: #2a2838; --violet: #8f7bff; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--ink); color: #e9e6ff; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 900 1.12rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text span { color: var(--violet); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--muted); padding: .6rem .85rem; border-radius: 10px; }
+.links a:hover { color: var(--fg); background: var(--bg); }
+.links a[aria-current="page"] { color: var(--violet); background: color-mix(in srgb, var(--violet) 12%, transparent); }
+
+.hero { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: .5rem; font: 600 .8rem/1 var(--body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: .5rem .8rem; border-radius: 999px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 25%, transparent); }
+h1 { font: 900 clamp(2.6rem, 6.8vw, 5rem)/.98 var(--display); letter-spacing: -.035em; margin: 1.1rem 0 1.2rem; text-wrap: balance; }
+h1 .grad { background: linear-gradient(90deg, var(--violet), var(--violet-2), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--display); text-decoration: none; padding: 1rem 1.4rem; border-radius: 12px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--violet); color: var(--violet-ink); box-shadow: 0 10px 30px color-mix(in srgb, var(--violet) 35%, transparent); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border: 1.5px solid var(--line); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--violet); }
+
+.pad { position: relative; aspect-ratio: 1; width: min(440px, 100%); justify-self: center; }
+.pad .disc { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(from 0deg, #5b3df5, #8f7bff, #2fd4a7, #c9c2ff, #5b3df5); animation: buff 6s linear infinite; filter: saturate(1.1); }
+.pad .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.0) 0 7px, rgba(255,255,255,.18) 7px 8px); }
+.pad .hub { position: absolute; inset: 36%; border-radius: 50%; background: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(255,255,255,.35); }
+.pad .hub svg { width: 56%; height: 56%; }
+.pad .orbit { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--violet) 40%, transparent); animation: buff 40s linear infinite reverse; }
+.pad .glint { position: absolute; width: 14px; height: 14px; top: 2%; left: calc(50% - 7px); border-radius: 50%; background: var(--mint); box-shadow: 0 0 18px var(--mint); }
+@keyframes buff { to { transform: rotate(360deg); } }
+
+.sub { padding-block: 3.5rem 1rem; }
+.sub h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+.eyebrow { font: 700 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--violet); }
+h2 { font: 900 clamp(1.9rem, 4.4vw, 2.8rem)/1.02 var(--display); letter-spacing: -.025em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.bento > * { min-width: 0; }
+.b { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.6rem; transition: transform .2s, box-shadow .2s; }
+.b:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(17,16,24,.08); }
+.b h3 { font: 700 1.25rem/1.2 var(--display); margin: .2rem 0 .45rem; }
+.b p { margin: 0; color: var(--muted); }
+.b-wide { grid-column: span 4; background: var(--ink); color: #f1efff; border: 0; }
+.b-wide p { color: #bdb8de; }
+.b-tall { grid-column: span 2; }
+.b-third { grid-column: span 2; }
+.b .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--violet) 12%, transparent); color: var(--violet); margin-bottom: .8rem; }
+.b-wide .ico { background: rgba(143,123,255,.2); color: #c9c2ff; }
+.b .ico svg { width: 22px; height: 22px; }
+@media (max-width: 760px) { .bento > * { grid-column: span 6 !important; } .hero-grid { grid-template-columns: 1fr; } .pad { width: min(300px, 80%); } }
+
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.t { padding: 1.4rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.t b { display: inline-block; font: 900 .85rem/1 var(--display); color: var(--violet-ink); background: var(--violet); border-radius: 8px; padding: .4rem .55rem; margin-bottom: .8rem; }
+.t h3 { font: 700 1.1rem/1.2 var(--display); margin: 0 0 .3rem; }
+.t p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.split .b p strong { color: var(--fg); }
+
+.book { border-radius: 28px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; gap: 1rem; background: linear-gradient(135deg, var(--violet), #3a22c9); color: #fff; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #e2ddff; max-width: 52ch; }
+.book .eyebrow { color: #c9fff0; }
+.phone { font: 900 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); letter-spacing: -.02em; user-select: all; }
+.btn-white { background: #fff; color: #2a1aa0; }
+.btn-white:hover { transform: translateY(-2px); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 76px; height: 76px; color: var(--violet); margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--violet); text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .pad .disc, .pad .orbit { animation: none; }
+  .rise, .b, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for A&amp;A Automotive Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="A&amp;A Automotive Detailing home">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="#111018"/>
+        <path d="M9 35L17 13h3l8 22M12.5 27h11" stroke="#8f7bff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 35L29 13h3l8 22M24.5 27h11" stroke="#2fd4a7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">A&amp;A <span>Automotive Detailing</span></span>
+    </a>
+    <div class="links">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero" data-view-part="home">
+    <div class="hero-grid">
+      <div>
+        <span class="chip"><i></i>Auto detailing · Abilene, TX</span>
+        <h1>Happy drivers. <span class="grad">Clean vehicles.</span></h1>
+        <p class="lede">A&amp;A Automotive Detailing is all about one thing: leaving every customer happy with a clean vehicle. Call to set up a time in Abilene.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+13252837788">Call (325) 283-7788</a>
+          <a class="btn btn-ghost" href="#contact">Contact details</a>
+        </div>
+      </div>
+      <div class="pad" aria-hidden="true">
+        <div class="orbit"><span class="glint"></span></div>
+        <div class="disc"></div>
+        <div class="hub"><svg viewBox="0 0 48 48"><path d="M10 34L18 14h2l8 20M13 27h12" stroke="#8f7bff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 34L28 14h2l8 20M23 27h12" stroke="#2fd4a7" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub" data-view-part="sub" hidden>
+    <span class="chip"><i></i><span id="sub-eyebrow">A&amp;A Automotive Detailing</span></span>
+    <h1 id="sub-title">Our work</h1>
+  </div>
+</div>
+
+<main>
+<div class="view" id="view-home">
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="eyebrow rise">What we do</div>
+      <h2 class="rise">Detailing done with care</h2>
+      <p class="intro rise">A local Abilene detailer. Reach out by phone or email to talk about your vehicle and get it on the schedule.</p>
+      <div class="bento">
+        <article class="b b-wide rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div>
+          <h3>Automotive detailing</h3>
+          <p>Detailing for your car, truck or SUV, with the goal of a clean vehicle and a happy customer every time.</p>
+        </article>
+        <article class="b b-tall rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Abilene, TX</h3>
+          <p>Local to Abilene and nearby.</p>
+        </article>
+        <article class="b b-third rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <h3>Call to book</h3>
+          <p>One call sets up your appointment.</p>
+        </article>
+        <article class="b b-third rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3>Or send an email</h3>
+          <p>Questions about your vehicle? Write in any time.</p>
+        </article>
+        <article class="b b-third rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Customer first</h3>
+          <p>The aim on every job: you leave happy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow rise">How it works</div>
+      <h2 class="rise">From call to clean</h2>
+      <div class="timeline">
+        <div class="t rise"><b>01</b><h3>Get in touch</h3><p>Call or email A&amp;A with your vehicle and what it needs.</p></div>
+        <div class="t rise"><b>02</b><h3>Set a time</h3><p>Pick an appointment that fits your week.</p></div>
+        <div class="t rise"><b>03</b><h3>Drive away happy</h3><p>Pick up where you left off, in a clean vehicle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div class="b rise">
+        <div class="eyebrow">Hours</div>
+        <h2 style="font-size:1.8rem">By appointment</h2>
+        <p>Call <strong>(325) 283-7788</strong> to check open times.</p>
+      </div>
+      <div class="b rise">
+        <div class="eyebrow">Service area</div>
+        <h2 style="font-size:1.8rem">Abilene and nearby</h2>
+        <p>Based in <strong>Abilene, TX</strong>. Call to ask if you're in range.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call A&amp;A Automotive Detailing for a quote and the next open appointment.</p>
+        <div class="phone">(325) 283-7788</div>
+        <div class="ctas"><a class="btn btn-white" href="tel:+13252837788">Call now →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 5"/><circle cx="24" cy="24" r="7" fill="currentColor"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real A&amp;A jobs from around Abilene will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 18h18M15 24h18M15 30h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. For now, call or email for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Call or email</h2>
+        <p class="intro">Reach A&amp;A Automotive Detailing directly to book or ask a question.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+13252837788">(325) 283-7788</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">Ar507100backup@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Abilene, TX</dd></div>
+          <div><dt>Service area</dt><dd>Abilene and nearby</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/AA-Automotive-Detailing/100069605424469/" target="_blank" rel="noopener">A&amp;A on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div class="b">
+        <div class="eyebrow">Services</div>
+        <h2 style="font-size:1.6rem">Automotive detailing</h2>
+        <p>Detailing for cars, trucks and SUVs in Abilene. Ask about the full service list when you call.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© A&amp;A Automotive Detailing · Abilene, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'A&A Automotive Detailing'], pricing: ['Pricing', 'A&A Automotive Detailing'], contact: ['Contact', 'Abilene, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
