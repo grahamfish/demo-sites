@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>South Texas Detailing</title>
+<meta name="description" content="Ceramic coating, paint correction and interior deep cleaning in San Benito, serving Harlingen, Brownsville, McAllen, Edinburg and the Rio Grande Valley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mulish:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: Valley sunset. A striped sun sinking into a mirror-gloss "hood" with rippling reflection; tall condensed caps, dusk indigo with a warm orange-to-pink accent. */
+:root {
+  --dusk: #1b1340;
+  --dusk-2: #2a1b5c;
+  --sun-1: #ffb547;
+  --sun-2: #ff6a3d;
+  --sun-3: #ff3f7f;
+  --bg: #fbf7f4;
+  --surface: #ffffff;
+  --fg: #1b1340;
+  --muted: #625a78;
+  --line: #ece3dc;
+  --accent: #e2522a;
+  --display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --body: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #120d2a; --surface: #1b1540; --fg: #f4eefb; --muted: #aaa1c4; --line: #2d2458; --accent: #ff7a4a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #120d2a; --surface: #1b1540; --fg: #f4eefb; --muted: #aaa1c4; --line: #2d2458; --accent: #ff7a4a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 500 1rem/1.65 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun-1); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: linear-gradient(90deg, var(--sun-1), var(--sun-2) 55%, var(--sun-3)); color: #21082a; font: 700 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #120c30 0%, var(--dusk-2) 52%, #5a2a6e 74%, #8a3a62 100%); }
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.sun { position: absolute; width: min(64vw, 520px); aspect-ratio: 1; right: -4%; bottom: 18%; border-radius: 50%; background: linear-gradient(180deg, var(--sun-1), var(--sun-2) 55%, var(--sun-3)); -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px); mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px); -webkit-mask-size: 100% 40px; mask-size: 100% 40px; animation: stripes 3s linear infinite; opacity: .9; }
+.sun::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(circle, rgba(255,120,80,.35), transparent 65%); }
+@keyframes stripes { to { -webkit-mask-position: 0 -40px; mask-position: 0 -40px; } }
+.hood { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(180deg, #2a1650, #120c30); border-top: 1px solid rgba(255,190,120,.5); overflow: hidden; }
+.reflect { position: absolute; width: min(64vw, 520px); height: 100%; right: -4%; top: 0; background: linear-gradient(180deg, rgba(255,63,127,.55), rgba(255,181,71,.0)); -webkit-mask: repeating-linear-gradient(180deg, #000 0 3px, transparent 3px 9px); mask: repeating-linear-gradient(180deg, #000 0 3px, transparent 3px 9px); animation: ripple 2.4s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes ripple { 0% { transform: scaleX(.86) translateX(0); } 100% { transform: scaleX(1) translateX(-10px); } }
+.palm { position: absolute; bottom: 17.5%; right: 6%; width: 130px; }
+.palm.two { right: 38%; width: 84px; opacity: .7; }
+.hero .wrap { position: relative; padding-block: 1.3rem 10rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.6rem/.9 var(--display); letter-spacing: .04em; }
+.brand-text span { background: linear-gradient(90deg, var(--sun-1), var(--sun-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #e3dcf5; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.links a[aria-current="page"] { background: #fff; color: var(--dusk); }
+
+.eyebrow { font: 800 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--sun-1); }
+h1 { font: 400 clamp(3.2rem, 10vw, 7.4rem)/.88 var(--display); letter-spacing: .01em; margin: .9rem 0 1.2rem; max-width: 11ch; text-shadow: 0 4px 30px rgba(18,12,48,.5); }
+h1 .glow { background: linear-gradient(180deg, #fff 30%, var(--sun-1) 75%, var(--sun-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 1.12rem; max-width: 44ch; color: #e0d8f3; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.btn-primary { background: linear-gradient(90deg, var(--sun-1), var(--sun-2) 60%, var(--sun-3)); color: #21082a; box-shadow: 0 10px 28px rgba(255,90,70,.35); }
+.btn-primary:hover { transform: translateY(-2px); filter: saturate(1.15); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.3); background: rgba(18,12,48,.35); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent); font: 800 .76rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+h2 { font: 400 clamp(2.3rem, 5.4vw, 3.6rem)/.95 var(--display); letter-spacing: .01em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem 1.6rem 1.6rem; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.svc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--sun-1), var(--sun-2), var(--sun-3)); transform: scaleX(.25); transform-origin: left; transition: transform .35s ease; }
+.svc:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(27,19,64,.12); }
+.svc:hover::after { transform: scaleX(1); }
+.svc svg { width: 40px; height: 40px; color: var(--accent); }
+.svc h3 { font: 400 1.9rem/1 var(--display); letter-spacing: .02em; margin: .8rem 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--dusk); color: #efe9fb; }
+.band .sec-eyebrow { color: var(--sun-1); }
+.band .intro { color: #bdb3d8; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step::before { counter-increment: s; content: "0" counter(s); display: block; font: 400 3.6rem/1 var(--display); background: linear-gradient(180deg, var(--sun-1), var(--sun-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.step h3 { font: 800 1.12rem/1.25 var(--body); margin: .4rem 0 .3rem; }
+.step p { margin: 0; color: #bdb3d8; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.towns { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; }
+.towns li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; font: 400 1.35rem/1 var(--display); letter-spacing: .03em; }
+.towns li small { display: block; font: 600 .74rem/1.2 var(--body); color: var(--muted); letter-spacing: .04em; margin-top: .25rem; }
+
+.book { background: linear-gradient(135deg, var(--dusk) 0%, var(--dusk-2) 55%, #6b2c6a 100%); color: #fff; border-radius: 24px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; width: 260px; height: 260px; right: -70px; bottom: -130px; border-radius: 50%; background: linear-gradient(180deg, var(--sun-1), var(--sun-3)); opacity: .6; }
+.book > * { position: relative; z-index: 1; }
+.book .sec-eyebrow { color: var(--sun-1); }
+.book h2, .book p { margin: 0; }
+.book p { color: #d7cfee; max-width: 52ch; }
+.phone { font: 400 clamp(2.2rem, 6vw, 3.2rem)/1 var(--display); letter-spacing: .03em; user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub .wrap { padding-bottom: 6rem; }
+.sub-h1 { font-size: clamp(3rem, 9vw, 5.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 600px) { .sun, .reflect { width: 70vw; right: -24%; } .sun { opacity: .4; } .palm { opacity: .6; } .palm.two { display: none; } .palm { width: 90px; right: 2%; } .hero .wrap { padding-bottom: 8rem; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .reflect { animation: none; }
+  .rise, .svc, .btn, .svc::after { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for South Texas Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="palm" viewBox="0 0 120 200"><path d="M62 200 C60 150 58 110 66 60" stroke="#120c30" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M66 60 C46 40 20 42 4 58 C26 50 46 54 64 64 Z M66 60 C84 36 108 36 118 50 C100 46 82 52 68 64 Z M66 60 C60 34 44 18 26 14 C44 26 56 42 64 62 Z M66 60 C76 34 92 22 110 22 C94 32 80 46 68 62 Z M66 60 C52 64 36 82 32 102 C44 84 56 72 66 64 Z" fill="#120c30"/></svg>
+    <svg class="palm two" viewBox="0 0 120 200"><path d="M62 200 C60 150 58 110 66 60" stroke="#120c30" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M66 60 C46 40 20 42 4 58 C26 50 46 54 64 64 Z M66 60 C84 36 108 36 118 50 C100 46 82 52 68 64 Z M66 60 C60 34 44 18 26 14 C44 26 56 42 64 62 Z M66 60 C76 34 92 22 110 22 C94 32 80 46 68 62 Z" fill="#120c30"/></svg>
+    <div class="hood"><div class="reflect"></div></div>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="South Texas Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset=".6" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ff3f7f"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="#2a1b5c"/><path d="M10 30a14 14 0 0 1 28 0z" fill="url(#lg)"/><path d="M10 26h28M10 22.5h28" stroke="#2a1b5c" stroke-width="1.6"/><path d="M8 33h32M13 37h22" stroke="#ffb547" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-text">South Texas <span>Detailing</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">San Benito · Rio Grande Valley</div>
+      <h1>A finish that <span class="glow">holds the sunset.</span></h1>
+      <p class="lede">Ceramic coating, paint correction and interior deep cleaning for drivers across the Valley, from San Benito and Harlingen to Brownsville, McAllen and Edinburg.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19562418847">Call (956) 241-8847</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">South Texas Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Protect it. Correct it. Clean it.</h2>
+      <p class="intro rise">Valley sun, dust and humidity are hard on a vehicle. These three services bring it back and help keep it that way.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><circle cx="10" cy="11" r="1.4"/><circle cx="14" cy="13.5" r="1"/></svg>
+          <h3>Ceramic coating</h3>
+          <p>A hard, glossy protective layer over the paint that makes washing easier and helps shield the finish from sun and grime.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          <h3>Paint correction</h3>
+          <p>Machine polishing that works down swirl marks and light defects so the paint looks clear and deep again.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V9a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v3h2a2 2 0 0 1 2 2v6z"/><path d="M6 15h13"/></svg>
+          <h3>Interior deep cleaning</h3>
+          <p>Seats, carpets, panels and every crevice, deep cleaned so the cabin feels fresh again.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">From first call to final gloss</h2>
+      <p class="intro rise">Simple, direct and local.</p>
+      <div class="steps">
+        <div class="step rise"><h3>Call or text</h3><p>Tell us about your vehicle and which service you're after.</p></div>
+        <div class="step rise"><h3>Get a quote and a time</h3><p>We'll talk through the job and set a date that works for you.</p></div>
+        <div class="step rise"><h3>Enjoy the finish</h3><p>Drive off with protected paint or a cabin that feels brand new.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Up and down the Valley</h2>
+        <p class="area rise">Based in <strong>San Benito, TX</strong> and working with drivers across the <strong>Rio Grande Valley</strong>. Not sure if we cover your town? Call or text and ask.</p>
+      </div>
+      <ul class="towns rise">
+        <li>San Benito<small>Home base</small></li>
+        <li>Harlingen</li>
+        <li>Brownsville</li>
+        <li>McAllen</li>
+        <li>Edinburg</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on ceramic coating, paint correction or an interior deep clean.</p>
+        <div class="phone">(956) 241-8847</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19562418847">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M13 30a11 11 0 0 1 22 0z" fill="currentColor"/><path d="M11 34h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real coatings, corrections and interiors from around the Valley will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for ceramic coating, paint correction and interior deep cleaning is on the way. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach South Texas Detailing by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(956) 241-8847</dd></div>
+          <div><dt>Email</dt><dd class="sel">SouthTexasDetailing21@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>San Benito, TX</dd></div>
+          <div><dt>Service area</dt><dd>San Benito, Harlingen, Brownsville, McAllen, Edinburg and the Rio Grande Valley</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/South-Texas-Detailing-61553319004133/" target="_blank" rel="noopener">South Texas Detailing on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:2.2rem">What we do</h2>
+        <p class="area">Ceramic coating · Paint correction · Interior deep cleaning</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Hours</div>
+        <p class="area">By appointment. Call or text to set a time.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© South Texas Detailing · San Benito, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'South Texas Detailing'], pricing: ['Pricing', 'South Texas Detailing'], contact: ['Contact', 'San Benito, TX'] };
+  var hero = document.querySelector('.hero');
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('sub', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

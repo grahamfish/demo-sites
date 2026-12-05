@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alaniz Detail</title>
+<meta name="description" content="Full-service mobile auto detailing throughout Victoria, Texas. Interior, exterior or both, done where you park.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: graphite garage at night. A line-drawn car profile with a mint reflection gliding over the bodywork; tight grotesque type, lots of black. */
+:root {
+  --ink: #0d1012;
+  --ink-2: #161b1e;
+  --mint: #3ddc97;
+  --mint-deep: #1f8f5f;
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --fg: #0d1012;
+  --muted: #5a6560;
+  --line: #dbe2de;
+  --accent: #1f8f5f;
+  --display: "Darker Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b0e0f; --surface: #13181a; --fg: #e9efec; --muted: #94a39c; --line: #222b2e; --accent: #3ddc97; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b0e0f; --surface: #13181a; --fg: #e9efec; --muted: #94a39c; --line: #222b2e; --accent: #3ddc97; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--mint); color: #062316; font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(70% 60% at 75% 70%, #18302a 0%, transparent 70%), linear-gradient(180deg, var(--ink-2), var(--ink)); color: #eef4f1; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 3.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 900 1.6rem/1 var(--display); letter-spacing: .01em; text-transform: lowercase; }
+.brand-text span { color: var(--mint); }
+.links { display: flex; flex-wrap: wrap; gap: .15rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: .25rem; }
+.links a { font: 600 .86rem/1 var(--body); text-decoration: none; color: #b8c6c0; padding: .55rem .85rem; border-radius: 999px; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { background: var(--mint); color: #062316; }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font: 600 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--mint); }
+h1 { font: 900 clamp(3rem, 8.4vw, 6.2rem)/.86 var(--display); letter-spacing: -.01em; margin: .9rem 0 1.2rem; text-wrap: balance; }
+h1 .out { color: transparent; -webkit-text-stroke: 1.5px var(--mint); }
+.lede { font-size: 1.1rem; max-width: 44ch; color: #b9c7c1; margin: 0 0 1.9rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .98rem/1 var(--body); text-decoration: none; padding: .95rem 1.35rem; border-radius: 999px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--mint); color: #062316; box-shadow: 0 0 0 0 rgba(61,220,151,.5); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(61,220,151,.18); }
+.btn-ghost { color: #eef4f1; border: 1px solid rgba(255,255,255,.22); }
+.btn-ghost:hover { background: rgba(255,255,255,.07); }
+
+.car { width: 100%; height: auto; display: block; }
+.car .body { fill: none; stroke: #7b8a84; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease-out .2s forwards; }
+.car .shine { fill: none; stroke: url(#sheen); stroke-width: 3.4; stroke-linecap: round; opacity: 0; animation: appear .6s ease 2.4s forwards; }
+.car .wheel { fill: none; stroke: #7b8a84; stroke-width: 2.2; opacity: 0; animation: appear .8s ease 1.6s forwards; }
+.car .floor { stroke: rgba(61,220,151,.35); stroke-width: 1; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; padding: 0; list-style: none; }
+.facts li { font-size: .86rem; color: #cfe0d8; border: 1px solid rgba(255,255,255,.12); padding: .35rem .75rem; border-radius: 999px; }
+.facts li::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--mint); border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent); font: 700 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+h2 { font: 900 clamp(2.2rem, 5vw, 3.4rem)/.95 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.svc { background: var(--surface); padding: 1.8rem 1.6rem; display: flex; flex-direction: column; gap: .5rem; transition: background .2s ease; }
+.svc:hover { background: color-mix(in srgb, var(--surface) 88%, var(--mint)); }
+.svc .tag { font: 900 2.4rem/1 var(--display); color: var(--accent); }
+.svc h3 { font: 800 1.6rem/1 var(--display); margin: .2rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--ink); color: #e9efec; }
+.band .intro { color: #9fb0a8; }
+.band .sec-eyebrow { color: var(--mint); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.step { border-top: 2px solid var(--mint); padding-top: 1.1rem; }
+.step b { font: 900 1rem/1 var(--display); color: var(--mint); letter-spacing: .08em; }
+.step h3 { font: 800 1.5rem/1.05 var(--display); margin: .5rem 0 .4rem; }
+.step p { margin: 0; color: #9fb0a8; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+
+.book { border: 1px solid var(--line); background: var(--surface); border-radius: 22px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::before { content: ""; position: absolute; width: 340px; height: 340px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(61,220,151,.28), transparent 70%); pointer-events: none; }
+.book h2, .book p { margin: 0; position: relative; }
+.book p { color: var(--muted); max-width: 52ch; }
+.phone { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); font-variant-numeric: tabular-nums; user-select: all; position: relative; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+
+.sub-h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .car-wrap { order: -1; max-width: 420px; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .5rem .6rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .car .body { animation: none; stroke-dashoffset: 0; }
+  .car .shine, .car .wheel { animation: none; opacity: 1; }
+  .car animate, .car animateTransform { display: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Alaniz Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Alaniz Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#3ddc97"/><path d="M12 35L22 12h4l10 23h-5.2l-2.1-5H19.3l-2.1 5z" fill="#0d1012"/><path d="M21 25.6h6L24 18z" fill="#3ddc97"/><path d="M8 40c10-4 22-4 32 0" stroke="#0d1012" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-text">alaniz<span>.</span>detail</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-grid" data-view-part="home">
+      <div>
+        <div class="eyebrow">Mobile detailing · Victoria, Texas</div>
+        <h1>Full-service detail. <span class="out">Zero</span> drive time.</h1>
+        <p class="lede">Alaniz Detail brings full-service auto detailing to you, anywhere in Victoria. Interior, exterior or the whole vehicle, done right where you park.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+13616499815">Call (361) 649-9815</a>
+          <a class="btn btn-ghost" href="#contact">Send a message</a>
+        </div>
+        <ul class="facts">
+          <li>100% mobile</li>
+          <li>Serving all of Victoria</li>
+          <li>By appointment</li>
+        </ul>
+      </div>
+      <div class="car-wrap">
+        <svg class="car" viewBox="0 0 520 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#3ddc97" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#b9ffe0" stop-opacity="1"/>
+              <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/>
+              <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="760 0" dur="3.6s" begin="2.6s" repeatCount="indefinite"/>
+            </linearGradient>
+          </defs>
+          <line class="floor" x1="10" y1="196" x2="510" y2="196"/>
+          <path class="body" d="M40 168 C38 150 44 138 62 132 L130 120 C160 96 196 72 250 68 C306 64 344 78 386 112 L452 124 C476 128 486 142 484 162 L482 172 L448 172 M372 172 L168 172 M92 172 L46 172 C42 172 40 170 40 168 Z M150 118 C176 96 208 84 246 82 L252 118 Z M266 82 C304 82 332 92 362 116 L270 118 Z"/>
+          <path class="shine" d="M62 132 L130 120 C160 96 196 72 250 68 C306 64 344 78 386 112 L452 124 C476 128 486 142 484 162"/>
+          <circle class="wheel" cx="130" cy="172" r="30"/><circle class="wheel" cx="130" cy="172" r="13"/>
+          <circle class="wheel" cx="410" cy="172" r="30"/><circle class="wheel" cx="410" cy="172" r="13"/>
+        </svg>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Alaniz Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Full service, wherever you are</h2>
+      <p class="intro rise">Pick the part of the vehicle that needs it most, or go for the whole thing. Every job is done on site in Victoria.</p>
+      <div class="services">
+        <article class="svc rise"><span class="tag">01</span><h3>Interior detailing</h3><p>Seats, carpets, mats, dash, console, door panels and glass, cleaned from top to bottom.</p></article>
+        <article class="svc rise"><span class="tag">02</span><h3>Exterior detailing</h3><p>A careful hand wash and finish for the paint, wheels, tires and trim.</p></article>
+        <article class="svc rise"><span class="tag">03</span><h3>Full detail</h3><p>Inside and out in one visit. The complete reset for your car, truck or SUV.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Book it from your couch</h2>
+      <p class="intro rise">No drop-off, no waiting room, no ride home to arrange.</p>
+      <div class="steps">
+        <div class="step rise"><b>STEP 01</b><h3>Call or message</h3><p>Tell us what you drive and what it needs.</p></div>
+        <div class="step rise"><b>STEP 02</b><h3>We pull up</h3><p>At your home or work, anywhere in Victoria.</p></div>
+        <div class="step rise"><b>STEP 03</b><h3>You drive off clean</h3><p>Walk back out to a detailed vehicle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">All over Victoria</h2>
+        <p class="area rise">Alaniz Detail is a <strong>fully mobile</strong> service that works <strong>throughout Victoria, Texas</strong>. Just outside town? Call and ask, we'll let you know.</p>
+      </div>
+      <div class="note rise">
+        <div class="sec-eyebrow">Scheduling</div>
+        <h2 style="font-size:1.9rem">Times by appointment</h2>
+        <p class="area" style="margin:0">Call, text or send a message on Facebook or Instagram and we'll find a time that fits your day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Get on the schedule</h2>
+        <p>Call or text for a quote on your vehicle and a time that works for you.</p>
+        <div class="phone">(361) 649-9815</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+13616499815">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Alaniz Detail jobs from around Victoria will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Interior, exterior and full detail pricing is on the way. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Alaniz Detail by phone, text, email or social media.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(361) 649-9815</dd></div>
+          <div><dt>Email</dt><dd class="sel">marcosalaniz87@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Victoria, TX</dd></div>
+          <div><dt>Service area</dt><dd>Throughout Victoria, Texas. Fully mobile.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Alaniz-Detail-100063787983297/" target="_blank" rel="noopener">Alaniz Detail on Facebook →</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/alaniz_detail/" target="_blank" rel="noopener">@alaniz_detail →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:1.9rem">Full-service mobile detailing</h2>
+        <p class="area">Interior detailing · Exterior detailing · Full inside-and-out details</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Hours</div>
+        <p class="area">By appointment. Call or text to set a time.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Alaniz Detail · Victoria, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Alaniz Detail'], pricing: ['Pricing', 'Alaniz Detail'], contact: ['Contact', 'Victoria, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  if (reduce) { var s = document.querySelector('#sheen animateTransform'); if (s && s.parentNode) s.parentNode.removeChild(s); }
+})();
+</script>
+</body>
+</html>
