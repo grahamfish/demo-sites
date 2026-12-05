@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Optimum Shine Mobile Detailing</title>
+<meta name="description" content="Mobile car detailing from Denton, TX, serving all of DFW. Interior details, stain shampoo, polish, headlight restoration and leather conditioning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: paint-correction story. Aubergine night with a pearl/iridescent accent; the hero shows hazy swirl marks being polished away by a moving pad. */
+:root {
+  --night: #170d26;
+  --night-2: #24143a;
+  --plum: #4b2a72;
+  --pearl: #f2ecff;
+  --accent: #7ef0d0;      /* iridescent mint flake */
+  --accent-2: #c7a6ff;    /* lilac flip */
+  --accent-ink: #062a22;
+  --bg: #faf8fd;
+  --surface: #ffffff;
+  --fg: #1b1426;
+  --muted: #625a72;
+  --line: #e6e0ef;
+  --display: "Tilt Warp", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #110a1c; --surface: #1a1128; --fg: #efe9f8; --muted: #a99fbb; --line: #2c2140; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #110a1c; --surface: #1a1128; --fg: #efe9f8; --muted: #a99fbb; --line: #2c2140; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #1a0f2b; font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: var(--pearl); background:
+  radial-gradient(70% 90% at 80% 20%, #3a2160 0%, transparent 60%),
+  radial-gradient(60% 60% at 10% 100%, #2a1846 0%, transparent 70%),
+  linear-gradient(180deg, var(--night-2), var(--night)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text b { font: 400 1.25rem/1 var(--display); letter-spacing: .01em; }
+.brand-text small { font: 600 .66rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #d9d0ea; padding: .6rem .85rem; border-radius: 10px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+
+.chip { display: inline-flex; gap: .5rem; align-items: center; font: 600 .78rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--pearl); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); padding: .5rem .8rem; border-radius: 999px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+h1 { font: 400 clamp(2.6rem, 7.6vw, 5.4rem)/.98 var(--display); margin: 1.1rem 0 1.2rem; max-width: 13ch; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2), #ffd6f0, var(--accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flip 7s linear infinite; }
+@keyframes flip { to { background-position: 300% 0; } }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #d4cbe6; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 30px rgba(126,240,208,.28); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(126,240,208,.4); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.4rem; font-size: .93rem; color: #c3b8d8; }
+.facts b { color: #fff; font-weight: 600; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.9rem, 4.4vw, 2.8rem)/1.05 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--plum); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--accent-2); } }
+:root[data-theme="dark"] .kicker { color: var(--accent-2); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.svc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(199,166,255,.18) 45%, rgba(126,240,208,.18) 55%, transparent 70%); transform: translateX(-100%); transition: transform .7s ease; pointer-events: none; }
+.svc:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+.svc:hover::after { transform: translateX(100%); }
+.svc svg { width: 32px; height: 32px; color: var(--plum); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .svc svg { color: var(--accent); } }
+:root[data-theme="dark"] .svc svg { color: var(--accent); }
+.svc h3 { font: 400 1.25rem/1.15 var(--display); margin: .6rem 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.time { border-radius: 18px; padding: 1.4rem; background: var(--bg); border: 1px solid var(--line); }
+.time .hrs { font: 400 2.4rem/1 var(--display); background: linear-gradient(90deg, var(--plum), #8a5cc7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .time .hrs { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; } }
+:root[data-theme="dark"] .time .hrs { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; }
+.time h3 { font: 700 1.05rem/1.2 var(--body); margin: .6rem 0 .3rem; }
+.time p { margin: 0; color: var(--muted); font-size: .95rem; }
+.note { color: var(--muted); font-size: .9rem; margin-top: 1.2rem; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: s; }
+.step { padding-left: 3.4rem; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font: 400 1.1rem/1 var(--display); color: #1a0f2b; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.step h3 { font: 700 1.1rem/1.25 var(--body); margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.pay { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.pay span { font: 600 .85rem/1 var(--body); padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--night-2), var(--night)); color: #fff; border-radius: 24px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; }
+.book::before { content: ""; position: absolute; width: 420px; height: 420px; right: -140px; top: -160px; border-radius: 50%; background: conic-gradient(from 0deg, var(--accent), var(--accent-2), #ffd6f0, var(--accent)); opacity: .22; filter: blur(30px); animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.book > * { position: relative; }
+.book .kicker { color: var(--accent); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #d0c6e3; max-width: 52ch; }
+.phone { font: 400 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); font-variant-numeric: tabular-nums; user-select: all; }
+
+.hero-sub { padding-block: .3rem 0; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--plum); font-weight: 700; text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a { color: var(--accent); } }
+:root[data-theme="dark"] .info dd a { color: var(--accent); }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .nav { margin-bottom: 2.2rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  h1 em, .book::before { animation: none; }
+  .rise, .svc, .svc::after, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Optimum Shine Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="polish" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Optimum Shine Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="lg-os" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef0d0"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient></defs>
+          <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg-os)" stroke-width="3.5"/>
+          <path d="M24 9.5l2.6 9.9 9.9 2.6-9.9 2.6L24 34.5l-2.6-9.9-9.9-2.6 9.9-2.6z" fill="url(#lg-os)"/>
+          <circle cx="35" cy="34" r="2.2" fill="#fff"/>
+        </svg>
+        <span class="brand-text"><b>Optimum Shine</b><small>Mobile Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <span class="chip"><i></i>Denton, TX · Detailing all DFW</span>
+      <h1>Swirls out. <em>Shine in.</em></h1>
+      <p class="lede">Interior details, stain shampoo, machine polish, headlight restoration and leather conditioning, done by hand wherever your car is parked.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19403153205">Call or text for a quote</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts">
+        <span><b>Mobile</b> across Dallas–Fort Worth</span>
+        <span><b>Based in</b> Denton</span>
+        <span><b>Pay with</b> Zelle, Venmo or Cash App</span>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="chip" id="sub-eyebrow"><i></i>Optimum Shine</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Inside, outside and everything that shines</h2>
+      <p class="intro rise">Every job is done by hand at your home, apartment or office. Pick one service or put a few together.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9"/><path d="M5 14h14M8 18v2M16 18v2"/></svg>
+          <h3>Interior detailing</h3>
+          <p>Vacuum, dash, vents, door panels and glass, cleaned top to bottom for a cabin that feels new.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M4 20h16"/></svg>
+          <h3>Stain shampoo</h3>
+          <p>Seats and carpets shampooed to lift spills, coffee, and everyday stains.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8a4 4 0 0 1 4 4M12 4v1M20 12h-1"/></svg>
+          <h3>Machine polish</h3>
+          <p>A one-step polish that takes out light swirls and brings depth back to the paint.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3.3 3-6 7-6v12c-4 0-7-2.7-7-6z"/><path d="M14 8l6-2M14 12h7M14 16l6 2"/></svg>
+          <h3>Headlight restoration</h3>
+          <p>Cloudy, yellowed lenses cleared up for a better look and better light at night.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8a5 5 0 0 1 10 0v12"/><path d="M7 13h10"/></svg>
+          <h3>Leather conditioning</h3>
+          <p>Leather and trim cleaned and conditioned so it stays soft instead of cracking in the Texas heat.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M9 7l1 2M15 7l-1 2M12 5v3"/></svg>
+          <h3>Hand wash and bug and sap removal</h3>
+          <p>A careful hand wash plus removal of bugs, tree sap and road grime that regular washes leave behind.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How long it takes</div>
+      <h2 class="rise">Plan your day around it</h2>
+      <p class="intro rise">Since we come to you, you can keep working or relaxing while your vehicle gets done.</p>
+      <div class="timeline">
+        <div class="time rise"><div class="hrs">1–2 hrs</div><h3>Exterior only</h3><p>Hand wash and exterior clean-up.</p></div>
+        <div class="time rise"><div class="hrs">2–3 hrs</div><h3>Interior deep detail</h3><p>Cabin, seats, carpets, leather and glass.</p></div>
+        <div class="time rise"><div class="hrs">3–5 hrs</div><h3>Signature Full Detail</h3><p>Inside and out, with clay bar, one-step machine polish, leather and trim conditioning and an odor eliminator treatment.</p></div>
+      </div>
+      <p class="note rise">Times depend on the size and condition of the vehicle.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Three steps to a shine</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step rise"><h3>Call or text</h3><p>Tell us your vehicle and what it needs, and get a quote.</p></div>
+        <div class="step rise"><h3>We come to you</h3><p>We pull up at your home or workplace anywhere in DFW at the time you pick.</p></div>
+        <div class="step rise"><h3>Enjoy the shine</h3><p>Walk out to a clean, glossy vehicle. Pay easily with Zelle, Venmo or Cash App.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="area rise">Detailing is scheduled by appointment. <strong>Call or text (940) 315-3205</strong> to find a time that works for you.</p>
+        <div class="pay rise"><span>Zelle</span><span>Venmo</span><span>Cash App</span></div>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Denton and all of DFW</h2>
+        <p class="area rise">Based in <strong>Denton, TX</strong> and detailing across the <strong>Dallas–Fort Worth</strong> area. Not sure if you're in range? Send a text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on your car, truck or SUV, or send an email with your vehicle and the services you want.</p>
+        <div class="phone">(940) 315-3205</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+19403153205">Call now</a>
+          <a class="btn btn-ghost" href="mailto:optimumshinedetail@gmail.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef0d0"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg-s1)" stroke-width="2" stroke-dasharray="4 5"/><path d="M24 12l2 7.5 7.5 2-7.5 2L24 31l-2-7.5-7.5-2 7.5-2z" fill="url(#lg-s1)"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Denton and DFW are on the way: shampooed seats, restored headlights and polished paint.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef0d0"/><stop offset="1" stop-color="#c7a6ff"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg-s2)" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="url(#lg-s2)" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full package pricing is on the way. Until then, call or text (940) 315-3205 for a free quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19403153205">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Optimum Shine by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(940) 315-3205</dd></div>
+          <div><dt>Email</dt><dd class="sel">optimumshinedetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Denton, TX</dd></div>
+          <div><dt>Service area</dt><dd>All of Dallas–Fort Worth. We come to your home or workplace.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Payment</dt><dd>Zelle, Venmo, Cash App</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/OptimumShineMobileDetailing/" target="_blank" rel="noopener">Optimum Shine Mobile Detailing</a></dd></div>
+          <div><dt>Yelp</dt><dd><a href="https://www.yelp.com/biz/optimum-shine-mobile-detailing-denton" target="_blank" rel="noopener">Optimum Shine on Yelp</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="area">Interior detailing · Stain shampoo · Machine polish · Headlight restoration · Leather conditioning · Hand wash · Bug and sap removal · Signature Full Detail</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Optimum Shine Mobile Detailing · Denton, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Optimum Shine'], pricing: ['Pricing', 'Optimum Shine'], contact: ['Contact', 'Denton, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) {
+      document.getElementById('sub-title').textContent = titles[v][0];
+      document.getElementById('sub-eyebrow').lastChild.textContent = titles[v][1];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Paint correction: faint circular swirl marks across the clearcoat, erased by a roaming polishing pad, then slowly returning.
+  var c = document.getElementById('polish');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, swirls = [], t = 0;
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    swirls = [];
+    var n = Math.round(Math.min(140, W * H / 5000));
+    for (var i = 0; i < n; i++) swirls.push({ x: Math.random() * W, y: Math.random() * H, r: 8 + Math.random() * 40, a0: Math.random() * 6.28, span: 0.6 + Math.random() * 1.6, haze: Math.random() * 0.6 + 0.4 });
+  }
+  function pad(time) {
+    return { x: W * (0.62 + 0.3 * Math.sin(time * 0.00031)), y: H * (0.5 + 0.38 * Math.sin(time * 0.00053 + 1)) };
+  }
+  function draw(now) {
+    t = now || 0;
+    ctx.clearRect(0, 0, W, H);
+    var p = pad(t), R = Math.max(90, Math.min(W, H) * 0.2);
+    for (var i = 0; i < swirls.length; i++) {
+      var s = swirls[i], d = Math.hypot(s.x - p.x, s.y - p.y);
+      if (!reduce && d < R) s.haze = Math.max(0, s.haze - 0.05);
+      else if (!reduce) s.haze = Math.min(1, s.haze + 0.0015);
+      if (s.haze < 0.02) continue;
+      ctx.strokeStyle = 'rgba(214,200,240,' + (0.16 * s.haze).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, s.a0, s.a0 + s.span); ctx.stroke();
+    }
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+    g.addColorStop(0, 'rgba(126,240,208,0.18)'); g.addColorStop(.5, 'rgba(199,166,255,0.08)'); g.addColorStop(1, 'rgba(199,166,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 0.004);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.2;
+    for (var k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(0, 0, R * (0.35 + k * 0.18), k, k + 1.4); ctx.stroke(); }
+    ctx.restore();
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  window.addEventListener('resize', size);
+  if (reduce) draw(0); else requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Detail Trail</title>
+<meta name="description" content="Mobile auto detailing from Burleson across Fort Worth, Cleburne, Arlington, Dallas, Joshua and Denton. Three service tiers you can combine into a custom detail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Familjen+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: trail map. Dusk indigo with topographic contours, a coral route that draws itself between the towns served, monospace map labels. */
+:root {
+  --dusk: #161a33;
+  --dusk-2: #20264a;
+  --contour: #5b65a8;
+  --coral: #ff6f61;
+  --coral-ink: #2a0905;
+  --sand: #f4efe6;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --fg: #171a2b;
+  --muted: #5d6178;
+  --line: #dfdde6;
+  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --body: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1226; --surface: #171b36; --fg: #ecebf4; --muted: #a3a6c2; --line: #2a2f55; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1226; --surface: #171b36; --fg: #ecebf4; --muted: #a3a6c2; --line: #2a2f55; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--coral); color: var(--coral-ink); font: 700 .78rem/1.3 var(--mono); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(80% 70% at 75% 30%, #2b3266 0%, transparent 70%), linear-gradient(180deg, var(--dusk-2), var(--dusk)); color: var(--sand); }
+.topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+.topo path { fill: none; stroke: var(--contour); stroke-width: 1; }
+.topo g { animation: drift 30s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-30px, 12px); } }
+.hero .wrap { position: relative; padding-block: 1.3rem 3.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 400 1.15rem/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.brand-text span { color: var(--coral); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; color: #c9cbe6; padding: .6rem .75rem; border: 1px solid transparent; border-radius: 4px; }
+.links a:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+.links a[aria-current="page"] { color: var(--coral); border-color: var(--coral); }
+
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.coord { font: 700 .78rem/1 var(--mono); letter-spacing: .08em; color: var(--coral); text-transform: uppercase; }
+h1 { font: 400 clamp(2.5rem, 7vw, 5rem)/.98 var(--display); text-transform: uppercase; margin: 1rem 0 1.2rem; letter-spacing: -.01em; max-width: 11ch; text-wrap: balance; }
+h1 span { -webkit-text-stroke: 2px var(--sand); color: transparent; }
+.lede { font-size: 1.14rem; color: #cfd1ea; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 4px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--coral); color: var(--coral-ink); box-shadow: 4px 4px 0 #fff; }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #fff; }
+.btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+.map { width: 100%; height: auto; display: block; }
+.map .route { fill: none; stroke: var(--coral); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 4s ease-out .4s forwards; }
+.map .route-shadow { fill: none; stroke: rgba(255,111,97,.18); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.map .pin circle { fill: var(--dusk); stroke: var(--sand); stroke-width: 2.5; }
+.map .pin.home circle { fill: var(--coral); stroke: #fff; }
+.map .pin text { font: 700 12px var(--mono); fill: var(--sand); letter-spacing: .04em; }
+.map .pin { opacity: 0; animation: pop .4s ease-out forwards; }
+.map .pulse { fill: none; stroke: var(--coral); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.2s ease-out infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { opacity: 1; } }
+@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.8rem, 4.3vw, 2.7rem)/1.02 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .76rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--coral); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem; position: relative; transition: transform .2s ease, box-shadow .2s ease; }
+.tier:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--coral); }
+.tier .mark { font: 700 .74rem/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
+.tier h3 { font: 400 1.35rem/1.1 var(--display); text-transform: uppercase; margin: .7rem 0 .45rem; }
+.tier p { margin: 0; color: var(--muted); }
+.tier svg { position: absolute; right: 1.2rem; top: 1.2rem; width: 30px; height: 30px; color: var(--coral); }
+.combine { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; padding: 1.2rem 1.4rem; border: 2px dashed var(--coral); border-radius: 6px; }
+.combine b { font: 400 1.05rem/1.2 var(--display); text-transform: uppercase; }
+.combine span { color: var(--muted); }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: s; position: relative; }
+.step { position: relative; padding-top: 3rem; }
+.step::before { counter-increment: s; content: "0" counter(s); position: absolute; top: 0; left: 0; font: 700 .9rem/1 var(--mono); color: var(--coral-ink); background: var(--coral); padding: .45rem .55rem; border-radius: 3px; }
+.step::after { content: ""; position: absolute; top: .95rem; left: 3.2rem; right: -1rem; border-top: 2px dotted var(--line); }
+.step h3 { font: 700 1.15rem/1.25 var(--body); margin: 0 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.towns { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; }
+.towns li { font: 700 .82rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); display: flex; gap: .5rem; align-items: center; }
+.towns li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex: none; }
+
+.book { background: linear-gradient(160deg, var(--dusk-2), var(--dusk)); color: var(--sand); border-radius: 8px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; pointer-events: none; }
+.book svg.bg path { fill: none; stroke: var(--contour); }
+.book > :not(.bg) { position: relative; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #cfd1ea; max-width: 52ch; }
+.phone { font: 400 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); font-variant-numeric: tabular-nums; user-select: all; }
+
+.sub { padding-block: .4rem 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; margin-bottom: 1rem; color: var(--coral); }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 700 .74rem/1.4 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--coral); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font: 400 .8rem/1.5 var(--mono); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .map { max-width: 460px; margin-inline: auto; } .step::after { display: none; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } h1 span { -webkit-text-stroke-width: 1.5px; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .topo g, .map .pulse { animation: none; }
+  .map .route { animation: none; stroke-dashoffset: 0; }
+  .map .pin { animation: none; opacity: 1; }
+  .rise, .tier, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for The Detail Trail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <svg class="topo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g>
+      <path d="M-50 120 C150 60 300 180 520 120 S 900 40 1250 140"/>
+      <path d="M-50 170 C160 110 320 230 540 170 S 910 90 1250 190"/>
+      <path d="M-50 230 C170 170 330 290 560 230 S 920 150 1250 250"/>
+      <path d="M-50 520 C200 470 360 590 620 530 S 980 450 1250 540"/>
+      <path d="M-50 580 C210 530 370 650 640 590 S 990 510 1250 600"/>
+      <path d="M-50 640 C220 590 380 710 660 650 S 1000 570 1250 660"/>
+      <path d="M820 330 C880 270 1000 280 1030 340 S 960 450 880 420 S 770 380 820 330z"/>
+      <path d="M850 340 C890 300 975 305 995 350 S 945 420 890 405 S 820 375 850 340z"/>
+      <path d="M880 350 C905 330 950 333 960 358 S 935 392 905 386 S 865 368 880 350z"/>
+      <path d="M140 360 C200 320 290 330 300 380 S 230 460 170 440 S 90 400 140 360z"/>
+      <path d="M170 372 C210 350 265 356 270 386 S 225 430 190 420 S 140 395 170 372z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="The Detail Trail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="6" fill="#ff6f61"/>
+          <path d="M8 36 C16 34 14 24 22 22 S 30 14 40 12" fill="none" stroke="#161a33" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+          <circle cx="40" cy="12" r="4" fill="#161a33"/>
+          <circle cx="8" cy="36" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">The Detail <span>Trail</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid" data-view-part="home">
+      <div>
+        <div class="coord">Burleson, TX · Mobile auto detailing</div>
+        <h1>Every stop on the trail <span>gets detailed.</span></h1>
+        <p class="lede">The Detail Trail travels to you across Burleson, Fort Worth, Cleburne, Arlington, Dallas, Joshua and Denton. Pick from three service tiers, or combine them into a custom detail built for your vehicle.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+18176009827">Call or text</a>
+          <a class="btn btn-ghost" href="mailto:thedetailtrail@gmail.com">Email to book</a>
+        </div>
+      </div>
+      <svg class="map" viewBox="0 0 420 380" role="img" aria-label="Map of towns served: Denton, Dallas, Arlington, Fort Worth, Burleson, Joshua and Cleburne">
+        <path class="route-shadow" d="M120 352 L136 316 L160 276 L150 196 L236 206 L320 186 L252 48"/>
+        <path class="route" d="M120 352 L136 316 L160 276 L150 196 L236 206 L320 186 L252 48"/>
+        <g class="pin" style="animation-delay:.4s"><circle cx="120" cy="352" r="6"/><text x="134" y="356">CLEBURNE</text></g>
+        <g class="pin" style="animation-delay:.8s"><circle cx="136" cy="316" r="6"/><text x="150" y="320">JOSHUA</text></g>
+        <g class="pin home" style="animation-delay:1.2s"><circle class="pulse" cx="160" cy="276" r="8"/><circle cx="160" cy="276" r="8"/><text x="176" y="280">BURLESON · HOME BASE</text></g>
+        <g class="pin" style="animation-delay:1.8s"><circle cx="150" cy="196" r="6"/><text x="34" y="182">FORT WORTH</text></g>
+        <g class="pin" style="animation-delay:2.4s"><circle cx="236" cy="206" r="6"/><text x="196" y="232">ARLINGTON</text></g>
+        <g class="pin" style="animation-delay:3s"><circle cx="320" cy="186" r="6"/><text x="300" y="166">DALLAS</text></g>
+        <g class="pin" style="animation-delay:3.8s"><circle cx="252" cy="48" r="6"/><text x="266" y="52">DENTON</text></g>
+        <path d="M384 330 l10 -26 l10 26 l-10 -7z" fill="#f4efe6" opacity=".7"/>
+        <text x="390" y="350" font-family="Space Mono, monospace" font-size="11" fill="#f4efe6" opacity=".7">N</text>
+      </svg>
+    </div>
+
+    <div class="sub" data-view-part="sub" hidden>
+      <div class="coord" id="sub-eyebrow">The Detail Trail</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Inside, outside, or both</h2>
+      <p class="intro rise">Every detail is done by hand at your location. The Detail Trail offers three service tiers that can be combined into a custom detail to fit you and your vehicle's needs. Call or text for what each tier includes.</p>
+      <div class="tiers">
+        <article class="tier rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <div class="mark">OUTSIDE</div>
+          <h3>Exterior</h3>
+          <p>Paint, wheels, tires and glass cleaned up so your vehicle looks sharp on the road.</p>
+        </article>
+        <article class="tier rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9"/><path d="M5 14h14"/></svg>
+          <div class="mark">INSIDE</div>
+          <h3>Interior</h3>
+          <p>Seats, carpets, dash and console brought back to clean, inside where you spend your time.</p>
+        </article>
+        <article class="tier rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <div class="mark">EVERYTHING</div>
+          <h3>Full detail</h3>
+          <p>Inside and out in one visit, for when the whole vehicle is ready for a reset.</p>
+        </article>
+      </div>
+      <div class="combine rise"><b>Build a custom detail</b><span>Combine the three service tiers into one visit built around your vehicle.</span></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Book in three steps</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step rise"><h3>Call, email or text</h3><p>Tell us your vehicle and what it needs, and we'll match you to a tier or a custom detail.</p></div>
+        <div class="step rise"><h3>We hit the trail</h3><p>We travel to your home or workplace on the day you choose.</p></div>
+        <div class="step rise"><h3>Detail done on site</h3><p>Your vehicle is detailed right where it's parked. No drop-off, no waiting room.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="area rise">All details are mobile and booked by appointment. <strong>Call, text or email</strong> to find a time.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">On the trail</h2>
+        <p class="area rise">Based in <strong>Burleson, TX</strong> and traveling across the Metroplex:</p>
+        <ul class="towns rise">
+          <li>Burleson</li><li>Fort Worth</li><li>Cleburne</li><li>Arlington</li><li>Dallas</li><li>Joshua</li><li>Denton</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 120 800 50"/><path d="M0 110 C220 70 420 170 800 100"/><path d="M0 230 C240 190 460 290 800 220"/><path d="M0 280 C260 240 480 340 800 270"/></svg>
+        <div class="kicker">Next stop: your driveway</div>
+        <h2>Book your detail</h2>
+        <p>Call, text or email to book a mobile appointment.</p>
+        <div class="phone">(817) 600-9827</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+18176009827">Call now</a>
+          <a class="btn btn-ghost" href="mailto:thedetailtrail@gmail.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M12 34 C18 32 17 24 23 22 S 30 15 36 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="13" r="3.4" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos from real stops along the trail, from Cleburne to Denton, will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M15 18h18M15 24h18M15 30h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Tiers and prices</h2>
+      <p class="intro">Pricing for each tier and custom combinations is on the way. Until then, call or text (817) 600-9827 for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+18176009827">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book a mobile appointment by call, email or text.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(817) 600-9827</dd></div>
+          <div><dt>Email</dt><dd class="sel">thedetailtrail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Burleson, TX</dd></div>
+          <div><dt>Service area</dt><dd>Burleson, Fort Worth, Cleburne, Arlington, Dallas, Joshua and Denton</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Dfwmobiledetailing/" target="_blank" rel="noopener">The Detail Trail</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="area">Mobile auto detailing · Exterior · Interior · Three service tiers that combine into a custom detail</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© The Detail Trail · Burleson, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'The Detail Trail'], pricing: ['Pricing', 'The Detail Trail'], contact: ['Contact', 'Burleson, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
