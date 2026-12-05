@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Torres Mobile Details</title>
+<meta name="description" content="Mobile car detailing in Waco, Texas. We come to you and clean your vehicle inside and out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Layout: a retro Central Texas sunset hero, a striped sun sinking behind a highway that keeps rolling toward you, then a warm cream page with teal and sunset-orange accents. */
+:root {
+  --teal: #0f3d42;
+  --teal-2: #155a5f;
+  --sun: #f26b3a;
+  --gold: #f7b538;
+  --rose: #e0475e;
+  --bg: #fbf4e8;
+  --surface: #fffaf2;
+  --fg: #16302f;
+  --muted: #5d6b67;
+  --line: #ead9c0;
+  --accent: #f26b3a;
+  --accent-ink: #2a0e02;
+  --accent-text: #b8441a;
+  --display: "Righteous", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b2224; --surface: #10302f; --fg: #f6ecdc; --muted: #a9bcb6; --line: #1f4645; --accent-text: #ff9466;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b2224; --surface: #10302f; --fg: #f6ecdc; --muted: #a9bcb6; --line: #1f4645; --accent-text: #ff9466;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--teal); color: #fbe8c8; font: 700 .8rem/1.3 var(--body); text-align: center; border-bottom: 3px solid var(--gold); }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #fff8ec; isolation: isolate;
+  background: linear-gradient(180deg, #1c2b4d 0%, #6a2f5c 34%, #d9534f 58%, #f39a4a 74%, #f7c66a 100%); }
+.scene { position: absolute; inset: auto 0 0 0; height: 58%; z-index: -1; pointer-events: none; }
+.sun { position: absolute; left: 50%; bottom: 44%; width: min(52vw, 440px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background: linear-gradient(180deg, #ffe38a 0%, #ffb347 55%, #ff7a3d 100%);
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px); mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px);
+  -webkit-mask-size: 100% 200%; mask-size: 100% 200%; animation: bands 5s linear infinite; opacity: .95; }
+@keyframes bands { to { -webkit-mask-position: 0 -40px; mask-position: 0 -40px; } }
+.ground { position: absolute; inset: 56% 0 0 0; background: linear-gradient(180deg, #2a1838, #0f3d42); }
+.hills { position: absolute; left: 0; right: 0; bottom: 44%; width: 100%; height: 60px; }
+.road { position: absolute; left: 50%; bottom: 0; width: 160%; height: 44%; transform: translateX(-50%); overflow: hidden;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); background: #1a1420; }
+.road::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.4%; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, var(--gold) 0 18px, transparent 18px 40px); background-size: 100% 40px; animation: roll .7s linear infinite; }
+@keyframes roll { to { background-position: 0 40px; } }
+.hero .wrap { position: relative; padding-block: 1.4rem 9rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.2rem/1 var(--display); letter-spacing: .02em; }
+.brand-text span { color: var(--gold); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 700 .92rem/1 var(--body); text-decoration: none; color: #fde9d0; padding: .6rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.links a[aria-current="page"] { background: var(--gold); color: #2b1800; }
+.eyebrow { font: 900 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #ffe2a8; }
+.home-hero { text-align: center; display: flex; flex-direction: column; align-items: center; }
+h1 { font: 400 clamp(2.6rem, 8vw, 5.4rem)/.98 var(--display); margin: .9rem 0 1.1rem; max-width: 14ch; text-wrap: balance; text-shadow: 0 4px 0 rgba(42,14,40,.35); }
+h1 span { color: #ffe38a; }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #fff1dd; margin: 0 auto 2rem; text-shadow: 0 1px 8px rgba(40,10,30,.35); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 900 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--teal); color: #fff; box-shadow: 0 8px 0 #06272a; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #06272a; }
+.btn-ghost { background: #fff6e6; color: var(--teal); box-shadow: 0 8px 0 rgba(0,0,0,.2); }
+.btn-ghost:hover { transform: translateY(-2px); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 2.2rem; padding: 0; list-style: none; }
+.chips li { font: 700 .88rem/1 var(--body); padding: .55rem .9rem; border-radius: 999px; background: rgba(15,61,66,.55); color: #fff3e0; backdrop-filter: blur(4px); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.9rem, 4.6vw, 2.8rem)/1.05 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--accent-text); font: 900 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+.svc { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 1.6rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: rotate(-.6deg) translateY(-4px); border-color: var(--sun); }
+.svc .ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, var(--gold), var(--sun)); color: #2a0e02; }
+.svc .ic svg { width: 26px; height: 26px; }
+.svc h3 { font: 400 1.35rem/1.15 var(--display); margin: .3rem 0 0; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: var(--teal); color: #f8ecd8; position: relative; }
+.band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--gold) 0 33%, var(--sun) 33% 66%, var(--rose) 66%); }
+.band .sec-eyebrow { color: var(--gold); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.step b { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #2b1800; font: 400 1.4rem/1 var(--display); }
+.step h3 { font: 400 1.25rem/1.2 var(--display); margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: #cfe0dc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.note { background: var(--surface); border: 2px dashed var(--line); border-radius: 22px; padding: 1.6rem; }
+.note p { margin: 0 0 .6rem; color: var(--muted); }
+.note strong { color: var(--fg); }
+.big { font: 400 1.6rem/1.2 var(--display); color: var(--accent-text); margin: 0 0 .4rem; }
+
+.book { background: linear-gradient(180deg, #6a2f5c, #d9534f 60%, #f39a4a); color: #fff; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; justify-items: center; text-align: center; }
+.book h2 { margin: 0; }
+.book .sec-eyebrow { color: #ffe2a8; }
+.book p { margin: 0; color: #fff1dd; max-width: 50ch; }
+.phone { font: 400 clamp(1.7rem, 5.4vw, 2.6rem)/1 var(--display); user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-head { text-align: center; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin: .8rem auto 0; }
+.hero.is-sub .wrap { padding-bottom: 6rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 2px dotted var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); text-decoration: none; }
+.sel { user-select: all; }
+
+@media (max-width: 600px) { .scene { height: 40%; } .sun { width: 62vw; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } .links a { padding: .55rem .65rem; } .hero .wrap { padding-bottom: 7rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .road::before { animation: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Torres Mobile Details by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="ground"></div>
+    <svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 60V38c120-22 220-30 340-14s200 10 300-8 220-20 330 0 170 20 230 10v34z" fill="#2a1838"/></svg>
+    <div class="road"></div>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Torres Mobile Details home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#0f3d42" stroke="#f7b538" stroke-width="2"/>
+          <path d="M8 27a16 16 0 0 1 32 0z" fill="#f26b3a"/>
+          <path d="M9 22h30M10 25h28" stroke="#0f3d42" stroke-width="1.6"/>
+          <path d="M11 33h26l-2.2-4.6c-.4-.9-1.3-1.4-2.3-1.4H15.5c-1 0-1.9.5-2.3 1.4z" fill="#fff4de"/>
+          <circle cx="16.5" cy="34" r="2.4" fill="#f7b538"/><circle cx="31.5" cy="34" r="2.4" fill="#f7b538"/>
+        </svg>
+        <span class="brand-text">Torres <span>Mobile</span> Details</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="home-hero" data-view-part="home">
+      <div class="eyebrow">Mobile car detailing · Waco, Texas</div>
+      <h1>Clean inside and out, <span>wherever you park.</span></h1>
+      <p class="lede">Torres Mobile Details drives to you anywhere around Waco and details your car, truck or SUV inside and out. The owners are back doing every detail themselves.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+12545235451">Call or text (254) 523-5451</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <ul class="chips">
+        <li>We come to you</li>
+        <li>Owner-run details</li>
+        <li>Waco, TX</li>
+      </ul>
+    </div>
+    <div class="sub-head" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Torres Mobile Details</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing that comes to you</h2>
+      <p class="intro rise">At home, at work or at the apartment lot. You hand over the keys and get on with your day.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18h14M6 18V11l2-4h8l2 4v7M6 11h12"/><path d="M9 14h6"/></svg></div>
+          <h3>Interior detail</h3>
+          <p>Vacuuming, seats, carpets, dash, door panels and glass cleaned from front to back.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Exterior detail</h3>
+          <p>Hand wash, wheels and tires, and a clean dry so the paint looks its best.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div>
+          <h3>Full inside and out</h3>
+          <p>Interior and exterior together for the full reset, done in your driveway.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Easy as one, two, three</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><div><h3>Call or text</h3><p>Tell us your vehicle, what it needs and when works for you.</p></div></div>
+        <div class="step rise"><b>2</b><div><h3>We drive to you</h3><p>We show up at your home or work anywhere around Waco.</p></div></div>
+        <div class="step rise"><b>3</b><div><h3>Enjoy the clean</h3><p>Hop back into a vehicle that's clean inside and out.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Open every day</h2>
+        <div class="note rise">
+          <p class="big">7 days a week</p>
+          <p>Call or text <strong>(254) 523-5451</strong> to set a time that fits your schedule.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Waco and nearby</h2>
+        <p class="intro rise" style="margin:0">Based in <strong style="color:var(--fg)">Waco, TX</strong> and coming to homes, apartments and workplaces around the city. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready to roll</div>
+        <h2>Get your car detailed this week</h2>
+        <p>Call or text for a time and a price for your vehicle, or send us a message on Facebook.</p>
+        <div class="phone">(254) 523-5451</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+12545235451">Call now</a><a class="btn btn-ghost" href="https://www.facebook.com/Torresmobiledetails/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#f26b3a" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 28a14 14 0 0 1 28 0z" fill="#f7b538"/><path d="M10 32h28" stroke="#0f3d42" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details from around Waco will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#f26b3a" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#0f3d42" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Set prices, posted here</h2>
+      <p class="intro">Our set prices for interior, exterior and full details are coming to this page. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+12545235451">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach us by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(254) 523-5451</dd></div>
+          <div><dt>Email</dt><dd class="sel">azerodtail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Waco, TX</dd></div>
+          <div><dt>Service area</dt><dd>Waco and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Torresmobiledetails/" target="_blank" rel="noopener">facebook.com/Torresmobiledetails →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Open every day</h2>
+        <p class="intro" style="margin-bottom:1.5rem">Call or text to pick a time.</p>
+        <div class="sec-eyebrow">Services</div>
+        <p class="intro">Interior detailing · Exterior detailing · Full inside and out · Mobile, at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Torres Mobile Details · Waco, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var hero = document.getElementById('hero');
+  var titles = { work: ['Our work', 'Torres Mobile Details'], pricing: ['Pricing', 'Torres Mobile Details'], contact: ['Contact', 'Waco, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('is-sub', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VIP Mobile Detailing</title>
+<meta name="description" content="Mobile car detailing in Lubbock, Texas. VIP treatment for your vehicle, right where it's parked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: a red-carpet night hero with two spotlights sweeping over a floating gold "all-access" pass, then a soft champagne page with plum and gold detailing. */
+:root {
+  --night: #120a17;
+  --plum: #2b1236;
+  --velvet: #6b1631;
+  --gold: #d8b56a;
+  --gold-2: #f3dea4;
+  --bg: #f8f3ea;
+  --surface: #fffdf9;
+  --fg: #1d1222;
+  --muted: #6b5e6e;
+  --line: #e7dccb;
+  --accent: #d8b56a;
+  --accent-ink: #231505;
+  --accent-text: #8a6421;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110a15; --surface: #1b1220; --fg: #f4ecdf; --muted: #b5a7b4; --line: #34253b; --accent-text: #e5c57c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110a15; --surface: #1b1220; --fg: #f4ecdf; --muted: #b5a7b4; --line: #34253b; --accent-text: #e5c57c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.04rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: linear-gradient(90deg, #b8924a, var(--gold-2), #b8924a); color: var(--accent-ink); font: 500 .82rem/1.3 var(--body); text-align: center; letter-spacing: .02em; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #f6eedf; isolation: isolate;
+  background: radial-gradient(90% 60% at 50% 120%, rgba(107,22,49,.75), transparent 70%), linear-gradient(180deg, var(--night), var(--plum)); }
+.spot { position: absolute; top: -30%; width: 70%; height: 160%; z-index: -1; pointer-events: none; mix-blend-mode: screen;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(255,235,190,.16) 12deg, rgba(255,235,190,.05) 22deg, transparent 30deg);
+  transform-origin: 50% 0; }
+.spot.a { left: -10%; animation: swingA 9s ease-in-out infinite alternate; }
+.spot.b { right: -10%; animation: swingB 11s ease-in-out infinite alternate; }
+@keyframes swingA { from { transform: rotate(-22deg); } to { transform: rotate(14deg); } }
+@keyframes swingB { from { transform: rotate(20deg); } to { transform: rotate(-16deg); } }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: #fff; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 800 1.15rem/1 var(--display); letter-spacing: .01em; }
+.brand-text small { display: block; font: 500 .68rem/1.3 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-top: .25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .9rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: #d9cbd6; padding: .6rem .8rem; border-bottom: 1px solid transparent; }
+.links a:hover { color: #fff; border-color: rgba(216,181,106,.5); }
+.links a[aria-current="page"] { color: var(--gold-2); border-color: var(--gold); }
+
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font: 500 .78rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 800 clamp(2.6rem, 7.6vw, 5.4rem)/1 var(--display); margin: 1rem 0 1.2rem; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 600; background: linear-gradient(100deg, #b8924a 0%, var(--gold-2) 30%, #fff6dc 45%, var(--gold) 60%, #b8924a 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gilt 6s ease-in-out infinite; }
+@keyframes gilt { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.lede { font-size: 1.15rem; max-width: 44ch; color: #d8cad4; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 .95rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.5rem; border-radius: 2px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--accent-ink); box-shadow: 0 10px 30px rgba(216,181,106,.25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(216,181,106,.4); }
+.btn-ghost { border: 1px solid rgba(216,181,106,.6); color: var(--gold-2); }
+.btn-ghost:hover { background: rgba(216,181,106,.1); }
+
+/* Pass */
+.pass-stage { perspective: 900px; display: grid; place-items: center; }
+.pass { width: min(100%, 340px); aspect-ratio: 3 / 4.3; border-radius: 18px; padding: 1.6rem; position: relative; overflow: hidden;
+  background: linear-gradient(150deg, #2a1534, #12091a 60%); border: 1px solid rgba(216,181,106,.55);
+  box-shadow: 0 40px 80px rgba(0,0,0,.55), inset 0 0 0 6px rgba(216,181,106,.08);
+  display: flex; flex-direction: column; justify-content: space-between; animation: float 7s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes float { 0%, 100% { transform: rotateY(-14deg) rotateX(6deg) translateY(0); } 50% { transform: rotateY(10deg) rotateX(-4deg) translateY(-10px); } }
+.pass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,240,200,.22) 48%, transparent 60%); background-size: 250% 100%; animation: glare 7s ease-in-out infinite; }
+@keyframes glare { 0%, 100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
+.pass .hole { width: 46px; height: 10px; border-radius: 999px; background: var(--night); border: 1px solid rgba(216,181,106,.4); margin: 0 auto; }
+.pass .tag { font: 500 .7rem/1 var(--body); letter-spacing: .4em; text-transform: uppercase; color: var(--gold); text-align: center; }
+.pass .vip { font: 800 clamp(4rem, 12vw, 5.6rem)/1 var(--display); text-align: center; background: linear-gradient(180deg, var(--gold-2), #b8924a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pass .meta { display: grid; gap: .5rem; border-top: 1px dashed rgba(216,181,106,.45); padding-top: 1rem; font-size: .85rem; color: #d8cad4; }
+.pass .meta div { display: flex; justify-content: space-between; gap: .5rem; }
+.pass .meta b { color: var(--gold-2); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; }
+
+.rope { display: block; width: 100%; height: 46px; margin-top: 2.5rem; }
+
+/* Sections */
+section { padding-block: 4.8rem; }
+h2 { font: 800 clamp(1.9rem, 4.4vw, 2.9rem)/1.08 var(--display); margin: .7rem 0 1rem; text-wrap: balance; }
+h2 em { font-style: italic; font-weight: 600; color: var(--accent-text); }
+.sec-eyebrow { color: var(--accent-text); font: 500 .76rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.center { text-align: center; }
+.center .intro { margin-inline: auto; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: .5rem; text-align: center; align-items: center; position: relative; transition: transform .25s ease, box-shadow .25s ease; }
+.svc::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); pointer-events: none; }
+.svc:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(43,18,54,.12); }
+.svc svg { width: 36px; height: 36px; color: var(--accent-text); }
+.svc h3 { font: 800 1.35rem/1.15 var(--display); margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: linear-gradient(180deg, var(--plum), var(--night)); color: #f1e6da; }
+.band .sec-eyebrow { color: var(--gold); }
+.band h2 em { color: var(--gold-2); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.2rem; margin-top: 2.4rem; text-align: center; }
+.step b { display: block; font: 600 italic 3rem/1 var(--display); color: var(--gold); }
+.step h3 { font: 800 1.25rem/1.2 var(--display); margin: .6rem 0 .3rem; }
+.step p { margin: 0; color: #cdbfcb; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 1.8rem; }
+.card p { color: var(--muted); margin: 0 0 .6rem; }
+.card strong { color: var(--fg); }
+
+.book { background: radial-gradient(100% 120% at 50% 0%, var(--velvet), var(--night)); color: #fff; padding: clamp(2rem, 5vw, 3.8rem); display: grid; gap: 1.1rem; justify-items: center; text-align: center; border: 1px solid rgba(216,181,106,.45); }
+.book h2 { margin: 0; }
+.book .sec-eyebrow { color: var(--gold); }
+.book p { margin: 0; color: #dccdd6; max-width: 50ch; }
+.phone { font: 800 clamp(1.8rem, 5.4vw, 2.7rem)/1 var(--display); color: var(--gold-2); user-select: all; font-variant-numeric: lining-nums; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .76rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+.sel { user-select: all; }
+
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .pass { width: min(100%, 300px); } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1rem; } .links a { padding: .55rem .55rem; letter-spacing: .04em; } }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .spot, h1 em, .pass, .pass::after { animation: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for VIP Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="spot a" aria-hidden="true"></div>
+  <div class="spot b" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="VIP Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 2l19 11v22L24 46 5 35V13z" fill="#1d1222" stroke="#d8b56a" stroke-width="1.6"/>
+          <path d="M14 18l4 3.5L24 13l6 8.5 4-3.5-2.5 13h-15z" fill="#d8b56a"/>
+          <path d="M16 34h16" stroke="#f3dea4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">VIP Mobile Detailing<small>Lubbock · Texas</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing · Lubbock, TX</div>
+          <h1>Every car gets the <em>VIP treatment.</em></h1>
+          <p class="lede">Mobile detailing across Lubbock for cars, trucks and SUVs. We bring the detail to your driveway or workplace, so your vehicle gets the star treatment without you leaving home.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+18067600205">Call (806) 760-0205</a>
+            <a class="btn btn-ghost" href="https://www.facebook.com/vipmobiledetailing806/" target="_blank" rel="noopener">Book on Facebook</a>
+          </div>
+        </div>
+        <div class="pass-stage" aria-hidden="true">
+          <div class="pass">
+            <div>
+              <div class="hole"></div>
+              <div class="tag" style="margin-top:1.2rem">All access</div>
+            </div>
+            <div class="vip">VIP</div>
+            <div class="meta">
+              <div><b>Service</b><span>Mobile detail</span></div>
+              <div><b>Venue</b><span>Your driveway</span></div>
+              <div><b>City</b><span>Lubbock, TX</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="rope" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M30 10C200 48 400 48 600 10S1000 48 1170 10" fill="none" stroke="#8d1d3f" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#d8b56a"><circle cx="30" cy="10" r="8"/><circle cx="600" cy="10" r="8"/><circle cx="1170" cy="10" r="8"/></g>
+      </svg>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">VIP Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap center">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing, <em>delivered</em></h2>
+      <p class="intro rise">Hand care for your vehicle, done wherever it's parked in Lubbock.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18h14M6 18V11l2-4h8l2 4v7M6 11h12"/></svg>
+          <h3>Interior detail</h3>
+          <p>Seats, carpets, dash, consoles and glass cleaned with care, front to back.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior detail</h3>
+          <p>Hand wash, wheels and tires, and a finish that brings back the shine.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Full VIP detail</h3>
+          <p>Inside and out together, for a vehicle that feels brand new again.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap center">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Your spot on the <em>guest list</em></h2>
+      <div class="steps">
+        <div class="step rise"><b>i.</b><h3>Book a time</h3><p>Pick an open slot on our Facebook page, or call to set one up.</p></div>
+        <div class="step rise"><b>ii.</b><h3>We arrive</h3><p>We come to your home or work anywhere in Lubbock with everything we need.</p></div>
+        <div class="step rise"><b>iii.</b><h3>Roll out in style</h3><p>Step back into a clean, fresh vehicle. No waiting room required.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Scheduling</div>
+        <h2 class="rise">Book a slot that fits</h2>
+        <div class="card rise">
+          <p>Open time slots are posted on our <strong>Facebook page</strong>, where you can book right there.</p>
+          <p>Prefer to talk? Call <strong>(806) 760-0205</strong> and we'll find a time.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">All around Lubbock</h2>
+        <p class="intro rise" style="margin:0">Based in <strong style="color:var(--fg)">Lubbock, TX</strong> and coming to homes, apartments and workplaces across the city. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Reserve your detail</div>
+        <h2>Ready for the red carpet?</h2>
+        <p>Book a time on Facebook or call for a quote on your vehicle.</p>
+        <div class="phone">(806) 760-0205</div>
+        <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="tel:+18067600205">Call now</a><a class="btn btn-ghost" href="https://www.facebook.com/vipmobiledetailing806/" target="_blank" rel="noopener">Book on Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 11v22L24 46 5 35V13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M15 30l6-7 4 4 3-3 5 6z" fill="currentColor"/><circle cx="29" cy="17" r="2.5" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real VIP details from around Lubbock will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 11v22L24 46 5 35V13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Our detail packages and prices are coming to this page. Until then, call (806) 760-0205 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+18067600205">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, email or book a time on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd class="sel">(806) 760-0205</dd></div>
+          <div><dt>Email</dt><dd class="sel">stevenvilla806@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Lubbock, TX</dd></div>
+          <div><dt>Service area</dt><dd>Lubbock and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://www.facebook.com/vipmobiledetailing806/" target="_blank" rel="noopener">Booking on Facebook →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/vipmobiledetailing806/" target="_blank" rel="noopener">facebook.com/vipmobiledetailing806 →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Scheduling</div>
+        <h2 style="font-size:1.6rem">Open slots on Facebook</h2>
+        <p class="intro" style="margin-bottom:1.5rem">Pick an available time on the Facebook page, or call to set one up.</p>
+        <div class="sec-eyebrow">Services</div>
+        <p class="intro">Interior detailing · Exterior detailing · Full inside and out · Mobile, at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© VIP Mobile Detailing · Lubbock, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'VIP Mobile Detailing'], pricing: ['Pricing', 'VIP Mobile Detailing'], contact: ['Contact', 'Lubbock, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

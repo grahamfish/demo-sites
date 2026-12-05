@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dirty Bird Xtreme Detailing</title>
+<meta name="description" content="Fully mobile car detailing for Tyler, Chandler and East Texas. We bring our own water and power.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a gritty East Texas red-clay hero where a squeegee keeps wiping mud off a glossy panel, then a sandy, hard-working page with hi-vis lime accents. */
+:root {
+  --dirt: #1e1913;
+  --dirt-2: #2c241a;
+  --clay: #9a5a2e;
+  --mud: #5b4026;
+  --bg: #f4efe6;
+  --surface: #fffdf8;
+  --fg: #1e1913;
+  --muted: #6b5f50;
+  --line: #e1d7c6;
+  --accent: #c7f23a;      /* hi-vis lime */
+  --accent-ink: #172000;
+  --accent-text: #4d6b00; /* lime readable on light */
+  --display: "Black Ops One", Impact, system-ui, sans-serif;
+  --body: "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110c; --surface: #201a13; --fg: #f2ebdf; --muted: #b3a690; --line: #3a3024; --accent-text: #c7f23a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110c; --surface: #201a13; --fg: #f2ebdf; --muted: #b3a690; --line: #3a3024; --accent-text: #c7f23a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 500 1.08rem/1.55 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.ribbon { background: var(--accent); color: var(--accent-ink); font: 700 .85rem/1.3 var(--body); text-align: center; letter-spacing: .01em; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #f6efe2; isolation: isolate;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(154,90,46,.55), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(91,64,38,.7), transparent 60%),
+    linear-gradient(170deg, var(--dirt-2), var(--dirt)); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
+  background-image: radial-gradient(rgba(255,230,200,.6) 1px, transparent 1.4px); background-size: 7px 7px; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.1rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 700 .7rem/1.2 var(--body); letter-spacing: .22em; color: var(--accent); text-transform: uppercase; margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .95rem/1 var(--body); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; color: #e4d8c4; padding: .6rem .8rem; border-radius: 4px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font: 700 .85rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 400 clamp(2.5rem, 7.4vw, 5.2rem)/.95 var(--display); margin: .9rem 0 1.2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.22rem; max-width: 44ch; color: #e1d5c1; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.05rem/1 var(--body); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 4px 4px 0 #000; }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { border-color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; padding: 0; list-style: none; }
+.facts li { font: 700 .9rem/1 var(--body); text-transform: uppercase; letter-spacing: .06em; padding: .55rem .8rem; border: 1px dashed rgba(199,242,58,.55); border-radius: 3px; color: #efe6d6; }
+
+/* Squeegee panel */
+.panel { position: relative; aspect-ratio: 4 / 3.2; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
+  background: linear-gradient(135deg, #0d3b2e 0%, #13563f 45%, #0b2e24 100%); }
+.panel .gloss { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.32) 45%, transparent 55%); background-size: 260% 100%; animation: glint 6s ease-in-out infinite; }
+@keyframes glint { 0%, 55% { background-position: 120% 0; } 100% { background-position: -60% 0; } }
+.panel .label { position: absolute; left: 1rem; bottom: 1rem; font: 700 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.panel .mud { position: absolute; inset: 0; width: 100%; height: 100%; animation: unmud 6s linear infinite; }
+.panel .blade { position: absolute; top: -6%; bottom: -6%; width: 18px; left: -30px; border-radius: 6px;
+  background: linear-gradient(90deg, #111 0 40%, var(--accent) 40% 100%); box-shadow: 0 0 0 2px rgba(0,0,0,.35), 8px 0 18px rgba(0,0,0,.35); animation: wipe 6s cubic-bezier(.6,.05,.4,1) infinite; }
+@keyframes wipe { 0%, 8% { left: -30px; } 52% { left: calc(100% + 10px); } 100% { left: calc(100% + 10px); } }
+@keyframes unmud { 0%, 8% { clip-path: inset(0 0 0 0); } 52% { clip-path: inset(0 0 0 100%); } 92% { clip-path: inset(0 0 0 100%); opacity: 0; } 93% { clip-path: inset(0 0 0 0); opacity: 0; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+/* Sections */
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.9rem, 4.4vw, 2.9rem)/1.02 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--accent-text); font: 800 .85rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 2px solid var(--fg); }
+.svc { padding: 1.6rem; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: .4rem; position: relative; transition: background .2s ease; }
+.svc:hover { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.svc .num { font: 400 .9rem/1 var(--display); color: var(--clay); }
+.svc h3 { font: 800 1.45rem/1.1 var(--body); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: var(--dirt); color: #f2ebdf; }
+.band .intro { color: #bfb29c; }
+.band .sec-eyebrow { color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { border-top: 4px solid var(--accent); padding-top: 1.1rem; }
+.step b { font: 400 2.6rem/1 var(--display); color: var(--accent); }
+.step h3 { font: 800 1.3rem/1.2 var(--body); text-transform: uppercase; margin: .5rem 0 .3rem; }
+.step p { margin: 0; color: #cfc3ae; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px dashed var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--clay); font-weight: 700; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.towns { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; padding: 0; list-style: none; }
+.towns li { font-weight: 700; padding: .4rem .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; }
+
+.book { background: linear-gradient(160deg, var(--mud), var(--dirt)); color: #fff; border-radius: 6px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #e0d3bd; max-width: 52ch; }
+.book .sec-eyebrow { color: var(--accent); }
+.phone { font: 400 clamp(1.7rem, 5.4vw, 2.6rem)/1 var(--display); color: var(--accent); user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--clay); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px dashed var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 800; text-decoration: none; }
+.sel { user-select: all; }
+
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .panel { max-width: 460px; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .95rem; } .links a { padding: .55rem .6rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .panel .gloss, .panel .mud, .panel .blade { animation: none; }
+  .panel .mud { clip-path: inset(0 0 0 55%); }
+  .panel .blade { left: 55%; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Dirty Bird Xtreme Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Dirty Bird Xtreme Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="8" fill="#c7f23a"/>
+          <path d="M9 30c6-1 10-4 13-9 2-3.5 5-6 9-6 2.5 0 4.2 1 5.2 2.4L40 18l-3 2.2c.2 4-1.8 8-6 10.3-4.3 2.4-10 2.6-16 .9z" fill="#1e1913"/>
+          <circle cx="32.5" cy="18.6" r="1.3" fill="#c7f23a"/>
+          <path d="M12 37c4 1.4 9 1.6 13 .4" stroke="#1e1913" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="9" cy="12" r="2.2" fill="#9a5a2e"/><circle cx="14" cy="8.5" r="1.3" fill="#9a5a2e"/>
+        </svg>
+        <span class="brand-text">Dirty Bird<small>Xtreme Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Fully mobile · Tyler &amp; East Texas</div>
+          <h1>Bring us the mud. <em>We bring the shine.</em></h1>
+          <p class="lede">A completely mobile detailing crew for Tyler, Chandler and all of East Texas. We roll up with our own water and power, so all you need is the vehicle.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+19406427533">Call (940) 642-7533</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+          <ul class="facts">
+            <li>Own water &amp; power</li>
+            <li>Mon–Fri 8–5:30</li>
+            <li>All of East Texas</li>
+          </ul>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="gloss"></div>
+          <svg class="mud" viewBox="0 0 400 320" preserveAspectRatio="none">
+            <rect width="400" height="320" fill="#6b4a2b" opacity=".92"/>
+            <g fill="#4a321c">
+              <path d="M40 60c30-25 80-10 90 20s-30 50-60 40-55-35-30-60z"/>
+              <path d="M220 40c40-10 90 15 85 50s-60 40-90 25-35-65 5-75z"/>
+              <path d="M120 190c35-20 95 0 100 35s-50 55-90 40-45-55-10-75z"/>
+              <path d="M290 200c25-15 70 5 70 35s-40 45-65 30-30-50-5-65z"/>
+            </g>
+            <g fill="#8a6038">
+              <circle cx="350" cy="40" r="14"/><circle cx="30" cy="250" r="18"/><circle cx="200" cy="140" r="10"/><circle cx="60" cy="160" r="7"/><circle cx="370" cy="130" r="9"/><circle cx="250" cy="295" r="12"/>
+            </g>
+            <path d="M0 260c60-20 120 10 200-5s140-30 200-10v75H0z" fill="#3d2a17" opacity=".8"/>
+          </svg>
+          <div class="blade"></div>
+          <div class="label">East Texas red clay → gone</div>
+        </div>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Dirty Bird Xtreme Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we take care of</h2>
+      <p class="intro rise">Work trucks, daily drivers, lake vehicles and everything in between. Every job happens wherever your vehicle is parked.</p>
+      <div class="services">
+        <article class="svc rise"><span class="num">01</span><h3>Car wash</h3><p>A thorough hand wash on site, wheels and tires included.</p></article>
+        <article class="svc rise"><span class="num">02</span><h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass cleaned out and reset.</p></article>
+        <article class="svc rise"><span class="num">03</span><h3>Paint &amp; exterior protection</h3><p>Clean, decontaminate and protect the paint so the shine lasts.</p></article>
+        <article class="svc rise"><span class="num">04</span><h3>Bug &amp; sap removal</h3><p>Highway bugs and tree sap lifted off without hurting the finish.</p></article>
+        <article class="svc rise"><span class="num">05</span><h3>Engine cleaning</h3><p>Grease and road grime cleaned out of the engine bay.</p></article>
+        <article class="svc rise"><span class="num">06</span><h3>Headlight restoration</h3><p>Cloudy, yellowed headlights brought back to clear.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps. Zero hassle.</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Call or message</h3><p>Tell us the vehicle, what it needs and where it's parked.</p></div>
+        <div class="step rise"><b>2</b><h3>We roll up</h3><p>Fully mobile, with our own water and power. No hose or outlet needed.</p></div>
+        <div class="step rise"><b>3</b><h3>Drive it clean</h3><p>You keep your day. We hand back a vehicle that looks right again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Weekdays on the road</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr><td>Tuesday</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr><td>Wednesday</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr><td>Thursday</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr><td>Friday</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Tyler and all of East Texas</h2>
+        <p class="area rise">Based around <strong>Tyler and Chandler, TX</strong> and serving the surrounding area. Not sure if you're in range? Call and ask.</p>
+        <ul class="towns rise"><li>Tyler</li><li>Chandler</li><li>Surrounding East Texas</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Get your vehicle on the schedule</h2>
+        <p>Call for a time and a quote on your vehicle, or send a message on Facebook.</p>
+        <div class="phone">(940) 642-7533</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19406427533">Call now</a><a class="btn btn-ghost" href="https://www.facebook.com/dirtybirdxtremedetailing/" target="_blank" rel="noopener">Message on Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M24 3v42" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="currentColor"/><circle cx="12" cy="31" r="2.5" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Muddy-to-clean photos from real jobs around Tyler and East Texas will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M15 18h18M15 25h18M15 32h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full, up-front price list is on the way. Until then, call (940) 642-7533 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19406427533">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, email or message us on Facebook and we'll get you on the schedule.</p>
+        <dl class="info">
+          <div><dt>Business</dt><dd>Dirty Bird Xtreme Detailing LLC</dd></div>
+          <div><dt>Phone</dt><dd class="sel">(940) 642-7533</dd></div>
+          <div><dt>Email</dt><dd class="sel">dbxdetailing@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Tyler / Chandler, TX</dd></div>
+          <div><dt>Service area</dt><dd>Tyler, Chandler and the surrounding East Texas area. Fully mobile: we bring our own water and power.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/dirtybirdxtremedetailing/" target="_blank" rel="noopener">facebook.com/dirtybirdxtremedetailing →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Monday to Friday</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Mon – Fri</td><td>8:00 am – 5:30 pm</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Car wash · Interior detailing · Paint and exterior protection · Bug and sap removal · Engine cleaning · Headlight restoration</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dirty Bird Xtreme Detailing LLC · Tyler, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Dirty Bird Xtreme Detailing'], pricing: ['Pricing', 'Dirty Bird Xtreme Detailing'], contact: ['Contact', 'Tyler & East Texas'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
