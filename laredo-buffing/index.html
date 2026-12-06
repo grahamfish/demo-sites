@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laredo Buffing</title>
+<meta name="description" content="Buffing, scratch and swirl removal, paint correction and ceramic coating in Laredo, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+
+:root { --bg:#f2f2f0; --surface:#ffffff; --fg:#17181c; --muted:#5f6068; --line:#dcdcd8;
+  --accent:#ffc21a; --accent-ink:#1b1400; --accent-text:#8a6200;
+  --hero-fg:#f4f4f6; --hero-muted:#b4b6bf; --ribbon-bg:#ffc21a; --ribbon-fg:#1b1400;
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  --pill:999px; --radius-btn:2px; --radius-card:0px; --radius-book:0px; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#101114; --surface:#18191d; --fg:#ececee; --muted:#a2a4ad; --line:#2b2c32; --accent-text:#ffc21a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#101114; --surface:#18191d; --fg:#ececee; --muted:#a2a4ad; --line:#2b2c32; --accent-text:#ffc21a; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); }
+.hero .deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > .wrap { position: relative; padding-top: 1.4rem; padding-bottom: 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--hero-fg); }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--hero-muted); padding: .6rem .8rem; border-radius: var(--pill); }
+.links a:hover { color: var(--hero-fg); background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 600 .78rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--hero-muted); }
+h1 { margin: .9rem 0 1.2rem; text-wrap: balance; }
+.lede { font-size: 1.12rem; max-width: 48ch; color: var(--hero-muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius-btn); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.07); color: var(--hero-fg); border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; font-size: .92rem; color: var(--hero-muted); }
+.facts b { color: var(--hero-fg); font-weight: 600; }
+section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2 { margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); font-size: .92rem; margin-top: 1rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.book { border-radius: var(--radius-book); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; }
+footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.hero-sub { padding-top: .5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 2rem; padding-bottom: 2rem; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .nav { margin-bottom: 2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+.hero { background: linear-gradient(115deg, #17181c 0%, #24262d 55%, #1a1b20 100%); }
+.brand-text { font: 900 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.brand-text span { color: var(--accent); }
+h1 { font: 900 clamp(3rem, 10vw, 7rem)/.86 var(--display); text-transform: uppercase; max-width: 10ch; }
+h1 span { color: var(--accent); }
+.sub-h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin-bottom: 0; }
+.btn { text-transform: uppercase; letter-spacing: .05em; font-size: .92rem; }
+h2 { font: 800 clamp(2.1rem, 5vw, 3.2rem)/.95 var(--display); text-transform: uppercase; }
+.h2-sm { font-size: 1.9rem; }
+.services { gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.svc { border-width: 0 1px 1px 0; }
+.svc:hover { transform: none; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.svc h3, .step h3 { font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; }
+.step::before { font: 900 3.6rem/1 var(--display); }
+.book { background: #17181c; color: #f4f4f6; border-left: 10px solid var(--accent); }
+.book p { color: #b4b6bf; }
+.book .sec-eyebrow { color: var(--accent); }
+.phone { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); letter-spacing: .02em; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Laredo Buffing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas class="deco" id="buff" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Laredo Buffing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" fill="#ffc21a"/><circle cx="24" cy="24" r="14" fill="none" stroke="#17181c" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="none" stroke="#17181c" stroke-width="3" stroke-dasharray="6 4"/><circle cx="24" cy="24" r="3" fill="#17181c"/></svg>
+        <span class="brand-text">Laredo <span>Buffing</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Paint correction · Laredo, TX</div>
+      <h1>Swirls out. <span>Mirror</span> in.</h1>
+      <p class="lede">Laredo Buffing takes dull, scratched and swirled paint and brings it back to a deep gloss with buffing, two-stage paint correction and ceramic coating.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19564827980">Call or text &rarr;</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts"><span><b>Scratch and swirl</b> removal</span><span><b>Two-stage</b> paint correction</span><span><b>Ceramic</b> coating</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Laredo Buffing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we fix</h2>
+      <p class="intro rise">Paint that has lost its shine to swirls, scratches or oxidation can usually be brought back. Ask about your vehicle.</p>
+      <div class="services">
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0a8 8 0 1 0-16 0"/></svg><h3>Scratch and swirl removal</h3><p>Buffing out the fine scratches and swirl marks that make paint look dull.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Two-stage paint correction</h3><p>A cutting step then a polishing step for clarity and deep gloss.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c3-3 9-3 11 0v8c-2 3-8 3-11 0z"/><path d="M17 9l4-1M17 12h4M17 15l4 1"/></svg><h3>Oxidation removal</h3><p>Faded, chalky paint polished back to color.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Ceramic coating</h3><p>Protection that locks in the finish after correction.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12a4 4 0 0 1 4-4"/></svg><h3>Buffing</h3><p>Machine buffing to bring the shine back to tired paint.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Auto detailing</h3><p>Detailing to finish the job inside and out.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18v3H3z"/><path d="M5 14l2-4h10l2 4"/><path d="M14 6l2 2M17 5l1 2"/></svg><h3>Bumper repair</h3><p>Ask about bumper repairs along with your paint work.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">From dull to deep gloss</h2>
+      <div class="steps">
+<div class="step rise"><h3>Reach out</h3><p>Call, text or message on Facebook about your vehicle and what&#x27;s bothering you about the paint.</p></div>
+<div class="step rise"><h3>Get a plan</h3><p>We look at the paint and talk through buffing, correction and coating options.</p></div>
+<div class="step rise"><h3>See the gloss</h3><p>Pick up a vehicle with the swirls gone and the shine back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booking by appointment</h2>
+        <p class="area rise">Hours vary with the schedule. Paint work is set up by appointment. Call or text <strong>(956) 482-7980</strong> to check an open time.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Laredo, TX</h2>
+        <p class="area rise">Based in <strong>Laredo, TX 78046</strong>, serving drivers across Laredo. Call or text to set up a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Bring the shine back</h2>
+        <p>Call or text for a quote on buffing, paint correction or ceramic coating.</p>
+        <div class="phone">(956) 482-7980</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+19564827980">Call or text now &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Before and after photos of real Laredo paint correction jobs will be posted here soon: swirls removed, oxidation gone and fresh ceramic coatings.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for buffing, paint correction and ceramic coating is on the way. Every paint job is different, so call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Laredo Buffing directly by phone, text, email or Facebook.</p>
+        <dl class="info">
+<div><dt>Phone and text</dt><dd class="sel">(956) 482-7980</dd></div>
+<div><dt>Email</dt><dd class="sel">Laredobuffing23@icloud.com</dd></div>
+<div><dt>Based in</dt><dd>Laredo, TX 78046</dd></div>
+<div><dt>Facebook</dt><dd><a href="https://www.facebook.com/laredobuffing/" target="_blank" rel="noopener">facebook.com/laredobuffing &rarr;</a></dd></div>
+<div><dt>Yelp</dt><dd><a href="https://www.yelp.com/biz/laredo-buffing-laredo" target="_blank" rel="noopener">Laredo Buffing on Yelp &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-sm">Booking by appointment</h2>
+        <p class="area">Hours vary with the schedule. Paint work is set up by appointment. Call or text <strong>(956) 482-7980</strong> to check an open time.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Scratch and swirl removal · Two-stage paint correction · Oxidation removal · Ceramic coating · Buffing · Auto detailing · Bumper repair</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Laredo Buffing · Laredo, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ["Our work", "Laredo Buffing"], pricing: ["Pricing", "Laredo Buffing"], contact: ["Contact", "Laredo, TX"] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+(function () {
+  // Swirl marks on dark paint, cleared by a moving buffing pad, then slowly coming back.
+  var c = document.getElementById('buff'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
+  var sw = document.createElement('canvas'), sctx = sw.getContext('2d'), t = 0;
+  function swirls(n) {
+    for (var i = 0; i < n; i++) {
+      var x = Math.random() * W, y = Math.random() * H, r = 20 + Math.random() * 120, a = Math.random() * 6.28;
+      sctx.strokeStyle = 'rgba(255,255,255,' + (0.05 + Math.random() * 0.08) + ')'; sctx.lineWidth = .7;
+      sctx.beginPath(); sctx.arc(x, y, r, a, a + 0.6 + Math.random() * 1.4); sctx.stroke();
+    }
+  }
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sw.width = W * dpr; sw.height = H * dpr; sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    swirls(Math.round(W * H / 900));
+  }
+  function frame() {
+    if (!window.__reduce) t += 0.006;
+    var px = W * (0.62 + 0.3 * Math.sin(t * 1.3)), py = H * (0.5 + 0.38 * Math.sin(t * 2.1 + 1));
+    sctx.save(); sctx.globalCompositeOperation = 'destination-out';
+    var rg = sctx.createRadialGradient(px, py, 0, px, py, 90); rg.addColorStop(0, 'rgba(0,0,0,.25)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = rg; sctx.beginPath(); sctx.arc(px, py, 90, 0, 6.29); sctx.fill(); sctx.restore();
+    if (Math.random() < 0.5) swirls(1);
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(sw, 0, 0, W, H);
+    var g = ctx.createRadialGradient(px, py, 0, px, py, 120);
+    g.addColorStop(0, 'rgba(255,194,26,.22)'); g.addColorStop(.5, 'rgba(255,230,160,.06)'); g.addColorStop(1, 'rgba(255,194,26,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 120, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,194,26,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 34, 0, 6.29); ctx.stroke();
+    if (!window.__reduce) requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size); if ('ResizeObserver' in window) new ResizeObserver(size).observe(c); frame();
+})();
+
+</script>
+</body>
+</html>

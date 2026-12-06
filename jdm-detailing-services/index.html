@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JDM Detailing Services</title>
+<meta name="description" content="Mobile detailing, paint correction and ceramic protection in El Paso, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+
+:root { --bg:#f4f3f1; --surface:#ffffff; --fg:#121214; --muted:#5c5c64; --line:#e1dfdb;
+  --accent:#e10a2a; --accent-ink:#ffffff; --accent-text:#c00822;
+  --hero-fg:#f7f7f8; --hero-muted:#b9b9c2; --ribbon-bg:#e10a2a; --ribbon-fg:#ffffff;
+  --display:"Chakra Petch", system-ui, sans-serif; --body:"Manrope", system-ui, sans-serif;
+  --pill:4px; --radius-btn:4px; --radius-card:6px; --radius-book:8px; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e0e10; --surface:#17171a; --fg:#f2f2f4; --muted:#a3a3ad; --line:#2a2a30; --accent-text:#ff4d63; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e0e10; --surface:#17171a; --fg:#f2f2f4; --muted:#a3a3ad; --line:#2a2a30; --accent-text:#ff4d63; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); }
+.hero .deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > .wrap { position: relative; padding-top: 1.4rem; padding-bottom: 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--hero-fg); }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--hero-muted); padding: .6rem .8rem; border-radius: var(--pill); }
+.links a:hover { color: var(--hero-fg); background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 600 .78rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--hero-muted); }
+h1 { margin: .9rem 0 1.2rem; text-wrap: balance; }
+.lede { font-size: 1.12rem; max-width: 48ch; color: var(--hero-muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius-btn); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.07); color: var(--hero-fg); border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; font-size: .92rem; color: var(--hero-muted); }
+.facts b { color: var(--hero-fg); font-weight: 600; }
+section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2 { margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); font-size: .92rem; margin-top: 1rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.book { border-radius: var(--radius-book); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; }
+footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.hero-sub { padding-top: .5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 2rem; padding-bottom: 2rem; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .nav { margin-bottom: 2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+.hero { background: radial-gradient(70% 90% at 80% 40%, #2a0b10 0%, transparent 60%), #0b0b0d; }
+.disc { position:absolute; right: 6%; top: 50%; width: min(42vw, 420px); aspect-ratio: 1; transform: translateY(-40%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff3b52, #b00720 70%); opacity: .85; }
+@media (max-width: 700px) { .disc { right: -30%; top: 8%; width: 80vw; opacity: .35; } }
+.brand-text { font: 700 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.brand-text b { color: var(--accent); }
+h1 { font: italic 700 clamp(2.5rem, 7.5vw, 5.4rem)/.95 var(--display); text-transform: uppercase; letter-spacing: -.01em; max-width: 12ch; }
+h1 span { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+.sub-h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin-bottom: 0; }
+.btn { text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+.btn-primary { box-shadow: 0 0 0 0 rgba(225,10,42,.5); }
+.btn-primary:hover { box-shadow: 0 8px 24px rgba(225,10,42,.4); }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.8rem)/1 var(--display); text-transform: uppercase; }
+.h2-sm { font-size: 1.5rem; }
+.svc { border-left: 4px solid var(--accent); }
+.svc h3, .step h3 { font: 700 1.15rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.step::before { font: italic 700 3rem/1 var(--display); }
+.book { background: #0b0b0d; color: #f7f7f8; border-top: 6px solid var(--accent); }
+.book p { color: #b9b9c2; }
+.book .sec-eyebrow { color: #ff4d63; }
+.phone { font: italic 700 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for JDM Detailing Services by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="disc" aria-hidden="true"></div><canvas class="deco" id="streaks" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="JDM Detailing Services home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h32l-6 36H2z" fill="#e10a2a"/><circle cx="25" cy="24" r="9" fill="#0b0b0d"/><path d="M14 30l24-12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="brand-text"><b>JDM</b> Detailing Services</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile detailing · El Paso, TX</div>
+      <h1>Gloss you can <span>see</span> from the street.</h1>
+      <p class="lede">JDM Detailing Services is a mobile detailer in El Paso focused on paint correction and ceramic protection, plus thorough detailing inside and out.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19152442775">Call or text &rarr;</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts"><span><b>Mobile</b> across El Paso</span><span><b>Paint correction</b> and ceramic protection</span><span><b>Follow</b> @jdm.detail</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">JDM Detailing Services</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Built around your paint</h2>
+      <p class="intro rise">From a full detail to correcting the paint and locking it in with ceramic protection, the work comes to you.</p>
+      <div class="services">
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Mobile detailing</h3><p>Professional detailing done where your car is parked, anywhere in El Paso.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0a8 8 0 1 0-16 0"/></svg><h3>Paint correction</h3><p>Polishing out swirls and haze to bring back clarity and depth in the paint.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Ceramic protection</h3><p>A ceramic layer that helps keep the gloss and makes washing easier.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z"/><path d="M6 13h11l1 4H7z"/><path d="M9 17v3M16 17v3"/></svg><h3>Interior and exterior</h3><p>A full clean inside and out. Ask about what your vehicle needs.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">How a JDM detail works</h2>
+      <div class="steps">
+<div class="step rise"><h3>Reach out</h3><p>Call, text or message on Instagram or Facebook with your vehicle and what you want done.</p></div>
+<div class="step rise"><h3>We come to you</h3><p>JDM Detailing Services brings the detail to your home or work in El Paso.</p></div>
+<div class="step rise"><h3>Drive off glossy</h3><p>Get back a vehicle that looks sharp and stays protected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booking by appointment</h2>
+        <p class="area rise">Hours vary with the schedule. Jobs are set up by appointment. Call or text <strong>(915) 244-2775</strong> to check an open time.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">El Paso, TX</h2>
+        <p class="area rise">A <strong>mobile</strong> service based in <strong>El Paso, TX</strong>. Not sure if you're in range? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Get your car on the schedule</h2>
+        <p>Call or text for a quote on detailing, paint correction or ceramic protection.</p>
+        <div class="phone">(915) 244-2775</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+19152442775">Call or text now &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Before and after shots of real El Paso jobs will be posted here soon: corrected paint, fresh ceramic protection and full details.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for details, paint correction and ceramic protection is on the way. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach JDM Detailing Services directly by phone, text, email or social media.</p>
+        <dl class="info">
+<div><dt>Phone and text</dt><dd class="sel">(915) 244-2775</dd></div>
+<div><dt>Also listed</dt><dd class="sel">(915) 229-4017 (Instagram)</dd></div>
+<div><dt>Email</dt><dd class="sel">detailjdm@gmail.com</dd></div>
+<div><dt>Based in</dt><dd>El Paso, TX</dd></div>
+<div><dt>Service area</dt><dd>Mobile. We come to you in El Paso.</dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jdm.detail/" target="_blank" rel="noopener">@jdm.detail &rarr;</a></dd></div>
+<div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/jdmdetail-100087299025770/" target="_blank" rel="noopener">jdm.detail on Facebook &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-sm">Booking by appointment</h2>
+        <p class="area">Hours vary with the schedule. Jobs are set up by appointment. Call or text <strong>(915) 244-2775</strong> to check an open time.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile detailing · Paint correction · Ceramic protection · Interior and exterior</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; JDM Detailing Services · El Paso, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ["Our work", "JDM Detailing Services"], pricing: ["Pricing", "JDM Detailing Services"], contact: ["Contact", "El Paso, TX"] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+(function () {
+  var c = document.getElementById('streaks'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, lines = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mk(init) { return { x: init ? Math.random() * W : -300, y: Math.random() * H, len: 60 + Math.random() * 240, v: 4 + Math.random() * 10, red: Math.random() < .25, w: Math.random() < .2 ? 2 : 1 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (!window.__reduce) { l.x += l.v; if (l.x - l.len > W) lines[i] = mk(false); }
+      var g = ctx.createLinearGradient(l.x - l.len, 0, l.x, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, l.red ? 'rgba(255,60,82,.55)' : 'rgba(255,255,255,.28)');
+      ctx.strokeStyle = g; ctx.lineWidth = l.w; ctx.beginPath(); ctx.moveTo(l.x - l.len, l.y); ctx.lineTo(l.x, l.y); ctx.stroke();
+    }
+    if (!window.__reduce) requestAnimationFrame(draw);
+  }
+  size(); for (var k = 0; k < 46; k++) lines.push(mk(true));
+  window.addEventListener('resize', size); if ('ResizeObserver' in window) new ResizeObserver(size).observe(c); draw();
+})();
+
+</script>
+</body>
+</html>
