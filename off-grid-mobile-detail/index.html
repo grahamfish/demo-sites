@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Off Grid Mobile Detail</title>
+<meta name="description" content="Professional mobile car detailing in Tyler, TX and surrounding areas. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg:#f3f5ee; --surface:#ffffff; --fg:#15200f; --muted:#56634b; --line:#dbe2cf; --accent-text:#4f6b0e; --accent:#c3dc4c; --accent-ink:#141f08; --ribbon-bg:#c3dc4c; --ribbon-fg:#141f08;
+    --display:"Barlow Condensed", "Arial Narrow", sans-serif; --body:"Barlow", system-ui, sans-serif;
+    --hero-fg:#f1f6e8; --hero-muted:#c3cfb4; --hero-eyebrow:#c3dc4c;
+    --hero-bg: linear-gradient(170deg, #1b3022 0%, #0f1d14 55%, #0a140d 100%);
+    --book-bg: linear-gradient(150deg, #1d3324, #0c170f);
+    --brand-font: 800 1.2rem/1 var(--display); --brand-track:.04em;
+    --h1-font: 800 clamp(2.8rem, 9vw, 6rem)/.9 var(--display); --h1-track:-.005em;
+    --h2-font: 800 clamp(2rem, 5vw, 3rem)/.98 var(--display);
+    --h3-font: 700 1.3rem/1.1 var(--display); --step-font: 800 3rem/1 var(--display);
+    --phone-font: 800 clamp(1.9rem, 6vw, 2.8rem)/1 var(--display); --btn-r: 999px; --card-r: 18px; --book-r: 24px; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b120c; --surface:#121c13; --fg:#e7eedd; --muted:#9fb08f; --line:#223222; --accent-text:#c3dc4c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0b120c; --surface:#121c13; --fg:#e7eedd; --muted:#9fb08f; --line:#223222; --accent-text:#c3dc4c; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); background: var(--hero-bg); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-top: 1.5rem; padding-bottom: 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--hero-fg); min-width: 0; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: var(--brand-font); letter-spacing: var(--brand-track, .02em); text-transform: var(--brand-case, uppercase); line-height: 1.05; }
+.brand-text span { color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--hero-muted); padding: .6rem .8rem; border-radius: var(--pill, 999px); }
+.links a:hover { color: var(--hero-fg); background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 600 .78rem/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--hero-eyebrow); }
+h1 { font: var(--h1-font); text-transform: var(--h1-case, uppercase); letter-spacing: var(--h1-track, 0); margin: .9rem 0 1.2rem; max-width: 14ch; text-wrap: balance; overflow-wrap: break-word; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.12rem; max-width: 48ch; color: var(--hero-muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--btn-r, 10px); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: var(--btn-shadow, none); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.07); color: var(--hero-fg); border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; font-size: .92rem; color: var(--hero-muted); }
+.facts b { color: var(--hero-fg); font-weight: 600; }
+section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+h2 { font: var(--h2-font); text-transform: var(--h2-case, uppercase); letter-spacing: var(--h2-track, 0); margin: .6rem 0 1rem; text-wrap: balance; overflow-wrap: break-word; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-r, 14px); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { font: var(--h3-font); margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: var(--step-prefix, "") counter(step, decimal-leading-zero); font: var(--step-font); color: var(--accent-text); }
+.step h3 { font: var(--h3-font); margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-text); font-weight: 600; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+.book { background: var(--book-bg); color: var(--hero-fg); border-radius: var(--book-r, 20px); padding: clamp(1.6rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: var(--hero-muted); max-width: 52ch; }
+.book .sec-eyebrow { color: var(--accent); }
+.phone { font: var(--phone-font); font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; }
+footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.sub-h1 { margin-bottom: 0; }
+.hero-sub { padding-top: .5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 2rem; padding-bottom: 2rem; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .logo { width: 36px; height: 36px; } .nav { margin-bottom: 2.2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) { .rise, .svc, .btn { transition: none; } .js .rise.pending { opacity: 1; transform: none; } }
+
+.svc svg { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 12px; padding: 6px; width: 44px; height: 44px; }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Off Grid Mobile Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Off Grid Mobile Detail home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 11v22L24 46 5 35V13z" fill="#c3dc4c"/><path d="M10 33l9-12 5 6 4-5 10 11z" fill="#141f08"/><circle cx="32" cy="15" r="3.2" fill="#141f08"/><path d="M13 37h22" stroke="#141f08" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-text">Off Grid <span>Mobile</span> Detail</span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile car detailing &middot; Tyler, TX</div>
+      <h1>Pro detailing. <em>We come to you.</em></h1>
+      <p class="lede">Professional car detailing for Tyler and the surrounding areas, done right where your vehicle is parked. No drop-off, no waiting room.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19039205527">Call (903) 920-5527</a><a class="btn btn-ghost" href="#contact">Contact</a></div>
+      <div class="facts"><span><b>100% mobile</b> service</span><span><b>Tyler, TX</b> and surrounding areas</span><span><b>Call, text or email</b> to book</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Off Grid Mobile Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing that meets you where you are</h2>
+      <p class="intro rise">Off Grid brings professional detailing to your home or work, anywhere around Tyler. Call or text for the full list of services.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Professional car detailing</h3><p>Careful, professional detailing to bring your vehicle back to its best.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V8h11v7M14 10h4l3 3v2h-7"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg><h3>We come to you</h3><p>Fully mobile. Your car gets detailed at home or at work while you get on with your day.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Tyler and nearby</h3><p>Serving Tyler and the surrounding East Texas communities.</p></article></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps"><div class="step rise"><h3>Reach out</h3><p>Call, text or email Off Grid with your vehicle and location.</p></div>
+<div class="step rise"><h3>We roll up</h3><p>The detailer comes to your driveway or parking spot.</p></div>
+<div class="step rise"><h3>Enjoy the shine</h3><p>Get back in a clean car without ever leaving home.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booked by appointment</h2>
+        <p class="area rise">Appointments are set up by phone, text or email. Reach out at <strong>(903) 920-5527</strong> to find a time that works for you.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Tyler and surrounding areas</h2>
+        <p class="area rise">Based in <strong>Tyler, TX</strong> and travelling to customers across Tyler and the surrounding areas. Outside town? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Get your car detailed</h2>
+        <p>Call or text Off Grid Mobile Detail for a quote and to pick a time. We come to you.</p>
+        <div class="phone">(903) 920-5527</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19039205527">Call now &rarr;</a><a class="btn btn-ghost" href="mailto:offgridmobiledetail@gmail.com">Email</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4.2" fill="currentColor"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Before and after photos from real jobs around Tyler will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+  </div></section>
+</div>
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Detailing packages and prices are on the way. Until then, call or text for a quick quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote &rarr;</a></div>
+  </div></section>
+</div>
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Reach Off Grid Mobile Detail by phone, text or email.</p>
+      <dl class="info"><div><dt>Phone and text</dt><dd class="sel">(903) 920-5527</dd></div><div><dt>Email</dt><dd class="sel">offgridmobiledetail@gmail.com</dd></div><div><dt>Based in</dt><dd>Tyler, TX</dd></div><div><dt>Service area</dt><dd>Tyler and surrounding areas. We come to you.</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/OffGridMobileDetail/" target="_blank" rel="noopener">facebook.com/OffGridMobileDetail &rarr;</a></dd></div></dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Hours</div>
+      <h2 style="font-size:1.6rem">Booked by appointment</h2>
+      <p class="area">Appointments are set up by phone, text or email. Reach out at <strong>(903) 920-5527</strong> to find a time that works for you.</p>
+      <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+      <p class="area">Professional mobile car detailing &middot; We come to you &middot; Tyler and surrounding areas</p>
+    </div>
+  </div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>&copy; Off Grid Mobile Detail &middot; Tyler, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "Off Grid Mobile Detail"], "pricing": ["Pricing", "Off Grid Mobile Detail"], "contact": ["Contact", "Tyler, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  var c = document.getElementById('fx');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, T = 0;
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = Math.max(1, W * dpr); c.height = Math.max(1, H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (typeof init === 'function') init(); }
+  
+  // Drifting topographic contour lines, the off-the-map feel.
+  function frame(t) {
+    var rows = 14, step = 8;
+    for (var r = 0; r < rows; r++) {
+      var base = H * (r + 0.5) / rows;
+      ctx.beginPath();
+      for (var x = -10; x <= W + 10; x += step) {
+        var y = base + Math.sin(x * 0.006 + r * 0.7 + t * 0.006) * 18 + Math.sin(x * 0.017 - r * 1.3 - t * 0.004) * 9;
+        if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      var hi = (r % 4 === 0);
+      ctx.strokeStyle = hi ? 'rgba(195,220,76,0.20)' : 'rgba(195,220,76,0.08)';
+      ctx.lineWidth = hi ? 1.4 : 1; ctx.stroke();
+    }
+  }
+  
+  size();
+  window.addEventListener('resize', size);
+  function loop() { ctx.clearRect(0, 0, W, H); frame(T); if (!reduce) { T++; requestAnimationFrame(loop); } }
+  loop();
+})();
+</script>
+</body>
+</html>
