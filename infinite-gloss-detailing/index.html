@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Infinite Gloss Detailing</title>
+<meta name="description" content="Mobile detailing in Houston, TX: exterior washes, interior details, and seat and carpet shampooing. Open weekends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: near-black hero with an iridescent oil-slick glow and a large infinity loop whose highlight travels endlessly; centered headline; calm light body with teal-violet accents. */
+:root {
+  --night: #07080d;
+  --teal: #3ee0c8;
+  --violet: #8b6cff;
+  --accent: #2bb8a4;
+  --accent-ink: #03120f;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fg: #0d1117;
+  --muted: #566170;
+  --line: #dde3ea;
+  --display: "Unbounded", system-ui, sans-serif;
+  --body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0a0c12; --surface: #11141c; --fg: #e9edf3; --muted: #98a3b3; --line: #222838; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0a0c12; --surface: #11141c; --fg: #e9edf3; --muted: #98a3b3; --line: #222838; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: linear-gradient(90deg, var(--teal), var(--violet)); color: #06070b; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background:
+  radial-gradient(60% 50% at 20% 20%, rgba(62,224,200,.20), transparent 70%),
+  radial-gradient(55% 55% at 85% 70%, rgba(139,108,255,.24), transparent 70%),
+  var(--night); }
+.hero .wrap { position: relative; padding-top: 1.3rem; padding-bottom: 4.2rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 46px; height: 30px; flex: none; }
+.brand-text { font: 700 1rem/1 var(--display); letter-spacing: .02em; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .9rem/1 var(--body); text-decoration: none; color: #c2c9d6; padding: .6rem .8rem; border-radius: 10px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.links a[aria-current="page"] { color: #fff; background: rgba(62,224,200,.16); box-shadow: inset 0 0 0 1px rgba(62,224,200,.5); }
+
+.loop { display: block; width: min(560px, 100%); height: auto; margin: 0 auto -1rem; }
+.loop .base { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 14; stroke-linecap: round; }
+.loop .glint { fill: none; stroke: url(#irid); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 160 840; animation: travel 5s linear infinite; filter: drop-shadow(0 0 8px rgba(62,224,200,.6)); }
+@keyframes travel { to { stroke-dashoffset: -1000; } }
+.center { text-align: center; }
+.eyebrow { font: 500 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
+h1 { font: 800 clamp(2.1rem, 6.4vw, 4.4rem)/1.02 var(--display); letter-spacing: -.02em; margin: .9rem auto 1.2rem; max-width: 16ch; }
+h1 .irid { background: linear-gradient(90deg, var(--teal), #b7f3ff 40%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { color: #c2c9d6; font-size: 1.12rem; max-width: 48ch; margin: 0 auto 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.center .ctas { justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-irid { background: linear-gradient(90deg, var(--teal), #9fe8ff 50%, var(--violet)); color: #06070b; box-shadow: 0 10px 30px rgba(62,224,200,.25); }
+.btn-irid:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(139,108,255,.35); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; margin-top: 2.2rem; color: #aab3c2; font-size: .92rem; }
+.facts b { color: #fff; font-weight: 600; }
+.sub-h1 { margin-bottom: 0; }
+
+section { padding-top: 4.6rem; padding-bottom: 4.6rem; }
+h2 { font: 700 clamp(1.7rem, 4.2vw, 2.6rem)/1.08 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; }
+.kicker { font: 600 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; position: relative; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.svc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--violet)); transform: scaleX(.2); transform-origin: left; transition: transform .35s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc:hover::before { transform: scaleX(1); }
+.svc svg { width: 34px; height: 34px; color: var(--accent); }
+.svc h3 { font: 700 1.05rem/1.25 var(--display); margin: .7rem 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step { counter-increment: s; }
+.step::before { content: counter(s); display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font: 700 1rem/1 var(--display); color: #06070b; background: linear-gradient(135deg, var(--teal), var(--violet)); margin-bottom: .8rem; }
+.step h3 { margin: 0 0 .3rem; font: 700 1rem/1.3 var(--display); }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.6rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.on td:last-child { color: var(--accent); font-weight: 600; }
+.muted { color: var(--muted); }
+.eco { display: flex; gap: .9rem; align-items: flex-start; margin-top: 1.6rem; padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.eco svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.eco p { margin: 0; color: var(--muted); }
+
+.book { background: var(--night); color: #fff; border-radius: 24px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(139,108,255,.35), transparent 70%); pointer-events: none; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c2c9d6; max-width: 52ch; }
+.phone { font: 800 clamp(1.7rem, 6vw, 2.6rem)/1 var(--display); letter-spacing: -.01em; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 96px; height: 60px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 600 .78rem/1.5 var(--body); letter-spacing: .1em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .85rem; } }
+
+footer { padding-top: 2.4rem; padding-bottom: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .loop .glint { animation: none; }
+  .rise, .btn, .svc, .svc::before { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Infinite Gloss Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Infinite Gloss Detailing home">
+        <svg class="logo" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3ee0c8"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs><path d="M32 20c-6-8-10-12-16-12a12 12 0 0 0 0 24c6 0 10-4 16-12s10-12 16-12a12 12 0 0 1 0 24c-6 0-10-4-16-12z" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/></svg>
+        <span class="brand-text">Infinite Gloss</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home" class="center">
+      <svg class="loop" viewBox="0 0 500 200" aria-hidden="true">
+        <defs><linearGradient id="irid" x1="0" x2="1"><stop offset="0" stop-color="#3ee0c8"/><stop offset=".5" stop-color="#c9f6ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs>
+        <path class="base" d="M250 100C200 40 170 25 130 25a75 75 0 0 0 0 150c40 0 70-15 120-75s80-75 120-75a75 75 0 0 1 0 150c-40 0-70-15-120-75z"/>
+        <path class="glint" pathLength="1000" d="M250 100C200 40 170 25 130 25a75 75 0 0 0 0 150c40 0 70-15 120-75s80-75 120-75a75 75 0 0 1 0 150c-40 0-70-15-120-75z"/>
+      </svg>
+      <div class="eyebrow">Mobile detailing · Houston, TX</div>
+      <h1>A gloss that <span class="irid">keeps on going.</span></h1>
+      <p class="lede">Routine washes, deep interior cleaning, and seat and carpet shampooing, done at your place with eco-friendly practices.</p>
+      <div class="ctas">
+        <a class="btn btn-irid" href="tel:+18324882147">Call (832) 488-2147</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+      <div class="facts"><span><b>Fully mobile</b> in Houston</span><span><b>Weekends</b> 7 AM to 6 PM</span><span><b>Eco-friendly</b> practices</span></div>
+    </div>
+    <div data-view-part="sub" class="center" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Infinite Gloss Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">From a quick wash to a deep clean</h2>
+      <p class="intro rise">Whether it's a routine wash, a deep interior clean or a specialty shampoo, Infinite Gloss has it covered.</p>
+      <div class="grid3">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior washes</h3>
+          <p>Routine washes that keep the outside of your vehicle clean and shining.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Interior details</h3>
+          <p>A deep interior clean for the cabin, the dash and every surface you touch.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V10a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10"/><path d="M4 20h16M9 7V4h6v3"/></svg>
+          <h3>Seat and carpet shampoo</h3>
+          <p>Specialty shampooing that lifts stains and grime out of seats and carpets.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Clean without leaving home</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Reach out</h3><p>Call, text or email and say what your vehicle needs.</p></div>
+        <div class="step rise"><h3>Pick a weekend slot</h3><p>Saturdays and Sundays, 7 AM to 6 PM, at your home or work.</p></div>
+        <div class="step rise"><h3>Enjoy the gloss</h3><p>Infinite Gloss comes to you, so there's no drive and no wait.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">Open every weekend</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday to Friday</td><td>Closed</td></tr>
+          <tr class="on"><td>Saturday</td><td>7:00 AM to 6:00 PM</td></tr>
+          <tr class="on"><td>Sunday</td><td>7:00 AM to 6:00 PM</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Houston, at your door</h2>
+        <p class="muted rise">Based in <strong>Houston, TX 77041</strong> and fully mobile across the area. Not sure you're in range? Just ask.</p>
+        <div class="eco rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>
+          <p>Infinite Gloss puts an emphasis on eco-friendly practices in every job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker" style="color:var(--teal)">Ready when you are</div>
+        <h2>Book your weekend detail</h2>
+        <p>Call or text for a quote and to grab a Saturday or Sunday slot.</p>
+        <div class="phone">(832) 488-2147</div>
+        <div class="ctas"><a class="btn btn-irid" href="tel:+18324882147">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20c-6-8-10-12-16-12a12 12 0 0 0 0 24c6 0 10-4 16-12s10-12 16-12a12 12 0 0 1 0 24c-6 0-10-4-16-12z" fill="none" stroke="#2bb8a4" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes, interiors and shampoo jobs from around Houston will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-irid" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 64 40" aria-hidden="true"><path d="M18 12h28M18 20h28M18 28h18" stroke="#2bb8a4" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for washes, interior details and shampooing is on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-irid" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Infinite Gloss by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+18324882147">(832) 488-2147</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:ocampodavid833@gmail.com">ocampodavid833@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Houston, TX 77041</dd></div>
+          <div><dt>Service</dt><dd>Fully mobile. We come to your home or work.</dd></div>
+          <div><dt>Hours</dt><dd>Saturday and Sunday, 7 AM to 6 PM</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <p class="muted">Exterior washes · Interior details · Seat and carpet shampooing · Eco-friendly practices</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Infinite Gloss Detailing · Houston, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Infinite Gloss Detailing'], pricing: ['Pricing', 'Infinite Gloss Detailing'], contact: ['Contact', 'Houston, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

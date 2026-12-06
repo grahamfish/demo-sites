@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JRM Mobile Detailing</title>
+<meta name="description" content="Mobile interior and exterior detailing for Spring, The Woodlands, Aldine, Humble and north Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Layout: oxblood hero split in two, headline on the left and a live route map of the north-Houston service area on the right (a dot drives between towns). Warm brass accents. */
+:root {
+  --ox: #3a0f17;
+  --ox-2: #5a1823;
+  --brass: #e7b04a;
+  --brass-ink: #2a1a02;
+  --bg: #faf6f1;
+  --surface: #ffffff;
+  --fg: #2a1418;
+  --muted: #6e5a5c;
+  --line: #eadfd5;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #170a0c; --surface: #221114; --fg: #f5e9e6; --muted: #bfa5a4; --line: #3b2225; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #170a0c; --surface: #221114; --fg: #f5e9e6; --muted: #bfa5a4; --line: #3b2225; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
+
+.ribbon { background: var(--brass); color: var(--brass-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+
+.hero { color: #fff; background: radial-gradient(90% 90% at 100% 0%, var(--ox-2) 0%, transparent 60%), var(--ox); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px); pointer-events: none; }
+.hero .wrap { position: relative; padding-top: 1.3rem; padding-bottom: 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.2rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text small { display: block; font: 500 .66rem/1.2 var(--body); letter-spacing: .22em; color: var(--brass); margin-top: .25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .78rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: #ecd9d6; padding: .65rem .8rem; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--brass); border-bottom-color: var(--brass); }
+
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.eyebrow { font: 600 .8rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+h1 { font: 700 clamp(2.6rem, 7.4vw, 5rem)/.98 var(--display); text-transform: uppercase; margin: .9rem 0 1.2rem; letter-spacing: -.005em; }
+h1 .u { color: var(--brass); }
+.lede { color: #ecd9d6; font-size: 1.12rem; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; font: 600 .95rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.4rem; border-radius: 4px; transition: transform .15s ease, background .15s ease; }
+.btn-brass { background: var(--brass); color: var(--brass-ink); }
+.btn-brass:hover { transform: translateY(-2px); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+.map { background: rgba(0,0,0,.18); border: 1px solid rgba(231,176,74,.3); border-radius: 14px; padding: 1rem; }
+.map svg { display: block; width: 100%; height: auto; }
+.map .road { fill: none; stroke: rgba(231,176,74,.35); stroke-width: 2; stroke-dasharray: 6 7; }
+.map .road-live { fill: none; stroke: var(--brass); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 6s ease-in-out infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 520; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -520; } }
+.map .town circle { fill: var(--ox); stroke: var(--brass); stroke-width: 2.5; }
+.map .town text { fill: #f5e9e6; font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.map .pulse { fill: var(--brass); opacity: .5; transform-origin: center; transform-box: fill-box; animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { from { transform: scale(.6); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+.map-cap { font: 500 .8rem/1.4 var(--body); color: #d8c2bf; margin: .6rem .2rem 0; }
+.sub-h1 { margin-bottom: 0; }
+
+section { padding-top: 4.6rem; padding-bottom: 4.6rem; }
+h2 { font: 700 clamp(2rem, 4.8vw, 3rem)/1 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; }
+.kicker { font: 600 .78rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: #a0612a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--brass); } }
+:root[data-theme="dark"] .kicker { color: var(--brass); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.svc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 2px solid var(--fg); }
+.svc { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; padding: 1.6rem .2rem; border-bottom: 1px solid var(--line); }
+.svc .num { font: 700 2.4rem/1 var(--display); color: var(--brass); }
+.svc h3 { font: 600 1.4rem/1.1 var(--display); text-transform: uppercase; margin: 0 0 .4rem; letter-spacing: .02em; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { padding: 1.4rem; border-left: 4px solid var(--brass); background: var(--bg); }
+.step h3 { margin: 0 0 .3rem; font: 600 1.15rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.step p { margin: 0; color: var(--muted); }
+
+.towns { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.towns li { font: 600 .9rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: .7rem 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.6rem; align-items: start; }
+.muted { color: var(--muted); }
+
+.book { background: var(--ox); color: #fff; padding: clamp(1.8rem, 5vw, 3.2rem); border-radius: 6px; display: grid; gap: 1rem; border-top: 6px solid var(--brass); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #ecd9d6; max-width: 52ch; }
+.phone { font: 700 clamp(2rem, 7vw, 3rem)/1 var(--display); color: var(--brass); letter-spacing: .03em; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 80px; height: 80px; color: var(--brass); margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 600 .74rem/1.5 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.info dd a { color: inherit; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.05rem; } }
+
+footer { padding-top: 2.4rem; padding-bottom: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .map .road-live { animation: none; stroke-dashoffset: 0; }
+  .map .pulse { animation: none; opacity: 0; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for JRM Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="JRM Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="#e7b04a"/><path d="M24 9.5 37.5 17v14L24 38.5 10.5 31V17z" fill="#3a0f17"/><path d="M15 27.5h18l-2.2-5.2a2 2 0 0 0-1.8-1.3H19a2 2 0 0 0-1.8 1.3z" fill="#e7b04a"/><circle cx="18.5" cy="28.5" r="2.2" fill="#e7b04a"/><circle cx="29.5" cy="28.5" r="2.2" fill="#e7b04a"/></svg>
+        <span class="brand-text">JRM Mobile<small>Detailing · North Houston</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing · Spring, TX</div>
+          <h1>Inside and out. <span class="u">On your street.</span></h1>
+          <p class="lede">Interior and exterior detailing that comes to you, across Spring, The Woodlands, Aldine, Humble and the north side of Houston.</p>
+          <div class="ctas">
+            <a class="btn btn-brass" href="tel:+13468313727">Call (346) 831-3727</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 360 260" role="img" aria-label="Service area map: The Woodlands, Spring, Humble and Aldine">
+            <path class="road" d="M80 50 L150 110 L280 150 L170 210 L150 110"/>
+            <path class="road-live" d="M80 50 L150 110 L280 150 L170 210"/>
+            <circle class="pulse" cx="150" cy="110" r="10"/>
+            <g class="town"><circle cx="80" cy="50" r="7"/><text x="94" y="46">The Woodlands</text></g>
+            <g class="town"><circle cx="150" cy="110" r="9"/><text x="166" y="104">Spring</text></g>
+            <g class="town"><circle cx="280" cy="150" r="7"/><text x="240" y="178">Humble</text></g>
+            <g class="town"><circle cx="170" cy="210" r="7"/><text x="186" y="226">Aldine</text></g>
+          </svg>
+          <figcaption class="map-cap">Serving the north side of Houston and surrounding areas.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">JRM Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Interior and exterior detailing</h2>
+      <p class="intro rise">JRM brings the detail to wherever your vehicle is parked. Pick the side that needs the most love, or do both.</p>
+      <div class="svc-list">
+        <article class="svc rise"><div class="num">01</div><div><h3>Interior detailing</h3><p>The cabin cleaned up: the spaces you sit in, touch and breathe in every day.</p></div></article>
+        <article class="svc rise"><div class="num">02</div><div><h3>Exterior detailing</h3><p>The outside of the vehicle washed and detailed to bring the finish back.</p></div></article>
+        <article class="svc rise"><div class="num">03</div><div><h3>Full inside and out</h3><p>Interior and exterior together, in one visit, at your home or work.</p></div></article>
+        <article class="svc rise"><div class="num">04</div><div><h3>Mobile service</h3><p>No drop-off and no waiting room. JRM comes to you across north Houston.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Three steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or text</h3><p>Tell JRM what you drive and what it needs.</p></div>
+        <div class="step rise"><h3>Set the time and place</h3><p>Pick a time, at home or at work, anywhere in the service area.</p></div>
+        <div class="step rise"><h3>Drive off clean</h3><p>JRM details the vehicle on site while you get on with your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">North side of Houston</h2>
+        <p class="muted rise">Based in <strong>Spring, TX</strong>, serving these communities and the areas around them:</p>
+        <ul class="towns rise"><li>Spring</li><li>The Woodlands</li><li>Aldine</li><li>Humble</li><li>North Houston</li></ul>
+      </div>
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">Call for a time</h2>
+        <p class="muted rise">Appointments are set by phone or text. Call <strong>(346) 831-3727</strong> to find the next open slot near you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker" style="color:var(--brass)">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text JRM directly for a quote and a time that works for you.</p>
+        <div class="phone">(346) 831-3727</div>
+        <div class="ctas"><a class="btn btn-brass" href="tel:+13468313727">Call now</a><a class="btn btn-ghost" href="mailto:Jrenem4@gmail.com">Email</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 27.5h18l-2.2-5.2a2 2 0 0 0-1.8-1.3H19a2 2 0 0 0-1.8 1.3z" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real interiors and exteriors from around Spring and north Houston will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-brass" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for interior, exterior and full details is on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-brass" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach JRM by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+13468313727">(346) 831-3727</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Jrenem4@gmail.com">Jrenem4@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Spring, TX</dd></div>
+          <div><dt>Service area</dt><dd>Spring, The Woodlands, Aldine, Humble and the north side of Houston</dd></div>
+          <div><dt>Service</dt><dd>Mobile. JRM comes to your home or work.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <p class="muted">Interior detailing · Exterior detailing · Full inside and out · Mobile service</p>
+        <div class="kicker" style="margin-top:2rem">Hours</div>
+        <p class="muted">By appointment. Call or text for availability.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© JRM Mobile Detailing · Spring, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'JRM Mobile Detailing'], pricing: ['Pricing', 'JRM Mobile Detailing'], contact: ['Contact', 'Spring, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

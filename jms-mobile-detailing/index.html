@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JM's Mobile Detailing</title>
+<meta name="description" content="Mobile car wash and auto detailing in Spring, TX. JM's comes to your home or work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: pine-green hero with soap foam bubbles rising behind a tall condensed headline; bright lime accents; airy light body. */
+:root {
+  --pine: #0f3b2e;
+  --pine-2: #15523f;
+  --lime: #c6f24e;
+  --lime-ink: #142106;
+  --bg: #f6f8f2;
+  --surface: #ffffff;
+  --fg: #12231c;
+  --muted: #55665d;
+  --line: #dde5d8;
+  --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1712; --surface: #10221a; --fg: #e9f2ec; --muted: #9db3a6; --line: #1f3a2d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1712; --surface: #10221a; --fg: #e9f2ec; --muted: #9db3a6; --line: #1f3a2d; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(175deg, var(--pine-2) 0%, var(--pine) 70%); }
+.foam { position: absolute; inset: 0; pointer-events: none; }
+.foam span { position: absolute; bottom: -60px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.9) 0 8%, rgba(255,255,255,.18) 22%, rgba(198,242,78,.08) 60%, rgba(255,255,255,.25) 100%); border: 1px solid rgba(255,255,255,.25); animation: rise linear infinite; }
+@keyframes rise { from { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } to { transform: translate(var(--drift, 20px), -120vh); opacity: .2; } }
+.hero .wrap { position: relative; padding-top: 1.4rem; padding-bottom: 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 400 1.6rem/1 var(--display); letter-spacing: .04em; }
+.brand-text em { font-style: normal; color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #d9eadf; padding: .6rem .8rem; border-radius: 8px; }
+.links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+.tag { display: inline-flex; gap: .5rem; align-items: center; font: 700 .78rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.tag::before { content: ""; width: 26px; height: 2px; background: var(--lime); }
+h1 { font: 400 clamp(3.4rem, 12vw, 7.6rem)/.86 var(--display); letter-spacing: .01em; margin: 1rem 0 1.3rem; max-width: 11ch; }
+h1 .hl { color: var(--lime); }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #cfe2d6; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 999px; transition: transform .15s ease, background .15s ease; }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-lime:hover { transform: translateY(-2px); }
+.btn-line { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+.btn-line:hover { background: rgba(255,255,255,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.4rem; }
+.chips span { font: 600 .85rem/1 var(--body); padding: .55rem .85rem; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #e2efe6; }
+.sub-h1 { font-size: clamp(3rem, 10vw, 5.6rem); margin-bottom: 0; }
+
+section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+h2 { font: 400 clamp(2.3rem, 6vw, 3.4rem)/.95 var(--display); letter-spacing: .02em; margin: .7rem 0 1rem; }
+.kicker { font: 800 .76rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--pine-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--lime); } }
+:root[data-theme="dark"] .kicker { color: var(--lime); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.2rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; position: relative; overflow: hidden; }
+.card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--lime); opacity: .18; transition: transform .4s ease; }
+.card:hover::after { transform: scale(1.5); }
+.card svg { width: 38px; height: 38px; color: var(--pine-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card svg { color: var(--lime); } }
+:root[data-theme="dark"] .card svg { color: var(--lime); }
+.card h3 { font: 400 1.9rem/1 var(--display); letter-spacing: .02em; margin: .8rem 0 .4rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--lime); padding-top: 1rem; }
+.steps li::before { content: "0" counter(s); font: 400 2.4rem/1 var(--display); color: var(--muted); }
+.steps h3 { margin: .3rem 0 .3rem; font-size: 1.1rem; }
+.steps p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.big-open { font: 400 3.6rem/1 var(--display); color: var(--pine-2); margin: .2rem 0 .4rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .big-open { color: var(--lime); } }
+:root[data-theme="dark"] .big-open { color: var(--lime); }
+.muted { color: var(--muted); }
+
+.cta-box { background: var(--pine); color: #fff; border-radius: 24px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; }
+.cta-box h2 { margin: 0; }
+.cta-box p { margin: 0; color: #cfe2d6; max-width: 50ch; }
+.phone { font: 400 clamp(2.4rem, 8vw, 3.6rem)/1 var(--display); letter-spacing: .03em; color: var(--lime); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 700 .78rem/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: inherit; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.35rem; } }
+
+footer { padding-top: 2.4rem; padding-bottom: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .foam span { animation: none; display: none; }
+  .rise, .btn, .card::after { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for JM's Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="foam" id="foam" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="JM's Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#c6f24e"/><circle cx="17" cy="19" r="7" fill="none" stroke="#0f3b2e" stroke-width="3"/><circle cx="30" cy="15" r="4" fill="none" stroke="#0f3b2e" stroke-width="2.6"/><circle cx="31" cy="29" r="9" fill="none" stroke="#0f3b2e" stroke-width="3"/><circle cx="28" cy="26" r="2" fill="#0f3b2e"/></svg>
+        <span class="brand-text">JM's <em>Mobile</em> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="tag">Spring, TX · We come to you</div>
+      <h1>Car wash and detailing, <span class="hl">delivered.</span></h1>
+      <p class="lede">Professional auto car wash and auto detailing brought straight to your home or work in Spring. Stay put, and your vehicle gets cleaned where it's parked.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="tel:+12816582658">Call (281) 658-2658</a>
+        <a class="btn btn-line" href="#contact">Contact JM's</a>
+      </div>
+      <div class="chips">
+        <span>Mobile service</span><span>Home or work</span><span>Spring, TX</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="tag" id="sub-eyebrow">JM's Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">What we do</div>
+      <h2 class="rise">Two things, done right</h2>
+      <p class="intro rise">JM's keeps it simple: a proper hand car wash, or a full auto detail. Either way, the work happens at your place.</p>
+      <div class="duo">
+        <article class="card rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M10 13.5a2 2 0 0 0 2 2"/></svg>
+          <h3>Auto car wash</h3>
+          <p>A professional wash of the outside of your car, truck or SUV, done by hand in your driveway or parking spot.</p>
+        </article>
+        <article class="card rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Auto detailing</h3>
+          <p>A deeper clean, inside and out, for when the car needs more than a wash. Ask JM's what fits your vehicle.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">No drive. No waiting room.</h2>
+      <ol class="steps">
+        <li class="rise"><h3>Call or message</h3><p>Reach JM's by phone, text, email or Facebook and say what your vehicle needs.</p></li>
+        <li class="rise"><h3>Pick the spot</h3><p>Home or work. JM's travels to wherever your vehicle is parked.</p></li>
+        <li class="rise"><h3>Come back to clean</h3><p>Carry on with your day and walk out to a freshly washed or detailed ride.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <div class="big-open rise">Always open</div>
+        <p class="muted rise">JM's Facebook page lists the business as always open. Call or text to set a time that works for you.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Spring and nearby</h2>
+        <p class="muted rise">Based in <strong>Spring, TX</strong>, and traveling to homes and workplaces around the area. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box rise">
+        <div class="tag">Ready when you are</div>
+        <h2>Book your wash or detail</h2>
+        <p>Call or text JM's directly and set up a time at your home or work.</p>
+        <div class="phone">(281) 658-2658</div>
+        <div class="ctas"><a class="btn btn-lime" href="tel:+12816582658">Call now</a><a class="btn btn-line" href="mailto:jmsmobiledetailingservice@gmail.com">Email JM's</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c6f24e" stroke-width="2" stroke-dasharray="4 5"/><circle cx="20" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="29" cy="29" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes and details from around Spring will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c6f24e" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for washes and details is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach JM's by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+12816582658">(281) 658-2658</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:jmsmobiledetailingservice@gmail.com">jmsmobiledetailingservice@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Spring, TX</dd></div>
+          <div><dt>Service</dt><dd>Mobile. JM's travels to your home or work.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/JMsMobileDetailing/" target="_blank" rel="noopener">facebook.com/JMsMobileDetailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <div class="big-open">Always open</div>
+        <p class="muted">Call or text to set a time.</p>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="muted">Auto car wash · Auto detailing · Mobile service at home or work</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© JM's Mobile Detailing · Spring, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "JM's Mobile Detailing"], pricing: ['Pricing', "JM's Mobile Detailing"], contact: ['Contact', 'Spring, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Soap foam bubbles drifting up through the hero.
+  var foam = document.getElementById('foam');
+  if (foam && !reduce) {
+    for (var i = 0; i < 26; i++) {
+      var b = document.createElement('span');
+      var s = 10 + Math.random() * 46;
+      b.style.width = s + 'px'; b.style.height = s + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.setProperty('--drift', ((Math.random() - .5) * 120).toFixed(0) + 'px');
+      b.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + 's';
+      b.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+      foam.appendChild(b);
+    }
+  }
+})();
+</script>
+</body>
+</html>

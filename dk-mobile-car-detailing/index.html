@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>D&amp;K Mobile Car Detailing</title>
+<meta name="description" content="Mobile car detailing in Spring Branch, Houston: interior cleaning, hand washing, polishing and waxing at your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: light paper hero with a big spinning polishing pad on the right that buffs a glossy highlight; graphic black type with a tomato-red accent. */
+:root {
+  --paper: #f3efe7;
+  --ink: #141414;
+  --red: #e2412b;
+  --red-ink: #ffffff;
+  --bg: #fbf9f5;
+  --surface: #ffffff;
+  --fg: #141414;
+  --muted: #5f5a52;
+  --line: #e4ddd0;
+  --display: "Syne", "Arial Black", system-ui, sans-serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #1a1816; --bg: #121110; --surface: #1c1a18; --fg: #f3efe7; --muted: #b0a89b; --line: #322e29; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #1a1816; --bg: #121110; --surface: #1c1a18; --fg: #f3efe7; --muted: #b0a89b; --line: #322e29; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--ink); color: #fff; font: 500 .8rem/1.35 var(--body); text-align: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ribbon { background: var(--red); } }
+:root[data-theme="dark"] .ribbon { background: var(--red); }
+.ribbon .wrap { padding-top: .55rem; padding-bottom: .55rem; }
+
+.hero { background: var(--paper); border-bottom: 2px solid var(--fg); position: relative; overflow: hidden; }
+.hero .wrap { position: relative; padding-top: 1.3rem; padding-bottom: 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 800 1.25rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text span { color: var(--red); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .85rem; border: 2px solid transparent; border-radius: 999px; }
+.links a:hover { border-color: var(--fg); }
+.links a[aria-current="page"] { background: var(--fg); color: var(--bg); }
+
+.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+.eyebrow { font: 600 .82rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+h1 { font: 800 clamp(2.6rem, 7.6vw, 5.4rem)/.95 var(--display); letter-spacing: -.035em; margin: .9rem 0 1.3rem; }
+h1 .mark { background: linear-gradient(transparent 62%, rgba(226,65,43,.35) 62%); }
+.lede { font-size: 1.12rem; max-width: 46ch; color: var(--muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--display); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; border: 2px solid var(--fg); transition: transform .15s ease, box-shadow .15s ease; }
+.btn-red { background: var(--red); color: var(--red-ink); border-color: var(--red); box-shadow: 4px 4px 0 var(--fg); }
+.btn-red:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--fg); }
+.btn-plain:hover { background: var(--fg); color: var(--bg); }
+
+.pad-wrap { position: relative; aspect-ratio: 1; width: 100%; max-width: 380px; justify-self: center; }
+.pad { position: absolute; inset: 0; border-radius: 50%; background:
+  repeating-conic-gradient(from 0deg, rgba(0,0,0,.06) 0 6deg, transparent 6deg 12deg),
+  radial-gradient(circle at 50% 50%, #ffffff 0 14%, #f6d7cf 15% 40%, #e2412b 41% 66%, #9c2a1a 67% 100%);
+  border: 3px solid var(--fg); animation: spin 2.8s linear infinite; }
+.pad::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: 2px dashed rgba(255,255,255,.55); }
+.gloss { position: absolute; inset: -8%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(255,255,255,.75) 78%, transparent 86%); animation: spin 4.5s linear infinite reverse; mix-blend-mode: screen; }
+.hub { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; transform: translate(-50%, -50%); background: var(--fg); border-radius: 50%; border: 4px solid var(--paper); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 820px) { .pad-wrap { order: -1; max-width: 200px; justify-self: start; } }
+.sub-h1 { margin-bottom: 0; }
+
+section { padding-top: 4.6rem; padding-bottom: 4.6rem; }
+h2 { font: 800 clamp(2rem, 4.8vw, 3rem)/1 var(--display); letter-spacing: -.03em; margin: .6rem 0 1rem; }
+.kicker { font: 600 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+.tile { background: var(--surface); border: 2px solid var(--fg); border-radius: 20px; padding: 1.6rem; box-shadow: 6px 6px 0 var(--fg); transition: transform .2s ease, box-shadow .2s ease; }
+.tile:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
+.tile svg { width: 40px; height: 40px; color: var(--red); }
+.tile h3 { font: 800 1.35rem/1.1 var(--display); margin: .7rem 0 .4rem; letter-spacing: -.02em; }
+.tile p { margin: 0; color: var(--muted); }
+
+.band { background: var(--paper); border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.step b { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; font: 800 1.2rem/1 var(--display); margin-bottom: .7rem; }
+.step h3 { margin: 0 0 .3rem; font: 700 1.15rem/1.2 var(--display); }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.6rem; }
+.muted { color: var(--muted); }
+.hood { display: inline-block; font: 800 1.6rem/1.1 var(--display); padding: .5rem .9rem; border: 2px solid var(--fg); border-radius: 12px; transform: rotate(-2deg); background: var(--surface); margin: .4rem 0 1rem; }
+
+.book { background: var(--fg); color: var(--bg); border-radius: 26px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; opacity: .8; max-width: 50ch; }
+.book .btn-red { box-shadow: 4px 4px 0 var(--bg); }
+.phone { font: 800 clamp(2rem, 7vw, 3rem)/1 var(--display); letter-spacing: -.02em; color: var(--red); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-left: auto; margin-right: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; border-top: 2px solid var(--fg); }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 600 .78rem/1.5 var(--body); letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.05rem; } }
+
+footer { padding-top: 2.4rem; padding-bottom: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 2px solid var(--fg); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .pad, .gloss { animation: none; }
+  .rise, .btn, .tile { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for D&amp;K Mobile Car Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="D&amp;K Mobile Car Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e2412b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#141414" stroke-width="2.5"/><text x="24" y="30.5" text-anchor="middle" font-family="Syne, Arial Black, sans-serif" font-weight="800" font-size="12" textLength="30" lengthAdjust="spacingAndGlyphs" fill="#fff">D&amp;K</text></svg>
+        <span class="brand-text">D&amp;K <span>Mobile</span> Car Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Spring Branch · Houston, TX</div>
+          <h1>Washed, waxed and <span class="mark">polished</span> at your door.</h1>
+          <p class="lede">D&amp;K brings hand washing, interior cleaning, polishing and waxing to Spring Branch and the neighborhoods nearby. You stay home, your car gets the shine.</p>
+          <div class="ctas">
+            <a class="btn btn-red" href="tel:+17864135842">Call (786) 413-5842</a>
+            <a class="btn btn-plain" href="#contact">Contact D&amp;K</a>
+          </div>
+        </div>
+        <div class="pad-wrap" aria-hidden="true"><div class="pad"></div><div class="gloss"></div><div class="hub"></div></div>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">D&amp;K Mobile Car Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">What D&amp;K does</h2>
+      <p class="intro rise">Three core services, all done by hand at your home.</p>
+      <div class="tiles">
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Interior cleaning</h3>
+          <p>The inside of your vehicle cleaned up so it feels fresh to sit in again.</p>
+        </article>
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Hand washing</h3>
+          <p>A careful wash by hand, not a tunnel brush, right in your driveway.</p>
+        </article>
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8M12 8a4 4 0 0 1 4 4"/></svg>
+          <h3>Polishing and waxing</h3>
+          <p>Paint polished and waxed to bring the gloss back and help protect it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Easy as one, two, three</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Call, text or email</h3><p>Tell D&amp;K about your car and which services you want.</p></div>
+        <div class="step rise"><b>2</b><h3>D&amp;K comes to you</h3><p>The work happens at your home in Spring Branch or nearby.</p></div>
+        <div class="step rise"><b>3</b><h3>Enjoy the shine</h3><p>No drop-off, no waiting room, just a clean car outside.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Right in the neighborhood</h2>
+        <div class="hood rise">Spring Branch</div>
+        <p class="muted rise">Based in <strong>Houston, TX</strong>, serving Spring Branch and nearby neighborhoods. Outside the area? Ask anyway.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="muted rise">Call, text or email D&amp;K to find a time that works for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Reach D&amp;K directly for a quote and a time at your door.</p>
+        <div class="phone">(786) 413-5842</div>
+        <div class="ctas"><a class="btn btn-red" href="tel:+17864135842">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#e2412b" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="10" fill="#e2412b"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes, interiors and polish jobs from around Spring Branch will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#e2412b" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for washes, interior cleaning and polish and wax is on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach D&amp;K by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+17864135842">(786) 413-5842</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:dkmobilecardetailing@gmail.com">dkmobilecardetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Houston, TX</dd></div>
+          <div><dt>Service area</dt><dd>Spring Branch and nearby neighborhoods</dd></div>
+          <div><dt>Service</dt><dd>Mobile. D&amp;K comes to your home.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <p class="muted">Interior cleaning · Hand washing · Polishing and waxing</p>
+        <div class="kicker" style="margin-top:2rem">Hours</div>
+        <p class="muted">By appointment. Call, text or email to book.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© D&amp;K Mobile Car Detailing · Houston, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'D&K Mobile Car Detailing'], pricing: ['Pricing', 'D&K Mobile Car Detailing'], contact: ['Contact', 'Spring Branch, Houston'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
