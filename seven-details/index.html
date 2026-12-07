@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seven Details</title>
+<meta name="description" content="Mobile wash and detail in Del Rio, TX. Paint restoration, scratch removal, headlight restoration and more, at your home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Look: Del Rio dusk. Deep desert-night indigo, sunset amber and adobe clay, tall condensed type, a giant "7" traced in light. */
+:root {
+  --night: #141327;
+  --night-2: #1e1c3a;
+  --amber: #f5a524;
+  --clay: #d4643b;
+  --sand: #f4ead9;
+  --bg: #f7f1e6;
+  --surface: #fffcf6;
+  --fg: #1b1930;
+  --muted: #6b6577;
+  --line: #e4d8c4;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #100f1f; --surface: #1a1930; --fg: #f1eadc; --muted: #a8a1b5; --line: #2d2b4a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #100f1f; --surface: #1a1930; --fg: #f1eadc; --muted: #a8a1b5; --line: #2d2b4a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.ribbon { background: var(--amber); color: #2a1702; font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: var(--sand); background:
+  linear-gradient(180deg, transparent 55%, rgba(212,100,59,.35) 100%),
+  radial-gradient(70% 60% at 80% 110%, rgba(245,165,36,.45), transparent 70%),
+  linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%); }
+.hero::before { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background:
+  linear-gradient(135deg, transparent 50%, #0e0d1c 50%) 0 0 / 120px 70px repeat-x,
+  linear-gradient(225deg, transparent 50%, #0e0d1c 50%) 60px 0 / 120px 70px repeat-x; opacity: .55; }
+.nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; padding-block: 1.1rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; flex: none; }
+.brand b { font: 900 1.55rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand b span { color: var(--amber); }
+.links { display: flex; flex-wrap: wrap; gap: .15rem; }
+.links a { font: 800 1rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: .6rem .75rem; color: #cfc6dd; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--amber); border-bottom-color: var(--amber); }
+.hero-body { position: relative; z-index: 1; display: grid; gap: 1rem; align-items: center; padding-block: 2rem 5.5rem; }
+@media (min-width: 880px) { .hero-body { grid-template-columns: 1.2fr .8fr; padding-block: 3rem 6.5rem; } }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
+h1 { font: 900 clamp(3rem, 11vw, 7rem)/.88 var(--display); text-transform: uppercase; margin: .8rem 0 1.2rem; letter-spacing: .01em; }
+h1 .warm { color: var(--amber); }
+.lede { font-size: 1.12rem; color: #d9d0e6; max-width: 44ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.15rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease, background .15s ease; }
+.btn-primary { background: var(--amber); color: #241401; }
+.btn-primary:hover { transform: translateY(-2px); background: #ffb83f; }
+.btn-ghost { border: 2px solid rgba(244,234,217,.5); color: var(--sand); }
+.btn-ghost:hover { border-color: var(--sand); }
+.seven { width: min(100%, 360px); justify-self: center; }
+.seven .trace { stroke-dasharray: 520; stroke-dashoffset: 520; animation: trace 3.4s ease-in-out .4s forwards, glow 4s ease-in-out 3.8s infinite; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+@keyframes glow { 50% { opacity: .55; } }
+.seven .orbit { transform-origin: 120px 120px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sub .hero-body { padding-block: 1.5rem 5rem; grid-template-columns: 1fr; }
+.sub h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 900 clamp(2.1rem, 5.5vw, 3.4rem)/.95 var(--display); text-transform: uppercase; margin: .5rem 0 1rem; letter-spacing: .01em; }
+.kicker { font: 700 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--clay); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.svc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 2px solid var(--fg); }
+.svc { padding: 1.4rem 1.2rem 1.4rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 3rem 1fr; gap: .2rem .8rem; align-items: start; }
+.svc .n { grid-row: span 2; font: 900 2rem/1 var(--display); color: var(--clay); }
+.svc h3 { font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.dusk { background: var(--night); color: var(--sand); }
+.dusk .intro { color: #bdb4cc; }
+.dusk .kicker { color: var(--amber); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
+.step { border-left: 3px solid var(--amber); padding-left: 1.1rem; }
+.step h3 { font: 800 1.5rem/1.05 var(--display); text-transform: uppercase; margin: 0 0 .4rem; }
+.step p { margin: 0; color: #cfc6dd; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+table.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.hours td { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+table.hours td:last-child { text-align: right; color: var(--muted); }
+table.hours tr.off td:last-child { color: var(--clay); font-weight: 700; }
+.note { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+.callout { background: linear-gradient(120deg, var(--clay), var(--amber)); color: #1d0f03; border-radius: 6px; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; }
+.callout h2 { margin: 0; }
+.callout p { margin: 0; max-width: 52ch; }
+.callout .num { font: 900 clamp(2rem, 7vw, 3.4rem)/1 var(--display); letter-spacing: .02em; }
+.callout .btn-primary { background: var(--night); color: var(--sand); }
+.soon { text-align: center; max-width: 640px; margin: 0 auto; }
+.soon svg { width: 90px; height: 90px; margin-bottom: .6rem; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon .btn-ghost { color: var(--fg); border-color: var(--line); }
+dl.info { margin: 0; border-top: 2px solid var(--fg); }
+dl.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+dl.info dt { font: 800 1rem/1.4 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+dl.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+dl.info a { color: var(--clay); font-weight: 700; }
+@media (max-width: 480px) { dl.info > div { grid-template-columns: 1fr; gap: .1rem; } }
+footer { padding-block: 2.2rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .seven .trace { animation: none; stroke-dashoffset: 0; } .seven .orbit { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Seven Details by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Seven Details home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="#f5a524"/><path d="M14 14h20L22 37" fill="none" stroke="#141327" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M18 25h10" stroke="#d4643b" stroke-width="3"/></svg>
+        <b>Seven <span>Details</span></b>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-body" data-part="home">
+      <div>
+        <div class="eyebrow">Mobile wash and detail · Del Rio, TX</div>
+        <h1>Every detail. <span class="warm">At your door.</span></h1>
+        <p class="lede">Washes, paint restoration, scratch removal and full details, done at your home in Del Rio. Pickup and delivery available too.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+18304210133">Call (830) 421-0133</a>
+          <a class="btn btn-ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+      <svg class="seven" viewBox="0 0 240 240" aria-hidden="true">
+        <g class="orbit"><circle cx="120" cy="120" r="108" fill="none" stroke="rgba(244,234,217,.18)" stroke-width="1.5" stroke-dasharray="2 10"/><circle cx="120" cy="12" r="5" fill="#f5a524"/></g>
+        <circle cx="120" cy="120" r="84" fill="rgba(245,165,36,.08)"/>
+        <path d="M74 70h92L104 190" fill="none" stroke="rgba(244,234,217,.12)" stroke-width="26" stroke-linejoin="miter"/>
+        <path class="trace" d="M74 70h92L104 190" fill="none" stroke="#f5a524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 128h40" stroke="#d4643b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-body sub" data-part="sub" hidden>
+      <div><div class="eyebrow" id="sub-eyebrow">Seven Details</div><h1 id="sub-title">Our work</h1></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker">Services</div>
+      <h2>Seven ways to a better ride</h2>
+      <p class="intro">Wash and detail work for daily drivers, trucks and the vehicles you care about most, all done on site.</p>
+      <div class="svc-list">
+        <div class="svc"><span class="n">01</span><h3>Car wash</h3><p>A thorough hand wash, wheels and tires included.</p></div>
+        <div class="svc"><span class="n">02</span><h3>Auto detailing</h3><p>Inside and out, cleaned and brought back to life.</p></div>
+        <div class="svc"><span class="n">03</span><h3>Paint restoration</h3><p>Dull, tired paint brought back toward a deep shine.</p></div>
+        <div class="svc"><span class="n">04</span><h3>Scratch removal</h3><p>Light scratches and swirls worked out of the finish.</p></div>
+        <div class="svc"><span class="n">05</span><h3>Paint protection</h3><p>A protective layer to help the shine last.</p></div>
+        <div class="svc"><span class="n">06</span><h3>Headlight restoration</h3><p>Cloudy, yellowed lenses made clear again.</p></div>
+        <div class="svc"><span class="n">07</span><h3>Engine cleaning</h3><p>Grease and dust cleaned out of the engine bay.</p></div>
+        <div class="svc"><span class="n">+</span><h3>Bug and sap removal</h3><p>Highway bugs and tree sap safely lifted off.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dusk">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>Simple from start to shine</h2>
+      <p class="intro">No waiting room and no lost afternoon.</p>
+      <div class="steps">
+        <div class="step"><h3>Call or message</h3><p>Tell us your vehicle and what it needs. We'll set a time.</p></div>
+        <div class="step"><h3>We come to you</h3><p>We work at your home, or pick up and deliver your vehicle.</p></div>
+        <div class="step"><h3>Drive it proud</h3><p>Get back a vehicle that looks and feels cared for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Hours</div>
+        <h2>Monday to Saturday</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday to Thursday</td><td>Open, call for times</td></tr>
+          <tr><td>Friday</td><td>8 am to 8 pm</td></tr>
+          <tr><td>Saturday</td><td>8 am to 8 pm</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="kicker">Service area</div>
+        <h2>All around Del Rio</h2>
+        <p class="intro" style="margin:0">Based in <strong>Del Rio, TX</strong>, with at-home service across town and pickup and delivery for when you can't be there. Not sure we reach you? Call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <div class="kicker" style="color:#1d0f03">Book today</div>
+        <h2>Let's get it detailed</h2>
+        <p>Call or email Seven Details for a quote and the next open time.</p>
+        <div class="num">(830) 421-0133</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+18304210133">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="18" width="76" height="60" rx="4" fill="none" stroke="#d4643b" stroke-width="3" stroke-dasharray="7 6"/><path d="M34 34h28L44 66" fill="none" stroke="#f5a524" stroke-width="4"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Real jobs from around Del Rio will be posted here soon: restored paint, clear headlights and spotless interiors.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="20" y="12" width="56" height="72" rx="4" fill="none" stroke="#d4643b" stroke-width="3"/><path d="M32 32h32M32 46h32M32 60h18" stroke="#f5a524" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, call for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+18304210133">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+18304210133">(830) 421-0133</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:SevenDetails7@yahoo.com">SevenDetails7@yahoo.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Del Rio, TX 78840</dd></div>
+          <div><dt>Service</dt><dd>At-home service, plus pickup and delivery</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Sevendetails7/" target="_blank" rel="noopener">facebook.com/Sevendetails7</a></dd></div>
+          <div><dt>Yelp</dt><dd><a href="https://www.yelp.com/biz/seven-details-del-rio" target="_blank" rel="noopener">Seven Details on Yelp</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:2rem">Open six days</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday to Thursday</td><td>Open, call for times</td></tr>
+          <tr><td>Friday</td><td>8 am to 8 pm</td></tr>
+          <tr><td>Saturday</td><td>8 am to 8 pm</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div class="kicker" style="margin-top:2rem">Services</div>
+        <p class="note">Car wash · Auto detailing · Paint restoration · Scratch removal · Paint protection · Headlight restoration · Engine cleaning · Bug and sap removal</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© Seven Details · Del Rio, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  var titles = { work: 'Our work', pricing: 'Pricing', contact: 'Contact' };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) document.getElementById('sub-title').textContent = titles[v];
+    document.getElementById('sub-eyebrow').textContent = v === 'contact' ? 'Del Rio, TX' : 'Seven Details';
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__r) window.scrollTo(0, 0);
+    window.__r = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

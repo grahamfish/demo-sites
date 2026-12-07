@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>R&amp;S Auto Detailing</title>
+<meta name="description" content="Auto detailing service and detailing supplies in Harlingen, TX. Open Monday to Friday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Look: a proper local shop. Warm workshop paper, oxblood red and graphite, slab-serif signage, a rotating shop stamp. */
+:root {
+  --paper: #f6f0e6;
+  --surface: #fffdf8;
+  --fg: #22201d;
+  --muted: #6c655b;
+  --line: #e2d7c5;
+  --red: #9e1b25;
+  --red-2: #c3323a;
+  --graphite: #2b2d31;
+  --brass: #c89b3c;
+  --display: "Zilla Slab", Rockwell, Georgia, serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #17161a; --surface: #201f24; --fg: #efe8dc; --muted: #aaa294; --line: #34323a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #17161a; --surface: #201f24; --fg: #efe8dc; --muted: #aaa294; --line: #34323a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.ribbon { background: var(--graphite); color: #f1e9da; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.masthead { border-bottom: 3px double var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.brand svg { width: 46px; height: 46px; flex: none; }
+.brand b { font: 700 1.45rem/1 var(--display); }
+.brand small { display: block; font: 600 .66rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-top: .3rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand small { color: var(--red-2); } }
+:root[data-theme="dark"] .brand small { color: var(--red-2); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .95rem/1 var(--display); text-decoration: none; padding: .55rem .8rem; color: var(--muted); border-radius: 3px; }
+.links a:hover { color: var(--fg); background: var(--surface); }
+.links a[aria-current="page"] { color: #fff; background: var(--red); }
+
+.hero .wrap { display: grid; gap: 2rem; align-items: center; padding-block: 3rem 3.5rem; }
+@media (min-width: 880px) { .hero .wrap { grid-template-columns: 1.3fr .7fr; padding-block: 4rem 4.5rem; } }
+.overline { display: flex; align-items: center; gap: .7rem; font: 600 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.overline::before { content: ""; width: 34px; height: 2px; background: var(--red); }
+h1 { font: 700 clamp(2.5rem, 7vw, 4.6rem)/1.02 var(--display); margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 .u { color: var(--red); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; text-decoration-color: var(--brass); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h1 .u { color: var(--red-2); } }
+:root[data-theme="dark"] h1 .u { color: var(--red-2); }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 48ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1.05rem/1 var(--display); text-decoration: none; padding: .95rem 1.35rem; border-radius: 3px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--red); color: #fff; box-shadow: 4px 4px 0 var(--graphite); }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--graphite); }
+.btn-ghost { border: 2px solid var(--fg); color: var(--fg); }
+.stamp { width: min(78vw, 300px); justify-self: center; }
+.stamp .ring { transform-origin: 150px 150px; animation: turn 30s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.stamp .shine { animation: sheen 4.5s ease-in-out infinite; }
+@keyframes sheen { 0%, 60% { transform: translateX(-140px); } 100% { transform: translateX(160px); } }
+.sub-head .wrap { padding-block: 2.5rem; }
+.sub-head h1 { margin-bottom: 0; }
+
+.strip { background: var(--graphite); color: #efe8dc; }
+.strip .wrap { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; padding-block: 1rem; font: 600 .95rem/1.3 var(--display); }
+.strip span::before { content: "■"; color: var(--brass); margin-right: .55rem; font-size: .7rem; vertical-align: .15em; }
+
+section { padding-block: 4.2rem; }
+h2 { font: 700 clamp(1.9rem, 4.6vw, 2.8rem)/1.08 var(--display); margin: .5rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.2rem; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 1.8rem; position: relative; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--red); }
+.card .tagline { font: 600 .74rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+.card h3 { font: 700 1.6rem/1.1 var(--display); margin: .5rem 0 .6rem; }
+.card p { margin: 0 0 .8rem; color: var(--muted); }
+.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.step { padding: 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.step b { font: 700 2.4rem/1 var(--display); color: var(--red); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .step b { color: var(--red-2); } }
+:root[data-theme="dark"] .step b { color: var(--red-2); }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: .5rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+table.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.hours td { padding: .7rem 0; border-bottom: 1px dotted var(--line); }
+table.hours td:last-child { text-align: right; }
+table.hours tr.off td:last-child { color: var(--red-2); font-weight: 600; }
+.sign { background: var(--red); color: #fff; padding: clamp(1.8rem, 5vw, 3rem); display: grid; gap: 1rem; box-shadow: 8px 8px 0 var(--graphite); }
+.sign h2 { margin: 0; }
+.sign p { margin: 0; max-width: 52ch; color: #f6d9d9; }
+.sign .num { font: 700 clamp(1.8rem, 6vw, 2.8rem)/1 var(--display); }
+.sign .btn-primary { background: #fff; color: var(--red); box-shadow: 4px 4px 0 var(--graphite); }
+.soon { text-align: center; max-width: 640px; margin: 0 auto; }
+.soon svg { width: 92px; height: 92px; margin-bottom: .6rem; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+dl.info { margin: 0; border-top: 2px solid var(--fg); }
+dl.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+dl.info dt { font: 600 .95rem/1.5 var(--display); color: var(--muted); }
+dl.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+dl.info a { color: var(--red); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dl.info a { color: var(--red-2); } }
+:root[data-theme="dark"] dl.info a { color: var(--red-2); }
+@media (max-width: 480px) { dl.info > div { grid-template-columns: 1fr; gap: .1rem; } }
+footer { border-top: 3px double var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .stamp .ring, .stamp .shine { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for R&amp;S Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="masthead">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="R and S Auto Detailing home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="4" fill="#9e1b25"/><rect x="6" y="6" width="36" height="36" rx="2" fill="none" stroke="#c89b3c" stroke-width="1.5"/><text x="24" y="31" text-anchor="middle" font-family="Zilla Slab, Georgia, serif" font-weight="700" font-size="15" fill="#fff">R&amp;S</text></svg>
+      <span><b>R&amp;S Auto Detailing</b><small>Service &amp; Supplies · Harlingen</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="overline">Harlingen, Texas</div>
+        <h1>Detailing done for you. <span class="u">Supplies</span> if you'd rather do it yourself.</h1>
+        <p class="lede">R&amp;S Auto Detailing is a Harlingen shop for both: bring your vehicle in for a professional detail, or pick up the products to keep it clean at home.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+19564342442">Call (956) 434-2442</a>
+          <a class="btn btn-ghost" href="https://r-s-auto-detailing-llc.square.site" target="_blank" rel="noopener">Visit the online shop</a>
+        </div>
+      </div>
+      <svg class="stamp" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <path id="circ" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/>
+          <clipPath id="disc"><circle cx="150" cy="150" r="86"/></clipPath>
+        </defs>
+        <g class="ring">
+          <circle cx="150" cy="150" r="138" fill="none" stroke="#c89b3c" stroke-width="2"/>
+          <text font-family="Work Sans, sans-serif" font-weight="600" font-size="16" letter-spacing="3.2" fill="#9e1b25"><textPath href="#circ">AUTO DETAILING · DETAILING SUPPLIES · HARLINGEN TX ·</textPath></text>
+        </g>
+        <circle cx="150" cy="150" r="86" fill="#9e1b25"/>
+        <g clip-path="url(#disc)"><rect class="shine" x="90" y="40" width="30" height="220" fill="rgba(255,255,255,.18)" transform="rotate(20 150 150)"/></g>
+        <circle cx="150" cy="150" r="76" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+        <text x="150" y="160" text-anchor="middle" font-family="Zilla Slab, Georgia, serif" font-weight="700" font-size="50" fill="#fff">R&amp;S</text>
+        <text x="150" y="190" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="600" font-size="11" letter-spacing="3" fill="#f3d9a0">HARLINGEN</text>
+      </svg>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap"><span>Auto detailing service</span><span>Detailing supplies</span><span>Open Monday to Friday</span></div></div>
+
+  <section>
+    <div class="wrap">
+      <div class="overline">What we offer</div>
+      <h2>Two ways to a cleaner car</h2>
+      <p class="intro">Whether you want it done for you or want to do it right yourself, R&amp;S has you covered in Harlingen.</p>
+      <div class="duo">
+        <article class="card">
+          <div class="tagline">We do it</div>
+          <h3>Auto detailing service</h3>
+          <p>Bring your car, truck or SUV to R&amp;S for a professional detail, inside and out.</p>
+          <ul><li>Interior and exterior detailing</li><li>Call for what your vehicle needs</li></ul>
+        </article>
+        <article class="card">
+          <div class="tagline">You do it</div>
+          <h3>Detailing supplies</h3>
+          <p>Stock up on the products and gear to keep your vehicle clean between details.</p>
+          <ul><li>Shop in person in Harlingen</li><li>Browse the online shop on Square</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="overline">How it works</div>
+      <h2>Simple as one, two, three</h2>
+      <div class="steps" style="margin-top:1.6rem">
+        <div class="step"><b>1</b><h3>Call or message</h3><p>Tell us about your vehicle or the supplies you're after.</p></div>
+        <div class="step"><b>2</b><h3>Set a time</h3><p>Pick a weekday drop-off, or swing by during shop hours.</p></div>
+        <div class="step"><b>3</b><h3>Leave it clean</h3><p>Drive off with a fresh detail, or the right products for the job.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <div class="overline">Hours</div>
+        <h2>Open weekdays</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday</td><td>9 am to 6 pm</td></tr>
+          <tr><td>Tuesday</td><td>9 am to 6 pm</td></tr>
+          <tr><td>Wednesday</td><td>9 am to 6 pm</td></tr>
+          <tr><td>Thursday</td><td>9 am to 6 pm</td></tr>
+          <tr><td>Friday</td><td>9 am to 6 pm</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="overline">Where</div>
+        <h2>Right here in Harlingen</h2>
+        <p class="intro" style="margin:0">R&amp;S is a local shop in <strong>Harlingen, TX</strong>, serving drivers across the Rio Grande Valley. Call for directions and to check availability before you come by.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sign">
+        <div class="overline" style="color:#f3d9a0">Book a detail</div>
+        <h2>Give us a call</h2>
+        <p>Call to book a detail, ask about products, or get a quote for your vehicle.</p>
+        <div class="num">(956) 434-2442</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19564342442">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <div class="sub-head"><div class="wrap"><div class="overline">R&amp;S Auto Detailing</div><h1>Our work</h1></div></div>
+  <section style="padding-top:1rem">
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="18" width="76" height="60" fill="none" stroke="#9e1b25" stroke-width="3" stroke-dasharray="7 6"/><circle cx="48" cy="48" r="14" fill="none" stroke="#c89b3c" stroke-width="3"/></svg>
+      <div class="overline" style="justify-content:center">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details from the shop will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <div class="sub-head"><div class="wrap"><div class="overline">R&amp;S Auto Detailing</div><h1>Pricing</h1></div></div>
+  <section style="padding-top:1rem">
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M20 14h40l18 18v50H20z" fill="none" stroke="#9e1b25" stroke-width="3"/><path d="M32 42h32M32 54h32M32 66h20" stroke="#c89b3c" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="overline" style="justify-content:center">Coming soon</div>
+      <h2>Detail packages and prices</h2>
+      <p class="intro">A full price list for details is on the way. For now, call for a quote, or browse supplies in the online shop.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19564342442">Get a quote</a><a class="btn btn-ghost" href="https://r-s-auto-detailing-llc.square.site" target="_blank" rel="noopener">Online shop</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <div class="sub-head"><div class="wrap"><div class="overline">Harlingen, TX</div><h1>Contact</h1></div></div>
+  <section style="padding-top:1rem">
+    <div class="wrap split">
+      <div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+19564342442">(956) 434-2442</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:rsautodetailsupplies@gmail.com">rsautodetailsupplies@gmail.com</a></dd></div>
+          <div><dt>Location</dt><dd>Harlingen, TX 78550</dd></div>
+          <div><dt>Online shop</dt><dd><a href="https://r-s-auto-detailing-llc.square.site" target="_blank" rel="noopener">r-s-auto-detailing-llc.square.site</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/RS-Auto-detailing-100094055655625/" target="_blank" rel="noopener">R&amp;S Auto detailing on Facebook</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="overline">Hours</div>
+        <h2 style="font-size:1.7rem">Monday to Friday</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday to Friday</td><td>9 am to 6 pm</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div class="overline" style="margin-top:2rem">Services</div>
+        <p class="intro" style="margin-top:.6rem">Auto detailing service · Auto detailing supplies</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© R&amp;S Auto Detailing · Harlingen, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__r) window.scrollTo(0, 0);
+    window.__r = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

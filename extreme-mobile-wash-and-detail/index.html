@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extreme Mobile Wash</title>
+<meta name="description" content="Mobile wash and detail based in Weslaco, TX, serving the Rio Grande Valley. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Look: high-pressure and loud. Asphalt black, electric lime, hard diagonals and streaking spray lines. */
+:root {
+  --asphalt: #0d0f0c;
+  --asphalt-2: #171a16;
+  --lime: #c6ff1a;
+  --lime-ink: #142000;
+  --spray: #7fe3ff;
+  --bg: #f2f3ee;
+  --surface: #ffffff;
+  --fg: #111410;
+  --muted: #5b6157;
+  --line: #d9dcd2;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b0d0a; --surface: #151913; --fg: #eef2e6; --muted: #9da594; --line: #262c22; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b0d0a; --surface: #151913; --fg: #eef2e6; --muted: #9da594; --line: #262c22; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 500 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--asphalt); color: #f4f7ee; }
+.hero::after { content: ""; position: absolute; right: -10%; top: 0; bottom: 0; width: 55%; background: linear-gradient(160deg, #1f251a, #0d0f0c); transform: skewX(-14deg); transform-origin: top; z-index: 0; }
+.spray { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.spray i { position: absolute; height: 2px; width: 160px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(127,227,255,.85)); transform: rotate(-24deg); animation: jet linear infinite; opacity: 0; }
+@keyframes jet { 0% { translate: -30vw 30vh; opacity: 0; } 15% { opacity: .9; } 80% { opacity: .6; } 100% { translate: 110vw -40vh; opacity: 0; } }
+.hero .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; padding-block: 1.1rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand b { font: 400 1.35rem/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.brand b span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 700 .88rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: .6rem .8rem; color: #c9cfbf; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+.hero-body { padding-block: 2.5rem 4.5rem; max-width: 760px; }
+.stamp { display: inline-block; font: 700 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--lime); border: 2px solid var(--lime); padding: .45rem .7rem; transform: rotate(-2deg); }
+h1 { font: 400 clamp(3rem, 11vw, 7.2rem)/.9 var(--display); text-transform: uppercase; margin: 1.1rem 0 1.2rem; letter-spacing: .005em; }
+h1 .hi { color: var(--lime); display: block; }
+.lede { font-size: 1.15rem; color: #cdd3c4; max-width: 46ch; margin: 0 0 1.9rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.5rem; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); transition: transform .15s ease, filter .15s ease; }
+.btn-primary { background: var(--lime); color: var(--lime-ink); }
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn-ghost { background: #fff; color: var(--asphalt); }
+.btn-ghost:hover { transform: translateY(-2px); }
+.ticker { position: relative; z-index: 2; background: var(--lime); color: var(--lime-ink); overflow: hidden; white-space: nowrap; border-block: 3px solid var(--asphalt); }
+.ticker div { display: inline-block; padding-block: .7rem; font: 400 1.25rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; animation: tick 26s linear infinite; }
+.ticker span { padding-inline: 1.4rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.sub .hero-body { padding-block: 1.5rem 3.5rem; }
+.sub h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(2.1rem, 5.5vw, 3.5rem)/.95 var(--display); text-transform: uppercase; margin: .5rem 0 1rem; }
+.kicker { font: 700 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #5a8a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--lime); } }
+:root[data-theme="dark"] .kicker { color: var(--lime); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--lime); padding: 1.5rem; position: relative; overflow: hidden; transition: transform .2s ease; }
+.tile:hover { transform: translateY(-4px); }
+.tile svg { width: 36px; height: 36px; color: var(--fg); }
+.tile h3 { font: 400 1.6rem/1 var(--display); text-transform: uppercase; margin: .8rem 0 .4rem; letter-spacing: .02em; }
+.tile p { margin: 0; color: var(--muted); }
+.dark-band { background: var(--asphalt-2); color: #eef2e6; }
+.dark-band .intro { color: #a9b19f; }
+.dark-band .kicker { color: var(--lime); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; counter-reset: st; }
+.step { background: #20261c; padding: 1.5rem; clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%); }
+.step::before { counter-increment: st; content: "0" counter(st); font: 400 2.8rem/1 var(--display); color: var(--lime); }
+.step h3 { font: 700 1.15rem/1.2 var(--body); text-transform: uppercase; letter-spacing: .06em; margin: .6rem 0 .3rem; }
+.step p { margin: 0; color: #b8c0ad; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.box { background: var(--surface); border: 1px solid var(--line); padding: 1.6rem; }
+.book { background: var(--asphalt); color: #f4f7ee; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+.book::before { content: ""; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; background: repeating-linear-gradient(-45deg, var(--lime) 0 10px, transparent 10px 22px); opacity: .25; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c3cab8; max-width: 52ch; }
+.book .num { font: 400 clamp(2rem, 7vw, 3.4rem)/1 var(--display); color: var(--lime); }
+.soon { text-align: center; max-width: 660px; margin: 0 auto; }
+.soon svg { width: 92px; height: 92px; margin-bottom: .6rem; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+dl.info { margin: 0; }
+dl.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 2px solid var(--line); }
+dl.info dt { font: 700 .82rem/1.5 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+dl.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+dl.info a { color: inherit; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { dl.info > div { grid-template-columns: 1fr; gap: .1rem; } .brand b { font-size: 1.1rem; } }
+footer { padding-block: 2.2rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .spray { display: none; } .ticker div { animation: none; } .btn, .tile { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Extreme Mobile Wash &amp; Detail LLC by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <div class="spray" id="spray" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Extreme Mobile Wash and Detail home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36L30 24l12 18H6l12-18z" fill="#c6ff1a"/><path d="M18 24 6 6M30 24l12 18" stroke="#0d0f0c" stroke-width="3"/><path d="M24 15c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="#0d0f0c"/></svg>
+        <b>Extreme <span>Mobile</span> Wash</b>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-body" data-part="home">
+      <span class="stamp">Weslaco, TX · Rio Grande Valley</span>
+      <h1>Wash. Detail. <span class="hi">Done right there.</span></h1>
+      <p class="lede">Extreme Mobile Wash &amp; Detail brings the wash and the detail to you across the Valley. Book a time online or call to set it up.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://www.vagaro.com/extrememobilewashanddetailllc" target="_blank" rel="noopener">Book online</a>
+        <a class="btn btn-ghost" href="tel:+19562460514">Call (956) 246-0514</a>
+      </div>
+    </div>
+    <div class="hero-body sub" data-part="sub" hidden>
+      <span class="stamp" id="sub-eyebrow">Extreme Mobile Wash &amp; Detail</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div><span>Mobile wash</span><span>★</span><span>Full detail</span><span>★</span><span>We come to you</span><span>★</span><span>Rio Grande Valley</span><span>★</span><span>Book online</span><span>★</span><span>Mobile wash</span><span>★</span><span>Full detail</span><span>★</span><span>We come to you</span><span>★</span><span>Rio Grande Valley</span><span>★</span><span>Book online</span><span>★</span></div></div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker">Services</div>
+      <h2>Clean, top to bottom</h2>
+      <p class="intro">Washes and detailing at your home or workplace. See the full service menu and open times on the booking page.</p>
+      <div class="tiles">
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M4 20h16"/></svg><h3>Mobile wash</h3><p>A full hand wash wherever your vehicle is parked.</p></article>
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5v4H3z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><h3>Detailing</h3><p>Inside and out, for cars, trucks and SUVs.</p></article>
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>We come to you</h3><p>Mobile service across the Rio Grande Valley, based in Weslaco.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>Book. We roll. You shine.</h2>
+      <p class="intro">Three steps and you never leave home.</p>
+      <div class="steps">
+        <div class="step"><h3>Book online</h3><p>Pick a service and time on the Vagaro booking page, or call.</p></div>
+        <div class="step"><h3>We show up</h3><p>The truck comes to your home or work, ready to go.</p></div>
+        <div class="step"><h3>Drive away clean</h3><p>Walk out to a vehicle that looks sharp again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="box">
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:2.2rem">Open times online</h2>
+        <p class="intro" style="margin:0">The live booking calendar shows every open slot. Prefer to talk? Call (956) 246-0514.</p>
+      </div>
+      <div class="box">
+        <div class="kicker">Service area</div>
+        <h2 style="font-size:2.2rem">The Valley</h2>
+        <p class="intro" style="margin:0">Based in <strong>Weslaco, TX</strong> and serving the Rio Grande Valley. Ask if you're not sure we reach you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book">
+        <div class="kicker">Ready when you are</div>
+        <h2>Get on the schedule</h2>
+        <p>Book online in under a minute, or call for a quote on your vehicle.</p>
+        <div class="num">(956) 246-0514</div>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.vagaro.com/extrememobilewashanddetailllc" target="_blank" rel="noopener">Book online</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M12 12h72L60 48l24 36H12l24-36z" fill="none" stroke="#7a9c1a" stroke-width="3" stroke-dasharray="8 6"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes and details from around the Valley will land here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://www.vagaro.com/extrememobilewashanddetailllc" target="_blank" rel="noopener">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="12" width="60" height="72" fill="none" stroke="#7a9c1a" stroke-width="3"/><path d="M30 32h36M30 46h36M30 60h22" stroke="#7a9c1a" stroke-width="4"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. For now, see current services on the booking page or call for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19562460514">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+19562460514">(956) 246-0514</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:ExtremeMobileWashDetail@gmail.com">ExtremeMobileWashDetail@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Weslaco, TX 78599</dd></div>
+          <div><dt>Service area</dt><dd>Rio Grande Valley. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://www.vagaro.com/extrememobilewashanddetailllc" target="_blank" rel="noopener">Vagaro booking page</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/ExtremeMobileWashDetailLLC/" target="_blank" rel="noopener">facebook.com/ExtremeMobileWashDetailLLC</a></dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:2rem">See open times</h2>
+        <p class="intro" style="margin:0 0 1.2rem">Open slots are listed live on the booking page.</p>
+        <div class="kicker">Services</div>
+        <p class="intro" style="margin:.4rem 0 0">Mobile wash · Detailing · Service at your home or work</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© Extreme Mobile Wash &amp; Detail LLC · Weslaco, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  var titles = { work: 'Our work', pricing: 'Pricing', contact: 'Contact' };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) document.getElementById('sub-title').textContent = titles[v];
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__r) window.scrollTo(0, 0);
+    window.__r = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.getElementById('spray');
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement('i');
+    s.style.top = (20 + Math.random() * 80) + '%';
+    s.style.left = '0';
+    s.style.width = (80 + Math.random() * 180) + 'px';
+    s.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (-Math.random() * 4) + 's';
+    box.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
