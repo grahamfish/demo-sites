@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lone Star Finish</title>
+<meta name="description" content="Family-run mobile auto detailing from Rowlett, TX. Interior resets, exterior care, sealants, paint correction and ceramic coatings at your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Lone Star Finish: night-sky navy, bone white, flag red and brass. A slab-serif, Texas-proud look with a turning lone star. */
+:root {
+  --night: #0f1722;
+  --night-2: #172334;
+  --bone: #f4ecdd;
+  --red: #c8102e;
+  --brass: #d6a54a;
+  --bg: #faf6ee;
+  --surface: #ffffff;
+  --fg: #16202c;
+  --muted: #5d6673;
+  --line: #e4dccb;
+  --display: "Zilla Slab", Rockwell, Georgia, serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c131c; --surface: #131d2a; --fg: #efe7d8; --muted: #a9b0ba; --line: #253246; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0c131c; --surface: #131d2a; --fg: #efe7d8; --muted: #a9b0ba; --line: #253246; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--brass); color: #1d1405; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--night); color: var(--bone); }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 44px),
+  radial-gradient(80% 70% at 85% 30%, #24364f 0%, transparent 60%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--red) 0 50%, var(--bone) 50% 100%); }
+.gleam { position: absolute; top: -20%; bottom: -20%; width: 30%; left: -40%; background: linear-gradient(100deg, transparent, rgba(255,240,210,.09), transparent); transform: skewX(-18deg); animation: gleam 7s ease-in-out 1.2s infinite; pointer-events: none; }
+@keyframes gleam { 0% { left: -40%; } 45%, 100% { left: 120%; } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand svg { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 700 1.3rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 600 .62rem/1.2 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--brass); margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .88rem/1 var(--body); text-decoration: none; padding: .62rem .8rem; border-radius: 6px; color: #d9d1c2; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--red); color: #fff; }
+
+.hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 2rem; align-items: center; }
+@media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } .hero .star-wrap { order: -1; max-width: 160px; } }
+.kicker { font: 600 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--brass); display: flex; align-items: center; gap: .6rem; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+h1 { font: 700 clamp(2.5rem, 7.2vw, 5rem)/.98 var(--display); margin: 1rem 0 1.3rem; text-wrap: balance; max-width: 14ch; }
+h1 em { font-style: normal; color: var(--brass); }
+.lede { font-size: 1.12rem; color: #cfc7b8; max-width: 48ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 6px; transition: transform .15s ease, background .15s ease; }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 6px 0 #7d0a1d; }
+.btn-red:hover { transform: translateY(-2px); }
+.btn-line { border: 1.5px solid rgba(244,236,221,.4); color: var(--bone); }
+.btn-line:hover { background: rgba(244,236,221,.08); }
+.star-wrap { justify-self: center; width: 100%; max-width: 340px; aspect-ratio: 1; position: relative; }
+.star-wrap svg { width: 100%; height: 100%; display: block; }
+.spin { transform-origin: 50% 50%; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.twinkle { animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .35; } }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
+.chips span { font: 500 .85rem/1 var(--body); padding: .5rem .8rem; border: 1px solid rgba(214,165,74,.45); border-radius: 999px; color: #e8dcc2; }
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+.eyebrow { font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.9rem)/1.05 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 2px solid var(--fg); }
+.svc { padding: 1.6rem 1.4rem 1.8rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem 1rem; }
+.svc .n { font: 700 1.6rem/1 var(--display); color: var(--brass); grid-row: span 2; }
+.svc h3 { font: 700 1.3rem/1.15 var(--display); margin: 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { border-left: 4px solid var(--red); padding: .2rem 0 .2rem 1.1rem; }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.towns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.towns span { background: var(--surface); border: 1px solid var(--line); padding: .55rem .9rem; border-radius: 6px; font-weight: 600; }
+.muted { color: var(--muted); }
+
+.book { background: var(--night); color: var(--bone); border-radius: 14px; padding: clamp(2rem, 5vw, 3.4rem); position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(214,165,74,.25), transparent 70%); }
+.book h2 { margin-top: .4rem; }
+.book p { color: #cfc7b8; max-width: 52ch; }
+.phone { font: 700 clamp(1.7rem, 5vw, 2.5rem)/1 var(--display); color: var(--brass); margin: 1rem 0 1.4rem; user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 76px; height: 76px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); font-weight: 600; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .gleam, .spin, .twinkle { animation: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Lone Star Finish by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="gleam" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Lone Star Finish home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="8" fill="none" stroke="#d6a54a" stroke-width="2.5"/><path d="M24 9.5l4 9.4 10.2.9-7.7 6.7 2.3 10-8.8-5.3-8.8 5.3 2.3-10-7.7-6.7 10.2-.9z" fill="#f4ecdd"/><path d="M24 9.5l4 9.4 10.2.9-7.7 6.7 2.3 10-8.8-5.3z" fill="#c8102e"/></svg>
+        <span class="brand-text">Lone Star Finish<small>Mobile auto detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Rowlett · Garland · Sachse · Rockwall</div>
+          <h1>A finish worth <em>bragging</em> about.</h1>
+          <p class="lede">Family-run mobile detailing for DFW. From a full interior reset to paint correction and ceramic coatings, Lone Star Finish brings the work to your driveway.</p>
+          <div class="ctas">
+            <a class="btn btn-red" href="tel:+12144035222">Call (214) 403-5222</a>
+            <a class="btn btn-line" href="#contact">Contact us</a>
+          </div>
+          <div class="chips"><span>We come to you</span><span>Family run</span><span>Cars, trucks and SUVs</span></div>
+        </div>
+        <div class="star-wrap" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <g class="spin">
+              <circle cx="100" cy="100" r="92" fill="none" stroke="#d6a54a" stroke-width="1.2" stroke-dasharray="2 7"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(244,236,221,.25)" stroke-width="1"/>
+            </g>
+            <path d="M100 32l16 37.5 40.6 3.5-30.8 26.7 9.2 39.8-35-21.1-35 21.1 9.2-39.8-30.8-26.7 40.6-3.5z" fill="#f4ecdd"/>
+            <path d="M100 32l16 37.5 40.6 3.5-30.8 26.7 9.2 39.8-35-21.1z" fill="#c8102e"/>
+            <circle class="twinkle" cx="40" cy="38" r="2.2" fill="#d6a54a"/>
+            <circle class="twinkle" cx="168" cy="150" r="1.8" fill="#f4ecdd" style="animation-delay:1s"/>
+            <circle class="twinkle" cx="160" cy="44" r="1.5" fill="#f4ecdd" style="animation-delay:2s"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="kicker" id="sub-eyebrow">Lone Star Finish</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow rise">Services</div>
+      <h2 class="rise">Inside, outside and protected</h2>
+      <p class="intro rise">Every job is done by hand at your home or office, with the products and care you'd want on your own vehicle.</p>
+      <div class="svc-grid">
+        <article class="svc rise"><span class="n">01</span><h3>Interior resets</h3><p>Seats, carpets, dash, vents and glass brought back to clean, from crumbs to coffee spills.</p></article>
+        <article class="svc rise"><span class="n">02</span><h3>Exterior care</h3><p>Hand wash with wheel, tire and glass treatment for a clean, sharp look.</p></article>
+        <article class="svc rise"><span class="n">03</span><h3>Protection</h3><p>Sealants and leather conditioning to keep paint and interiors looking good longer.</p></article>
+        <article class="svc rise"><span class="n">04</span><h3>Paint correction</h3><p>Advanced work to cut swirls and dullness and bring the gloss back.</p></article>
+        <article class="svc rise"><span class="n">05</span><h3>Ceramic coatings</h3><p>Long-lasting protection that makes washing easier and keeps the shine.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Reach out</h3><p>Call, text, email or message us on Facebook or Instagram with your vehicle and what it needs.</p></div>
+        <div class="step rise"><h3>We roll up</h3><p>Our mobile crew comes to your driveway or workplace at the time you pick.</p></div>
+        <div class="step rise"><h3>Enjoy the finish</h3><p>Walk out to a vehicle that looks and feels cared for. No drop-off, no waiting room.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow rise">Service area</div>
+        <h2 class="rise">Home base: Rowlett</h2>
+        <p class="muted rise">A mobile crew serving the east side of Dallas–Fort Worth. Not sure if you're in range? Just ask.</p>
+        <div class="towns rise"><span>Rowlett</span><span>Garland</span><span>Sachse</span><span>Rockwall</span></div>
+      </div>
+      <div>
+        <div class="eyebrow rise">Scheduling</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="muted rise">Reach out by phone, text or email to set up a time that works for you. Weekday and weekend availability can be confirmed when you book.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="eyebrow" style="color:var(--brass)">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on your car, truck or SUV, or send an email and we'll get back to you.</p>
+        <div class="phone">(214) 403-5222</div>
+        <div class="ctas"><a class="btn btn-red" href="mailto:LoneStarFinish.DFW@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#d6a54a" stroke-width="2" stroke-dasharray="3 5"/><path d="M24 11l3.3 7.8 8.4.7-6.4 5.5 1.9 8.2-7.2-4.4-7.2 4.4 1.9-8.2-6.4-5.5 8.4-.7z" fill="#c8102e"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs around Rowlett, Garland, Sachse and Rockwall will live here soon: interior resets, corrected paint and fresh ceramic coatings.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#d6a54a" stroke-width="2" stroke-dasharray="3 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#c8102e" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full menu for interiors, exterior care, protection, paint correction and ceramic coatings is on the way. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Lone Star Finish directly by phone, text, email or social media.</p>
+        <dl class="info">
+          <div><dt>Founder</dt><dd>Vin MaLoi</dd></div>
+          <div><dt>Phone and text</dt><dd><a href="tel:+12144035222">(214) 403-5222</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:LoneStarFinish.DFW@gmail.com">LoneStarFinish.DFW@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Rowlett, TX</dd></div>
+          <div><dt>Service area</dt><dd>Rowlett, Garland, Sachse and Rockwall. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/LoneStarFinish.DFW/" target="_blank" rel="noopener">facebook.com/LoneStarFinish.DFW</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lonestarfinish.dfw/" target="_blank" rel="noopener">@lonestarfinish.dfw</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="eyebrow">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="muted">Interior resets · Exterior care with wheel, tire and glass treatment · Sealants · Leather conditioning · Paint correction · Ceramic coatings</p>
+        <div class="eyebrow" style="margin-top:2rem">Scheduling</div>
+        <p class="muted">By appointment. Call, text or email to set up a time.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Lone Star Finish · Rowlett, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Lone Star Finish'], pricing: ['Pricing', 'Lone Star Finish'], contact: ['Contact', 'Rowlett, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

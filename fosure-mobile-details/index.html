@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fosure Mobile Details</title>
+<meta name="description" content="Mobile full details, hand wax and headlight restoration around Royse City, TX. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Fosure: charcoal and electric lime, chunky grotesque type, rising suds and a scrolling service ticker. */
+:root {
+  --coal: #151617;
+  --coal-2: #202224;
+  --lime: #c8f53a;
+  --lime-ink: #142000;
+  --bg: #f3f4ef;
+  --surface: #ffffff;
+  --fg: #151617;
+  --muted: #5a5e57;
+  --line: #dfe2d8;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101111; --surface: #1a1c1d; --fg: #eef0ea; --muted: #a3a89c; --line: #2b2e2c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101111; --surface: #1a1c1d; --fg: #eef0ea; --muted: #a3a89c; --line: #2b2e2c; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--coal); color: #f3f4ef; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 3.4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 800 1.35rem/1 var(--display); letter-spacing: -.02em; }
+.brand-text span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; padding: .62rem .85rem; border-radius: 10px; color: #c9ccc4; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+
+.badge { display: inline-flex; align-items: center; gap: .5rem; font: 700 .8rem/1 var(--body); background: rgba(200,245,58,.12); color: var(--lime); padding: .5rem .8rem; border-radius: 999px; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.6); opacity: .4; } }
+h1 { font: 800 clamp(2.8rem, 9vw, 6.4rem)/.92 var(--display); letter-spacing: -.04em; margin: 1.1rem 0 1.2rem; max-width: 11ch; }
+h1 span { color: var(--lime); }
+.lede { font-size: 1.15rem; color: #c9ccc4; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1.05rem 1.5rem; border-radius: 14px; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px) rotate(-1deg); }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-out { border: 2px solid #3a3d40; color: #f3f4ef; }
+.btn-coal { background: var(--coal); color: #fff; }
+.hero-sub h1 { margin-bottom: 0; }
+
+.ticker { background: var(--lime); color: var(--lime-ink); overflow: hidden; border-block: 2px solid var(--coal); }
+.ticker-track { display: flex; width: max-content; animation: tick 26s linear infinite; }
+.ticker-track span { font: 800 1.1rem/1 var(--display); padding: .95rem 1.4rem; white-space: nowrap; }
+.ticker-track span::after { content: "✦"; margin-left: 2.8rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+section { padding-block: 4.5rem; }
+.lbl { font: 700 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h2 { font: 800 clamp(2rem, 5vw, 3.2rem)/1 var(--display); letter-spacing: -.03em; margin: .5rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.tile { border-radius: 22px; padding: 1.8rem; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.tile h3 { font: 800 1.5rem/1.05 var(--display); letter-spacing: -.02em; margin: .6rem 0 .5rem; }
+.tile p { margin: 0; color: var(--muted); }
+.tile.big { grid-column: span 4; background: var(--coal); color: #f3f4ef; border-color: var(--coal); }
+.tile.big p { color: #c9ccc4; }
+.tile.big h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.tile.side { grid-column: span 2; background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+.tile.side p { color: #2f3a12; }
+.tile.half { grid-column: span 3; }
+.sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.sizes span { border: 1.5px solid #3a3d40; border-radius: 999px; padding: .4rem .9rem; font-weight: 700; font-size: .9rem; }
+.tile svg { width: 36px; height: 36px; }
+@media (max-width: 760px) { .tile.big, .tile.side, .tile.half { grid-column: span 6; } }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step b { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--lime); color: var(--lime-ink); font: 800 1.2rem/1 var(--display); }
+.step h3 { font: 800 1.25rem/1.15 var(--display); margin: .8rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; font-weight: 700; }
+.hours tr.off td:last-child { color: var(--muted); font-weight: 500; }
+.muted { color: var(--muted); }
+
+.book { background: var(--lime); color: var(--lime-ink); border-radius: 28px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; color: #2f3a12; }
+.phone { font: 800 clamp(1.8rem, 6vw, 3rem)/1 var(--display); letter-spacing: -.02em; user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 80px; height: 80px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { font-weight: 700; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1.2); }
+.js .rise.pending { opacity: .001; transform: translateY(24px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .badge i { animation: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Fosure Mobile Details by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="suds" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Fosure Mobile Details home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#c8f53a"/><path d="M15 35V13h17M15 24h12" fill="none" stroke="#151617" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="31.5" r="4.5" fill="none" stroke="#151617" stroke-width="2.6"/><circle cx="36" cy="22" r="2" fill="#151617"/></svg>
+        <span class="brand-text">Fosure <span>Mobile</span> Details</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <span class="badge"><i></i>Mobile around Royse City, TX</span>
+      <h1>Clean? <span>Fo sure.</span></h1>
+      <p class="lede">Full details for sedans, SUVs and trucks, plus hand wax and headlight restoration. Book online and we bring the detail to you.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="https://fosure-mobile-details.square.site/" target="_blank" rel="noopener">Book online →</a>
+        <a class="btn btn-out" href="tel:+14696288976">Call 469-628-8976</a>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="badge" id="sub-eyebrow"><i></i>Fosure Mobile Details</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Full details</span><span>Hand wax</span><span>Headlight restoration</span><span>Sedans</span><span>SUVs</span><span>Trucks</span><span>We come to you</span>
+  <span>Full details</span><span>Hand wax</span><span>Headlight restoration</span><span>Sedans</span><span>SUVs</span><span>Trucks</span><span>We come to you</span>
+</div></div>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="lbl rise">Services</div>
+      <h2 class="rise">What we bring to your driveway</h2>
+      <p class="intro rise">Everything is done on site, so you can stay home or at work while your vehicle gets taken care of.</p>
+      <div class="bento">
+        <article class="tile big rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8f53a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16v-3l-2-1-3-4H9l-3 4-2 1z"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/></svg>
+          <h3>Full details</h3>
+          <p>Inside and out, done right. A full detail takes about 4 hours, so we can give every surface the time it needs.</p>
+          <div class="sizes"><span>Sedan</span><span>SUV</span><span>Truck</span></div>
+        </article>
+        <article class="tile side rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#151617" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>
+          <h3>We come to you</h3>
+          <p>Mobile service around Royse City. Book a time online.</p>
+        </article>
+        <article class="tile half rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-4 3-8 7-8s7 4 7 8"/><path d="M3 14h18v3H3z"/></svg>
+          <h3>Hand wax</h3>
+          <p>A hand-applied wax for a deeper shine and extra protection on your paint.</p>
+        </article>
+        <article class="tile half rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c3-2 7-2 9 0v8c-2 2-6 2-9 0z"/><path d="M16 9h4M16 12h5M16 15h4"/></svg>
+          <h3>Headlight restoration</h3>
+          <p>Cloudy, yellowed headlights cleared up so they look better and light the road better.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="lbl rise">How it works</div>
+      <h2 class="rise">Book. We show up. Done.</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Book online</h3><p>Pick your service and vehicle size on the booking page and include your address.</p></div>
+        <div class="step rise"><b>2</b><h3>We pull up</h3><p>We arrive at your place with everything needed for the job.</p></div>
+        <div class="step rise"><b>3</b><h3>Fresh ride</h3><p>Hop back into a clean, shiny vehicle without leaving home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="lbl rise">Hours</div>
+        <h2 class="rise">Weekdays, 7 to 5</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>7:00am – 5:00pm</td></tr>
+          <tr><td>Tuesday</td><td>7:00am – 5:00pm</td></tr>
+          <tr><td>Wednesday</td><td>7:00am – 5:00pm</td></tr>
+          <tr><td>Thursday</td><td>7:00am – 5:00pm</td></tr>
+          <tr><td>Friday</td><td>7:00am – 5:00pm</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="lbl rise">Service area</div>
+        <h2 class="rise">Royse City and nearby</h2>
+        <p class="muted rise">Based in <strong>Royse City, TX</strong> and mobile around the area. Not sure if you're in range? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="lbl" style="color:#2f3a12">Ready?</div>
+        <h2>Lock in your detail</h2>
+        <p>Book online in under a minute, or call and we'll set it up.</p>
+        <div class="phone">469-628-8976</div>
+        <div class="ctas"><a class="btn btn-coal" href="https://fosure-mobile-details.square.site/" target="_blank" rel="noopener">Book online →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/><circle cx="20" cy="26" r="7" fill="#c8f53a"/><circle cx="29" cy="19" r="4.5" fill="#c8f53a"/><circle cx="30" cy="30" r="3" fill="#c8f53a"/></svg>
+      <div class="lbl">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real full details, hand wax jobs and headlight restorations around Royse City will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-coal" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#8fb51a" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="lbl">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list for sedans, SUVs and trucks is on the way. Until then, see current options on the booking page or call for a quote.</p>
+      <div class="ctas"><a class="btn btn-coal" href="https://fosure-mobile-details.square.site/" target="_blank" rel="noopener">See booking page →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="lbl">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach Fosure Mobile Details by phone or email.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+14696288976">469-628-8976</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:fosuremobiledetails@gmail.com">fosuremobiledetails@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Royse City, TX 75189</dd></div>
+          <div><dt>Service area</dt><dd>Royse City and nearby. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://fosure-mobile-details.square.site/" target="_blank" rel="noopener">Square booking page →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Fosure-Mobile-Details/100085907469152/" target="_blank" rel="noopener">Fosure Mobile Details →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="lbl">Hours</div>
+        <h2 style="font-size:1.7rem">Monday to Friday</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Mon – Fri</td><td>7:00am – 5:00pm</td></tr>
+          <tr class="off"><td>Sat – Sun</td><td>Closed</td></tr>
+        </table>
+        <div class="lbl" style="margin-top:2rem">Services</div>
+        <p class="muted">Full details (sedan, SUV, truck) · Hand wax · Headlight restoration</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Fosure Mobile Details · Royse City, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Fosure Mobile Details'], pricing: ['Pricing', 'Fosure Mobile Details'], contact: ['Contact', 'Royse City, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').lastChild.textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Suds: soap bubbles drifting up through the hero.
+  var c = document.getElementById('suds');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, bs = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mk(init) { return { x: Math.random() * W, y: init ? Math.random() * H : H + 30, r: 3 + Math.random() * 16, s: .25 + Math.random() * .7, p: Math.random() * 6.28 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      if (!reduce) { b.y -= b.s; b.p += .02; b.x += Math.sin(b.p) * .35; if (b.y < -30) bs[i] = mk(false); }
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283);
+      ctx.strokeStyle = 'rgba(200,245,58,0.28)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = 'rgba(200,245,58,0.04)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(b.x - b.r * .35, b.y - b.r * .35, b.r * .22, 0, 6.283);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  var n = Math.round(Math.min(46, W * H / 14000));
+  for (var k = 0; k < n; k++) bs.push(mk(true));
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>
