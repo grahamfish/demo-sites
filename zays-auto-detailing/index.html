@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zay's Auto Detailing</title>
+<meta name="description" content="Mobile interior and exterior detailing in San Angelo, TX, inside and outside city limits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: race-day energy. Asphalt black, hi-vis lime, tall condensed type and moving pit-lane stripes. */
+:root {
+  --asphalt: #0f1010;
+  --asphalt-2: #191b1b;
+  --fg: #f4f6f1;
+  --muted: #a3a89f;
+  --line: #2c2f2e;
+  --lime: #c8f53a;
+  --lime-ink: #111503;
+  --paper: #f4f6f1;
+  --paper-ink: #121412;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--asphalt); color: var(--fg); font: 500 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.stripes { position: absolute; right: -10%; top: 0; bottom: 0; width: 55%; z-index: -1; background: repeating-linear-gradient(-60deg, var(--lime) 0 18px, transparent 18px 52px); opacity: .14; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); animation: slide 2.6s linear infinite; background-size: 120px 208px; }
+@keyframes slide { to { background-position: 120px 0; } }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.2rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 42px; height: 42px; flex: none; }
+.brand-name { font: 400 1.6rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand-name span { color: var(--lime); }
+.links { display: flex; gap: .25rem; flex-wrap: wrap; }
+.links a { font: 700 .85rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; padding: .6rem .8rem; color: var(--muted); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.links a:hover { color: var(--fg); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+.hero-home { padding: 2.6rem 0 0; }
+.tag { display: inline-block; background: var(--fg); color: var(--asphalt); font: 800 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; padding: .5rem .7rem; transform: skewX(-12deg); }
+h1 { font: 400 clamp(3.2rem, 11vw, 8rem)/.9 var(--display); text-transform: uppercase; margin: 1.2rem 0 1.2rem; letter-spacing: .005em; max-width: 11ch; }
+h1 .hl { color: var(--lime); display: inline-block; animation: pop .6s cubic-bezier(.2,1.4,.4,1) .2s both; }
+@keyframes pop { from { transform: translateX(-30px) skewX(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.lede { font-size: 1.15rem; color: #cdd1c9; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; padding: 1.05rem 1.5rem; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); transition: transform .15s ease, background .15s ease; }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-lime:hover { transform: translateX(4px); }
+.btn-dark { background: var(--asphalt-2); color: var(--fg); border: 0; box-shadow: inset 0 0 0 2px var(--line); }
+.btn-dark:hover { background: #222525; }
+.marquee { margin-top: 3.4rem; border-block: 2px solid var(--lime); overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 2rem; padding: .9rem 0; animation: run 22s linear infinite; font: 400 clamp(1.6rem, 4vw, 2.4rem)/1 var(--display); text-transform: uppercase; }
+.marquee-track span { color: transparent; -webkit-text-stroke: 1.2px var(--fg); }
+.marquee-track span:nth-child(even) { color: var(--lime); -webkit-text-stroke: 0; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+section { padding: 4.6rem 0; }
+.label { font: 800 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+h2 { font: 400 clamp(2.2rem, 6vw, 3.8rem)/.95 var(--display); text-transform: uppercase; margin: .7rem 0 1.2rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 56ch; margin: 0 0 2.4rem; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.card { position: relative; background: var(--asphalt-2); padding: 2rem 1.6rem 1.8rem; border-left: 6px solid var(--lime); overflow: hidden; }
+.card .num { position: absolute; right: .6rem; top: -.6rem; font: 400 6rem/1 var(--display); color: rgba(200,245,58,.08); pointer-events: none; }
+.card h3 { font: 400 1.9rem/1 var(--display); text-transform: uppercase; margin: 0 0 .7rem; }
+.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.card li { margin: .25rem 0; }
+.light { background: var(--paper); color: var(--paper-ink); }
+.light .label { color: #4c6b00; }
+.light .intro { color: #4e544b; }
+.laps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.lap { padding: 1.4rem 1.4rem 1.4rem 0; border-top: 4px solid var(--paper-ink); margin-right: 1rem; }
+.lap b { font: 400 2.6rem/1 var(--display); display: block; color: #4c6b00; }
+.lap h3 { font: 800 1.15rem/1.25 var(--body); margin: .6rem 0 .3rem; }
+.lap p { margin: 0; color: #4e544b; }
+.zone { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.zone p { color: var(--muted); }
+.rings { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; margin: 0 auto; }
+.rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--line); }
+.rings i:nth-child(2) { inset: 18%; border-color: rgba(200,245,58,.5); border-style: solid; }
+.rings i:nth-child(3) { inset: 38%; background: var(--lime); border: 0; animation: pulse 2.4s ease-in-out infinite; }
+.rings span { position: absolute; left: 50%; transform: translateX(-50%); font: 800 .75rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.rings .in { top: 47%; color: var(--lime-ink); }
+.rings .out { top: 6%; color: var(--muted); }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+.cta-band { background: var(--lime); color: var(--lime-ink); padding: 3rem 1.6rem; clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); text-align: center; }
+.cta-band h2 { margin-top: .2rem; }
+.cta-band p { max-width: 44ch; margin: 0 auto 1rem; font-weight: 600; }
+.cta-band .phone { font: 400 clamp(2.2rem, 8vw, 4rem)/1 var(--display); text-decoration: none; display: inline-block; margin-bottom: 1.4rem; }
+.cta-band .ctas { justify-content: center; }
+.cta-band .btn-dark { background: var(--lime-ink); box-shadow: none; }
+
+.hero-sub { padding: 2rem 0 3rem; }
+.hero-sub h1 { margin-bottom: 0; }
+.soon { max-width: 640px; }
+.soon-mark { width: 70px; height: 70px; color: var(--lime); }
+.soon p { color: var(--muted); }
+.soon .ctas { margin-top: 1.6rem; }
+.contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+.info { margin: 0; }
+.info div { padding: 1rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+.info dt { font: 800 .75rem/1.8 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.info dd { margin: 0; overflow-wrap: anywhere; }
+footer { border-top: 2px solid var(--lime); padding: 2rem 0 2.6rem; font-size: .9rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+.js .rise.pending { opacity: 0; transform: translateX(-24px); }
+.rise { transition: opacity .55s ease, transform .55s ease; }
+@media (max-width: 820px) {
+  .duo, .laps, .zone, .contact { grid-template-columns: 1fr; }
+  .lap { margin-right: 0; }
+  .stripes { width: 80%; }
+  .info div { grid-template-columns: 1fr; gap: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stripes, .marquee-track, .rings i, h1 .hl { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Zay&rsquo;s Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Zay's Auto Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h36L36 44H0z" fill="#c8f53a"/><path d="M14 14h20L18 34h16" fill="none" stroke="#111503" stroke-width="5" stroke-linejoin="bevel"/></svg>
+        <span class="brand-name">Zay&rsquo;s <span>Auto</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <span class="tag">Mobile &middot; San Angelo, TX</span>
+      <h1>Inside. Outside. <span class="hl">Your place.</span></h1>
+      <p class="lede">Interior and exterior detailing that comes to you, in San Angelo and outside city limits too.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="tel:+13253406445">Call (325) 340-6445</a>
+        <a class="btn btn-dark" href="#contact">Contact Zay&rsquo;s</a>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">Zay&rsquo;s Auto Detailing</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true" data-view-part="marquee"><div class="marquee-track">
+    <span>Interior</span><span>Exterior</span><span>Mobile</span><span>San Angelo</span><span>Interior</span><span>Exterior</span><span>Mobile</span><span>San Angelo</span>
+    <span>Interior</span><span>Exterior</span><span>Mobile</span><span>San Angelo</span><span>Interior</span><span>Exterior</span><span>Mobile</span><span>San Angelo</span>
+  </div></div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Two sides of a clean ride</h2>
+      <p class="intro rise">Zay&rsquo;s specializes in interior and exterior detailing, done by hand wherever your vehicle is parked.</p>
+      <div class="duo">
+        <article class="card rise">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Interior detailing</h3>
+          <ul><li>Vacuuming seats, carpets and mats</li><li>Dash, console and door panels wiped down</li><li>Windows cleaned inside</li></ul>
+        </article>
+        <article class="card rise">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Exterior detailing</h3>
+          <ul><li>Hand wash and dry</li><li>Wheels and tires cleaned</li><li>Glass and trim brought back to shine</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">Three laps and done</h2>
+      <div class="laps" style="margin-top:2rem">
+        <div class="lap rise"><b>01</b><h3>Call or message</h3><p>Tell Zay&rsquo;s what you drive and whether you want inside, outside or both.</p></div>
+        <div class="lap rise"><b>02</b><h3>Zay&rsquo;s rolls up</h3><p>The detailer comes to your home or work, in town or out past city limits.</p></div>
+        <div class="lap rise"><b>03</b><h3>Clean ride</h3><p>Your vehicle is finished right there. No drop-off, no waiting room.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap zone">
+      <div>
+        <div class="label rise">Service area</div>
+        <h2 class="rise">Inside and outside city limits</h2>
+        <p class="rise">Based in San Angelo, TX. Zay&rsquo;s is a mobile detailer serving customers in the city and out beyond the city limits. Not sure if you&rsquo;re covered? Call or text and ask.</p>
+      </div>
+      <div class="rings rise" aria-hidden="true"><i></i><i></i><i></i><span class="out">Outside city limits</span><span class="in">San Angelo</span></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band rise">
+        <div class="label" style="color:var(--lime-ink)">Book it</div>
+        <h2>Get on the schedule</h2>
+        <p>Call, text or email Zay&rsquo;s for a quote and a time that works for you.</p>
+        <a class="phone" href="tel:+13253406445">(325) 340-6445</a>
+        <div class="ctas">
+          <a class="btn btn-dark" href="mailto:macpibb99@gmail.com">Email Zay&rsquo;s</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 16h16L18 32h14" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p>Photos of real Zay&rsquo;s jobs around San Angelo will land here soon: interiors cleaned out and exteriors brought back to shine.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p>Interior, exterior and full-detail pricing is on the way. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-lime" href="tel:+13253406445">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <dl class="info">
+        <div><dt>Business</dt><dd>Zay&rsquo;s Auto Detailing</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+13253406445">(325) 340-6445</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:macpibb99@gmail.com">macpibb99@gmail.com</a></dd></div>
+        <div><dt>Based in</dt><dd>San Angelo, TX</dd></div>
+        <div><dt>Service area</dt><dd>Mobile: inside and outside San Angelo city limits</dd></div>
+        <div><dt>Services</dt><dd>Interior detailing, exterior detailing</dd></div>
+        <div><dt>Social</dt><dd><a href="https://www.facebook.com/ZaysAutoDetailing" target="_blank" rel="noopener">facebook.com/ZaysAutoDetailing</a></dd></div>
+      </dl>
+      <div class="card">
+        <h3>Fastest way to book</h3>
+        <p style="color:var(--muted);margin:0 0 1.2rem">Call or text with your vehicle and where it&rsquo;s parked, and Zay&rsquo;s will set up a time to come to you.</p>
+        <a class="btn btn-lime" href="tel:+13253406445">Call now</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; Zay&rsquo;s Auto Detailing</span><span>San Angelo, Texas</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Zay’s Auto Detailing'], pricing: ['Pricing', 'Zay’s Auto Detailing'], contact: ['Contact', 'San Angelo, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="marquee"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
