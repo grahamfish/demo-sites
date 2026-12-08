@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Water Works Mobile Detailing</title>
+<meta name="description" content="Mobile detailing and pressure washing anywhere in Galveston County. Based in Texas City, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Water Works: Gulf Coast teal and sea-foam. Split hero on a bright tide, with layered SVG waves rolling along the bottom edge. */
+:root {
+  --deep: #053b47;
+  --tide: #0a7f8c;
+  --foam: #7fe3d6;
+  --sun: #ffd166;
+  --bg: #f1fbfa;
+  --surface: #ffffff;
+  --fg: #082a31;
+  --muted: #4b6b70;
+  --line: #cfe9e6;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #04191e; --surface: #072a31; --fg: #e3f7f5; --muted: #93b9bb; --line: #0f3f47; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #04191e; --surface: #072a31; --fg: #e3f7f5; --muted: #93b9bb; --line: #0f3f47; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.ribbon { background: var(--sun); color: #3a2a00; font: 700 .8rem/1.35 var(--body); text-align: center; padding: .55rem 16px; }
+
+header.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(170deg, #0fa3a8 0%, var(--tide) 45%, var(--deep) 100%); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.1rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand-name { font: 800 1.2rem/1 var(--display); letter-spacing: -.01em; }
+.brand-name small { display: block; font: 500 .7rem/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--foam); }
+.links { display: flex; gap: .3rem; flex-wrap: wrap; background: rgba(255,255,255,.1); padding: .3rem; border-radius: 999px; }
+.links a { text-decoration: none; font: 600 .88rem/1 var(--body); padding: .55rem .9rem; border-radius: 999px; }
+.links a[aria-current="page"] { background: #fff; color: var(--deep); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; padding-block: 2.5rem 7.5rem; }
+.tag { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: .4rem .8rem; border-radius: 999px; font: 600 .82rem/1 var(--body); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--foam); box-shadow: 0 0 0 4px rgba(127,227,214,.25); }
+h1 { font: 800 clamp(2.5rem, 7vw, 4.8rem)/.98 var(--display); letter-spacing: -.03em; margin: 1rem 0 1.1rem; text-wrap: balance; }
+h1 span { color: var(--foam); }
+.lede { font-size: 1.12rem; color: #d6f4f1; max-width: 44ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font: 700 1rem/1 var(--body); padding: 1rem 1.4rem; border-radius: 14px; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-sun { background: var(--sun); color: #3a2a00; }
+.btn-glass { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); color: #fff; }
+.badge { justify-self: center; position: relative; width: min(300px, 100%); aspect-ratio: 1; }
+.badge svg { width: 100%; height: 100%; }
+.badge .ring { transform-origin: 150px 150px; animation: spin 26s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.drop { animation: bob 3.4s ease-in-out infinite; transform-origin: 150px 150px; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; pointer-events: none; }
+.waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
+.w1 { animation: roll 14s linear infinite; opacity: .35; }
+.w2 { animation: roll 9s linear infinite reverse; opacity: .55; }
+.w3 { animation: roll 18s linear infinite; }
+@keyframes roll { to { transform: translateX(-50%); } }
+.sub { padding-block: 2.5rem 6.5rem; }
+
+section { padding-block: 4.2rem; }
+.kicker { color: var(--tide); font: 700 .8rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2 { font: 800 clamp(1.9rem, 4.6vw, 2.9rem)/1.02 var(--display); letter-spacing: -.02em; margin: .6rem 0 .9rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.2rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(10,127,140,.14); }
+.tile::after { content: ""; position: absolute; right: -30px; bottom: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(127,227,214,.35), transparent 70%); }
+.tile svg { width: 36px; height: 36px; color: var(--tide); }
+.tile h3 { font: 800 1.3rem/1.15 var(--display); margin: .7rem 0 .35rem; }
+.tile p { margin: 0; color: var(--muted); }
+.strip { background: var(--deep); color: #e3f7f5; border-radius: 28px; padding: 2.4rem 1.6rem; }
+.strip .kicker { color: var(--foam); }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; margin-top: 1.6rem; }
+.flow div { padding-left: 1rem; border-left: 3px solid var(--foam); }
+.flow h3 { font: 800 1.2rem/1.2 var(--display); margin: 0 0 .3rem; }
+.flow p { margin: 0; color: #a9cfd0; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem; }
+.pane p { margin: 0; color: var(--muted); }
+.cta-box { text-align: center; background: linear-gradient(140deg, var(--tide), var(--deep)); color: #fff; border-radius: 28px; padding: 3rem 1.5rem; }
+.cta-box .big { font: 800 clamp(2rem, 6vw, 3.2rem)/1 var(--display); margin: .6rem 0 1.4rem; }
+.cta-box .big a { text-decoration: none; }
+.cta-box .ctas { justify-content: center; }
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon svg { width: 76px; height: 76px; color: var(--tide); }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.info { display: grid; gap: .7rem; margin: 0; }
+.info div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1.1rem; }
+dt { font: 700 .74rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--tide); margin-bottom: .35rem; }
+dd { margin: 0; overflow-wrap: anywhere; font-weight: 500; }
+footer { padding-block: 2rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+.pop { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.pop.pending { opacity: 0; transform: scale(.96) translateY(14px); }
+@media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; padding-bottom: 6.5rem; } .badge { width: 200px; } }
+@media (max-width: 480px) { .links a { padding: .5rem .65rem; font-size: .82rem; } }
+@media (prefers-reduced-motion: reduce) { .w1, .w2, .w3, .ring, .drop { animation: none; } .pop { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Water Works Mobile Detailing &amp; Pressure Washing by Lakestate Digital. This is a draft, not the final site.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Water Works Mobile Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><path d="M24 7c6 7.5 10 12.3 10 17.2a10 10 0 0 1-20 0C14 19.3 18 14.5 24 7z" fill="#0a7f8c"/><path d="M9 36c3-2 6-2 9 0s6 2 9 0 6-2 9 0 3 1.6 3 1.6" stroke="#7fe3d6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M20 23a4 4 0 0 0 3 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-name">Water Works<small>Mobile detailing &amp; pressure washing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-grid" data-part="home">
+      <div>
+        <span class="tag"><i></i>Completely mobile · Galveston County</span>
+        <h1>We bring the <span>water</span>. You keep the shine.</h1>
+        <p class="lede">Mobile detailing and pressure washing out of Texas City. We can set up just about anywhere in Galveston County, at your home or your work.</p>
+        <div class="ctas">
+          <a class="btn btn-sun" href="tel:+18325612392">Call (832) 561-2392</a>
+          <a class="btn btn-glass" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <defs><path id="circ" d="M150 150m-118 0a118 118 0 1 1 236 0a118 118 0 1 1-236 0"/></defs>
+          <circle cx="150" cy="150" r="140" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/>
+          <g class="ring"><text font-family="Figtree, sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#7fe3d6"><textPath href="#circ">WE COME TO YOU · GALVESTON COUNTY · TEXAS CITY ·</textPath></text></g>
+          <g class="drop"><path d="M150 72c26 32 42 53 42 74a42 42 0 0 1-84 0c0-21 16-42 42-74z" fill="#fff"/><path d="M134 150a17 17 0 0 0 14 16" stroke="#0a7f8c" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="sub" data-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">Water Works</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40c120 26 240 26 360 0s240-26 360 0 240 26 360 0 240-26 360 0v50H0z" fill="#fff"/></svg>
+    <svg class="w2" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 55c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v35H0z" fill="#7fe3d6"/></svg>
+    <svg class="w3" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 68c120 14 240 14 360 0s240-14 360 0 240 14 360 0 240-14 360 0v22H0z" fill="var(--bg)"/></svg>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker pop">What we do</div>
+      <h2 class="pop">Detailing and pressure washing, on site</h2>
+      <p class="intro pop">One call covers your vehicle and the surfaces around it. Tell us what you need and we'll bring the gear.</p>
+      <div class="tiles">
+        <article class="tile pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Mobile detailing</h3><p>Inside and outside vehicle detailing, done right where your car is parked.</p></article>
+        <article class="tile pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9l3 3h5"/><path d="M20 11l1-1M20 11l1 1M20 11h1.5"/><path d="M6 8v8M4 16h4"/></svg><h3>Pressure washing</h3><p>Driveways, walkways and other outdoor surfaces blasted clean.</p></article>
+        <article class="tile pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>We bring the setup</h3><p>Completely mobile, so there's no drop-off and no waiting room.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="strip pop">
+        <div class="kicker">How it works</div>
+        <h2>Three steps, zero hassle</h2>
+        <div class="flow">
+          <div><h3>1. Call or message</h3><p>Tell us about your vehicle or the area you want washed.</p></div>
+          <div><h3>2. We roll up</h3><p>We come to your home or work anywhere in Galveston County.</p></div>
+          <div><h3>3. Enjoy it clean</h3><p>Walk out to a clean car or a freshly washed driveway.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap pair">
+      <div class="pane pop"><div class="kicker">Hours</div><h2 style="font-size:1.9rem">Call to schedule</h2><p>Call or text (832) 561-2392 to check openings and set up a time.</p></div>
+      <div class="pane pop"><div class="kicker">Service area</div><h2 style="font-size:1.9rem">All over Galveston County</h2><p>Based in <strong>Texas City</strong>, serving La Marque, Galveston and just about anywhere in Galveston County.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box pop">
+        <div class="kicker" style="color:var(--foam)">Ready when you are</div>
+        <div class="big"><a href="tel:+18325612392">(832) 561-2392</a></div>
+        <div class="ctas"><a class="btn btn-sun" href="tel:+18325612392">Call to book</a><a class="btn btn-glass" href="mailto:Waterworksmobiledetailingandpw@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M24 11c5 6 8 10 8 13.6a8 8 0 0 1-16 0C16 21 19 17 24 11z" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real detailing and pressure washing jobs from around Galveston County are on the way.</p>
+      <div class="ctas"><a class="btn btn-sun" href="#contact">Book a job</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Detailing and pressure washing prices will be listed here soon. For now, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-sun" href="tel:+18325612392">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap pair" style="align-items:start">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email or message us on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+18325612392">(832) 561-2392</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Waterworksmobiledetailingandpw@gmail.com">Waterworksmobiledetailingandpw@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Texas City, TX 77591</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/waterworksmobiledetailingandpressurewashing/" target="_blank" rel="noopener">Water Works on Facebook</a></dd></div>
+        </dl>
+      </div>
+      <div class="pane">
+        <div class="kicker">Service area</div>
+        <p style="margin:.6rem 0 1.6rem">Completely mobile. We can operate just about anywhere in Galveston County.</p>
+        <div class="kicker">Hours</div>
+        <p style="margin:.6rem 0 1.6rem">Call or text to schedule.</p>
+        <div class="kicker">Services</div>
+        <p style="margin-top:.6rem">Mobile vehicle detailing · Pressure washing</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Water Works Mobile Detailing &amp; Pressure Washing · Texas City, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  var titles = { work: ['Our work', 'Water Works'], pricing: ['Pricing', 'Water Works'], contact: ['Contact', 'Texas City, TX'] };
+  var first = true;
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.pop'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

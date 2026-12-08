@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JG Auto Detail &amp; Wash</title>
+<meta name="description" content="Mobile detailing and pressure washing serving Marshall and East Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Look: pressure-wash power. Near-black asphalt, electric lime and cool spray white, rounded heavy display type, and a jet of water sweeping a clean stripe across grimy concrete. */
+:root {
+  --asphalt: #111413;
+  --asphalt-2: #1b201e;
+  --lime: #b6f23a;
+  --lime-ink: #142003;
+  --spray: #e9f7ff;
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #121614;
+  --muted: #5b6460;
+  --line: #dde2dd;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c0e0d; --surface: #151918; --fg: #eef2ee; --muted: #9ca69f; --line: #262c29; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0c0e0d; --surface: #151918; --fg: #eef2ee; --muted: #9ca69f; --line: #262c29; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--asphalt); color: #fff; }
+.grime, .clean { position: absolute; inset: 0; pointer-events: none; }
+.grime { background:
+  radial-gradient(circle at 20% 30%, rgba(120,100,70,.28) 0 2px, transparent 3px) 0 0/23px 19px,
+  radial-gradient(circle at 70% 60%, rgba(90,80,60,.3) 0 1.5px, transparent 2.5px) 0 0/17px 29px,
+  linear-gradient(160deg, #2a2721, #1a1916 60%, #23201b); }
+.clean { background: linear-gradient(160deg, #2b3430, #1b211f); -webkit-mask-image: linear-gradient(100deg, transparent 0 var(--a), #000 calc(var(--a) + 4%) var(--b), transparent calc(var(--b) + 4%)); mask-image: linear-gradient(100deg, transparent 0 var(--a), #000 calc(var(--a) + 4%) var(--b), transparent calc(var(--b) + 4%)); --a: -10%; --b: -6%; }
+.jet { position: absolute; top: -10%; bottom: -10%; width: 60px; left: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(233,247,255,.55) 45%, rgba(255,255,255,.9) 50%, rgba(233,247,255,.55) 55%, transparent); filter: blur(4px); transform: skewX(-10deg); opacity: .0; }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 4.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 900 1rem/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand-text span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #cfd8d3; padding: .6rem .8rem; border-radius: 4px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font: 600 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--lime); }
+h1 { font: 900 clamp(2.2rem, 7vw, 4.8rem)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; margin: 1rem 0 1.3rem; max-width: 13ch; }
+h1 span { color: var(--lime); }
+.lede { font-size: 1.12rem; color: #c3cdc8; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease; }
+.btn-primary { background: var(--lime); color: var(--lime-ink); }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #fff; }
+.btn-ghost { border: 2px solid rgba(255,255,255,.35); color: #fff; }
+.btn-ghost:hover { border-color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
+.chips span { font: 600 .85rem/1 var(--body); padding: .55rem .8rem; border: 1px solid rgba(182,242,58,.4); border-radius: 999px; color: #e3ecd3; }
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 700 clamp(1.6rem, 4vw, 2.4rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: .6rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #5b8a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--lime); } }
+:root[data-theme="dark"] .kicker { color: var(--lime); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+.tile { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2rem; overflow: hidden; }
+.tile::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--lime); transform: scaleY(.25); transform-origin: top; transition: transform .35s ease; }
+.tile:hover::after { transform: scaleY(1); }
+.tile svg { width: 40px; height: 40px; color: var(--fg); }
+.tile h3 { font: 700 1.25rem/1.2 var(--display); text-transform: uppercase; margin: 1rem 0 .5rem; }
+.tile ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+
+.strip { background: var(--asphalt-2); color: #e8eee9; }
+.strip .intro { color: #a9b4ae; }
+.strip .kicker { color: var(--lime); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-top: 2rem; border-top: 1px solid #2f3633; }
+.step { padding: 1.5rem 1.4rem 1.5rem 0; border-bottom: 1px solid #2f3633; }
+.step b { font: 900 2.2rem/1 var(--display); color: var(--lime); }
+.step h3 { font: 700 1.05rem/1.2 var(--display); text-transform: uppercase; margin: .7rem 0 .3rem; }
+.step p { margin: 0; color: #a9b4ae; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem; color: var(--muted); }
+.box strong { color: var(--fg); }
+
+.book { background: var(--asphalt); color: #fff; border-radius: 8px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; border: 2px solid var(--lime); }
+.book .kicker { color: var(--lime); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c3cdc8; max-width: 52ch; }
+.book .phone { font: 900 clamp(1.5rem, 5.5vw, 2.4rem)/1 var(--display); color: var(--lime); text-decoration: none; }
+
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon svg { width: 84px; height: 84px; color: var(--fg); }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+
+.info { margin: 0; }
+.info div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 700 .78rem/1.6 var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info a { font-weight: 700; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { .info div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: .85rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .js .rise.pending { opacity: 1; transform: none; } .tile::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for JG Auto Detail &amp; Wash by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="hero">
+  <div class="grime" aria-hidden="true"></div>
+  <div class="clean" id="clean" aria-hidden="true"></div>
+  <div class="jet" id="jet" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="JG Auto Detail and Wash home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="#b6f23a"/><path d="M10 34l9-20M17 34l9-20" stroke="#142003" stroke-width="3.5" stroke-linecap="round"/><path d="M28 18c4 0 8 2 8 8s-4 8-8 8" fill="none" stroke="#142003" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="12" r="2" fill="#142003"/><circle cx="41" cy="17" r="1.4" fill="#142003"/></svg>
+        <span class="brand-text">JG Auto <span>Detail</span><br>&amp; Wash</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="eyebrow">Marshall · East Texas</div>
+      <h1>Detail the ride. <span>Blast</span> the drive.</h1>
+      <p class="lede">Mobile detailing and pressure washing for East Texas. Your vehicle cleaned on site, plus pressure washing when more than the car needs a reset.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19034726870">Call (903) 472-6870</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="chips"><span>Mobile detailing</span><span>Pressure washing</span><span>East Texas</span></div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">JG Auto Detail &amp; Wash</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-home" class="view">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">Two ways to get it clean</h2>
+      <p class="intro rise">One call covers your car and your property. We bring the equipment to you.</p>
+      <div class="duo">
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M5 16l1.6-5h10.8L19 16M8 11l1-3h6l1 3"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg>
+          <h3>Mobile detailing</h3>
+          <ul><li>Interior cleaning</li><li>Exterior hand wash</li><li>Done at your home or work</li></ul>
+        </article>
+        <article class="tile rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h7l2 2h3"/><path d="M15 10l6-3M15 10l6 0M15 10l6 3"/><path d="M5 8v8h4"/></svg>
+          <h3>Pressure washing</h3>
+          <ul><li>Pressure washing service</li><li>Same mobile convenience</li><li>Call to ask about your job</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Call. We come. Done.</h2>
+      <div class="steps">
+        <div class="step rise"><b>01</b><h3>Reach out</h3><p>Call, text or email with your vehicle or the area you want washed.</p></div>
+        <div class="step rise"><b>02</b><h3>We show up</h3><p>JG comes to you anywhere in our East Texas service area.</p></div>
+        <div class="step rise"><b>03</b><h3>See the difference</h3><p>A clean result, and nothing for you to haul anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="box rise"><strong>Jobs are scheduled by appointment.</strong> Call or text (903) 472-6870 for the next opening.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Marshall and East Texas</h2>
+        <p class="box rise">Based in <strong>Marshall, TX</strong> and serving East Texas. Call to check that we cover your town.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book a detail or a wash</h2>
+        <p>Call or text for a time and a quote, or send an email with what you need cleaned.</p>
+        <a class="phone" href="tel:+19034726870">(903) 472-6870</a>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:jgautodetail903@gmail.com">Email JG</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M12 32l8-16M20 32l8-16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details and pressure washing jobs across East Texas are on the way.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a job</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-pricing" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Prices for detailing and pressure washing are on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19034726870">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-contact" class="view" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19034726870">(903) 472-6870</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:jgautodetail903@gmail.com">jgautodetail903@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Marshall, TX</dd></div>
+          <div><dt>Service area</dt><dd>East Texas. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/jgautodetail1/" target="_blank" rel="noopener">facebook.com/jgautodetail1</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.4rem">What we do</h2>
+        <p class="box">Mobile auto detailing · Pressure washing · Serving Marshall and East Texas</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© JG Auto Detail &amp; Wash · Marshall, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'JG Auto Detail & Wash'], pricing: ['Pricing', 'JG Auto Detail & Wash'], contact: ['Contact', 'Marshall, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Pressure-wash pass: a jet sweeps left to right, leaving a clean band that grows behind it.
+  var clean = document.getElementById('clean'), jet = document.getElementById('jet'), hero = document.getElementById('hero');
+  if (!clean || !jet) return;
+  if (reduce) { clean.style.setProperty('--a', '-10%'); clean.style.setProperty('--b', '110%'); return; }
+  var start = null, dur = 5200, hold = 2600;
+  function frame(t) {
+    if (start === null) start = t;
+    var e = (t - start) % (dur + hold), p = Math.min(e / dur, 1);
+    var head = -6 + p * 116;
+    var tail = p < 1 ? -10 : -10 + Math.min((e - dur) / hold, 1) * 120;
+    clean.style.setProperty('--b', head + '%');
+    clean.style.setProperty('--a', tail + '%');
+    var w = hero.clientWidth;
+    jet.style.opacity = p < 1 ? '1' : '0';
+    jet.style.transform = 'translateX(' + (head / 100 * w - 30) + 'px) skewX(-10deg)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

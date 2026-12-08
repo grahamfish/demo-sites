@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A&amp;A Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing in Marshall, TX: basic and full details, leather care, engine bays, and boat and aircraft detailing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Look: Marshall brick and polish. A warm paper-light hero, oxblood brick red and mustard, wide geometric display type, and a spinning polishing pad leaving swirl-free rings. */
+:root {
+  --brick: #8e2a22;
+  --brick-2: #6d1d17;
+  --mustard: #e3a92b;
+  --char: #231a17;
+  --paper: #f7efe2;
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --fg: #231a17;
+  --muted: #6e605a;
+  --line: #eadfce;
+  --display: "Syne", "Arial Black", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1210; --surface: #241917; --fg: #f4ebe0; --muted: #b9a89e; --line: #3a2a25; --paper: #2a1c18; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1a1210; --surface: #241917; --fg: #f4ebe0; --muted: #b9a89e; --line: #3a2a25; --paper: #2a1c18; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+.ribbon { background: var(--char); color: #f7efe2; font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { background: var(--paper); position: relative; overflow: hidden; border-bottom: 6px solid var(--brick); }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
+  background-image: linear-gradient(var(--brick) 2px, transparent 2px), linear-gradient(90deg, var(--brick) 2px, transparent 2px);
+  background-size: 64px 28px, 64px 28px; background-position: 0 0, 32px 14px; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 800 1.15rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text span { color: var(--brick); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; padding: .6rem .85rem; border-radius: 999px; border: 1.5px solid transparent; }
+.links a:hover { border-color: var(--brick); }
+.links a[aria-current="page"] { background: var(--brick); color: #fff; }
+
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .pad-stage { max-width: 260px; margin: 0 auto; } }
+.tag { display: inline-block; font: 700 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; background: var(--mustard); color: var(--char); padding: .45rem .7rem; border-radius: 4px; }
+h1 { font: 800 clamp(2.4rem, 6.6vw, 4.6rem)/.98 var(--display); letter-spacing: -.03em; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 span { color: var(--brick); }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 44ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--brick); color: #fff; box-shadow: 0 6px 0 var(--brick-2); }
+.btn-primary:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--brick-2); }
+.btn-ghost { border: 2px solid var(--fg); }
+.btn-ghost:hover { background: var(--fg); color: var(--bg); }
+
+.pad-stage { position: relative; aspect-ratio: 1; width: 100%; }
+.pad-stage svg { width: 100%; height: 100%; display: block; }
+.spin { transform-origin: 200px 200px; animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ring { fill: none; stroke: var(--brick); stroke-width: 1.5; transform-origin: 200px 200px; animation: ripple 3.6s ease-out infinite; opacity: 0; }
+.ring.b { animation-delay: 1.2s; } .ring.c { animation-delay: 2.4s; }
+@keyframes ripple { 0% { transform: scale(.55); opacity: .6; } 100% { transform: scale(1.15); opacity: 0; } }
+.glint { animation: glint 3s ease-in-out infinite; transform-origin: 300px 90px; }
+@keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(.4); } 80% { opacity: 1; transform: scale(1); } }
+
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(1.8rem, 4.2vw, 2.6rem)/1.05 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .76rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--brick); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 2.5rem; }
+.item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.3rem 0; border-bottom: 2px dotted var(--line); }
+.item .n { font: 800 1rem/1 var(--display); color: var(--mustard); width: 2.2rem; padding-top: .3rem; }
+.item h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .3rem; }
+.item p { margin: 0; color: var(--muted); }
+
+.dark { background: var(--char); color: #f4ebe0; }
+.dark .intro { color: #c9b9ae; }
+.dark .kicker { color: var(--mustard); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { border: 1.5px solid rgba(247,239,226,.18); border-radius: 18px; padding: 1.5rem; }
+.step span { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--mustard); color: var(--char); font: 800 1rem/1 var(--display); }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: .9rem 0 .3rem; }
+.step p { margin: 0; color: #c9b9ae; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.panel { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 1.5rem; color: var(--muted); }
+.panel strong { color: var(--fg); }
+
+.book { background: var(--brick); color: #fff; border-radius: 24px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; }
+.book .kicker { color: var(--mustard); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #f3d9d3; max-width: 52ch; }
+.book .phone { font: 800 clamp(1.7rem, 5.5vw, 2.6rem)/1 var(--display); color: #fff; text-decoration: none; }
+.book .btn-primary { background: var(--mustard); color: var(--char); box-shadow: 0 6px 0 #a87a14; }
+
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon svg { width: 90px; height: 90px; color: var(--brick); }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+
+.info { margin: 0; }
+.info div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1.5px solid var(--line); }
+.info dt { font: 700 .78rem/1.6 var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info a { color: var(--brick); font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info a, :root:not([data-theme="light"]) h1 span, :root:not([data-theme="light"]) .kicker, :root:not([data-theme="light"]) .brand-text span { color: #e8705f; } }
+@media (max-width: 480px) { .info div { grid-template-columns: 1fr; gap: .15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-14px); }
+@media (prefers-reduced-motion: reduce) {
+  .spin, .ring, .glint { animation: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for A&amp;A Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="A&amp;A Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#8e2a22"/><path d="M11 34l8-20h3l8 20h-3.5l-2-5.2h-8l-2 5.2zM17.6 25.8h5.8L20.5 18z" fill="#f7efe2"/><path d="M27 34l6-15h3l6 15h-3l-1.5-4h-6l-1.5 4zM32 27.4h4.2l-2.1-5.6z" fill="#e3a92b"/></svg>
+        <span class="brand-text">A<span>&amp;</span>A Auto Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-grid" data-part="home">
+      <div>
+        <span class="tag">Mobile detailing · Marshall, TX</span>
+        <h1>Marshall's <span>mobile</span> detailing experts.</h1>
+        <p class="lede">Basic and full details, leather care and engine bays, done at your place. Cars, lifted pickups and duallies, even boats and aircraft.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://aaautodetailing203.setmore.com/" target="_blank" rel="noopener">Book online</a>
+          <a class="btn btn-ghost" href="tel:+19034711563">(903) 471-1563</a>
+        </div>
+      </div>
+      <div class="pad-stage" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle class="ring" cx="200" cy="200" r="170"/>
+          <circle class="ring b" cx="200" cy="200" r="170"/>
+          <circle class="ring c" cx="200" cy="200" r="170"/>
+          <circle cx="200" cy="200" r="132" fill="#231a17"/>
+          <g class="spin">
+            <circle cx="200" cy="200" r="120" fill="#e3a92b"/>
+            <circle cx="200" cy="200" r="96" fill="none" stroke="#b9831a" stroke-width="3" stroke-dasharray="14 10"/>
+            <circle cx="200" cy="200" r="70" fill="none" stroke="#b9831a" stroke-width="3" stroke-dasharray="10 8"/>
+            <path d="M200 92a108 108 0 0 1 96 58" fill="none" stroke="#fff6dc" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+            <circle cx="200" cy="200" r="30" fill="#8e2a22"/>
+            <circle cx="200" cy="200" r="9" fill="#f7efe2"/>
+          </g>
+          <path class="glint" d="M300 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#8e2a22"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">A&amp;A Auto Detailing</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-home" class="view">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">The detail menu</h2>
+      <p class="intro rise">Pick the level of clean your vehicle needs. Every service is booked online or by phone and done on site.</p>
+      <div class="menu">
+        <div class="item rise"><span class="n">01</span><div><h3>Basic detail</h3><p>A thorough clean for coupes and sedans up to large SUVs, lifted pickups and duallies.</p></div></div>
+        <div class="item rise"><span class="n">02</span><div><h3>Full detail</h3><p>The complete inside-and-out treatment for coupes and sedans.</p></div></div>
+        <div class="item rise"><span class="n">03</span><div><h3>Leather shampoo and conditioner</h3><p>Seats cleaned and conditioned so the leather looks and feels right again.</p></div></div>
+        <div class="item rise"><span class="n">04</span><div><h3>Engine bay detail</h3><p>A quick, careful clean that takes the grime off under the hood.</p></div></div>
+        <div class="item rise"><span class="n">05</span><div><h3>Boat and aviation detailing</h3><p>Detailing for boats and aircraft as well as cars and trucks.</p></div></div>
+        <div class="item rise"><span class="n">06</span><div><h3>Mobile service</h3><p>We bring the detail to you, so your day keeps moving while the work gets done.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Booked in a minute</h2>
+      <div class="steps">
+        <div class="step rise"><span>1</span><h3>Choose a service</h3><p>Pick your detail and a time on the online booking page, or call to set it up.</p></div>
+        <div class="step rise"><span>2</span><h3>We arrive</h3><p>A&amp;A comes to your home or workplace in and around Marshall.</p></div>
+        <div class="step rise"><span>3</span><h3>Drive off sharp</h3><p>Your vehicle is finished on site, ready to go.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">See open times online</h2>
+        <p class="panel rise"><strong>Open slots are listed on the booking page.</strong> You can also call or text (903) 471-1563 to find a time.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Marshall, Texas</h2>
+        <p class="panel rise">Based in <strong>Marshall, TX</strong> and fully mobile. Nearby and not sure we reach you? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail today</h2>
+        <p>Choose a time online, or call for a quote on your car, truck, boat or plane.</p>
+        <a class="phone" href="tel:+19034711563">(903) 471-1563</a>
+        <div class="ctas"><a class="btn btn-primary" href="https://aaautodetailing203.setmore.com/" target="_blank" rel="noopener">Book online</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details around Marshall are on the way, from leather seats to engine bays.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-pricing" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M16 18h16M16 24h16M16 30h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list for every package is on the way. Until then, call or text for a quote, or see current options on the booking page.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19034711563">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-contact" class="view" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+19034711563">(903) 471-1563</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:aaautodetailing203@gmail.com">aaautodetailing203@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Marshall, TX</dd></div>
+          <div><dt>Service area</dt><dd>Marshall and nearby. Fully mobile.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://aaautodetailing203.setmore.com/" target="_blank" rel="noopener">Setmore booking page</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="panel">Basic details · Full details · Leather shampoo and conditioner · Engine bay detail · Boat and aviation detailing</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© A&amp;A Auto Detailing · Marshall, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'A&A Auto Detailing'], pricing: ['Pricing', 'A&A Auto Detailing'], contact: ['Contact', 'Marshall, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alex's Mobile Detailing</title>
+<meta name="description" content="A local traveling auto detailer serving Huntsville, Houston and nearby areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Alex's Mobile Detailing: dusk asphalt and highway amber. Hero is a route map: a road line draws itself from Huntsville down to Houston while a marker travels it. */
+:root {
+  --asphalt: #16181d;
+  --asphalt-2: #22252c;
+  --amber: #ffb020;
+  --amber-2: #ff7b00;
+  --bg: #f3f2ef;
+  --surface: #ffffff;
+  --fg: #16181d;
+  --muted: #5f636b;
+  --line: #dddbd5;
+  --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101215; --surface: #191c21; --fg: #eeede9; --muted: #a2a5ab; --line: #2a2e35; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101215; --surface: #191c21; --fg: #eeede9; --muted: #a2a5ab; --line: #2a2e35; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.ribbon { background: repeating-linear-gradient(-45deg, var(--amber) 0 18px, #f5a300 18px 36px); color: #1d1300; font: 700 .8rem/1.35 var(--body); text-align: center; padding: .55rem 16px; }
+
+header.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #1d2027 0%, var(--asphalt) 100%); color: #eeede9; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.1rem; border-bottom: 1px dashed rgba(255,176,32,.35); }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand-name { font: 400 1.7rem/1 var(--display); letter-spacing: .04em; }
+.brand-name span { color: var(--amber); }
+.links { display: flex; gap: .2rem; flex-wrap: wrap; }
+.links a { text-decoration: none; font: 700 .85rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: .55rem .75rem; }
+.links a[aria-current="page"] { background: var(--amber); color: #1d1300; }
+.road-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding-block: 3rem 3.5rem; }
+.mile { display: inline-block; background: #1f6f43; color: #fff; border: 2px solid #fff; border-radius: 6px; padding: .35rem .7rem; font: 700 .8rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+h1 { font: 400 clamp(3rem, 9vw, 6.4rem)/.9 var(--display); letter-spacing: .01em; margin: 1rem 0 1rem; }
+h1 span { color: var(--amber); }
+.lede { font-size: 1.15rem; color: #c9cbd0; max-width: 44ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-block; text-decoration: none; font: 700 .95rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 1.05rem 1.4rem; transition: transform .15s, background .15s; }
+.btn-amber { background: var(--amber); color: #1d1300; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); padding-right: 2rem; }
+.btn-amber:hover { background: #ffc24d; transform: translateY(-2px); }
+.btn-dark { border: 2px solid rgba(255,255,255,.35); color: #fff; }
+.btn-dark:hover { border-color: var(--amber); }
+.map { width: 100%; max-width: 420px; justify-self: center; }
+.map svg { width: 100%; height: auto; display: block; }
+.route { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 3.2s ease-out .3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.dash { animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -24; } }
+.van { offset-path: path("M120 40 C 150 110, 90 160, 140 220 S 230 300, 200 360"); offset-rotate: 0deg; animation: travel 6s ease-in-out 1s infinite alternate; }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.lane { height: 10px; background: repeating-linear-gradient(90deg, var(--amber) 0 40px, transparent 40px 80px); background-size: 80px 10px; animation: lane 1.4s linear infinite; opacity: .85; }
+@keyframes lane { to { background-position: -80px 0; } }
+.sub { padding-block: 2.5rem 3rem; }
+
+section { padding-block: 4.4rem; }
+.tagline { font: 700 .8rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--amber-2); }
+h2 { font: 400 clamp(2.4rem, 6vw, 3.8rem)/.95 var(--display); letter-spacing: .01em; margin: .5rem 0 1rem; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.2rem; }
+.signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.sign { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--amber); padding: 1.5rem; transition: transform .2s; }
+.sign:hover { transform: translateY(-4px) rotate(-.4deg); }
+.sign svg { width: 34px; height: 34px; color: var(--amber-2); }
+.sign h3 { font: 400 1.8rem/1 var(--display); letter-spacing: .02em; margin: .6rem 0 .4rem; }
+.sign p { margin: 0; color: var(--muted); }
+.asphalt { background: var(--asphalt); color: #eeede9; }
+.asphalt .intro { color: #a9acb3; }
+.trip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; position: relative; }
+.stop { padding: 1.4rem 1.4rem 1.4rem 0; border-top: 4px dashed var(--amber); }
+.stop .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); border: 4px solid var(--asphalt); margin-top: -14px; outline: 2px solid var(--amber); }
+.stop h3 { font: 400 1.7rem/1 var(--display); margin: 1rem 0 .3rem; }
+.stop p { margin: 0; color: #a9acb3; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.plate { background: var(--surface); border: 1px solid var(--line); padding: 1.8rem; }
+.plate p { margin: 0; color: var(--muted); }
+.towns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.towns span { background: #1f6f43; color: #fff; font: 700 .82rem/1 var(--body); padding: .45rem .7rem; border-radius: 4px; }
+.go { background: var(--amber); color: #1d1300; padding: 2.6rem 1.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.go .num { font: 400 clamp(2.4rem, 7vw, 4rem)/1 var(--display); }
+.go .num a { text-decoration: none; }
+.go .btn-k { background: #16181d; color: #fff; }
+.soon { max-width: 640px; }
+.soon svg { width: 76px; height: 76px; color: var(--amber-2); }
+.facts { display: grid; gap: .6rem; margin: 0; }
+.facts div { display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 1rem; padding: .9rem 1rem; background: var(--surface); border-left: 4px solid var(--amber); }
+dt { font: 700 .76rem/1.6 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+.drive { transition: opacity .6s ease, transform .6s ease; }
+.drive.pending { opacity: 0; transform: translateY(24px); }
+@media (max-width: 800px) { .road-hero { grid-template-columns: 1fr; } .map { max-width: 260px; } }
+@media (max-width: 560px) { .facts div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .5rem .55rem; font-size: .78rem; } }
+@media (prefers-reduced-motion: reduce) { .route { animation: none; stroke-dashoffset: 0; } .dash, .van, .lane { animation: none; } .drive { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Alex's Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Alex's Mobile Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l20 21-20 21L4 24z" fill="#ffb020"/><path d="M24 9l14 15-14 15L10 24z" fill="#16181d"/><path d="M17 30l7-14 7 14M20 25h8" stroke="#ffb020" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">Alex's <span>Mobile</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="road-hero" data-part="home">
+      <div>
+        <span class="mile">Huntsville · Houston · nearby</span>
+        <h1>Your detailer <span>travels</span> to you.</h1>
+        <p class="lede">Alex's Mobile Detailing is a local traveling auto detailer. Alex brings the detail to your driveway or workplace in Huntsville, Houston and the areas nearby.</p>
+        <div class="ctas">
+          <a class="btn btn-amber" href="tel:+18326290183">Call (832) 629-0183</a>
+          <a class="btn btn-dark" href="#contact">Contact Alex</a>
+        </div>
+      </div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 320 400">
+          <rect x="8" y="8" width="304" height="384" rx="16" fill="#1d2027" stroke="#2f333b"/>
+          <g stroke="#2a2e36" stroke-width="1">
+            <path d="M8 100h304M8 200h304M8 300h304M100 8v384M200 8v384"/>
+          </g>
+          <path d="M120 40 C 150 110, 90 160, 140 220 S 230 300, 200 360" stroke="#3a3f48" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path class="route" d="M120 40 C 150 110, 90 160, 140 220 S 230 300, 200 360" stroke="#ffb020" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path class="dash" d="M120 40 C 150 110, 90 160, 140 220 S 230 300, 200 360" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="8 16" opacity=".6"/>
+          <circle cx="120" cy="40" r="9" fill="#1f6f43" stroke="#fff" stroke-width="2"/>
+          <circle cx="200" cy="360" r="9" fill="#1f6f43" stroke="#fff" stroke-width="2"/>
+          <text x="138" y="45" fill="#eeede9" font-family="Barlow, sans-serif" font-weight="700" font-size="15">HUNTSVILLE</text>
+          <text x="104" y="366" fill="#eeede9" font-family="Barlow, sans-serif" font-weight="700" font-size="15" text-anchor="end">HOUSTON</text>
+          <g class="van"><circle r="11" fill="#ffb020"/><circle r="4" fill="#16181d"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="sub" data-part="sub" hidden>
+      <span class="mile" id="sub-eyebrow">Alex's Mobile Detailing</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="lane" aria-hidden="true"></div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="tagline drive">Services</div>
+      <h2 class="drive">Detailing, delivered</h2>
+      <p class="intro drive">Everything is done on location. Tell Alex about your vehicle and what it needs.</p>
+      <div class="signs">
+        <article class="sign drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Interior detail</h3><p>Seats, carpets, mats, dash and glass cleaned and refreshed.</p></article>
+        <article class="sign drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Exterior detail</h3><p>A careful hand wash and finish for paint, wheels, tires and trim.</p></article>
+        <article class="sign drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Travels to you</h3><p>Home, apartment or office. Alex comes to wherever your vehicle is.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="asphalt">
+    <div class="wrap">
+      <div class="tagline drive" style="color:var(--amber)">How it works</div>
+      <h2 class="drive">Three stops to clean</h2>
+      <p class="intro drive">No drop-off, no waiting room, no lost afternoon.</p>
+      <div class="trip">
+        <div class="stop drive"><div class="dot"></div><h3>Call or text Alex</h3><p>Share your vehicle, location and what you'd like done.</p></div>
+        <div class="stop drive"><div class="dot"></div><h3>Alex drives out</h3><p>He comes to you at a time that works for you.</p></div>
+        <div class="stop drive"><div class="dot"></div><h3>Back on the road</h3><p>Drive off in a clean, freshly detailed vehicle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="plate drive"><div class="tagline">Hours</div><h2 style="font-size:2.4rem">Call to schedule</h2><p>Call or text (832) 629-0183 to check openings and book a time.</p></div>
+      <div class="plate drive"><div class="tagline">Service area</div><h2 style="font-size:2.4rem">Where Alex travels</h2><p>Based in <strong>Huntsville, TX</strong>, traveling to customers in Huntsville, Houston and nearby areas.</p><div class="towns"><span>Huntsville</span><span>Houston</span><span>Nearby areas</span></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="go drive">
+        <div><div class="tagline" style="color:#5a3a00">Book your detail</div><div class="num"><a href="tel:+18326290183">(832) 629-0183</a></div></div>
+        <div class="ctas"><a class="btn btn-k" href="tel:+18326290183">Call or text</a><a class="btn btn-k" href="mailto:alexmanyoma@gmail.com">Email Alex</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l20 21-20 21L4 24z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><rect x="16" y="18" width="16" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+      <div class="tagline">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from Huntsville, Houston and the drive in between are on the way.</p>
+      <div class="ctas"><a class="btn btn-amber" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l20 21-20 21L4 24z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M17 20h14M17 25h14M17 30h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="tagline">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is coming. Until then, call or text Alex for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-amber" href="tel:+18326290183">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="tagline">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Alex by phone, text, email or Facebook.</p>
+        <dl class="facts">
+          <div><dt>Detailer</dt><dd>Alex</dd></div>
+          <div><dt>Phone / text</dt><dd><a href="tel:+18326290183">(832) 629-0183</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:alexmanyoma@gmail.com">alexmanyoma@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Huntsville, TX</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/100094664899701" target="_blank" rel="noopener">Alex's Mobile Detailing on Facebook</a></dd></div>
+        </dl>
+      </div>
+      <div class="plate">
+        <div class="tagline">Service area</div>
+        <p style="margin:.6rem 0 1.6rem">Huntsville, Houston and nearby areas. Alex travels to you.</p>
+        <div class="tagline">Hours</div>
+        <p style="margin:.6rem 0 1.6rem">Call or text to schedule.</p>
+        <div class="tagline">Services</div>
+        <p style="margin-top:.6rem">Interior detail · Exterior detail · Mobile service at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Alex's Mobile Detailing · Huntsville, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  var titles = { work: ['Our work', 'Alex\'s Mobile Detailing'], pricing: ['Pricing', 'Alex\'s Mobile Detailing'], contact: ['Contact', 'Huntsville, TX'] };
+  var first = true;
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.drive'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

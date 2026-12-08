@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>7 Star Mobile Detailing</title>
+<meta name="description" content="Owner-operated mobile auto detailing in Texarkana. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Look: a seven-star night over Texarkana. Midnight navy, champagne gold and soft ivory, high-contrast serif display, and a constellation of seven stars that draws itself and twinkles. */
+:root {
+  --night: #0c1330;
+  --night-2: #16214d;
+  --gold: #e7c46a;
+  --gold-ink: #241a02;
+  --ivory: #fbf8f1;
+  --bg: #fbf8f1;
+  --surface: #ffffff;
+  --fg: #141a33;
+  --muted: #5f6480;
+  --line: #e7e2d4;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #090e24; --surface: #111836; --fg: #eef0f8; --muted: #a3a9c4; --line: #222b52; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #090e24; --surface: #111836; --fg: #eef0f8; --muted: #a3a9c4; --line: #222b52; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--gold); color: var(--gold-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: var(--ivory); background: radial-gradient(120% 90% at 50% 0%, var(--night-2), var(--night) 65%); text-align: center; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dust circle { fill: #fff; animation: tw 4s ease-in-out infinite; }
+.dust circle:nth-child(3n) { animation-delay: 1.3s; } .dust circle:nth-child(3n+1) { animation-delay: 2.6s; }
+@keyframes tw { 0%, 100% { opacity: .15; } 50% { opacity: .7; } }
+.const path { fill: none; stroke: rgba(231,196,106,.55); stroke-width: 1.2; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 3.2s ease-out .4s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.const .st { fill: var(--gold); transform-box: fill-box; transform-origin: center; animation: pop .6s ease-out both, glow 3s ease-in-out infinite; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; margin-bottom: 3.6rem; text-align: left; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 900 1.2rem/1 var(--display); }
+.brand-text i { font-weight: 700; color: var(--gold); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .92rem/1 var(--body); text-decoration: none; color: #cfd4ea; padding: .6rem .8rem; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--gold); border-bottom-color: var(--gold); }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 900 clamp(2.5rem, 7.4vw, 5.2rem)/1.02 var(--display); margin: 1.1rem auto 1.2rem; max-width: 15ch; text-wrap: balance; }
+h1 i { font-weight: 700; color: var(--gold); }
+.lede { font-size: 1.12rem; color: #c8cde4; max-width: 48ch; margin: 0 auto 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; transition: transform .15s ease, box-shadow .2s ease; }
+.btn-primary { background: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 0 rgba(231,196,106,.5); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(231,196,106,.2); }
+.btn-ghost { border: 1px solid rgba(231,196,106,.6); color: var(--ivory); }
+.btn-ghost:hover { background: rgba(231,196,106,.12); }
+.stars-row { margin-top: 2.4rem; letter-spacing: .5em; color: var(--gold); font-size: .9rem; }
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 900 clamp(1.9rem, 4.4vw, 2.7rem)/1.1 var(--display); margin: .5rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .76rem/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: #a07a1c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--gold); } }
+:root[data-theme="dark"] .kicker { color: var(--gold); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.center { text-align: center; }
+.center .intro { margin-inline: auto; }
+
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+.svc { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 2rem 1.5rem; }
+.svc .badge { width: 56px; height: 56px; margin: 0 auto 1rem; display: grid; place-items: center; border-radius: 50%; background: var(--night); }
+.svc .badge svg { width: 28px; height: 28px; }
+.svc h3 { font: 700 1.35rem/1.2 var(--display); margin: 0 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.navy { background: var(--night); color: var(--ivory); }
+.navy .kicker { color: var(--gold); }
+.navy .intro { color: #b8bfdc; }
+.timeline { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.timeline li { border-top: 1px solid rgba(231,196,106,.45); padding-top: 1.2rem; }
+.timeline span { font: italic 700 1.6rem/1 var(--display); color: var(--gold); }
+.timeline h3 { font: 700 1.2rem/1.2 var(--display); margin: .6rem 0 .3rem; }
+.timeline p { margin: 0; color: #b8bfdc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; color: var(--muted); }
+.card strong { color: var(--fg); }
+
+.book { text-align: center; background: radial-gradient(100% 120% at 50% 0%, var(--night-2), var(--night)); color: var(--ivory); border-radius: 28px; padding: clamp(2.2rem, 5vw, 3.6rem) 1.4rem; }
+.book .kicker { color: var(--gold); }
+.book h2 { margin: .6rem 0 .6rem; }
+.book p { color: #c8cde4; max-width: 50ch; margin: 0 auto; }
+.book .phone { display: inline-block; font: 900 clamp(1.8rem, 6vw, 2.8rem)/1 var(--display); color: var(--gold); text-decoration: none; margin: 1.4rem 0; }
+
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon svg { width: 88px; height: 88px; color: var(--gold); }
+.soon .intro { margin-inline: auto; }
+
+.info { margin: 0; }
+.info div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 700 .78rem/1.6 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info a { color: #a07a1c; font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info a { color: var(--gold); } }
+@media (max-width: 480px) { .info div { grid-template-columns: 1fr; gap: .15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(10px); }
+@media (prefers-reduced-motion: reduce) {
+  .dust circle, .const .st { animation: none; }
+  .const path { animation: none; stroke-dashoffset: 0; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for 7 Star Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="dust">
+      <circle cx="80" cy="90" r="1.2"/><circle cx="210" cy="240" r="1"/><circle cx="330" cy="60" r="1.4"/><circle cx="460" cy="180" r="1"/><circle cx="560" cy="40" r="1.2"/>
+      <circle cx="690" cy="210" r="1"/><circle cx="810" cy="70" r="1.3"/><circle cx="930" cy="250" r="1"/><circle cx="1060" cy="120" r="1.4"/><circle cx="1150" cy="300" r="1"/>
+      <circle cx="140" cy="420" r="1"/><circle cx="270" cy="520" r="1.3"/><circle cx="400" cy="380" r="1"/><circle cx="760" cy="470" r="1.2"/><circle cx="1000" cy="420" r="1"/>
+      <circle cx="1110" cy="540" r="1.2"/><circle cx="40" cy="300" r="1"/><circle cx="620" cy="560" r="1"/>
+    </g>
+    <g class="const" transform="translate(860 70)">
+      <path d="M20 40L90 20L170 60L230 30L250 120L180 170L120 140"/>
+      <circle class="st" cx="20" cy="40" r="4" style="animation-delay:.4s,1s"/>
+      <circle class="st" cx="90" cy="20" r="5" style="animation-delay:.8s,1.4s"/>
+      <circle class="st" cx="170" cy="60" r="4" style="animation-delay:1.2s,1.8s"/>
+      <circle class="st" cx="230" cy="30" r="5.5" style="animation-delay:1.6s,2.2s"/>
+      <circle class="st" cx="250" cy="120" r="4" style="animation-delay:2s,2.6s"/>
+      <circle class="st" cx="180" cy="170" r="5" style="animation-delay:2.4s,3s"/>
+      <circle class="st" cx="120" cy="140" r="4.5" style="animation-delay:2.8s,3.4s"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="7 Star Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#e7c46a" stroke-width="2"/><path d="M24 8l3.6 9.4 10 .5-7.8 6.3 2.7 9.7L24 28.4l-8.5 5.5 2.7-9.7-7.8-6.3 10-.5z" fill="#e7c46a"/><text x="24" y="27.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="10" fill="#0c1330">7</text></svg>
+        <span class="brand-text">7 Star <i>Mobile Detailing</i></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="eyebrow">Mobile detailing · Texarkana</div>
+      <h1>A <i>seven-star</i> shine, right where you park.</h1>
+      <p class="lede">Owner-operated mobile auto detailing in Texarkana. One person, one standard: your vehicle cleaned inside and out at your home or work.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19033068859">Call (903) 306-8859</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="stars-row" aria-hidden="true">★★★★★★★</div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">7 Star Mobile Detailing</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-home" class="view">
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker rise">Services</div>
+        <h2 class="rise">Detailing that comes to you</h2>
+        <p class="intro rise">Every job is done by hand, on site, by the owner. Call or text to talk through what your vehicle needs.</p>
+      </div>
+      <div class="trio">
+        <article class="svc rise"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e7c46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/></svg></div><h3>Interior detailing</h3><p>Seats, carpets, dash and glass cleaned so the cabin feels new again.</p></article>
+        <article class="svc rise"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e7c46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div><h3>Exterior detailing</h3><p>A careful hand wash for paint, wheels and tires, finished with a clean shine.</p></article>
+        <article class="svc rise"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e7c46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div><h3>Inside and out</h3><p>The full treatment in one visit, without you leaving home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Simple from start to shine</h2>
+      <ol class="timeline">
+        <li class="rise"><span>i.</span><h3>Call or text</h3><p>Share your vehicle and the clean you want, and pick a time.</p></li>
+        <li class="rise"><span>ii.</span><h3>We pull up</h3><p>7 Star comes to your driveway or workplace in Texarkana.</p></li>
+        <li class="rise"><span>iii.</span><h3>Step back and look</h3><p>Your vehicle is finished on site and ready to drive.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="card rise"><strong>Times are set by appointment.</strong> Call or text (903) 306-8859 to find a slot.</p>
+      </div>
+      <div>
+        <div class="kicker rise">Service area</div>
+        <h2 class="rise">Texarkana</h2>
+        <p class="card rise">Based in <strong>Texarkana</strong> and fully mobile. Nearby? Call or text to ask whether we can reach you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote, or send an email about your vehicle.</p>
+        <a class="phone" href="tel:+19033068859">(903) 306-8859</a>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:7star.mobiledetailin@gmail.com">Email 7 Star</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M24 12l2.8 7.2 7.7.4-6 4.9 2.1 7.5L24 27.8l-6.6 4.2 2.1-7.5-6-4.9 7.7-.4z" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details around Texarkana are on the way.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-pricing" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M16 18h16M16 24h16M16 30h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19033068859">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-contact" class="view" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19033068859">(903) 306-8859</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:7star.mobiledetailin@gmail.com">7star.mobiledetailin@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Texarkana</dd></div>
+          <div><dt>Service area</dt><dd>Texarkana and nearby. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/7-Star-Mobile-Detailing-100083345287601/" target="_blank" rel="noopener">7 Star Mobile Detailing on Facebook</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="card">Interior detailing · Exterior detailing · Inside-and-out details · Mobile service, owner-operated</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 7 Star Mobile Detailing · Texarkana</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', '7 Star Mobile Detailing'], pricing: ['Pricing', '7 Star Mobile Detailing'], contact: ['Contact', 'Texarkana'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
