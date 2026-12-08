@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Touch Of Gold Detailing</title>
+<meta name="description" content="Premium car detailing in Mesquite and across DFW. Book online with Touch Of Gold Detailing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --night: #0d0b08;
+  --night-2: #17130d;
+  --gold: #d4a943;
+  --gold-hi: #f6dc8e;
+  --gold-lo: #8a6a22;
+  --bg: #faf6ee;
+  --surface: #ffffff;
+  --fg: #1d1810;
+  --muted: #6b604d;
+  --line: #e7dcc6;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #100e0a; --surface: #19150f; --fg: #f3ead7; --muted: #b3a688; --line: #2e271b; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #100e0a; --surface: #19150f; --fg: #f3ead7; --muted: #b3a688; --line: #2e271b; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.ribbon { background: var(--gold); color: #1d1503; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(70% 90% at 50% 0%, #2a2112 0%, var(--night) 70%); color: #f4ecda; }
+.rays { position: absolute; inset: -40%; background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(212,169,67,.10) 12deg, transparent 24deg, transparent 60deg, rgba(212,169,67,.07) 70deg, transparent 82deg, transparent 140deg, rgba(246,220,142,.08) 150deg, transparent 162deg, transparent 220deg, rgba(212,169,67,.09) 232deg, transparent 244deg, transparent 300deg, rgba(246,220,142,.06) 310deg, transparent 322deg); animation: turn 60s linear infinite; pointer-events: none; }
+@keyframes turn { to { transform: rotate(360deg); } }
+#flakes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.brand svg { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 600 1.35rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 600 .62rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .82rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: #d9ccae; padding: .65rem .8rem; border-bottom: 1px solid transparent; }
+.links a:hover { color: var(--gold-hi); }
+.links a[aria-current="page"] { color: var(--gold-hi); border-bottom-color: var(--gold); }
+
+.hero-home { text-align: center; max-width: 780px; margin: 0 auto; }
+.eyebrow { font: 600 .74rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.rule { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 1.1rem 0; color: var(--gold); }
+.rule::before, .rule::after { content: ""; height: 1px; width: 64px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.rule::after { transform: scaleX(-1); }
+h1 { font: 600 clamp(2.7rem, 8.5vw, 5.8rem)/.98 var(--display); margin: .4rem 0 1.3rem; text-wrap: balance; }
+h1 em { font-style: italic; background: linear-gradient(110deg, var(--gold-lo) 0%, var(--gold) 25%, var(--gold-hi) 45%, #fff6d6 50%, var(--gold-hi) 55%, var(--gold) 75%, var(--gold-lo) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 6s ease-in-out infinite; }
+@keyframes foil { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+.lede { font-size: 1.12rem; color: #cbbd9e; max-width: 52ch; margin: 0 auto 2.2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .88rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 1.05rem 1.6rem; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1d1503; box-shadow: 0 10px 30px rgba(212,169,67,.28); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(212,169,67,.4); }
+.btn-line { border: 1px solid rgba(212,169,67,.55); color: var(--gold-hi); }
+.btn-line:hover { background: rgba(212,169,67,.1); }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2.6rem; font-size: .9rem; color: #b9ab8b; }
+.facts b { color: #f4ecda; font-weight: 600; }
+
+.hero-sub { text-align: center; }
+.sub-h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+.center { text-align: center; }
+h2 { font: 600 clamp(2rem, 5vw, 3.1rem)/1.05 var(--display); margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { font: 700 .72rem/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--gold-lo); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-eyebrow { color: var(--gold); } }
+:root[data-theme="dark"] .sec-eyebrow { color: var(--gold); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 auto 2.6rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.svc { padding: 2rem 1.6rem; border: 1px solid var(--line); margin: -1px 0 0 -1px; position: relative; transition: background .25s ease; }
+.svc::after { content: ""; position: absolute; left: 1.6rem; right: 1.6rem; bottom: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.svc:hover::after { transform: scaleX(1); }
+.svc .num { font: 600 italic 2.2rem/1 var(--display); color: var(--gold); }
+.svc h3 { font: 600 1.55rem/1.1 var(--display); margin: .6rem 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.dark-band { background: var(--night); color: #efe5cf; }
+.dark-band .sec-eyebrow { color: var(--gold); }
+.dark-band .intro { color: #b9ab8b; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.4rem; text-align: left; }
+.step { border-top: 1px solid rgba(212,169,67,.4); padding-top: 1.2rem; }
+.step span { font: 700 .72rem/1 var(--body); letter-spacing: .26em; color: var(--gold); }
+.step h3 { font: 600 1.6rem/1.15 var(--display); margin: .6rem 0 .4rem; }
+.step p { margin: 0; color: #b9ab8b; }
+.heritage { max-width: 640px; margin: 3.4rem auto 0; text-align: center; font: 500 italic clamp(1.3rem, 3.4vw, 1.75rem)/1.4 var(--display); color: var(--gold-hi); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.split > * { min-width: 0; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--gold-lo); font-weight: 600; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { position: relative; background: var(--night); color: #f4ecda; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.2rem, 5vw, 3.5rem); text-align: center; border: 1px solid var(--gold-lo); outline: 1px solid rgba(212,169,67,.35); outline-offset: -10px; }
+.book p { color: #cbbd9e; margin: 0 auto 1.6rem; max-width: 50ch; }
+.phone { font: 600 clamp(2rem, 6vw, 2.8rem)/1 var(--display); color: var(--gold-hi); margin-bottom: 1.6rem; font-variant-numeric: lining-nums; }
+
+.soon { text-align: center; padding-block: 2rem; }
+.soon svg { width: 80px; height: 80px; margin-bottom: .8rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--gold-lo); font-weight: 700; text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a { color: var(--gold); } }
+:root[data-theme="dark"] .info dd a { color: var(--gold); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.15rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .rays, h1 em { animation: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Touch Of Gold Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Touch Of Gold Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#d4a943"/><stop offset="1" stop-color="#8a6a22"/></linearGradient></defs>
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="url(#tg)" stroke-width="2"/>
+          <path d="M24 11 35 17.5v13L24 37 13 30.5v-13z" fill="url(#tg)"/>
+          <path d="M19 21h10M24 21v10" stroke="#0d0b08" stroke-width="2.4" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-text">Touch Of Gold<small>Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Premium detailing · Mesquite &amp; DFW</div>
+      <div class="rule" aria-hidden="true">✦</div>
+      <h1>Every car deserves <em>a touch of gold.</em></h1>
+      <p class="lede">Premium detailing with a car-club heart. Pick a time online, and we bring everything we need right to your doorstep anywhere in the DFW area.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="https://touchofgold.setmore.com/" target="_blank" rel="noopener">Book your detail</a>
+        <a class="btn btn-line" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <span><b>Fully mobile</b> across DFW</span>
+        <span><b>Book online</b> in a minute</span>
+        <span><b>Family</b> car-club roots</span>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Touch Of Gold Detailing</div>
+      <div class="rule" aria-hidden="true">✦</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap center">
+      <div class="sec-eyebrow rise">What we do</div>
+      <h2 class="rise">Detailing, done with care</h2>
+      <p class="intro rise">Inside, outside or the whole car. Tell us what your vehicle needs when you book, and we'll handle the rest at your home or workplace.</p>
+      <div class="services">
+        <article class="svc rise"><div class="num">i.</div><h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass brought back to clean.</p></article>
+        <article class="svc rise"><div class="num">ii.</div><h3>Exterior detailing</h3><p>A careful hand wash and finish that brings the shine back to your paint.</p></article>
+        <article class="svc rise"><div class="num">iii.</div><h3>Full detail</h3><p>The complete inside-and-out treatment for a car that feels new again.</p></article>
+        <article class="svc rise"><div class="num">iv.</div><h3>We come to you</h3><p>Fully mobile. Everything we need arrives with us, right at your doorstep.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <div class="center">
+        <div class="sec-eyebrow rise">How it works</div>
+        <h2 class="rise">Three easy steps</h2>
+        <p class="intro rise">No driving across town, no waiting room.</p>
+      </div>
+      <div class="steps">
+        <div class="step rise"><span>STEP ONE</span><h3>Book online</h3><p>Choose a time on our booking page that fits your schedule.</p></div>
+        <div class="step rise"><span>STEP TWO</span><h3>We pull up</h3><p>We arrive at your home or office with everything we need.</p></div>
+        <div class="step rise"><span>STEP THREE</span><h3>Enjoy the shine</h3><p>Walk out to a clean, cared-for car. That's it.</p></div>
+      </div>
+      <p class="heritage rise">Touch of Gold began as a family car club. Today it's a detailing business built on that same love for cars.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">When we're booking</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>9:00 AM – 8:30 PM</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM – 8:30 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM – 8:30 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM – 8:30 PM</td></tr>
+          <tr class="off"><td>Friday</td><td>Closed</td></tr>
+          <tr class="off"><td>Saturday</td><td>Closed</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM – 6:30 PM</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Mesquite and all of DFW</h2>
+        <p class="area rise">Based in <strong>Mesquite, TX</strong> and fully mobile across the <strong>Dallas–Fort Worth</strong> area. Not sure if you're in range? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Reserve your detail</h2>
+        <p>Pick a time online, or call or text us with any questions about your vehicle.</p>
+        <div class="phone">(214) 850-3546</div>
+        <div class="ctas"><a class="btn btn-gold" href="https://touchofgold.setmore.com/" target="_blank" rel="noopener">Book online</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="#d4a943" stroke-width="1.6" stroke-dasharray="3 4"/><rect x="15" y="17" width="18" height="14" fill="none" stroke="#d4a943" stroke-width="2"/><circle cx="24" cy="24" r="3.5" fill="#d4a943"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>The gallery</h2>
+      <p class="intro">Before-and-after photos of real Touch Of Gold details from around DFW will live here soon.</p>
+      <div class="ctas"><a class="btn btn-gold" href="https://touchofgold.setmore.com/" target="_blank" rel="noopener">Book your detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="#d4a943" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#d4a943" stroke-width="2.2"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and pricing</h2>
+      <p class="intro">Our full menu of packages is on the way. Until then, see current options on our booking page, or call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="area" style="margin-bottom:1.6rem">Book online any time, or reach us by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone &amp; text</dt><dd>(214) 850-3546</dd></div>
+          <div><dt>Email</dt><dd>togdetail@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Mesquite, TX 75149</dd></div>
+          <div><dt>Service area</dt><dd>Fully mobile across the Dallas–Fort Worth area</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://touchofgold.setmore.com/" target="_blank" rel="noopener">touchofgold.setmore.com →</a></dd></div>
+          <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/touch-of-gold-detailing-dallas-tx/" target="_blank" rel="noopener">Touch Of Gold Detailing →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.9rem">Five days a week</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Mon – Thu</td><td>9:00 AM – 8:30 PM</td></tr>
+          <tr class="off"><td>Fri – Sat</td><td>Closed</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM – 6:30 PM</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detailing · Exterior detailing · Full details · Mobile service at your doorstep</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Touch Of Gold Detailing · Mesquite, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Touch Of Gold Detailing'], pricing: ['Pricing', 'Touch Of Gold Detailing'], contact: ['Contact', 'Mesquite, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Drifting gold-leaf flakes that catch the light as they turn.
+  var c = document.getElementById('flakes');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, fl = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function flake(init) { return { x: Math.random() * W, y: init ? Math.random() * H : -10, s: 2 + Math.random() * 5, a: Math.random() * 6.28, va: (Math.random() - .5) * .05, vy: .15 + Math.random() * .45, sw: Math.random() * 6.28 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < fl.length; i++) {
+      var f = fl[i];
+      if (!reduce) { f.y += f.vy; f.sw += .01; f.x += Math.sin(f.sw) * .3; f.a += f.va; if (f.y > H + 10) fl[i] = flake(false); }
+      var glint = Math.abs(Math.cos(f.a));
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.scale(1, .35 + .65 * glint);
+      ctx.fillStyle = 'rgba(' + Math.round(200 + 50 * glint) + ',' + Math.round(160 + 60 * glint) + ',' + Math.round(70 + 80 * glint) + ',' + (.35 + .5 * glint) + ')';
+      ctx.beginPath(); ctx.moveTo(0, -f.s); ctx.lineTo(f.s * .8, 0); ctx.lineTo(0, f.s); ctx.lineTo(-f.s * .8, 0); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  var n = Math.round(Math.min(70, W * H / 11000));
+  for (var k = 0; k < n; k++) fl.push(flake(true));
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>
