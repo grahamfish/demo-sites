@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Henry's Mobile Car Wash</title>
+<meta name="description" content="Henry's Mobile Car Wash & Auto Detailing: mobile car washes and detailing across San Antonio and surrounding areas. Free quotes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Suds: bright lagoon-teal hero with foam bubbles drifting up and a rolling wave edge; coral for action. */
+:root{--bg:#f2fbfa;--surface:#ffffff;--fg:#0c2b2e;--muted:#4f6e70;--line:#cfe9e6;--teal:#0f8f8a;--teal-d:#0a5f62;--coral:#ff6b57;--coral-ink:#2b0904;--display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a1c;--surface:#0c2629;--fg:#e4f6f4;--muted:#93b8b6;--line:#163b3e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071a1c;--surface:#0c2629;--fg:#e4f6f4;--muted:#93b8b6;--line:#163b3e;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--body)}
+[hidden]{display:none!important}a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--coral);color:var(--coral-ink);font:600 .8rem/1.35 var(--body);text-align:center}.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(80% 70% at 15% 0%,#3fd0c4 0%,transparent 60%),linear-gradient(170deg,#14a49c,#0a5f62 85%);padding-bottom:70px}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.18) 40%,rgba(255,255,255,.06) 70%);border:1px solid rgba(255,255,255,.35);animation:up linear infinite}
+@keyframes up{0%{transform:translate(0,0)}50%{transform:translate(14px,-55vh)}100%{transform:translate(-8px,-115vh)}}
+.wave{position:absolute;left:0;bottom:-1px;width:200%;height:70px;animation:roll 14s linear infinite}
+.wave path{fill:var(--bg)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.hero .wrap{position:relative;padding-block:1.4rem 3.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font:400 1.45rem/1 var(--display);letter-spacing:.01em}
+.brand small{display:block;font:600 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:.25rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem;background:rgba(255,255,255,.12);padding:.25rem;border-radius:999px}
+.links a{font:600 .88rem/1 var(--body);text-decoration:none;padding:.6rem .85rem;border-radius:999px;color:#e8fffc}
+.links a:hover{background:rgba(255,255,255,.14)}
+.links a[aria-current="page"]{background:#fff;color:var(--teal-d)}
+.eyebrow{display:inline-block;font:600 .8rem/1 var(--body);letter-spacing:.06em;background:rgba(255,255,255,.16);padding:.5rem .8rem;border-radius:999px}
+h1{font:400 clamp(2.8rem,8.5vw,6rem)/.95 var(--display);margin:1rem 0 1.2rem;max-width:13ch;text-wrap:balance;text-shadow:0 4px 0 rgba(6,60,62,.35)}
+h1 span{color:#ffe3dc}
+.lede{font-size:1.12rem;max-width:46ch;color:#dbf6f3;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.45rem;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease}
+.btn-coral{background:var(--coral);color:var(--coral-ink);box-shadow:0 8px 0 #c9473a}
+.btn-coral:hover{transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--teal-d)}
+.btn-white:hover{transform:translateY(-2px)}
+.sub-h1{font-size:clamp(2.4rem,7vw,4.4rem);margin-bottom:0}
+section{padding-block:4.2rem}
+h2{font:400 clamp(2rem,4.6vw,3rem)/1.02 var(--display);margin:.5rem 0 1rem;text-wrap:balance;color:var(--teal)}
+.sec-eyebrow{color:var(--coral);font:700 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.4rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.svc{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:1.6rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--teal)}
+.svc .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#d8f4f1;color:var(--teal-d)}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font:400 1.45rem/1.1 var(--display);margin:.9rem 0 .3rem}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--surface);border-block:2px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem;counter-reset:s}
+.step{position:relative;padding:1.4rem 1.4rem 1.4rem 4.4rem;border-radius:20px;background:var(--bg)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:1.2rem;top:1.3rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--coral);color:var(--coral-ink);display:grid;place-items:center;font:400 1.3rem/1 var(--display)}
+.step h3{font:700 1.05rem/1.2 var(--body);margin:0 0 .3rem}.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.note{color:var(--muted)}.note strong{color:var(--fg)}
+.book{background:linear-gradient(160deg,#14a49c,#0a5f62);color:#fff;border-radius:32px;padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.1rem}
+.book h2{margin:0;color:#fff}.book p{margin:0;color:#d6f3f0;max-width:52ch}
+.phone{font:400 clamp(1.9rem,6vw,3rem)/1 var(--display);user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}.soon-mark{width:76px;height:76px;color:var(--teal);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0}.info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:2px dotted var(--line)}
+.info dt{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}.info dd a{color:var(--teal);font-weight:700;text-decoration:none}
+.sel{user-select:all}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.links{border-radius:18px}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.bubbles i,.wave{animation:none}.rise,.svc,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Henry's Mobile Car Wash &amp; Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Henry's Mobile Car Wash home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M10 29h28l-3-7H13z" fill="#0f8f8a"/><path d="M15 22l3-5h12l3 5" fill="none" stroke="#0a5f62" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="30" r="3.2" fill="#0a5f62"/><circle cx="32" cy="30" r="3.2" fill="#0a5f62"/><circle cx="34" cy="12" r="3" fill="#ff6b57"/><circle cx="39" cy="17" r="2" fill="#ff6b57"/><circle cx="29" cy="9" r="1.6" fill="#ff6b57"/></svg>
+        <span><b>Henry's</b><small>Mobile Car Wash &amp; Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · San Antonio, TX</div>
+      <h1>Fresh suds, <span>delivered</span> to your driveway.</h1>
+      <p class="lede">Henry brings the car wash and auto detailing to you, anywhere in San Antonio and the surrounding areas. Message or call to book, and quotes are always free.</p>
+      <div class="ctas">
+        <a class="btn btn-coral" href="tel:+12107604511">Call Henry</a>
+        <a class="btn btn-white" href="#contact">Get a free quote</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Henry's Mobile Car Wash</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v35H0z"/></svg>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Wash, detail, done</h2>
+      <p class="intro rise">Henry does the work by hand at your home or office, so your car gets cleaned while you get on with your day.</p>
+      <div class="services">
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div><h3>Mobile car wash</h3><p>A proper hand wash at your curb. No lines, no drive-through brushes.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div><h3>Exterior detail package</h3><p>A deeper clean for the outside of your vehicle to bring the paint back to life.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><h3>Auto detailing</h3><p>Ask Henry about detailing for the inside and outside of your car, truck or SUV.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></div><h3>Free quotes</h3><p>Send a message or call with your vehicle and what it needs, and get a quote at no cost.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Message or call</h3><p>Tell Henry your vehicle and the service you want. Get a free quote.</p></div>
+        <div class="step rise"><h3>Henry pulls up</h3><p>He comes to your home or work in San Antonio at the time you pick.</p></div>
+        <div class="step rise"><h3>Drive off shining</h3><p>Your car gets cleaned right where it's parked. Nothing to drive to.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booked around you</h2>
+        <p class="note rise">Appointments are set by message or phone. <strong>Call or text (210) 760-4511</strong> to find the next open time.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">San Antonio and around</h2>
+        <p class="note rise">Henry serves <strong>San Antonio, TX and the surrounding areas</strong>, at homes, apartments and workplaces. Outside the city? Ask, he may still come to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow" style="color:#ffd3ca">Free quotes</div>
+        <h2>Book your wash today</h2>
+        <p>Message or call Henry to set a time. Tell him the vehicle and the service, and he'll send a free quote.</p>
+        <div class="phone">(210) 760-4511</div>
+        <div class="ctas"><a class="btn btn-coral" href="tel:+12107604511">Call now</a><a class="btn btn-white" href="sms:+12107604511">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><circle cx="20" cy="26" r="7" fill="currentColor"/><circle cx="30" cy="18" r="4" fill="currentColor"/><circle cx="31" cy="30" r="2.5" fill="currentColor"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Photos of Henry's real jobs around San Antonio will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-coral" href="#contact">Book a wash</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">A full price list is on the way. For now, quotes are free: call or text Henry with your vehicle and what it needs.</p>
+    <div class="ctas"><a class="btn btn-coral" href="#contact">Get a free quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Reach Henry by phone, text, email or Facebook message.</p>
+      <dl class="info">
+        <div><dt>Detailer</dt><dd>Henry</dd></div>
+        <div><dt>Phone and text</dt><dd class="sel">(210) 760-4511</dd></div>
+        <div><dt>Email</dt><dd class="sel">henryssignaturedetailing@gmail.com</dd></div>
+        <div><dt>Based in</dt><dd>San Antonio, TX</dd></div>
+        <div><dt>Service area</dt><dd>San Antonio and surrounding areas. Mobile, we come to you.</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61574831085071" target="_blank" rel="noopener">Henry's Mobile Car Wash &amp; Auto Detailing</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Hours</div>
+      <h2 style="font-size:1.7rem">By appointment</h2>
+      <p class="note">Message or call to book a time.</p>
+      <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+      <p class="note">Mobile car wash · Exterior detail package · Auto detailing · Free quotes</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© Henry's Mobile Car Wash &amp; Auto Detailing · San Antonio, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var titles={work:['Our work',"Henry's Mobile Car Wash"],pricing:['Pricing',"Henry's Mobile Car Wash"],contact:['Contact','San Antonio, TX']};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__routed)window.scrollTo(0,0);window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box=document.getElementById('bubbles');
+  if(box&&!reduce){for(var i=0;i<22;i++){var b=document.createElement('i');var s=8+Math.random()*34;b.style.width=b.style.height=s+'px';b.style.left=(Math.random()*96)+'%';b.style.animationDuration=(9+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*18)+'s';box.appendChild(b);}}
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh)el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending'))io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+</script>
+</body>
+</html>

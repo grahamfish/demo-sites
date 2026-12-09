@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>N'uff Said Mobile Detailing</title>
+<meta name="description" content="Mobile detailing for San Antonio and surrounding counties. We bring our own water and power.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Loud and simple: asphalt black, electric lime, chunky type, an endless ticker and hard offset shadows. */
+:root{--bg:#f3f3ee;--surface:#ffffff;--fg:#111111;--muted:#55554f;--line:#111111;--lime:#c6f432;--lime-ink:#141a00;--black:#0f0f0f;--display:"Dela Gothic One","Arial Black",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--surface:#1c1c1c;--fg:#f1f1ea;--muted:#a9a99f;--line:#3a3a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--surface:#1c1c1c;--fg:#f1f1ea;--muted:#a9a99f;--line:#3a3a36;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body)}
+[hidden]{display:none!important}a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--lime);color:var(--lime-ink);font:700 .78rem/1.35 var(--mono);text-align:center}.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;background:var(--black);color:#f4f4ee;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px)}
+.hero .wrap{position:relative;padding-block:1.4rem 3.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font:400 1.15rem/1 var(--display);letter-spacing:.02em}
+.links{display:flex;flex-wrap:wrap;gap:.3rem}
+.links a{font:700 .82rem/1 var(--mono);text-transform:uppercase;text-decoration:none;padding:.6rem .75rem;border:1px solid rgba(255,255,255,.2)}
+.links a:hover{border-color:var(--lime)}
+.links a[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.tag{font:700 .8rem/1 var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.08em}
+h1{font:400 clamp(2.7rem,9vw,6.6rem)/.95 var(--display);margin:1rem 0 1.3rem;text-transform:uppercase;text-wrap:balance;max-width:14ch}
+h1 .hl{color:var(--lime);display:inline-block;animation:thump 2.6s ease-in-out infinite}
+@keyframes thump{0%,70%,100%{transform:none}78%{transform:translateY(-6px) rotate(-2deg)}86%{transform:none}}
+.lede{font-size:1.12rem;max-width:48ch;color:#cfcfc6;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border:2px solid var(--fg);transition:transform .12s ease,box-shadow .12s ease}
+.btn-lime{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);box-shadow:5px 5px 0 #f4f4ee}
+.btn-lime:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #f4f4ee}
+.btn-out{color:#f4f4ee;border-color:#f4f4ee}
+.btn-out:hover{background:#f4f4ee;color:#111}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+.badges span{font:700 .78rem/1 var(--mono);text-transform:uppercase;padding:.55rem .7rem;border:1px dashed rgba(198,244,50,.6);color:#e8f8b8}
+.ticker{background:var(--lime);color:var(--lime-ink);border-block:2px solid #111;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding-block:.75rem;font:400 1.1rem/1 var(--display);text-transform:uppercase;animation:tick 26s linear infinite}
+.ticker div span{margin-right:2.5rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+.sub-h1{font-size:clamp(2.4rem,7vw,4.6rem);margin-bottom:0}
+section{padding-block:4.5rem}
+h2{font:400 clamp(1.9rem,4.6vw,3rem)/1 var(--display);text-transform:uppercase;margin:.6rem 0 1rem;text-wrap:balance}
+.sec-eyebrow{font:700 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sec-eyebrow::before{content:"// "}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.4rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.svc{background:var(--surface);border:2px solid var(--line);padding:1.5rem;box-shadow:6px 6px 0 var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--lime)}
+.svc .n{font:700 .8rem/1 var(--mono);color:var(--muted)}
+.svc h3{font:400 1.3rem/1.1 var(--display);text-transform:uppercase;margin:.8rem 0 .4rem}
+.svc p{margin:0;color:var(--muted);font-size:.96rem}
+.band{background:var(--black);color:#f1f1ea}
+.band .sec-eyebrow{color:var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:2rem;border:2px solid #f1f1ea}
+.step{padding:1.6rem;border-right:2px solid #f1f1ea}
+.step:last-child{border-right:0}
+.step b{display:block;font:400 2.6rem/1 var(--display);color:var(--lime);margin-bottom:.6rem}
+.step h3{font:700 1.1rem/1.2 var(--body);margin:0 0 .3rem}.step p{margin:0;color:#bdbdb4}
+@media (max-width:720px){.step{border-right:0;border-bottom:2px solid #f1f1ea}.step:last-child{border-bottom:0}}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.note{color:var(--muted)}.note strong{color:var(--fg)}
+.book{background:var(--lime);color:var(--lime-ink);border:2px solid #111;box-shadow:10px 10px 0 #111;padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1rem}
+.book h2{margin:0}.book p{margin:0;max-width:52ch}
+.book .sec-eyebrow{color:var(--lime-ink)}
+.phone{font:400 clamp(1.8rem,6vw,3rem)/1 var(--display);user-select:all}
+.btn-dark{background:#111;color:var(--lime);border-color:#111}
+.btn-dark:hover{transform:translate(-2px,-2px)}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}.soon-mark{width:76px;height:76px;margin-bottom:1rem}
+.soon .btn{border-color:var(--fg)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0;border-top:2px solid var(--line)}.info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:2px solid var(--line)}
+.info dt{color:var(--muted);font:700 .78rem/1.4 var(--mono);text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}.info dd a{font-weight:700;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.sel{user-select:all}
+footer{padding-block:2.5rem;color:var(--muted);font:400 .82rem/1.5 var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.brand b{font-size:1rem}}
+.rise{transition:opacity .6s ease,transform .6s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){h1 .hl,.ticker div{animation:none}.rise,.svc,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for N'uff Said Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="N'uff Said Mobile Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="#c6f432"/><path d="M12 35V13h5l10 14V13h5v22h-5L17 21v14z" fill="#0f0f0f"/><rect x="35" y="13" width="4" height="11" fill="#0f0f0f"/></svg>
+        <b>N'uff Said</b>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="tag">Mobile detailing / San Antonio + surrounding counties</div>
+      <h1>We bring the water. We bring the power. <span class="hl">N'uff said.</span></h1>
+      <p class="lede">A fully self-contained mobile detailing setup that comes to your home or work. No hose hookup, no outlet, no problem.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="tel:+12108471774">Call (210) 847-1774</a>
+        <a class="btn btn-out" href="#contact">Contact us</a>
+      </div>
+      <div class="badges"><span>Own water</span><span>Own power</span><span>Fully mobile</span></div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="tag" id="sub-eyebrow">N'uff Said Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div><span>Water ✦</span><span>Power ✦</span><span>Detail ✦</span><span>Done ✦</span><span>N'uff said ✦</span><span>Water ✦</span><span>Power ✦</span><span>Detail ✦</span><span>Done ✦</span><span>N'uff said ✦</span><span>Water ✦</span><span>Power ✦</span><span>Detail ✦</span><span>Done ✦</span><span>N'uff said ✦</span><span>Water ✦</span><span>Power ✦</span><span>Detail ✦</span><span>Done ✦</span><span>N'uff said ✦</span></div></div>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we do</h2>
+      <p class="intro rise">Mobile detailing done on site, anywhere in San Antonio and the surrounding counties. Call or text to talk through what your vehicle needs.</p>
+      <div class="services">
+        <article class="svc rise"><div class="n">01</div><h3>Mobile detailing</h3><p>Your car, truck or SUV detailed right where it's parked, at home or at work.</p></article>
+        <article class="svc rise"><div class="n">02</div><h3>Self-contained setup</h3><p>We carry our own water and power, so we can work at apartments, offices and anywhere else.</p></article>
+        <article class="svc rise"><div class="n">03</div><h3>Inside and out</h3><p>Ask about interior and exterior work and we'll tailor the detail to your vehicle.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps. That's it.</h2>
+      <div class="steps rise">
+        <div class="step"><b>1</b><h3>Call or text</h3><p>Tell us your vehicle, your location and a time that works.</p></div>
+        <div class="step"><b>2</b><h3>We roll up</h3><p>We arrive with water and power on board. You don't need to supply a thing.</p></div>
+        <div class="step"><b>3</b><h3>You're done</h3><p>Clean car, no trip, no waiting room. N'uff said.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="note rise">Call or text <strong>(210) 847-1774</strong> to book the next open slot.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">San Antonio + surrounding counties</h2>
+        <p class="note rise">Based in <strong>San Antonio, TX</strong> and serving the surrounding counties. Not sure if you're covered? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Book it</div>
+        <h2>Get on the schedule</h2>
+        <p>One call or text and your vehicle is on the list.</p>
+        <div class="phone">(210) 847-1774</div>
+        <div class="ctas"><a class="btn btn-dark" href="tel:+12108471774">Call now</a><a class="btn btn-dark" href="sms:+12108471774">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="#c6f432" stroke="#111" stroke-width="2"/><path d="M14 30l7-8 5 5 8-10" fill="none" stroke="#111" stroke-width="3" stroke-linecap="square"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Real jobs from around San Antonio will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-lime" style="box-shadow:5px 5px 0 var(--fg)" href="#contact">Book a detail</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="#c6f432" stroke="#111" stroke-width="2"/><path d="M14 18h20M14 25h20M14 32h12" stroke="#111" stroke-width="3"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Full pricing is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-lime" style="box-shadow:5px 5px 0 var(--fg)" href="#contact">Get a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Call, text, email or message us on Facebook.</p>
+      <dl class="info">
+        <div><dt>Phone / text</dt><dd class="sel">(210) 847-1774</dd></div>
+        <div><dt>Email</dt><dd class="sel">nuffsaiddetailing@gmail.com</dd></div>
+        <div><dt>Based in</dt><dd>San Antonio, TX</dd></div>
+        <div><dt>Service area</dt><dd>San Antonio and surrounding counties. Fully mobile with our own water and power.</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/nuffsaidmobiledetailing/" target="_blank" rel="noopener">facebook.com/nuffsaidmobiledetailing</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Hours</div>
+      <h2 style="font-size:1.6rem">By appointment</h2>
+      <p class="note">Call or text to set a time.</p>
+      <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+      <p class="note">Mobile auto detailing · Interior and exterior · Self-contained water and power</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© N'uff Said Mobile Detailing · San Antonio, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var titles={work:['Our work',"N'uff Said Mobile Detailing"],pricing:['Pricing',"N'uff Said Mobile Detailing"],contact:['Contact','San Antonio, TX']};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__routed)window.scrollTo(0,0);window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh)el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending'))io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+</script>
+</body>
+</html>

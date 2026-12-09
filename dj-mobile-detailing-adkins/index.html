@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DJ Mobile Detailing</title>
+<meta name="description" content="DJ Mobile Detailing: mobile auto detailing out of Adkins, TX for the east San Antonio area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Hill Country sunset: a warm banded sky, a sun sinking behind mesas and a road rolling toward you. Slab type, terracotta and sky blue. */
+:root{--bg:#fdf6ee;--surface:#ffffff;--fg:#2a160c;--muted:#6f5647;--line:#efdcc9;--terra:#d4572a;--terra-d:#9c3a17;--sky:#2f6f9f;--sand:#f6c26b;--ink-on:#2a0d02;--display:"Alfa Slab One",Rockwell,Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b100b;--surface:#251610;--fg:#f8ebe0;--muted:#c3a796;--line:#3d271c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b100b;--surface:#251610;--fg:#f8ebe0;--muted:#c3a796;--line:#3d271c;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--body)}
+[hidden]{display:none!important}a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:#2a160c;color:var(--sand);font:600 .8rem/1.35 var(--body);text-align:center}.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#3b2a6b 0%,#8a3f6e 30%,#e0663a 58%,#f6a24b 78%,#f6c26b 100%)}
+.scene{position:absolute;inset:0;pointer-events:none}
+.sun{position:absolute;left:68%;bottom:22%;width:clamp(140px,22vw,260px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#fff2b8,#ffb347 60%,#ff7b3a);transform:translateX(-50%);animation:sink 12s ease-in-out infinite alternate;-webkit-mask:repeating-linear-gradient(180deg,#000 0 62%,transparent 62% 64%,#000 64% 74%,transparent 74% 77%,#000 77% 85%,transparent 85% 89%,#000 89%);mask:repeating-linear-gradient(180deg,#000 0 62%,transparent 62% 64%,#000 64% 74%,transparent 74% 77%,#000 77% 85%,transparent 85% 89%,#000 89%)}
+@keyframes sink{from{transform:translate(-50%,0)}to{transform:translate(-50%,14%)}}
+.mesa{position:absolute;left:0;right:0;bottom:0;height:42%}
+.road{position:absolute;left:50%;bottom:0;width:120%;height:22%;transform:translateX(-50%);overflow:hidden}
+.road svg{width:100%;height:100%}
+.dash{stroke:#f6c26b;stroke-width:6;stroke-dasharray:30 34;animation:drive 1.4s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-64}}
+.hero .wrap{position:relative;padding-block:1.4rem 9rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{font:400 1.3rem/1 var(--display)}
+.brand small{display:block;font:700 .66rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#ffe4b5;margin-top:.3rem}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;padding:.6rem .85rem;border-radius:4px;color:#fff3e6}
+.links a:hover{background:rgba(0,0,0,.15)}
+.links a[aria-current="page"]{background:#fff;color:var(--terra-d)}
+.eyebrow{font:700 .8rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#ffe4b5}
+h1{font:400 clamp(2.5rem,7.6vw,5.4rem)/1 var(--display);margin:.9rem 0 1.2rem;max-width:12ch;text-wrap:balance;text-shadow:0 3px 0 rgba(80,20,30,.35)}
+.lede{font-size:1.12rem;max-width:44ch;color:#fff1e3;margin:0 0 2rem;text-shadow:0 1px 2px rgba(60,20,30,.4)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border-radius:4px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:#2a160c;color:var(--sand)}
+.btn-light{background:#fff;color:var(--terra-d)}
+.btn-terra{background:var(--terra);color:#fff}
+.sub-h1{font-size:clamp(2.3rem,6.5vw,4.2rem);margin-bottom:0}
+[data-view-part="sub"]{padding-bottom:0}
+section{padding-block:4.5rem}
+h2{font:400 clamp(1.9rem,4.4vw,2.8rem)/1.05 var(--display);margin:.6rem 0 1rem;text-wrap:balance}
+.sec-eyebrow{color:var(--terra);font:700 .8rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.4rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:2px solid var(--fg);border-radius:6px;overflow:hidden}
+.svc{background:var(--surface);padding:1.7rem;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);margin:0 -2px -2px 0;transition:background .2s ease}
+.svc:hover{background:var(--line)}
+.svc svg{width:36px;height:36px;color:var(--terra)}
+.svc h3{font:400 1.3rem/1.15 var(--display);margin:.7rem 0 .3rem}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--sky);color:#fff}
+.band .sec-eyebrow{color:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:2rem}
+.step{border-top:4px solid var(--sand);padding-top:1rem}
+.step b{font:400 1rem/1 var(--display);color:var(--sand)}
+.step h3{font:700 1.15rem/1.2 var(--body);margin:.5rem 0 .3rem}.step p{margin:0;color:#dbe8f3}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.note{color:var(--muted)}.note strong{color:var(--fg)}
+.book{background:linear-gradient(170deg,#e0663a,#9c3a17);color:#fff;border-radius:6px;padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.1rem}
+.book h2{margin:0}.book p{margin:0;color:#ffe6d6;max-width:52ch}
+.book .sec-eyebrow{color:var(--sand)}
+.phone{font:400 clamp(1.8rem,5.5vw,2.8rem)/1 var(--display);user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}.soon-mark{width:76px;height:76px;color:var(--terra);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0}.info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}.info dd a{color:var(--terra);font-weight:700;text-decoration:none}
+.sel{user-select:all}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:600px){.sun{left:82%;bottom:12%;width:110px}.hero .wrap{padding-bottom:7rem}}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.sun,.dash{animation:none}.rise,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for DJ Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="mesa" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 170h120l40-40h160l30 40h260l50-70h220l40 70h180l40-30h140l30 30h130v130H0z" fill="#6a2a3c" opacity=".55"/><path d="M0 220h200l60-30h240l40 30h300l50-40h200l60 40h290v80H0z" fill="#3d1a2a"/></svg>
+    <div class="road"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M420 0h160l420 120H0z" fill="#2a1420"/><line class="dash" x1="500" y1="0" x2="500" y2="120"/></svg></div>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="DJ Mobile Detailing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l19 11v20L24 45 5 34V14z" fill="#2a160c"/><path d="M24 7l15.5 9v16L24 41 8.5 32V16z" fill="none" stroke="#f6c26b" stroke-width="1.6"/><path d="M13 30h22" stroke="#d4572a" stroke-width="2.4" stroke-linecap="round"/><path d="M14 30a10 10 0 0 1 20 0" fill="#f6c26b"/><path d="M16 35h16" stroke="#f6c26b" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/></svg>
+        <span><b>DJ Mobile</b><small>Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Adkins, TX</div>
+      <h1>Clean rides, from sunup to sundown.</h1>
+      <p class="lede">DJ Mobile Detailing drives out to you from Adkins, serving the San Antonio area. Call or text to book your detail.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="tel:+12102887176">Call (210) 288-7176</a>
+        <a class="btn btn-light" href="#contact">Contact DJ</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">DJ Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing that comes to you</h2>
+      <p class="intro rise">All work is done at your home or work. Call or text with your vehicle and what you have in mind, whether it's a big event coming up or just time for a reset.</p>
+      <div class="services rise">
+        <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Mobile detailing</h3><p>Cars, trucks and SUVs detailed right where they're parked.</p></article>
+        <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior clean</h3><p>Ask about washing and bringing the shine back to your paint and wheels.</p></article>
+        <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7M8 10V6a4 4 0 0 1 8 0v4"/></svg><h3>Interior clean</h3><p>Ask about getting the inside of your vehicle back to fresh.</p></article>
+        <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Event ready</h3><p>Fiesta, a wedding, a road trip. Get your vehicle looking clean for the occasion.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Book it, park it, done</h2>
+      <div class="steps">
+        <div class="step rise"><b>Step 1</b><h3>Call or text DJ</h3><p>Share your vehicle, your location and a time that works.</p></div>
+        <div class="step rise"><b>Step 2</b><h3>DJ comes to you</h3><p>The detail happens at your home or work. No drive, no wait.</p></div>
+        <div class="step rise"><b>Step 3</b><h3>Roll out clean</h3><p>Your vehicle is ready to go, right where you left it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="note rise">Call or text <strong>(210) 288-7176</strong> to check the next open day.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Adkins and the San Antonio area</h2>
+        <p class="note rise">Based in <strong>Adkins, TX</strong>, just east of San Antonio. Not sure if you're in range? Ask, DJ will let you know.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready to roll</div>
+        <h2>Book your detail today</h2>
+        <p>Call or text DJ Mobile Detailing for a quote on your vehicle.</p>
+        <div class="phone">(210) 288-7176</div>
+        <div class="ctas"><a class="btn btn-dark" href="tel:+12102887176">Call now</a><a class="btn btn-light" href="sms:+12102887176">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M12 30a12 12 0 0 1 24 0z" fill="currentColor"/><path d="M10 34h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Photos of DJ's real jobs around Adkins and San Antonio will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-terra" href="#contact">Book a detail</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Full pricing is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-terra" href="#contact">Get a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Reach DJ Mobile Detailing by phone, text, email or Facebook.</p>
+      <dl class="info">
+        <div><dt>Phone and text</dt><dd class="sel">(210) 288-7176</dd></div>
+        <div><dt>Email</dt><dd class="sel">Valdedavid880@gmail.com</dd></div>
+        <div><dt>Based in</dt><dd>Adkins, TX</dd></div>
+        <div><dt>Service area</dt><dd>Adkins and the San Antonio area. Mobile, we come to you.</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/100087511932565/" target="_blank" rel="noopener">DJ Mobile Detailing on Facebook</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Hours</div>
+      <h2 style="font-size:1.6rem">By appointment</h2>
+      <p class="note">Call or text to set a time.</p>
+      <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+      <p class="note">Mobile auto detailing · Exterior and interior cleaning · Event-ready details</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© DJ Mobile Detailing · Adkins, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var titles={work:['Our work','DJ Mobile Detailing'],pricing:['Pricing','DJ Mobile Detailing'],contact:['Contact','Adkins, TX']};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__routed)window.scrollTo(0,0);window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh)el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending'))io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+</script>
+</body>
+</html>
