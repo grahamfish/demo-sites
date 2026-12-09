@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hamilton Detailing</title>
+<meta name="description" content="Mobile auto detailing in Sherman, TX. We come to you at work or at home, with evening and weekend openings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fbf8f2;--surface:#ffffff;--fg:#1c2333;--muted:#5d6475;--line:#e7e0d3;--accent:#c4561b;--accent-ink:#ffffff;--accent-text:#a9460f;--navy:#1c2333;--cream:#f3ecdf;--ribbon-bg:#1c2333;--ribbon-fg:#f3ecdf;--radius:999px;--pill:999px;--display:"Young Serif",Georgia,serif;--body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121621;--surface:#1a2030;--fg:#eee8dc;--muted:#a8adba;--line:#2a3144;--accent-text:#f0884a;--cream:#1a2030;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121621;--surface:#1a2030;--fg:#eee8dc;--muted:#a8adba;--line:#2a3144;--accent-text:#f0884a;--cream:#1a2030;color-scheme:dark}
+
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+[hidden]{display:none!important} a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-fg);font:600 .8rem/1.35 var(--body);text-align:center}
+.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden}
+.hero canvas,.hero .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-block:1.4rem 4.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand svg{width:42px;height:42px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;padding:.6rem .8rem;border-radius:var(--pill)}
+.links a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+h1{margin:.9rem 0 1.2rem;text-wrap:balance;overflow-wrap:anywhere}
+.lede{font-size:1.12rem;max-width:46ch;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border-radius:var(--radius);transition:transform .15s ease,box-shadow .15s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px)}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.4rem;font-size:.92rem}
+section{padding-block:4.5rem}
+h2{margin:.6rem 0 1rem;text-wrap:balance;overflow-wrap:anywhere}
+.sec-eyebrow{color:var(--accent-text);font:700 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc svg{width:34px;height:34px;color:var(--accent-text)}
+.svc h3{margin:.4rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step;margin-top:2rem}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent-text)}
+.step h3{margin:0}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.split>*,.contact>*{min-width:0}
+.area{color:var(--muted)} .area strong{color:var(--fg)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.2rem 1.4rem;color:var(--muted)}
+.note strong{color:var(--fg)}
+.book{border-radius:calc(var(--radius) * 1.6);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.2rem}
+.book h2{margin:0} .book p{margin:0;max-width:52ch}
+.phone{font-variant-numeric:tabular-nums;user-select:all}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.sub-h1{margin-bottom:0}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}
+.soon-mark{width:72px;height:72px;color:var(--accent-text);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.info{margin:0;display:grid}
+.info>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.info dd a{color:var(--accent-text);font-weight:600;text-decoration:none}
+.sel{user-select:all}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.brand-text{font-size:.95rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rise,.svc,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+
+
+.hero{color:var(--fg);background:radial-gradient(70% 90% at 92% 10%,rgba(196,86,27,.16),transparent 60%),var(--cream)}
+.hero .fx{z-index:0}
+.hero .fx svg{position:absolute;right:-6%;bottom:-6px;width:min(560px,46%);height:auto;color:var(--accent-text);opacity:.85}
+.car-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.glint{animation:glint 4.5s ease-in-out 3s infinite}
+@keyframes glint{0%{transform:translateX(-120px)}60%,100%{transform:translateX(760px)}}
+.brand{color:var(--fg)}
+.brand-text{font:400 1.35rem/1 var(--display)}
+.brand-text em{font-style:normal;color:var(--accent-text)}
+.links a{color:var(--muted)} .links a:hover{background:rgba(196,86,27,.1);color:var(--fg)}
+.eyebrow{display:inline-block;font:700 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);border:1px solid currentColor;padding:.45rem .8rem;border-radius:999px}
+h1{font:400 clamp(2.5rem,7vw,5rem)/1.02 var(--display);letter-spacing:-.015em;max-width:14ch}
+h1 i{font-style:normal;color:var(--accent-text);position:relative;white-space:nowrap}
+.lede{color:var(--muted)}
+.btn{border-radius:999px}
+.btn-primary{box-shadow:0 10px 24px rgba(196,86,27,.28)}
+.btn-ghost{color:var(--fg);border:1.5px solid var(--fg);background:transparent}
+.btn-ghost:hover{background:rgba(28,35,51,.06)}
+.facts{color:var(--muted)} .facts b{color:var(--fg)}
+h2{font:400 clamp(1.9rem,4.4vw,2.8rem)/1.08 var(--display)}
+.small-h2{font-size:1.6rem}
+.svc{border-radius:22px}
+.svc h3,.step h3{font:400 1.3rem/1.2 var(--display)}
+.step::before{font:400 2.6rem/1 var(--display)}
+.note{border-radius:18px}
+.book{background:var(--navy);color:#f3ecdf;border-radius:28px}
+.book p{color:#c9c6bf}
+.book .sec-eyebrow{color:#f0a26f}
+.book .btn-ghost{color:#f3ecdf;border-color:#f3ecdf}
+.phone{font:400 clamp(1.8rem,5vw,2.6rem)/1 var(--display)}
+.sub-h1{font-size:clamp(2.4rem,6.5vw,4.2rem)}
+@media (max-width:700px){.hero .fx svg{width:115%;right:-30%;opacity:.35}}
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Hamilton Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="fx" aria-hidden="true"><svg viewBox="0 0 720 240"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="body"><path d="M40 190 L60 150 Q90 132 170 126 L250 82 Q300 60 380 62 L470 66 Q520 70 560 110 L640 128 Q690 140 696 170 L700 190 Z"/></clipPath></defs><path class="car-line" d="M40 190 L60 150 Q90 132 170 126 L250 82 Q300 60 380 62 L470 66 Q520 70 560 110 L640 128 Q690 140 696 170 L700 190 M250 126 L272 92 Q300 78 360 76 L370 126 Z M392 126 L388 78 L460 80 Q500 84 530 120 Z M20 200 H710"/><circle class="car-line" cx="170" cy="192" r="34"/><circle class="car-line" cx="572" cy="192" r="34"/><g clip-path="url(#body)"><rect class="glint" x="0" y="40" width="60" height="170" fill="url(#gl)" opacity=".55" transform="skewX(-18)"/></g></svg></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Hamilton Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1c2333"/><path d="M15 14v20M33 14v20M15 24h18" stroke="#f3ecdf" stroke-width="3.4" stroke-linecap="round"/><path d="M33 8l1.6 3.4L38 13l-3.4 1.6L33 18l-1.6-3.4L28 13l3.4-1.6z" fill="#c4561b"/></svg><span class="brand-text">Hamilton <em>Detailing</em></span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile auto detailing · Sherman, TX</div>
+      <h1>Your car, detailed <i>where you are.</i></h1>
+      <p class="lede">Hamilton Detailing comes to you at work or at home in Sherman. With more help on the team, there are now more evening and weekend openings.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19038163149">Call or text (903) 816-3149</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts"><span><b>Mobile</b>: at work or at home</span><span><b>Evenings and weekends</b> available</span><span><b>Sherman, TX</b> and nearby</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Hamilton Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">A full detail without the trip</h2>
+      <p class="intro rise">Call or text to tell us about your vehicle. Every detail is done by hand right where you park it.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior wash</h3><p>Hand wash, wheels, tires and glass for a clean, sharp finish.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 12h12l1 5H4z"/><path d="M7 17v3M15 17v3"/></svg><h3>Interior detail</h3><p>Seats, carpets, dash, console and windows cleaned and refreshed.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg><h3>At your workplace</h3><p>Leave the car in the lot. It gets detailed while you work.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><h3>Evenings and weekends</h3><p>More openings after hours and on weekends to fit your schedule.</p></article></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">How booking works</h2>
+      <div class="steps"><div class="step rise"><h3>Call or text</h3><p>Reach out at (903) 816-3149 with your vehicle and the service you want.</p></div><div class="step rise"><h3>Pick a spot and time</h3><p>Home or work, weekday, evening or weekend.</p></div><div class="step rise"><h3>Come back to clean</h3><p>We detail on site, and you get back to a fresh car.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Evenings and weekends too</h2>
+        <div class="note rise"><strong>By appointment</strong>, now with more evening and weekend availability. Call or text to grab a time.</div>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Sherman and nearby</h2>
+        <p class="area rise">Mobile service across <strong>Sherman, TX</strong> and the surrounding area. We come to you at work or at home. Not sure if you are in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote and the next open time, including evenings and weekends.</p>
+        <div class="phone">(903) 816-3149</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19038163149">Call now</a><a class="btn btn-ghost" href="sms:+19038163149">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Before and after photos of real Sherman details will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing is on the way. For now, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Hamilton Detailing by phone, text, email or Facebook.</p>
+        <dl class="info"><div><dt>Phone and text</dt><dd class="sel">(903) 816-3149</dd></div><div><dt>Email</dt><dd class="sel">chamilton4111@gmail.com</dd></div><div><dt>Based in</dt><dd>Sherman, TX</dd></div><div><dt>Service area</dt><dd>Sherman and nearby. We come to your work or home.</dd></div><div><dt>Availability</dt><dd>By appointment, including evenings and weekends</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Hamilton-Detailing/100095260796326/" target="_blank" rel="noopener">Hamilton Detailing on Facebook</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="small-h2">Evenings and weekends too</h2>
+        <div class="note"><strong>By appointment</strong>, now with more evening and weekend availability. Call or text to grab a time.</div>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Exterior wash · Interior detail · At your workplace · Evenings and weekends</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Hamilton Detailing · Sherman, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+<script>
+
+(function(){
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "Hamilton Detailing"], "pricing": ["Pricing", "Hamilton Detailing"], "contact": ["Contact", "Sherman, TX"]};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v)) v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){
+      if(a.getAttribute('data-nav')===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(window.__routed) window.scrollTo(0,0);
+    window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);
+  route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce=reduce;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh) el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending')) io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+
+
+</script>
+</body>
+</html>
