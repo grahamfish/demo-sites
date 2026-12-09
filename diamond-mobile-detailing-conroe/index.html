@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diamond Mobile Detailing</title>
+<meta name="description" content="100% mobile detailing and ceramic coating from North Houston to Conroe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f5fb;--surface:#ffffff;--fg:#17142a;--muted:#5d5a72;--line:#e2dff0;--accent:#a8ecff;--accent-ink:#0d0b1c;--accent-text:#5b4bd6;--accent-glow:rgba(168,236,255,.3);--hero-bg:radial-gradient(90% 70% at 80% 10%,#3a2a7a 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,#173a5c 0%,transparent 60%),#0c0a18;--hero-fg:#f4f2ff;--hero-eyebrow:#a8ecff;--book-bg:linear-gradient(135deg,#0c0a18,#2c2160);--ribbon-bg:#17142a;--ribbon-fg:#d6f6ff;--display:"Cinzel",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--brand-font:700 1.05rem/1 var(--display);--brand-track:.06em;--h1-font:700 1rem/1 var(--display);--h2-font:700 1rem/1 var(--display);--h3-font:700 1rem/1.2 var(--body);--h1-track:.01em;--pill:4px;--radius-btn:4px;--radius-card:4px;--radius-book:4px;--step-prefix:"";color-scheme:light}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding-left:16px;padding-right:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-fg);font:600 .8rem/1.35 var(--body);text-align:center}
+.ribbon .wrap{padding-top:.55rem;padding-bottom:.55rem}
+.hero{position:relative;overflow:hidden;color:var(--hero-fg);background:var(--hero-bg)}
+.hero>.wrap{position:relative;z-index:2;padding-top:1.4rem;padding-bottom:4.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--hero-fg)}
+.logo{width:42px;height:42px;flex:none}
+.brand-text{font:var(--brand-font);letter-spacing:var(--brand-track);line-height:1.05}
+.brand-text small{display:block;font:600 .62rem/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:.2rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;color:var(--hero-fg);opacity:.85;padding:.6rem .8rem;border-radius:var(--pill)}
+.links a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.links a[aria-current="page"]{opacity:1;background:var(--accent);color:var(--accent-ink)}
+.eyebrow{font:700 .76rem/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--hero-eyebrow)}
+h1{font:var(--h1-font);font-size:clamp(2.5rem,7.5vw,5.2rem);line-height:.98;letter-spacing:var(--h1-track);margin:.9rem 0 1.2rem;max-width:14ch;text-wrap:balance}
+.lede{font-size:1.13rem;max-width:48ch;opacity:.9;margin:0 0 2rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border-radius:var(--radius-btn);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px var(--accent-glow)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--hero-fg);border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.4rem;font-size:.92rem;opacity:.88}
+.facts b{font-weight:700}
+section{padding-top:4.5rem;padding-bottom:4.5rem}
+h2{font:var(--h2-font);font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.05;letter-spacing:var(--h1-track);margin:.6rem 0 1rem;text-wrap:balance}
+.sec-eyebrow{color:var(--accent-text);font:700 .76rem/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc svg{width:34px;height:34px;color:var(--accent-text)}
+.svc h3{font:var(--h3-font);font-size:1.2rem;line-height:1.15;margin:.4rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step;margin-top:2rem}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step::before{counter-increment:step;content:var(--step-prefix) counter(step);font:var(--h1-font);font-size:2.8rem;line-height:1;color:var(--accent-text)}
+.step h3{font:var(--h3-font);font-size:1.15rem;margin:0}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.split>*{min-width:0}
+.area{color:var(--muted)}
+.area strong{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;font-size:.9rem;font-weight:600}
+.book{background:var(--book-bg);color:var(--hero-fg);border-radius:var(--radius-book);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.2rem}
+.book h2{margin:0}
+.book p{margin:0;opacity:.88;max-width:52ch}
+.book .sec-eyebrow{color:var(--hero-eyebrow)}
+.phone{font:var(--h1-font);font-size:clamp(1.7rem,5vw,2.5rem);line-height:1;font-variant-numeric:tabular-nums}
+.phone a{text-decoration:none}
+footer{padding-top:2.5rem;padding-bottom:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.sub-h1{font-size:clamp(2.3rem,7vw,4.4rem);margin-bottom:0}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:2rem;padding-bottom:2rem}
+.soon .intro{margin-left:auto;margin-right:auto}
+.soon-mark{width:72px;height:72px;color:var(--accent-text);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0;display:grid}
+.info>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.info dd a{color:var(--accent-text);font-weight:700;text-decoration:none}
+@media (max-width:520px){.info>div{grid-template-columns:1fr;gap:.2rem}.nav{margin-bottom:2rem}.links a{padding:.55rem .65rem;font-size:.85rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rise,.svc,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+
+
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+.hero-grid>*{min-width:0}
+.gem{width:100%;max-width:280px;justify-self:center;filter:drop-shadow(0 20px 40px rgba(120,200,255,.25));animation:float 6s ease-in-out infinite}
+.gem .shine{animation:glint 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes glint{0%,60%,100%{opacity:0}75%{opacity:1}}
+h1{text-transform:uppercase;font-size:clamp(2.2rem,6vw,4.4rem)}
+.svc{border-top:3px solid var(--accent-text)}
+.btn-primary{border:1px solid #d6f6ff}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.gem{max-width:150px;justify-self:start;order:-1}}
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Diamond Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+<canvas id="sparkle" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+<a class="brand" href="#home" aria-label="Diamond Mobile Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h24l8 11-20 23L4 19z" fill="#a8ecff"/><path d="M4 19h40M12 8l6 11 6-11 6 11 6-11M18 19l6 23 6-23" stroke="#0c0a18" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg><span class="brand-text">Diamond<small>Mobile Detailing</small></span></a>
+<div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+</nav>
+<div data-part="home"><div class="hero-grid"><div>
+<div class="eyebrow">100% mobile · North Houston to Conroe</div>
+<h1>A finish that shines like a diamond.</h1>
+<p class="lede">Fully mobile car detailing and ceramic coating, brought to your driveway from North Houston up through Spring, The Woodlands and Conroe.</p>
+<div class="ctas"><a class="btn btn-primary" href="tel:+13464956711">Call or text (346) 495-6711</a><a class="btn btn-ghost" href="#contact">Contact details</a></div>
+<div class="facts"><span><b>100% mobile</b> service</span><span><b>Ceramic coating</b> with 2-year protection</span><span><b>Call or text</b> to book</span></div>
+</div><svg class="gem" viewBox="0 0 200 180" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f9ff"/><stop offset="1" stop-color="#7fb8ff"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#3a2a7a"/></linearGradient></defs><path d="M50 20h100l40 45-90 105L10 65z" fill="url(#g2)"/><path d="M50 20h100l40 45H10z" fill="url(#g1)"/><path d="M10 65h180M50 20l25 45 25-45 25 45 25-45M75 65l25 105 25-105" stroke="#0c0a18" stroke-opacity=".35" stroke-width="1.5" fill="none"/><path class="shine" d="M62 30l10 18M140 30l-8 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+<div data-part="sub" hidden>
+<div class="eyebrow">Diamond Mobile Detailing</div>
+<h1 class="sub-h1" id="sub-title">Our work</h1>
+</div>
+</div>
+</header>
+<main>
+<div class="view" id="view-home">
+<section><div class="wrap">
+<div class="sec-eyebrow rise">Services</div>
+<h2 class="rise">Detailing that comes to you</h2>
+<p class="intro rise">Everything happens at your home or workplace, so your car gets cared for while your day keeps moving.</p>
+<div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Mobile detailing</h3><p>Full detailing done on site, wherever your vehicle is parked.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Ceramic coating</h3><p>Ceramic coating with 2-year protection for lasting gloss and easier upkeep.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h3>We come to you</h3><p>Home, apartment or office. No drop-off, no waiting room.</p></article></div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="sec-eyebrow rise">How it works</div>
+<h2 class="rise">Three steps to a clean ride</h2>
+<div class="steps"><div class="step rise"><h3>Call or text</h3><p>Tell us the vehicle, the service you want and where it is parked.</p></div>
+<div class="step rise"><h3>We pull up</h3><p>We arrive at your home or workplace with everything needed for the job.</p></div>
+<div class="step rise"><h3>Drive away clean</h3><p>Walk out to a finished vehicle. No waiting room, no lost afternoon.</p></div></div>
+</div></section>
+<section><div class="wrap split">
+<div>
+<div class="sec-eyebrow rise">Hours</div>
+<h2 class="rise">By appointment</h2>
+<p class="area rise">Every job is scheduled ahead of time. Call or text <strong>(346) 495-6711</strong> to check the next open day and time that works for you.</p>
+</div>
+<div>
+<div class="sec-eyebrow rise">Service area</div>
+<h2 class="rise">North Houston to Conroe</h2>
+<p class="area rise">Fully mobile across <strong>North Houston, Spring, The Woodlands and Conroe</strong>. Outside that range? Call or text and ask.</p>
+<ul class="chips rise"><li>North Houston</li><li>Spring</li><li>The Woodlands</li><li>Conroe</li></ul>
+</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="book rise">
+<div class="sec-eyebrow">Ready when you are</div>
+<h2>Book your detail</h2>
+<p>Call, text or email with your vehicle and location for a quote and the next open time.</p>
+<div class="phone"><a href="tel:+13464956711">(346) 495-6711</a></div>
+<div class="ctas"><a class="btn btn-primary" href="mailto:DiamondMobileDetailing.tx@gmail.com">Send an email</a></div>
+</div>
+</div></section>
+</div>
+<div class="view" id="view-work" hidden>
+<section><div class="wrap soon">
+<svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+<div class="sec-eyebrow">Coming soon</div>
+<h2>Before and after gallery</h2>
+<p class="intro">Photos of real jobs from North Houston to Conroe are on the way: fresh details and newly coated paint.</p>
+<div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+</div></section>
+</div>
+<div class="view" id="view-pricing" hidden>
+<section><div class="wrap soon">
+<svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div class="sec-eyebrow">Coming soon</div>
+<h2>Packages and prices</h2>
+<p class="intro">Package pricing is on the way. Until then, call or text (346) 495-6711 for a quick quote on your vehicle.</p>
+<div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+</div></section>
+</div>
+<div class="view" id="view-contact" hidden>
+<section><div class="wrap contact">
+<div>
+<div class="sec-eyebrow">Get in touch</div>
+<h2>Book or ask a question</h2>
+<p class="intro">Reach Diamond Mobile Detailing by phone, text or email. Mobile service, so there is no shop to visit: we come to you.</p>
+<dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+13464956711">(346) 495-6711</a></dd></div><div><dt>Email</dt><dd><a href="mailto:DiamondMobileDetailing.tx@gmail.com">DiamondMobileDetailing.tx@gmail.com</a></dd></div><div><dt>Service area</dt><dd>North Houston, Spring, The Woodlands and Conroe, TX</dd></div><div><dt>Service type</dt><dd>100% mobile, we come to you</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61559876925410/" target="_blank" rel="noopener">Diamond Mobile Detailing on Facebook →</a></dd></div></dl>
+</div>
+<div>
+<div class="sec-eyebrow">Hours</div>
+<h2 style="font-size:1.6rem">By appointment</h2>
+<p class="area">Call or text to schedule.</p>
+<div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+<p class="area">Mobile detailing · Ceramic coating · We come to you</p>
+</div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>© Diamond Mobile Detailing · North Houston to Conroe, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var titles = {"work": "Our work", "pricing": "Pricing", "contact": "Contact"};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v)) v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){
+      if(a.getAttribute('data-nav')===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(window.__routed) window.scrollTo(0,0);
+    window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);
+  route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh) el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending')) io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+  window.__reduce=reduce;
+})();
+</script>
+<script>(function(){var c=document.getElementById('sparkle');if(!c||!c.getContext)return;var x=c.getContext('2d'),d=Math.min(window.devicePixelRatio||1,2),W=0,H=0,p=[];function sz(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}sz();var n=Math.round(Math.min(70,W*H/9000));for(var i=0;i<n;i++)p.push({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*3.5,t:Math.random()*6.28,v:.01+Math.random()*.03});function star(a,b,s,o){x.globalAlpha=o;x.fillStyle='#e6f9ff';x.beginPath();x.moveTo(a,b-s*2.4);x.quadraticCurveTo(a,b,a+s*2.4,b);x.quadraticCurveTo(a,b,a,b+s*2.4);x.quadraticCurveTo(a,b,a-s*2.4,b);x.quadraticCurveTo(a,b,a,b-s*2.4);x.fill();}function f(){x.clearRect(0,0,W,H);for(var i=0;i<p.length;i++){var q=p[i];if(!window.__reduce)q.t+=q.v;var o=Math.max(0,Math.sin(q.t));star(q.x,q.y,q.s*o,o*.8);}x.globalAlpha=1;if(!window.__reduce)requestAnimationFrame(f);}window.addEventListener('resize',sz);f();})();</script>
+</body>
+</html>
