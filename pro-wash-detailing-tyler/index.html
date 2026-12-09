@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pro Wash Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f6f2;--card:#ffffff;--ink:#14241c;--muted:#56665d;--line:#dde5de;--hero1:#0f3b2c;--hero2:#1d5a43;--accent:#e0457b;--accent-ink:#ffffff;--display:"Archivo Black",Impact,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+[hidden]{display:none!important} img{max-width:100%} a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--accent);color:var(--accent-ink);font:600 .8rem/1.35 var(--body);text-align:center} .ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 90% 0%,#2a7a5b 0%,transparent 60%),linear-gradient(150deg,#0f3b2c,#0a2a20)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-block:1.4rem 4.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font:400 1.2rem/1.05 var(--display);letter-spacing:.02em}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;color:rgba(255,255,255,.85);padding:.6rem .8rem;border-radius:10px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.links a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.kicker{font:600 .8rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#ffc0d6}
+h1{font:400 clamp(2.6rem,8vw,5.4rem)/.95 var(--display);margin:.8rem 0 1.2rem;max-width:13ch;text-wrap:balance;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#ff8fb4}
+.lede{font-size:1.12rem;max-width:46ch;color:rgba(255,255,255,.86);margin:0 0 1.8rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.35rem;border-radius:10px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-a{background:var(--accent);color:var(--accent-ink)} .btn-l{border:2px solid rgba(255,255,255,.55);color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.badges span{font:600 .85rem/1 var(--body);padding:.55rem .8rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.sub h1{font-size:clamp(2.4rem,7vw,4.4rem);margin-bottom:0}
+section{padding-block:4.5rem}
+.eyebrow{color:var(--accent);font:700 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+h2{font:400 clamp(1.9rem,4.5vw,2.8rem)/1.05 var(--display);margin:.5rem 0 1rem;text-wrap:balance;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column;gap:.45rem;transition:transform .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc svg{width:32px;height:32px;color:var(--accent)}
+.svc h3{font:400 1.3rem/1.1 var(--display);margin:.2rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:s;margin-top:2rem}
+.step::before{counter-increment:s;content:counter(s);display:block;font:400 3rem/1 var(--display);color:var(--accent)}
+.step h3{font:400 1.2rem/1.2 var(--display);margin:.3rem 0} .step p{margin:0;color:var(--muted)}
+.cta{background:linear-gradient(135deg,#0f3b2c,#1d5a43);color:#fff;border-radius:12px;padding:clamp(2rem,5vw,3.2rem);display:grid;gap:1rem}
+.cta h2{margin:0;color:#fff} .cta p{margin:0;color:rgba(255,255,255,.85)}
+.phone{font:400 clamp(1.9rem,6vw,2.8rem)/1 var(--display);user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center} .soon .intro{margin-inline:auto}
+.soon svg{width:76px;height:76px;margin-bottom:1rem;color:var(--accent)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start} .contact>*{min-width:0}
+.info{margin:0} .info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere} .info dd a{color:var(--accent);font-weight:700;text-decoration:none}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}}
+@media (prefers-reduced-motion:reduce){.btn,.svc{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Pro Wash Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Pro Wash Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e0457b"/><path d="M14 30c6-1 9-5 10-14 1 9 4 13 10 14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="33" r="3" fill="#fff"/></svg><b>Pro Wash Detailing</b></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div data-part="home">
+      <div class="kicker">Mobile detailing · Tyler, TX</div>
+      <h1>A spotless car <em>without leaving home.</em></h1>
+      <p class="lede">Pro Wash Detailing is a mobile auto detailer and car wash that comes to you anywhere around Tyler. Book a time, and we handle the rest.</p>
+      <div class="ctas"><a class="btn btn-a" href="#contact">Book a detail →</a><a class="btn btn-l" href="#contact">(903) 749-2418</a></div>
+      <div class="badges"><span>Mobile service</span><span>Tyler and Whitehouse</span><span>Call or text to book</span></div>
+    </div>
+    <div class="sub" data-part="sub" hidden><div class="kicker">Pro Wash Detailing</div><h1 id="sub-title">Our work</h1></div>
+  </div>
+</header>
+<main>
+<div id="view-home">
+  <section><div class="wrap">
+    <div class="eyebrow">Services</div><h2>Washing and detailing that comes to you</h2><p class="intro">Skip the car wash line. We bring professional detailing to your driveway or workplace.</p>
+    <div class="grid"><article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Mobile car wash</h3><p>A thorough hand wash, wheels and tires, finished with a clean, spot-free dry.</p></article><article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/></svg><h3>Interior detail</h3><p>Vacuum, wipe-down, glass and all the corners that collect dust and crumbs.</p></article><article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Full detail</h3><p>Inside and out, for a vehicle that looks and feels freshly cleaned.</p></article></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="eyebrow">How it works</div><h2>Three easy steps</h2>
+    <div class="steps">
+      <div class="step"><h3>Call or text</h3><p>Tell us about your vehicle and pick a time that works for you.</p></div>
+      <div class="step"><h3>We come to you</h3><p>We bring everything to your home or workplace in Tyler.</p></div>
+      <div class="step"><h3>Drive away clean</h3><p>Your vehicle gets detailed while you get on with your day.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap"><div class="cta">
+    <div class="eyebrow" style="color:rgba(255,255,255,.8)">Ready when you are</div>
+    <h2>Book Pro Wash Detailing</h2><p>Call or text for availability and a quote on your vehicle.</p>
+    <div class="phone">(903) 749-2418</div>
+  </div></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18" cy="21" r="4" fill="currentColor"/><path d="M8 35l11-9 7 6 6-5 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Before and after gallery</h2>
+  <p class="intro">Photos of real Pro Wash Detailing jobs from around Tyler will be posted here soon.</p>
+  <div class="ctas"><a class="btn btn-a" href="#contact">Book a detail →</a></div>
+</div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24l16-16h14v14L22 38z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="31" cy="15" r="3" fill="currentColor"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Packages and prices</h2>
+  <p class="intro">Full pricing is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+  <div class="ctas"><a class="btn btn-a" href="#contact">Get a quote →</a></div>
+</div></section></div>
+<div id="view-contact" hidden><section><div class="wrap contact">
+  <div><div class="eyebrow">Get in touch</div><h2>Book or ask a question</h2>
+    <p class="intro">Reach Pro Wash Detailing by phone, text or email.</p>
+    <dl class="info"><div><dt>Contact</dt><dd>Nicole</dd></div><div><dt>Phone and text</dt><dd><span style="user-select:all">(903) 749-2418</span></dd></div><div><dt>Email</dt><dd><span style="user-select:all">prowashdetailing2018@gmail.com</span></dd></div><div><dt>Based in</dt><dd>Tyler, TX</dd></div><div><dt>Service area</dt><dd>Tyler, Whitehouse and nearby. We come to your home or workplace.</dd></div><div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/pro-wash-detailing-tyler-tx/" target="_blank" rel="noopener">Pro Wash Detailing →</a></dd></div></dl></div>
+  <div><div class="eyebrow">Services</div><h2 style="font-size:1.7rem">What we do</h2>
+    <p class="intro" style="margin-bottom:1rem">Mobile car washes · Interior detailing · Full inside and out details · Service at your home or work</p>
+    <div class="cta" style="padding:1.6rem"><p>Fastest way to book</p><div class="phone" style="font-size:1.9rem">(903) 749-2418</div></div></div>
+</div></section></div>
+</main>
+<footer><div class="wrap"><span>© Pro Wash Detailing · Tyler, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+  var titles={work:'Our work',pricing:'Pricing',contact:'Contact'};
+  function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-part="home"]').hidden=v!=='home';document.querySelector('[data-part="sub"]').hidden=v==='home';
+    if(titles[v])document.getElementById('sub-title').textContent=titles[v];
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__r)window.scrollTo(0,0);window.__r=true;}
+  window.addEventListener('hashchange',route);route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('fx');if(!c||!c.getContext)return;var x=c.getContext('2d'),d=Math.min(window.devicePixelRatio||1,2),W,H,t=0;
+  function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+  var L=[];function init(){L=[];for(var i=0;i<40;i++)L.push({x:Math.random()*1.4-.2,y:Math.random(),l:40+Math.random()*120,s:.002+Math.random()*.004,a:.05+Math.random()*.12});} function frame(){x.lineWidth=2;for(var i=0;i<L.length;i++){var p=L[i];if(!reduce){p.y+=p.s;if(p.y>1.2){p.y=-.2;p.x=Math.random()*1.4-.2;}}var X=p.x*W,Y=p.y*H;x.strokeStyle='rgba(255,192,214,'+p.a+')';x.beginPath();x.moveTo(X,Y);x.lineTo(X-p.l*.35,Y-p.l);x.stroke();}}
+  size();window.addEventListener('resize',size);init();(function loop(){x.clearRect(0,0,W,H);frame();t++;if(!reduce)requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
