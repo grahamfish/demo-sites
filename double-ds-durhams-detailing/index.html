@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Double D's Durham's Detailing</title>
+<meta name="description" content="Mobile auto detailing in Granbury, TX. Interior and exterior detailing at your home or work. Call or text (817) 894-2188.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: "Lake Granbury". Centered hero over rolling lake waves, deep teal with warm coral, a friendly script-heavy display face. */
+:root {
+  --lake: #0b4f5c;
+  --lake-2: #0f6b78;
+  --sky: #e6f4f1;
+  --coral: #ff6f59;
+  --coral-ink: #2a0c06;
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --fg: #12313a;
+  --muted: #587076;
+  --line: #e3ddd4;
+  --display: "Shrikhand", Georgia, serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #08222a; --surface: #0d2f38; --fg: #e8f3f2; --muted: #96b5b8; --line: #1c444e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #08222a; --surface: #0d2f38; --fg: #e8f3f2; --muted: #96b5b8; --line: #1c444e; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.04rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--coral); color: var(--coral-ink); font: 700 .82rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0a3f4a 0%, var(--lake) 45%, var(--lake-2) 100%); }
+.sun { position: absolute; width: 340px; height: 340px; border-radius: 50%; right: -90px; top: -110px; background: radial-gradient(circle, rgba(255,160,120,.55), rgba(255,111,89,0) 65%); pointer-events: none; }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; pointer-events: none; }
+.waves svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+.waves .w1 { animation: drift 16s linear infinite; opacity: .35; }
+.waves .w2 { animation: drift 11s linear infinite reverse; opacity: .55; }
+.waves .w3 { animation: drift 22s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero .wrap { position: relative; padding-block: 1.4rem 8rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.25rem/1 var(--display); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 700 .92rem/1 var(--body); text-decoration: none; color: #d4ecea; padding: .6rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.links a[aria-current="page"] { background: #fff; color: var(--lake); }
+.hero-home { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.eyebrow { font: 800 .8rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #ffc2b6; }
+h1 { font: 400 clamp(2.5rem, 7.5vw, 5rem)/1.02 var(--display); margin: 1rem 0 1.2rem; max-width: 15ch; text-wrap: balance; }
+h1 span { color: var(--coral); }
+.lede { font-size: 1.15rem; max-width: 48ch; color: #d6ecea; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--coral); color: var(--coral-ink); box-shadow: 0 10px 24px rgba(255,111,89,.35); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+section { padding-block: 4.5rem; }
+.center { text-align: center; }
+.center .intro { margin-inline: auto; }
+h2 { font: 400 clamp(1.9rem, 4.6vw, 2.8rem)/1.1 var(--display); margin: .5rem 0 1rem; color: var(--lake); text-wrap: balance; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 { color: #7fd0d6; } }
+:root[data-theme="dark"] h2 { color: #7fd0d6; }
+.sec-eyebrow { color: #d94a33; font: 800 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border-radius: 24px; padding: 2rem 1.6rem; box-shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(11,79,92,.35); text-align: left; transition: transform .2s ease; }
+.svc:hover { transform: rotate(-.6deg) translateY(-4px); }
+.svc .ic { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; background: var(--sky); color: var(--lake); margin-bottom: 1rem; }
+.svc .ic svg { width: 28px; height: 28px; }
+.svc h3 { font: 800 1.2rem/1.2 var(--body); margin: 0 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 1rem; }
+.step { text-align: center; }
+.step .dot { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto .8rem; display: grid; place-items: center; background: var(--coral); color: var(--coral-ink); font: 400 1.6rem/1 var(--display); }
+.step h3 { font: 800 1.15rem/1.2 var(--body); margin: 0 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+.tint { background: var(--sky); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tint { background: #0b2a33; } }
+:root[data-theme="dark"] .tint { background: #0b2a33; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+.card { background: var(--surface); border-radius: 24px; padding: 2rem; box-shadow: 0 1px 0 var(--line); }
+.card h2 { font-size: 1.9rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.book { background: var(--lake); color: #fff; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); text-align: center; display: grid; gap: 1rem; justify-items: center; }
+.book h2 { color: #fff; margin: 0; }
+.book p { margin: 0; color: #cfe6e4; max-width: 50ch; }
+.phone { font: 400 clamp(1.8rem, 6vw, 2.8rem)/1 var(--display); user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; margin-bottom: 1rem; }
+.hero-sub { text-align: center; }
+.sub-h1 { margin-bottom: 0; margin-inline: auto; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px dashed var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.info dd a { color: #d94a33; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.05rem; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .waves svg { animation: none !important; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Double D's Durham's Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Double D's Durham's Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M13 14h6a8 8 0 0 1 0 16h-6z" fill="none" stroke="#0b4f5c" stroke-width="3.2" stroke-linejoin="round"/><path d="M21 18h6a8 8 0 0 1 0 16h-6z" fill="none" stroke="#ff6f59" stroke-width="3.2" stroke-linejoin="round"/></svg>
+        <span class="brand-text">Durham's Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Double D's · Mobile detailing · Granbury, TX</div>
+      <h1>A lake-day shine, <span>delivered</span> to your driveway.</h1>
+      <p class="lede">Mobile auto detailing around Granbury. Durham's comes to your home or work and gets your car, truck or SUV clean inside and out.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+18178942188">Call (817) 894-2188</a>
+        <a class="btn btn-ghost" href="#contact">All contact options</a>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Double D's Durham's Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q75 30 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60 V120 H0z" fill="#9fd9da"/></svg>
+    <svg class="w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 78 Q100 52 200 78 T400 78 T600 78 T800 78 T1000 78 T1200 78 V120 H0z" fill="#5fb8bd"/></svg>
+    <svg class="w3" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 96 Q60 82 120 96 T240 96 T360 96 T480 96 T600 96 T720 96 T840 96 T960 96 T1080 96 T1200 96 V120 H0z" fill="var(--bg)"/></svg>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap center">
+      <div class="sec-eyebrow rise">What we do</div>
+      <h2 class="rise">Detailing that comes to you</h2>
+      <p class="intro rise">Hand detailing for everyday drivers, work trucks and family haulers. Ask about your vehicle and we'll tell you what it needs.</p>
+      <div class="services">
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M3 18h18M8 14h8"/></svg></div><h3>Interior detailing</h3><p>Seats, carpets, mats, dash, cup holders and glass cleaned out and refreshed.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div><h3>Exterior detailing</h3><p>A careful hand wash, wheels and tires, and a spotless finish on the paint and glass.</p></article>
+        <article class="svc rise"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div><h3>Full details</h3><p>Inside and out in one visit, so the whole vehicle feels new again.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap center">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Easy as one, two, three</h2>
+      <div class="steps">
+        <div class="step rise"><div class="dot">1</div><h3>Reach out</h3><p>Call, text or email with your vehicle and a time that suits you.</p></div>
+        <div class="step rise"><div class="dot">2</div><h3>We roll up</h3><p>Durham's brings the supplies to your home or workplace.</p></div>
+        <div class="step rise"><div class="dot">3</div><h3>You enjoy the shine</h3><p>Hop in a clean car without ever leaving the house.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="sec-eyebrow">Hours</div>
+        <h2>By appointment</h2>
+        <p>Call or text to find a day and time that works. We'll fit you in as soon as we can.</p>
+      </div>
+      <div class="card rise">
+        <div class="sec-eyebrow">Service area</div>
+        <h2>Granbury and around</h2>
+        <p>Based in <strong>Granbury, TX</strong> and serving homes and workplaces nearby. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow" style="color:#ffc2b6">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on your vehicle, or send an email and we'll get back to you.</p>
+        <div class="phone">(817) 894-2188</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+18178942188">Call now</a><a class="btn btn-ghost" href="sms:+18178942188">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e6f4f1"/><path d="M8 30 Q14 25 20 30 T32 30 T44 30" fill="none" stroke="#0b4f5c" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="17" r="5" fill="#ff6f59"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details from around Granbury will land here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e6f4f1"/><path d="M16 18h16M16 24h16M16 30h10" stroke="#0b4f5c" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing is on the way. For now, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="sms:+18178942188">Text for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Say hello</h2>
+        <p class="intro">Phone, text, email or Facebook, whatever is easiest for you.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(817) 894-2188</dd></div>
+          <div><dt>Email</dt><dd class="sel">Durhamsdetails@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Granbury, TX</dd></div>
+          <div><dt>Service area</dt><dd>Granbury and nearby. Mobile, we come to you.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/durhamsdetailing" target="_blank" rel="noopener">facebook.com/durhamsdetailing</a></dd></div>
+          <div><dt>Links</dt><dd><a href="https://linktr.ee/durhamsdetailing" target="_blank" rel="noopener">linktr.ee/durhamsdetailing</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:1.7rem">Mobile auto detailing</h2>
+        <p>Interior detailing · Exterior detailing · Full inside-and-out details</p>
+        <div class="ctas" style="justify-content:flex-start;margin-top:1.4rem"><a class="btn btn-primary" href="tel:+18178942188">Call (817) 894-2188</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Double D's Durham's Detailing · Granbury, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "Double D's Durham's Detailing"], pricing: ['Pricing', "Double D's Durham's Detailing"], contact: ['Contact', 'Granbury, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thru the Haze Detailing</title>
+<meta name="description" content="Mobile detailing, paint correction and ceramic coating across Austin, Leander, Jonestown, Round Rock and Georgetown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f4f8;--surface:#ffffff;--fg:#171b2a;--muted:#5a6178;--line:#dfe2ec;--hero-fg:#eef1fa;
+--dusk:#141827;--dusk-2:#262c46;--accent:#7cecc9;--accent-strong:#0d7f61;--ribbon-bg:#7cecc9;--ribbon-fg:#06261d;
+--display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+[hidden]{display:none!important} a{color:inherit} svg{display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-fg);font:600 .8rem/1.35 var(--body);text-align:center}
+.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:var(--hero-fg)}
+.hero>.wrap{position:relative;z-index:2}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.4rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;min-width:0}
+.logo{width:42px;height:42px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:.25rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;padding:.6rem .85rem;opacity:.85}
+.links a:hover{opacity:1}
+.links a[aria-current="page"]{opacity:1}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+section{padding-block:4.5rem}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.svc{display:flex;flex-direction:column;gap:.5rem;padding:1.5rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px)}
+.svc svg{width:34px;height:34px;color:var(--accent-strong)}
+.svc h3{margin:.4rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step;margin-top:2rem}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step h3{margin:0}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.area{color:var(--muted)} .area strong{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding:0;list-style:none}
+.chips li{padding:.45rem .8rem;border:1px solid var(--line);font-size:.9rem;font-weight:600}
+.book{padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.2rem}
+.book h2{margin:0}
+.book p{margin:0;max-width:52ch}
+.phone{font-variant-numeric:tabular-nums;user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}
+.soon-mark{width:72px;height:72px;color:var(--accent-strong);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0;display:grid}
+.info>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.info dd a{color:var(--accent-strong);font-weight:700;text-decoration:none}
+.sel{user-select:all}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.sub-h1{margin:0}
+.hero-sub{padding-block:1rem 3.5rem}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.links a{padding:.55rem .6rem;font-size:.85rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rise.pending{opacity:1;transform:none}}
+
+
+.hero{background:radial-gradient(60% 70% at 20% 0%,#3a3f66 0%,transparent 70%),radial-gradient(60% 60% at 100% 100%,#1e4a48 0%,transparent 70%),linear-gradient(180deg,var(--dusk-2),var(--dusk))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.brand-text{font:400 1.5rem/1 var(--display);letter-spacing:.005em}
+.brand-text i{color:var(--accent)}
+.links a{border-radius:999px}
+.links a[aria-current="page"]{background:rgba(124,236,201,.16);color:var(--accent)}
+.hero-home{text-align:center;padding-block:3rem 5rem;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(3rem,10vw,6.6rem)/.95 var(--display);letter-spacing:-.02em;margin:1rem 0 1.3rem;text-wrap:balance;max-width:14ch}
+h1 i{color:var(--accent)}
+.hero-home h1{animation:unblur 2.6s ease-out both}
+@keyframes unblur{0%{filter:blur(14px);opacity:.25;letter-spacing:.04em}100%{filter:blur(0);opacity:1;letter-spacing:-.02em}}
+.lede{font-size:1.15rem;max-width:48ch;color:#c7cde2;margin:0 auto 2rem}
+.ctas{justify-content:center}
+.btn{border-radius:999px}
+.btn-primary{background:var(--accent);color:#06261d;box-shadow:0 0 0 6px rgba(124,236,201,.12)}
+.btn-ghost{color:#eef1fa;border:1px solid rgba(238,241,250,.3);backdrop-filter:blur(4px)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:2.4rem}
+.facts span{font-size:.88rem;padding:.45rem .9rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#dfe4f3}
+h2{font:400 clamp(2.2rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.015em;margin:.5rem 0 1rem;text-wrap:balance}
+.sec-eyebrow{color:var(--accent-strong);font:700 .76rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 0 rgba(20,24,39,.03)}
+.svc:hover{border-color:var(--accent-strong);box-shadow:0 18px 40px -24px rgba(20,24,39,.35)}
+.svc svg{background:rgba(124,236,201,.22);border-radius:12px;padding:6px;width:42px;height:42px}
+.svc h3{font:400 1.6rem/1.05 var(--display)}
+.band{background:linear-gradient(180deg,#e8eaf3,#f3f4f8)}
+.step{background:var(--surface);border-radius:22px;padding:1.6rem;border:1px solid var(--line)}
+.step::before{counter-increment:step;content:counter(step);font:400 3rem/1 var(--display);color:var(--accent-strong)}
+.step h3{font:600 1.1rem/1.2 var(--body)}
+.chips li{border-radius:999px;background:var(--surface)}
+.book{background:linear-gradient(160deg,var(--dusk-2),var(--dusk));color:#eef1fa;border-radius:28px;text-align:center;justify-items:center}
+.book p{color:#c7cde2}
+.book .sec-eyebrow{color:var(--accent)}
+.phone{font:400 clamp(2rem,6vw,3rem)/1 var(--display);color:var(--accent)}
+.hero-sub{text-align:center}
+.sub-h1{font-size:clamp(2.6rem,8vw,4.8rem)}
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Thru the Haze Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Thru the Haze Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#262c46" stroke="#7cecc9" stroke-width="2"/><path d="M9 18h16M7 24h12M10 30h10" stroke="#9aa3c7" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M26 33l5-17 5 17" fill="none" stroke="#7cecc9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="12" r="2.2" fill="#ffffff"/></svg>
+        <span class="brand-text">Thru the <i>Haze</i></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Paint correction · Ceramic coating</div>
+      <h1>See your paint <i>clearly</i> again.</h1>
+      <p class="lede">High quality mobile detailing across Austin, Leander, Jonestown, Round Rock and Georgetown, specializing in paint corrections and ceramic coating.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://pocketsuite.io/book/thruthehazedetailing" target="_blank" rel="noopener">Book online &rarr;</a>
+        <a class="btn btn-ghost" href="tel:+15126690254">Call (512) 669-0254</a>
+      </div>
+      <div class="facts"><span>We come to you</span><span>Paint correction</span><span>Ceramic coating</span><span>Carpet shampoo &amp; steam</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Thru the Haze Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Specialists in getting the haze out</h2>
+      <p class="intro rise">Swirls, oxidation and dull, cloudy paint are what we love to fix. Every job is done on site, at your home or workplace.</p>
+      <div class="services">
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><h3>Paint correction</h3><p>Machine polishing to cut swirls, haze and light scratches and bring back true gloss.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Ceramic coating</h3><p>Long-lasting protection that keeps the shine and makes washing easier.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 9h16M4 13h16M4 17h16"/></svg><h3>Carpet shampooing</h3><p>Deep shampoo for carpets and mats to lift ground-in dirt and stains.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M12 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M16 20c-2-2 2-4 0-6s2-4 0-6"/></svg><h3>Steam cleaning</h3><p>Steam on interior surfaces to loosen grime from vents, seams and cupholders.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Mobile detailing</h3><p>Full interior and exterior detailing that comes to your driveway.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Clear in three steps</h2>
+      <div class="steps">
+<div class="step rise"><h3>Book a time</h3><p>Pick a service online, or call or text to talk through what your paint needs.</p></div>
+<div class="step rise"><h3>We come to you</h3><p>We set up at your home or workplace anywhere in the service area.</p></div>
+<div class="step rise"><h3>Clarity restored</h3><p>Step out to a vehicle with the haze gone and the gloss back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="area rise">Work is done by appointment. Book online or call or text <strong>(512) 669-0254</strong> for available days and times.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">North Austin and the lake towns</h2>
+        <p class="area rise">Mobile service across <strong>Austin, Leander, Jonestown, Round Rock, Georgetown</strong> and surrounding towns.</p>
+        <ul class="chips rise"><li>Austin</li><li>Leander</li><li>Jonestown</li><li>Round Rock</li><li>Georgetown</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Ready to clear the haze?</h2>
+        <p>Book online in a minute, or call or text for a quote on correction or coating.</p>
+        <div class="phone"><a href="tel:+15126690254" style="text-decoration:none">(512) 669-0254</a></div>
+        <div class="ctas"><a class="btn btn-primary" href="https://pocketsuite.io/book/thruthehazedetailing" target="_blank" rel="noopener">Book online &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Before and after photos of paint corrections, coatings and interiors from around Austin will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://pocketsuite.io/book/thruthehazedetailing" target="_blank" rel="noopener">Book online &rarr;</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for correction, coating and detail packages is on the way. Until then, call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+15126690254">Call or text (512) 669-0254</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach out by phone, text, email or Facebook.</p>
+        <dl class="info">
+<div><dt>Phone and text</dt><dd><a href="tel:+15126690254">(512) 669-0254</a></dd></div>
+<div><dt>Email</dt><dd class=sel>Thruthehazedetailing@gmail.com</dd></div>
+<div><dt>Service area</dt><dd>Austin, Leander, Jonestown, Round Rock, Georgetown and surrounding towns.</dd></div>
+<div><dt>Book online</dt><dd><a href="https://pocketsuite.io/book/thruthehazedetailing" target="_blank" rel="noopener">PocketSuite booking page &rarr;</a></dd></div>
+<div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Thru-the-haze-detailing-LLC-100092688454989/" target="_blank" rel="noopener">Thru the haze detailing LLC &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p class="area">Work is done by appointment. Book online or call or text <strong>(512) 669-0254</strong> for available days and times.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Paint correction · Ceramic coating · Carpet shampooing · Steam cleaning · Mobile detailing</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Thru the Haze Detailing · Leander &amp; North Austin, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  document.documentElement.classList.add('js');
+  var titles = {work:["Our work","Thru the Haze Detailing"],pricing:["Pricing","Thru the Haze Detailing"],contact:["Contact","Leander & North Austin, TX"]};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v)) v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    document.documentElement.setAttribute('data-view',v);
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){
+      if(a.getAttribute('data-nav')===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(window.__routed) window.scrollTo(0,0);
+    window.__routed=true;
+  }
+  window.addEventListener('hashchange',route);
+  route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce=reduce;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh) el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending')) io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+
+
+(function(){
+  var c=document.getElementById('fog'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,blobs=[],t=0,reduce=window.__reduce;
+  function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function mk(){return{x:Math.random()*W,y:Math.random()*H,r:80+Math.random()*160,vx:.15+Math.random()*.35,a:.05+Math.random()*.07};}
+  size(); for(var i=0;i<18;i++) blobs.push(mk());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+    for(var i=0;i<blobs.length;i++){var b=blobs[i];
+      if(!reduce){b.x+=b.vx; if(b.x-b.r>W){b.x=-b.r;b.y=Math.random()*H;}}
+      var g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+      g.addColorStop(0,'rgba(210,216,240,'+b.a+')');g.addColorStop(1,'rgba(210,216,240,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();}
+    // a polishing pad tracing a slow figure-eight, wiping the haze clear
+    var px=W/2+Math.sin(t)*W*.36, py=H*.55+Math.sin(t*2)*H*.22, pr=Math.max(70,Math.min(W,H)*.18);
+    ctx.globalCompositeOperation='destination-out';
+    var w=ctx.createRadialGradient(px,py,0,px,py,pr);w.addColorStop(0,'rgba(0,0,0,.9)');w.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=w;ctx.beginPath();ctx.arc(px,py,pr,0,Math.PI*2);ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    ctx.strokeStyle='rgba(124,236,201,.18)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(px,py,pr*.55,t*3,t*3+Math.PI*1.3);ctx.stroke();
+    t+=.004;
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',size);
+  draw();
+})();
+
+</script>
+</body>
+</html>

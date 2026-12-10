@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chill Swag Detailing</title>
+<meta name="description" content="Mobile detailing and headlight restoration in El Paso, TX. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Concept: a cold, clear night on the Mesa. Glacier mint on deep teal, and a headlight beam that clears the haze. */
+:root {
+  --night: #07161b;
+  --night-2: #0d252c;
+  --ice: #8ff5dc;
+  --ice-2: #c9fff1;
+  --bg: #f1f8f6;
+  --surface: #ffffff;
+  --fg: #0a1f24;
+  --muted: #4f6a6f;
+  --line: #d3e6e2;
+  --accent: #19c2a0;
+  --accent-ink: #032019;
+  --display: "Bungee", "Impact", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #061114; --surface: #0b1f24; --fg: #e4f5f1; --muted: #93b3ad; --line: #173840; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #061114; --surface: #0b1f24; --fg: #e4f5f1; --muted: #93b3ad; --line: #173840; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--ice); color: var(--accent-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #eafffa; background:
+  radial-gradient(70% 90% at 100% 0%, #12424a 0%, transparent 60%),
+  linear-gradient(180deg, var(--night-2), var(--night)); }
+.beam { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.beam::before { content: ""; position: absolute; left: -10%; top: 40%; width: 140%; height: 70%;
+  background: conic-gradient(from 80deg at 0% 50%, transparent 0deg, rgba(201,255,241,.20) 8deg, rgba(143,245,220,.08) 16deg, transparent 24deg);
+  transform-origin: 0% 50%; animation: sweep 7s ease-in-out infinite; }
+@keyframes sweep { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } }
+.haze { position: absolute; inset: 0; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 400 1.05rem/1 var(--display); letter-spacing: .02em; }
+.brand-text span { color: var(--ice); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #bfe3dc; padding: .6rem .8rem; border-radius: 8px; }
+.links a:hover { color: #fff; background: rgba(143,245,220,.1); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--ice); }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ice); }
+h1 { font: 400 clamp(2.2rem, 7.4vw, 5rem)/1.02 var(--display); margin: 1rem 0 1.2rem; max-width: 14ch; text-wrap: balance; }
+h1 .clear { color: var(--ice); text-shadow: 0 0 24px rgba(143,245,220,.45); animation: defog 6s ease-in-out infinite; }
+@keyframes defog { 0%,100% { filter: blur(0); opacity: 1; } 45% { filter: blur(0); opacity: 1; } 55% { filter: blur(2px); opacity: .7; } 65% { filter: blur(0); opacity: 1; } }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #b9dcd5; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--ice); color: var(--accent-ink); box-shadow: 0 0 0 0 rgba(143,245,220,.5); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(143,245,220,.45); }
+.btn-ghost { color: #eafffa; border: 1.5px solid rgba(143,245,220,.45); }
+.btn-ghost:hover { background: rgba(143,245,220,.1); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; font-size: .92rem; color: #a6cdc5; }
+.facts b { color: #fff; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.6rem, 4.2vw, 2.5rem)/1.08 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--accent); font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.4rem, 4vw, 2.6rem); margin-bottom: 1.2rem; }
+.feature > * { min-width: 0; }
+.lamps { display: flex; gap: 1rem; justify-content: center; }
+.lamp { flex: 1; max-width: 200px; }
+.lamp figcaption { text-align: center; font: 700 .78rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .6rem; }
+.lamp svg { width: 100%; height: auto; display: block; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 1.4rem; display: flex; flex-direction: column; gap: .45rem; transition: transform .2s ease; }
+.svc:hover { transform: translateX(4px); }
+.svc svg { width: 30px; height: 30px; color: var(--accent); }
+.svc h3 { font: 700 1.15rem/1.2 var(--body); margin: .3rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; margin-top: 2rem; }
+.step { padding-top: 1rem; border-top: 3px solid var(--accent); }
+.step span { font: 400 1.6rem/1 var(--display); color: var(--accent); }
+.step h3 { font: 700 1.15rem/1.2 var(--body); margin: .6rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.note { background: var(--surface); border: 1px dashed var(--accent); border-radius: 12px; padding: 1.2rem 1.4rem; color: var(--muted); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--night-2), var(--night)); color: #eafffa; border-radius: 18px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; gap: 1.1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #b9dcd5; max-width: 52ch; }
+.phone { font: 400 clamp(1.5rem, 5vw, 2.3rem)/1 var(--display); color: var(--ice); user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .9rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .beam::before, h1 .clear { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Chill Swag Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="beam" aria-hidden="true"></div>
+  <canvas class="haze" id="haze" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Chill Swag Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="12" fill="#8ff5dc"/>
+          <path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#07161b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M20 11.5l4 3.5 4-3.5M20 36.5l4-3.5 4 3.5" stroke="#07161b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="4.5" fill="#8ff5dc" stroke="#07161b" stroke-width="2.6"/>
+        </svg>
+        <span class="brand-text">Chill <span>Swag</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · El Paso, TX</div>
+      <h1>Cloudy headlights? <span class="clear">Get the Chill Swag treatment.</span></h1>
+      <p class="lede">Mobile detailing and headlight restoration across El Paso. Dull, hazy, foggy or yellowed lenses come back clear, and we come right to you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19155044737">Call (915) 504-4737</a>
+        <a class="btn btn-ghost" href="#contact">Message us</a>
+      </div>
+      <div class="facts">
+        <span><b>We come to you</b> at home or work</span>
+        <span><b>Headlight restoration</b> done on site</span>
+        <span><b>Call, text or DM</b> to book</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Chill Swag Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">The headlight fix</div>
+      <h2 class="rise">See the road again</h2>
+      <p class="intro rise">El Paso sun is hard on plastic lenses. Over time they turn hazy and yellow, and your lights get dimmer at night. Restoration takes that haze off so the light gets through and the whole car looks newer.</p>
+      <div class="feature rise">
+        <div class="lamps">
+          <figure class="lamp" style="margin:0">
+            <svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="fogd" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e8d9a8"/><stop offset="1" stop-color="#b9a46a"/></radialGradient></defs><path d="M10 70 Q12 20 70 14 L150 22 Q154 60 132 86 L30 90 Q12 88 10 70z" fill="url(#fogd)" stroke="#6d5f3a" stroke-width="3"/><circle cx="62" cy="52" r="20" fill="#d8c896" opacity=".8"/><path d="M20 40 Q60 30 140 40" stroke="#fff" stroke-opacity=".25" stroke-width="10"/></svg>
+            <figcaption>Hazy</figcaption>
+          </figure>
+          <figure class="lamp" style="margin:0">
+            <svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="clr" cx="40%" cy="45%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9fff1"/><stop offset="1" stop-color="#5fd9bd"/></radialGradient></defs><path d="M10 70 Q12 20 70 14 L150 22 Q154 60 132 86 L30 90 Q12 88 10 70z" fill="url(#clr)" stroke="#0d6b59" stroke-width="3"/><circle cx="62" cy="52" r="20" fill="#fff" stroke="#19c2a0" stroke-width="3"/><path d="M28 30 L60 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+            <figcaption>Clear</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3 style="font:400 1.4rem/1.15 var(--display);margin:0 0 .6rem">Dull, hazy, foggy or cloudy?</h3>
+          <p class="area" style="margin:0 0 1.2rem">That is exactly what we fix. Tell us your vehicle, send a photo of your headlights if you like, and we will set a time to come restore them where you park.</p>
+          <a class="btn btn-primary" href="#contact">Book a restoration →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Mobile detailing, done chill</h2>
+      <p class="intro rise">No drop-off, no waiting room. Everything happens in your driveway or parking spot.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><path d="M15 9h6M15 12h6M15 15h6"/></svg>
+          <h3>Headlight restoration</h3>
+          <p>Hazy, yellowed lenses brought back to clear for better looks and better night driving.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior detail</h3>
+          <p>Hand wash, wheels and tires, and a clean, glossy finish on the paint and glass.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6a6 6 0 0 1 12 0v6M4 20h16M9 9V5h6v4"/></svg>
+          <h3>Interior detail</h3>
+          <p>Vacuum, seats, carpets, dash and windows cleaned so the inside feels fresh again.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <h3>Full detail</h3>
+          <p>Inside and out in one visit. Ask about adding headlight restoration to the job.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><span>01</span><h3>Reach out</h3><p>Call, text or send a message with your vehicle and what it needs.</p></div>
+        <div class="step rise"><span>02</span><h3>We pull up</h3><p>We come to your home or work in El Paso at the time you pick.</p></div>
+        <div class="step rise"><span>03</span><h3>Stay chill</h3><p>Relax while we work. Walk back out to a clean car and clear lights.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="note rise">Times are set when you book. Call or text to check today's openings.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">All over El Paso</h2>
+        <p class="area rise">Mobile service based in <strong>El Paso, TX</strong>. We come to homes, apartments and workplaces around town. Not sure if you are in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow" style="color:var(--ice)">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on your vehicle or your headlights. We will set a time and come to you.</p>
+        <div class="phone">(915) 504-4737</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19155044737">Call now →</a><a class="btn btn-ghost" href="#contact">All contact options</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><circle cx="20" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M30 20h8M30 24h8M30 28h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Real jobs from around El Paso will be posted here soon, starting with headlights going from foggy to crystal clear.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for headlight restoration and detail packages is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email or message us on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(915) 504-4737</dd></div>
+          <div><dt>Also</dt><dd class="sel">(915) 336-7294</dd></div>
+          <div><dt>Email</dt><dd class="sel">chillswagdetailing@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>El Paso, TX</dd></div>
+          <div><dt>Service area</dt><dd>El Paso. Mobile service, we come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/chillswagdetailing/" target="_blank" rel="noopener">facebook.com/chillswagdetailing →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.5rem">By appointment</h2>
+        <p class="area">Call or text to check openings.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile detailing · Headlight restoration · Exterior detail · Interior detail · Full detail</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Chill Swag Detailing · El Paso, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Chill Swag Detailing'], pricing: ['Pricing', 'Chill Swag Detailing'], contact: ['Contact', 'El Paso, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Drifting haze particles that light up when the headlight beam passes over them.
+  var c = document.getElementById('haze');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, motes = [], t0 = performance.now();
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mote() { return { x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, vx: .1 + Math.random() * .35, vy: (Math.random() - .5) * .12 }; }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    var t = ((now || 0) - t0) / 7000 * Math.PI * 2;
+    var ang = (-8 + 7 * (1 - Math.cos(t))) * Math.PI / 180 + (80 + 12 - 90) * Math.PI / 180;
+    var ox = -0.1 * W, oy = 0.4 * H + 0.35 * H;
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (!reduce) { m.x += m.vx; m.y += m.vy; if (m.x > W + 4) { m.x = -4; m.y = Math.random() * H; } }
+      var a = Math.atan2(m.y - oy, m.x - ox);
+      var lit = Math.max(0, 1 - Math.abs(a - ang) / 0.14);
+      ctx.fillStyle = 'rgba(201,255,241,' + (0.12 + lit * 0.7).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r + lit * 1.2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  var n = Math.round(Math.min(140, W * H / 5000));
+  for (var k = 0; k < n; k++) motes.push(mote());
+  window.addEventListener('resize', size);
+  draw(t0);
+})();
+</script>
+</body>
+</html>

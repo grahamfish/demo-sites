@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Driver's Mobile Detail Service</title>
+<meta name="description" content="Mobile auto detailing in Jacksonville, TX. Hand washing, interior detailing, bug and sap removal at your home. Call (903) 787-0987.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: "On the road". Asphalt charcoal and highway yellow, a blocky display face, and a lane-striped road rolling toward you in the hero. */
+:root {
+  --asphalt: #1b1d21;
+  --asphalt-2: #2a2d33;
+  --yellow: #ffcc00;
+  --yellow-ink: #1d1700;
+  --bg: #f3f3f0;
+  --surface: #ffffff;
+  --fg: #1b1d21;
+  --muted: #5d6168;
+  --line: #dcdcd6;
+  --display: "Russo One", Impact, system-ui, sans-serif;
+  --body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121316; --surface: #1c1e22; --fg: #eeeee9; --muted: #a3a6ad; --line: #2f3238; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #121316; --surface: #1c1e22; --fg: #eeeee9; --muted: #a3a6ad; --line: #2f3238; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.ribbon { background: var(--yellow); color: var(--yellow-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #121316, var(--asphalt) 60%, var(--asphalt-2)); }
+.road { position: absolute; right: -10%; bottom: 0; width: 60%; height: 100%; perspective: 340px; pointer-events: none; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.road .plane { position: absolute; left: 0; right: 0; bottom: -10%; height: 160%; transform-origin: 50% 100%; transform: rotateX(62deg);
+  background:
+    linear-gradient(90deg, transparent 0 6%, rgba(255,255,255,.55) 6% 7%, transparent 7% 93%, rgba(255,255,255,.55) 93% 94%, transparent 94%),
+    repeating-linear-gradient(180deg, transparent 0 40px, var(--yellow) 40px 90px) 50% 0 / 3% 100% no-repeat,
+    linear-gradient(180deg, #2b2e34, #3a3e45);
+  animation: roll 1.1s linear infinite; }
+@keyframes roll { from { background-position: 0 0, 50% 0, 0 0; } to { background-position: 0 0, 50% 90px, 0 0; } }
+.road::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--asphalt) 0%, rgba(27,29,33,.6) 30%, rgba(27,29,33,0) 60%), linear-gradient(180deg, #121316 0%, rgba(18,19,22,0) 45%); }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.05rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.brand-text small { display: block; font: 500 .68rem/1.3 var(--body); letter-spacing: .22em; color: var(--yellow); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #cfd1d6; padding: .65rem .85rem; border-bottom: 3px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--yellow); border-bottom-color: var(--yellow); }
+.eyebrow { display: inline-block; font: 600 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--yellow-ink); background: var(--yellow); padding: .45rem .7rem; }
+h1 { font: 400 clamp(2.5rem, 7.5vw, 5.2rem)/.98 var(--display); text-transform: uppercase; margin: 1.1rem 0 1.2rem; max-width: 12ch; text-wrap: balance; }
+h1 span { color: var(--yellow); }
+.lede { font-size: 1.15rem; max-width: 44ch; color: #cfd1d6; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 2px; transition: transform .15s ease; }
+.btn-primary { background: var(--yellow); color: var(--yellow-ink); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.btn-ghost:hover { border-color: #fff; }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.4rem; font-size: .95rem; color: #b5b8be; }
+.facts b { color: #fff; font-weight: 600; }
+
+.stripe { height: 10px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--asphalt) 14px 28px); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.8rem, 4.4vw, 2.7rem)/1.05 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.sec-eyebrow::before { content: ""; display: inline-block; width: 22px; height: 4px; background: var(--yellow); vertical-align: middle; margin-right: .6rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--yellow); padding: 1.5rem; transition: transform .2s ease; }
+.svc:hover { transform: translateX(4px); }
+.svc svg { width: 32px; height: 32px; }
+.svc h3 { font: 700 1.15rem/1.2 var(--body); margin: .7rem 0 .3rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.dark { background: var(--asphalt); color: #eeeee9; }
+.dark .intro, .dark .step p { color: #b5b8be; }
+.dark .sec-eyebrow { color: #b5b8be; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.step { position: relative; padding-top: 3.4rem; }
+.step .mile { position: absolute; top: 0; left: 0; background: #2f7d32; color: #fff; font: 400 1.1rem/1 var(--display); padding: .55rem .8rem; border: 2px solid #fff; border-radius: 4px; }
+.step h3 { font: 700 1.15rem/1.2 var(--body); margin: 0 0 .3rem; }
+.step p { margin: 0; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 1.8rem; }
+.big { font: 400 clamp(2rem, 6vw, 2.8rem)/1 var(--display); margin: .6rem 0; }
+.muted { color: var(--muted); margin: 0; }
+
+.book { background: var(--yellow); color: var(--yellow-ink); padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.book .sec-eyebrow { color: var(--yellow-ink); }
+.book .sec-eyebrow::before { background: var(--yellow-ink); }
+.phone { font: 400 clamp(1.9rem, 6vw, 2.8rem)/1 var(--display); user-select: all; }
+.book .btn-primary { background: var(--asphalt); color: #fff; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 84px; height: 84px; margin-bottom: 1rem; }
+.sub-h1 { margin-bottom: 0; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { font-weight: 700; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .road { width: 100%; right: 0; opacity: .35; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-16px); }
+@media (prefers-reduced-motion: reduce) {
+  .road .plane { animation: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Driver's Mobile Detail Service by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="road" aria-hidden="true"><div class="plane"></div></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Driver's Mobile Detail Service home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="3" transform="rotate(45 24 24)" fill="#ffcc00"/><circle cx="24" cy="24" r="9.5" fill="none" stroke="#1b1d21" stroke-width="3"/><path d="M24 14.5v6M15.5 28l5-2.5M32.5 28l-5-2.5" stroke="#1b1d21" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#1b1d21"/></svg>
+        <span class="brand-text">Driver's<small>Mobile Detail Service</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Jacksonville, TX</div>
+      <h1>We drive. <span>You shine.</span></h1>
+      <p class="lede">Professional auto detailing that comes to your home. Driver's brings the supplies and equipment and does the work right in your driveway.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19037870987">Call (903) 787-0987</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts">
+        <span><b>We come to you</b> in Jacksonville</span>
+        <span><b>Own supplies</b> and equipment</span>
+        <span><b>Hand washing</b> and interiors</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Driver's Mobile Detail Service</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing, door to door</h2>
+      <p class="intro rise">Careful hand work on cars, trucks and SUVs, inside and out. Call to talk through what your vehicle needs.</p>
+      <div class="services">
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Hand washing</h3><p>A thorough wash by hand: body, wheels, tires and glass.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7M4 19h16M9 9V6a3 3 0 0 1 6 0v3"/></svg><h3>Interior detailing</h3><p>Seats, carpets, dash and console cleaned deep, not just wiped.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v4M8 10l-3-2M16 10l3-2M7 14l-3 1M17 14l3 1M9 18l-2 2M15 18l2 2"/><ellipse cx="12" cy="15" rx="4" ry="4.5"/></svg><h3>Bug and sap removal</h3><p>Highway bugs and tree sap lifted off safely, without hurting the paint.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><h3>Full auto detailing</h3><p>The whole vehicle, inside and out, in one visit at your place.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three stops to clean</h2>
+      <div class="steps">
+        <div class="step rise"><span class="mile">1</span><h3>Call or text</h3><p>Tell us about your vehicle and set a time.</p></div>
+        <div class="step rise"><span class="mile">2</span><h3>We pull up</h3><p>Supplies and equipment come with us. You don't need to provide a thing.</p></div>
+        <div class="step rise"><span class="mile">3</span><h3>Back on the road</h3><p>A clean car, and you never left home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel rise">
+        <div class="sec-eyebrow">Hours</div>
+        <div class="big">8 AM to 6 PM</div>
+        <p class="muted">By appointment. Call ahead to confirm the day that works for you.</p>
+      </div>
+      <div class="panel rise">
+        <div class="sec-eyebrow">Service area</div>
+        <h2 style="font-size:1.9rem">Jacksonville, TX and nearby</h2>
+        <p class="muted">Based in <strong>Jacksonville, TX 75766</strong> and coming to homes around town. Farther out? Call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready to roll</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote on your vehicle, or send an email any time.</p>
+        <div class="phone">(903) 787-0987</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19037870987">Call now</a><a class="btn btn-primary" href="sms:+19037870987">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l20 20-20 20L4 24z" fill="#ffcc00"/><path d="M17 30l7-12 7 12z" fill="none" stroke="#1b1d21" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Jacksonville are on the way.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l20 20-20 20L4 24z" fill="#ffcc00"/><path d="M17 20h14M17 26h10" stroke="#1b1d21" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing will be posted here soon. Until then, call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19037870987">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email or message on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(903) 787-0987</dd></div>
+          <div><dt>Email</dt><dd class="sel">clffdriver@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Jacksonville, TX 75766</dd></div>
+          <div><dt>Service area</dt><dd>Jacksonville and nearby. We come to your home.</dd></div>
+          <div><dt>Hours</dt><dd>8 AM to 6 PM, by appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Drivers-Mobile-Detail-Service/61567138168316/" target="_blank" rel="noopener">Driver's Mobile Detail Service</a></dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <div class="sec-eyebrow">Services</div>
+        <p class="muted" style="margin-top:.8rem">Hand washing · Interior detailing · Bug and sap removal · Full auto detailing · Mobile service at your home</p>
+        <div class="ctas" style="margin-top:1.4rem"><a class="btn btn-primary" href="tel:+19037870987">Call (903) 787-0987</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Driver's Mobile Detail Service · Jacksonville, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "Driver's Mobile Detail Service"], pricing: ['Pricing', "Driver's Mobile Detail Service"], contact: ['Contact', 'Jacksonville, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

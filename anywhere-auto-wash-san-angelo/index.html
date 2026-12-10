@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anywhere Auto Wash &amp; Detailing</title>
+<meta name="description" content="Mobile car wash and detailing in San Angelo, TX. We bring the shine to your driveway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Concept: a road map of San Angelo. Warm caliche paper, red-clay route line, a pin that lands on your driveway. */
+:root {
+  --paper: #f7f0e3;
+  --paper-2: #efe4cf;
+  --bg: #fbf8f2;
+  --surface: #ffffff;
+  --fg: #1c2638;
+  --muted: #5d6576;
+  --line: #e6dccb;
+  --clay: #c4462b;
+  --clay-ink: #ffffff;
+  --navy: #1c2638;
+  --display: "Bricolage Grotesque", Georgia, system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #14181f; --surface: #1c222c; --fg: #f1ebe0; --muted: #a9a79f; --line: #2d3441; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #14181f; --surface: #1c222c; --fg: #f1ebe0; --muted: #a9a79f; --line: #2d3441; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--navy); color: #f7f0e3; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #1c2638; background: var(--paper);
+  background-image: linear-gradient(rgba(28,38,56,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(28,38,56,.05) 1px, transparent 1px);
+  background-size: 36px 36px; border-bottom: 1px solid #e3d6bd; }
+.hero .wrap { position: relative; padding-block: 1.3rem 3.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 800 1.1rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text small { display: block; font: 600 .68rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #3b4558; padding: .6rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(196,70,43,.1); }
+.links a[aria-current="page"] { color: #fff; background: var(--navy); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+h1 { font: 800 clamp(2.5rem, 7.2vw, 5rem)/.98 var(--display); letter-spacing: -.03em; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--clay); }
+.lede { font-size: 1.15rem; max-width: 44ch; color: #4a5366; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--clay); color: var(--clay-ink); box-shadow: 0 6px 0 #8f2f1b; }
+.btn-primary:hover { transform: translateY(2px); box-shadow: 0 4px 0 #8f2f1b; }
+.btn-ghost { color: #1c2638; border: 2px solid #1c2638; }
+.btn-ghost:hover { background: #1c2638; color: #fff; }
+.map { width: 100%; height: auto; display: block; }
+.route { stroke-dasharray: 8 10; }
+.route-live { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drive 4.5s ease-in-out .3s infinite; }
+@keyframes drive { 0% { stroke-dashoffset: 1200; } 60%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1200; } }
+.pin { transform-box: fill-box; transform-origin: 50% 100%; animation: land 4.5s ease-in-out .3s infinite; }
+@keyframes land { 0%, 50% { transform: translateY(-26px) scale(.6); opacity: 0; } 60% { transform: translateY(0) scale(1.05); opacity: 1; } 66%, 88% { transform: translateY(0) scale(1); opacity: 1; } 100% { opacity: 0; } }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 4.5s ease-out .3s infinite; opacity: 0; }
+@keyframes ripple { 0%, 58% { transform: scale(.3); opacity: 0; } 62% { opacity: .6; } 85% { transform: scale(1.8); opacity: 0; } 100% { opacity: 0; } }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.chip { font: 600 .85rem/1 var(--body); padding: .55rem .8rem; border-radius: 999px; background: #fff; border: 1px solid #e3d6bd; color: #3b4558; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(1.9rem, 4.4vw, 2.9rem)/1.02 var(--display); letter-spacing: -.02em; margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: var(--clay); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.sec-eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; transition: transform .2s ease, box-shadow .2s ease; }
+.svc:hover { transform: rotate(-.6deg) translateY(-3px); box-shadow: 0 14px 30px rgba(28,38,56,.1); }
+.svc .ico { width: 48px; height: 48px; border-radius: 14px; background: rgba(196,70,43,.12); color: var(--clay); display: grid; place-items: center; margin-bottom: .9rem; }
+.svc svg { width: 26px; height: 26px; }
+.svc h3 { font: 700 1.3rem/1.15 var(--display); margin: 0 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; position: relative; }
+.step { position: relative; padding-left: 3.4rem; }
+.step b { position: absolute; left: 0; top: 0; width: 2.5rem; height: 2.5rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--clay); display: grid; place-items: center; }
+.step b span { transform: rotate(45deg); color: #fff; font: 800 1.05rem/1 var(--display); }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.split > * { min-width: 0; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem 1.5rem; color: var(--muted); }
+
+.book { background: var(--navy); color: #f7f0e3; border-radius: 28px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 18px dashed rgba(196,70,43,.35); }
+.book h2 { margin: 0; color: #fff; }
+.book p { margin: 0; color: #cfd3db; max-width: 52ch; }
+.book .sec-eyebrow { color: #f0a08d; }
+.phone { font: 800 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); user-select: all; position: relative; z-index: 1; }
+.book .ctas { position: relative; z-index: 1; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; color: var(--clay); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--clay); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .98rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .route-live { animation: none; stroke-dashoffset: 0; }
+  .pin { animation: none; opacity: 1; transform: none; }
+  .ripple { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Anywhere Auto Wash &amp; Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Anywhere Auto Wash and Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3c-8.3 0-15 6.4-15 14.6C9 28.4 24 45 24 45s15-16.6 15-27.4C39 9.4 32.3 3 24 3z" fill="#c4462b"/>
+          <path d="M15.5 21.5l2-5.2c.4-1 1.3-1.6 2.3-1.6h8.4c1 0 1.9.6 2.3 1.6l2 5.2v4.3h-17z" fill="#fff"/>
+          <circle cx="19" cy="26" r="2.1" fill="#1c2638"/><circle cx="29" cy="26" r="2.1" fill="#1c2638"/>
+          <path d="M19.5 16.8h9l1.2 3.6H18.3z" fill="#1c2638" opacity=".25"/>
+        </svg>
+        <span class="brand-text">Anywhere Auto Wash<small>&amp; Detailing, LLC</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile wash &amp; detail · San Angelo, TX</div>
+          <h1>Your driveway is our <em>wash bay.</em></h1>
+          <p class="lede">Mobile car washes and detailing brought straight to your home or workplace in San Angelo. Tell us where the car is parked, and we bring the shine to you.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+18334123468">Call (833) 412-3468</a>
+            <a class="btn btn-ghost" href="#contact">Contact us</a>
+          </div>
+        </div>
+        <svg class="map" viewBox="0 0 460 340" role="img" aria-label="Illustrated map: a route line drives across town to a pin on your driveway">
+          <rect x="6" y="6" width="448" height="328" rx="26" fill="#fffaf1" stroke="#e3d6bd" stroke-width="2"/>
+          <path d="M6 120h448M6 250h448M140 6v328M330 6v328" stroke="#ecdfc6" stroke-width="16"/>
+          <path d="M40 60c60 10 80 60 140 50s90-40 140-10" stroke="#d9e7d0" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+          <rect x="164" y="140" width="40" height="30" rx="5" fill="#efe4cf"/><rect x="216" y="140" width="40" height="30" rx="5" fill="#efe4cf"/>
+          <rect x="164" y="182" width="40" height="30" rx="5" fill="#efe4cf"/><rect x="40" y="150" width="70" height="60" rx="8" fill="#efe4cf"/>
+          <rect x="360" y="40" width="60" height="50" rx="8" fill="#efe4cf"/><rect x="360" y="150" width="60" height="70" rx="8" fill="#efe4cf"/>
+          <rect x="170" y="270" width="120" height="44" rx="8" fill="#efe4cf"/>
+          <path d="M60 290 C 110 290 140 250 140 200 S 200 120 250 120 S 330 160 330 200 S 360 250 390 250" stroke="#1c2638" stroke-width="4" fill="none" stroke-linecap="round" class="route" opacity=".2"/>
+          <path d="M60 290 C 110 290 140 250 140 200 S 200 120 250 120 S 330 160 330 200 S 360 250 390 250" stroke="#c4462b" stroke-width="5" fill="none" stroke-linecap="round" class="route-live"/>
+          <circle cx="60" cy="290" r="8" fill="#1c2638"/>
+          <circle cx="390" cy="250" r="22" fill="none" stroke="#c4462b" stroke-width="3" class="ripple"/>
+          <g class="pin">
+            <path d="M390 250c0 0-18-19-18-31a18 18 0 0 1 36 0c0 12-18 31-18 31z" fill="#c4462b"/>
+            <circle cx="390" cy="219" r="7" fill="#fff"/>
+          </g>
+          <text x="398" y="284" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#1c2638" text-anchor="middle">Your driveway</text>
+        </svg>
+      </div>
+      <div class="chips">
+        <span class="chip">We come to you</span>
+        <span class="chip">Homes and workplaces</span>
+        <span class="chip">San Angelo, TX</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Anywhere Auto Wash &amp; Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">A full wash bay, on wheels</h2>
+      <p class="intro rise">Everything we do happens where your vehicle already is. No lines at the car wash, no lost afternoon.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Mobile car wash</h3>
+          <p>A careful hand wash, wheels and tires, and a clean dry, done in your driveway.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div>
+          <h3>Exterior detailing</h3>
+          <p>A deeper clean that brings back the shine on paint, trim and glass.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6a6 6 0 0 1 12 0v6M4 20h16"/><path d="M9 9V5h6v4"/></svg></div>
+          <h3>Interior detailing</h3>
+          <p>Vacuum, seats, carpets, dash and windows, so the inside feels fresh again.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3>At home or at work</h3>
+          <p>Book us for your house, apartment or office parking lot. We meet the car where it is.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Drop a pin. We'll be there.</h2>
+      <div class="steps">
+        <div class="step rise"><b><span>1</span></b><h3>Call or message</h3><p>Tell us your vehicle, the service you want and where it is parked.</p></div>
+        <div class="step rise"><b><span>2</span></b><h3>We drive to you</h3><p>We show up at your home or workplace in San Angelo, ready to work.</p></div>
+        <div class="step rise"><b><span>3</span></b><h3>Shine, delivered</h3><p>Carry on with your day. Your car is clean when you walk back out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booked around you</h2>
+        <p class="card rise">Appointment times are set when you call. Reach out to check the next opening.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">San Angelo and nearby</h2>
+        <p class="area rise">Based in <strong>San Angelo, TX 76904</strong> and serving driveways and parking lots across town. Not sure if you are in range? Give us a call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your wash or detail</h2>
+        <p>Call for a quote on your car, truck or SUV. We will set a time and bring everything to you.</p>
+        <div class="phone">(833) 412-3468</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+18334123468">Call now →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M24 11c-5 0-9 3.9-9 8.8C15 26.3 24 36 24 36s9-9.7 9-16.2C33 14.9 29 11 24 11z" fill="currentColor"/><circle cx="24" cy="20" r="3.4" fill="#fff"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real driveway jobs from around San Angelo will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a wash →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Wash and detail packages are on the way. Until then, call for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, email or message us on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd class="sel">(833) 412-3468</dd></div>
+          <div><dt>Email</dt><dd class="sel">anywhereautodetailing@yahoo.com</dd></div>
+          <div><dt>Based in</dt><dd>San Angelo, TX 76904</dd></div>
+          <div><dt>Service area</dt><dd>San Angelo. Mobile service at your home or workplace.</dd></div>
+          <div><dt>Links</dt><dd><a href="https://anywhere-auto-wash.hi.link/" target="_blank" rel="noopener">anywhere-auto-wash.hi.link →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/AAWD1951/" target="_blank" rel="noopener">facebook.com/AAWD1951 →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p class="area">Call to check the next opening.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile car wash · Exterior detailing · Interior detailing · Home and workplace service</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Anywhere Auto Wash &amp; Detailing, LLC · San Angelo, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Anywhere Auto Wash & Detailing'], pricing: ['Pricing', 'Anywhere Auto Wash & Detailing'], contact: ['Contact', 'San Angelo, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
