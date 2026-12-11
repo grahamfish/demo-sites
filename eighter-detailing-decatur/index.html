@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eighter Detailing</title>
+<meta name="description" content="Mobile auto detailing in Decatur and all of Wise County, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --pine: #13261d;
+  --pine-2: #1d3a2c;
+  --cream: #f4eddc;
+  --brass: #c99a3b;
+  --rust: #b4532a;
+  --bg: #f4eddc;
+  --surface: #fbf7ec;
+  --fg: #16231c;
+  --muted: #5d6458;
+  --line: #ddd2b8;
+  --accent: #b4532a;
+  --accent-ink: #fff8ee;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1a14; --surface: #14251c; --fg: #efe8d6; --muted: #a9ae9e; --line: #2a3d31; --accent: #e07a4b; --accent-ink: #1a0a03; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e1a14; --surface: #14251c; --fg: #efe8d6; --muted: #a9ae9e; --line: #2a3d31; --accent: #e07a4b; --accent-ink: #1a0a03; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.ribbon { background: var(--pine); color: var(--cream); font: 600 .8rem/1.35 var(--body); text-align: center; border-bottom: 3px solid var(--brass); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .9rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 900 1.55rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--fg); }
+.brand-text span { color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: .15rem; }
+.links a { font: 600 .86rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: .65rem .8rem; border-bottom: 2px solid transparent; }
+.links a:hover { border-color: var(--line); }
+.links a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+
+.hero { position: relative; overflow: hidden; background: var(--pine); color: var(--cream); }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 64px),
+  radial-gradient(60% 80% at 85% 30%, rgba(201,154,59,.22), transparent 65%); }
+.hero .wrap { position: relative; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; padding-block: 3.5rem 3rem; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; padding-block: 2.5rem 2rem; } .badge-wrap { max-width: 230px; } }
+.kicker { display: inline-flex; gap: .6rem; align-items: center; font: 700 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--brass); }
+h1 { font: 900 clamp(3rem, 10vw, 6.6rem)/.88 var(--display); text-transform: uppercase; margin: 1rem 0 1.3rem; letter-spacing: .005em; }
+h1 .lit { color: var(--brass); }
+.lede { font-size: 1.12rem; max-width: 44ch; color: #d9d3c1; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .95rem/1 var(--body); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease, background .15s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 4px 4px 0 var(--brass); }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--brass); }
+.btn-ghost { border: 2px solid rgba(244,237,220,.45); color: var(--cream); }
+.btn-ghost:hover { background: rgba(244,237,220,.08); }
+
+.badge-wrap { justify-self: center; width: 100%; max-width: 360px; aspect-ratio: 1; position: relative; }
+.badge-wrap svg { width: 100%; height: 100%; display: block; }
+.badge-wrap .turn { transform-origin: 180px 180px; animation: turn 30s linear infinite; }
+.sheen { position: absolute; inset: 15%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(255,240,200,.45) 80%, transparent 90%); animation: turn 4.5s linear infinite; mix-blend-mode: screen; pointer-events: none; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.marquee { position: relative; border-top: 1px solid rgba(244,237,220,.15); overflow: hidden; }
+.track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+.track span { font: 800 1.15rem/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 1rem 1.4rem; color: rgba(244,237,220,.75); white-space: nowrap; }
+.track span::after { content: "✦"; color: var(--brass); margin-left: 2.8rem; font-size: .8rem; vertical-align: middle; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+section { padding-block: 4.5rem; }
+h2 { font: 900 clamp(2.2rem, 5.5vw, 3.6rem)/.95 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--accent); font: 700 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 2px solid var(--fg); }
+.svc { padding: 1.6rem 1.4rem 1.8rem; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); transition: background .2s ease; }
+.svc:hover { background: var(--surface); }
+.svc .num { font: 800 .9rem/1 var(--display); color: var(--accent); letter-spacing: .1em; }
+.svc h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: .7rem 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--pine-2); color: var(--cream); }
+.band h2 { color: var(--cream); }
+.band .sec-eyebrow { color: var(--brass); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step { position: relative; padding-left: 3.6rem; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 2px solid var(--brass); border-radius: 50%; font: 900 1.3rem/1 var(--display); color: var(--brass); }
+.step h3 { font: 800 1.35rem/1.1 var(--display); text-transform: uppercase; margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: #cfc9b6; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.towns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.towns li { border: 1px solid var(--line); background: var(--surface); padding: .45rem .8rem; border-radius: 3px; font-weight: 600; font-size: .92rem; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+
+.book { border: 2px solid var(--fg); background: var(--surface); padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; box-shadow: 10px 10px 0 var(--brass); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: var(--muted); max-width: 52ch; }
+.phone { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); letter-spacing: .03em; user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.sub { padding-block: 3rem; }
+.sub h1 { font-size: clamp(2.8rem, 9vw, 5rem); margin: .8rem 0 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; border-top: 2px solid var(--fg); }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.3rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .track, .sheen, .badge-wrap .turn { animation: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Eighter Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Eighter Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#13261d"/>
+          <circle cx="24" cy="24" r="19" fill="none" stroke="#c99a3b" stroke-width="1.5"/>
+          <circle cx="24" cy="17.5" r="5.5" fill="none" stroke="#f4eddc" stroke-width="3"/>
+          <circle cx="24" cy="30" r="7" fill="none" stroke="#f4eddc" stroke-width="3"/>
+          <path d="M36 11l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#c99a3b"/>
+        </svg>
+        <span class="brand-text">Eighter <span>Detailing</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap" data-view-part="home">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Mobile detailing · Decatur, TX</div>
+        <h1>Wise County's <span class="lit">clean ride</span> crew</h1>
+        <p class="lede">Mobile auto detailing for Decatur and all of Wise County. Book a time, and we bring the detail to you.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://eighter-detailing.square.site/" target="_blank" rel="noopener">Book online →</a>
+          <a class="btn btn-ghost" href="#contact">Call or text</a>
+        </div>
+      </div>
+      <div class="badge-wrap" aria-hidden="true">
+        <svg viewBox="0 0 360 360">
+          <defs><path id="circ" d="M180 180m-132 0a132 132 0 1 1 264 0a132 132 0 1 1-264 0"/></defs>
+          <circle cx="180" cy="180" r="170" fill="#1d3a2c" stroke="#c99a3b" stroke-width="2"/>
+          <g class="turn">
+            <text font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="22" letter-spacing="7" fill="#c99a3b"><textPath href="#circ">EIGHTER DETAILING ✦ DECATUR TEXAS ✦ WISE COUNTY ✦ </textPath></text>
+          </g>
+          <circle cx="180" cy="180" r="108" fill="#13261d"/>
+          <circle cx="180" cy="150" r="28" fill="none" stroke="#f4eddc" stroke-width="12"/>
+          <circle cx="180" cy="214" r="36" fill="none" stroke="#f4eddc" stroke-width="12"/>
+        </svg>
+        <div class="sheen"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sub" data-view-part="sub" hidden>
+    <div class="kicker" id="sub-eyebrow">Eighter Detailing</div>
+    <h1 id="sub-title">Our work</h1>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Decatur</span><span>Bridgeport</span><span>Boyd</span><span>Rhome</span><span>Chico</span><span>Alvord</span><span>Paradise</span><span>Newark</span>
+      <span>Decatur</span><span>Bridgeport</span><span>Boyd</span><span>Rhome</span><span>Chico</span><span>Alvord</span><span>Paradise</span><span>Newark</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing that comes to you</h2>
+      <p class="intro rise">From daily drivers to work trucks, we handle the cleaning at your home or workplace so you don't lose a day to it.</p>
+      <div class="services">
+        <article class="svc rise"><div class="num">01</div><h3>Mobile detailing</h3><p>We come to your driveway, ranch or office anywhere in Wise County.</p></article>
+        <article class="svc rise"><div class="num">02</div><h3>Interior</h3><p>Vacuum, seats, carpets, dash and glass. Dust, dirt and daily mess gone.</p></article>
+        <article class="svc rise"><div class="num">03</div><h3>Exterior</h3><p>A careful hand wash and finish for paint, wheels, tires and windows.</p></article>
+        <article class="svc rise"><div class="num">04</div><h3>Cars and trucks</h3><p>Sedans, SUVs and pickups. Ask about your vehicle when you book.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps, zero hassle</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Book a time</h3><p>Pick your service online, or call or text to set it up.</p></div>
+        <div class="step rise"><h3>We roll up</h3><p>We arrive at your place in Decatur or anywhere in Wise County.</p></div>
+        <div class="step rise"><h3>Drive it clean</h3><p>Get back to your day with a vehicle that looks right again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">All of Wise County</h2>
+        <p class="area rise">Based in <strong>Decatur, TX</strong> and serving all of Wise County, including:</p>
+        <ul class="towns rise">
+          <li>Decatur</li><li>Bridgeport</li><li>Boyd</li><li>Rhome</li><li>Chico</li><li>Alvord</li><li>Paradise</li><li>Newark</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="area rise">Check open times on the <strong>online booking page</strong>, or call or text to find a time that works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready to roll</div>
+        <h2>Book your detail</h2>
+        <p>Pick a time online, or call or text for a quote on your car or truck.</p>
+        <div class="phone">(940) 252-4765</div>
+        <div class="ctas"><a class="btn btn-primary" href="https://eighter-detailing.square.site/" target="_blank" rel="noopener">Book online →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><circle cx="24" cy="18.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="29" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Wise County will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 19h14M17 25h14M17 31h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, check the booking page or call or text for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach out by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(940) 252-4765</dd></div>
+          <div><dt>Email</dt><dd class="sel">eighterdetailing@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Decatur, TX</dd></div>
+          <div><dt>Service area</dt><dd>Decatur and all of Wise County. We come to you.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://eighter-detailing.square.site/" target="_blank" rel="noopener">eighter-detailing.square.site →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Eighter-Detailing-61560498261718/" target="_blank" rel="noopener">Eighter Detailing on Facebook →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:2rem">By appointment</h2>
+        <p class="area">See open times on the booking page, or call or text.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Mobile detailing · Interior · Exterior · Cars, SUVs and trucks</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Eighter Detailing · Decatur, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Eighter Detailing'], pricing: ['Pricing', 'Eighter Detailing'], contact: ['Contact', 'Decatur, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

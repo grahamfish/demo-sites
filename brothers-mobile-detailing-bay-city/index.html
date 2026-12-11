@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brothers Mobile Detailing</title>
+<meta name="description" content="Mobile auto detailing in Bay City, Texas. Interior and exterior detailing, tough jobs welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+
+:root { --bg:#f7f1e6; --surface:#fffaf2; --fg:#10262b; --muted:#5a6a6c; --line:#e5dccb;
+  --accent:#ff6b4a; --accent-ink:#2a0c04; --accent-text:#c8411f; --deep:#0c3b44; --deep2:#072a31;
+  --ribbon-bg:#ff6b4a; --ribbon-fg:#2a0c04; --radius:6px; --btn-radius:4px; --pill:4px;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif; --body:"Work Sans", system-ui, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#071d22; --surface:#0c2a31; --fg:#eef4f2; --muted:#9db3b3; --line:#1b4048; --accent-text:#ff8a6e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#071d22; --surface:#0c2a31; --fg:#eef4f2; --muted:#9db3b3; --line:#1b4048; --accent-text:#ff8a6e; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; position: relative; z-index: 3; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-width: 0; }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: var(--pill); }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 800 2.8rem/1 var(--display); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.book { border-radius: calc(var(--radius) + 6px); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font: 800 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); font-variant-numeric: tabular-nums; user-select: all; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--btn-radius); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+h1, h2, .svc h3, .step h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+h2 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1; margin: .6rem 0 1rem; }
+.h2-sm { font-size: 1.7rem; }
+.svc h3 { font-size: 1.4rem; line-height: 1.05; }
+.step h3 { font-size: 1.3rem; }
+.svc { border-left: 4px solid var(--accent); }
+.hero { position: relative; overflow: hidden; color: #f4fbfa; background: linear-gradient(175deg, var(--deep) 0%, var(--deep2) 100%); }
+.hero-inner { position: relative; z-index: 2; padding-block: 1.4rem 7rem; }
+.brand { color: #fff; }
+.brand-text { font: 400 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.brand-text span { color: var(--accent); }
+.links a { color: #cfe3e1; }
+.links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.links a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.eyebrow { font: 600 .8rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #8fd3cf; }
+.hero-home { margin-top: 3.2rem; max-width: 760px; }
+.hero h1 { font-size: clamp(3rem, 10vw, 6.6rem); line-height: .92; margin: .9rem 0 1.2rem; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.12rem; color: #cfe3e1; max-width: 46ch; margin: 0 0 2rem; }
+.btn-primary { box-shadow: 0 6px 0 #b8432a; }
+.btn-primary:hover { box-shadow: 0 8px 0 #b8432a; }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.btn-alt { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.2rem; font-size: .92rem; color: #b5d1cf; }
+.facts b { color: #fff; }
+.hero-sub { margin-top: 2.6rem; }
+.sub-h1 { font-size: clamp(2.6rem, 8vw, 4.8rem) !important; margin-bottom: 0; }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 110px; z-index: 1; overflow: hidden; pointer-events: none; }
+.waves svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+.waves .w1 { animation: drift 14s linear infinite; opacity: .35; }
+.waves .w2 { animation: drift 9s linear infinite reverse; opacity: .55; }
+.waves .w3 { animation: drift 20s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.book { background: var(--deep); color: #fff; }
+.book p { color: #cfe3e1; }
+
+</style>
+</head>
+<body data-route="home">
+<div class="ribbon"><div class="wrap">Website preview made for Brothers Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  
+  <div class="wrap hero-inner">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Brothers Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="6" fill="#ff6b4a"/><path d="M17 11c4 5.2 6.5 8.6 6.5 11.6a6.5 6.5 0 0 1-13 0c0-3 2.5-6.4 6.5-11.6z" fill="#0c3b44"/><path d="M31 17c4 5.2 6.5 8.6 6.5 11.6a6.5 6.5 0 0 1-13 0c0-3 2.5-6.4 6.5-11.6z" fill="#fff7ee"/><path d="M8 39c5-3 10 3 16 0s11 3 16 0" stroke="#0c3b44" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-text">Brothers <span>Mobile</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      
+      <div class="eyebrow">Mobile auto detailing · Bay City, TX</div>
+      <h1>Clean cars. <em>Tough jobs</em> welcome.</h1>
+      <p class="lede">Interior and exterior detailing that comes to you in Bay City. Call or text, set a time, and get a vehicle that looks and feels cared for.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19799438787">Call (979) 943-8787</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <div class="facts"><span><b>Mobile</b> service in Bay City</span><span><b>Inside and out</b> detailing</span><span><b>Call or text</b> to book</span></div>
+
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Brothers Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 60 Q90 30 180 60 T360 60 T540 60 T720 60 T900 60 T1080 60 T1260 60 T1440 60 V110 H0z" fill="#8fd3cf"/></svg>
+  <svg class="w2" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 75 Q120 45 240 75 T480 75 T720 75 T960 75 T1200 75 T1440 75 V110 H0z" fill="#ff6b4a"/></svg>
+  <svg class="w3" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 88 Q60 72 120 88 T240 88 T360 88 T480 88 T600 88 T720 88 T840 88 T960 88 T1080 88 T1200 88 T1320 88 T1440 88 V110 H0z" fill="var(--bg)"/></svg>
+</div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing that comes to your driveway</h2>
+      <p class="intro rise">High-quality, professional detailing done at your home or workplace in Bay City. No drop-off, no waiting room.</p>
+      <div class="services">
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 4H6z"/><path d="M7 17v3M16 17v3"/></svg><h3>Interior detailing</h3><p>Vacuum, seats, carpets, dash, door panels and glass, cleaned up so the cabin feels fresh again.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior detailing</h3><p>Hand wash, wheels and tires, and a careful dry that brings the shine back to your paint.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><h3>Full inside and out</h3><p>Interior and exterior together for a complete reset of your car, truck or SUV.</p></article>
+<article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg><h3>Tough jobs</h3><p>Heavily soiled interiors and work vehicles welcome. Call and describe what you&#x27;re dealing with.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps to a clean ride</h2>
+      <div class="steps">
+<div class="step rise"><h3>Call or text</h3><p>Tell us about your vehicle and what it needs, and pick a day that works.</p></div>
+<div class="step rise"><h3>We come to you</h3><p>We arrive at your home or work ready to get started.</p></div>
+<div class="step rise"><h3>Enjoy the drive</h3><p>Step out to a clean, fresh vehicle without losing your afternoon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <table class="hours rise" aria-label="Business hours">
+<tr><td>Monday to Sunday</td><td>Call or text to schedule</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Bay City and nearby</h2>
+        <p class="area rise">Based in <strong>Bay City, TX</strong> and coming to homes and workplaces around town. Outside Bay City? Call or text and ask if you're in range.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail today</h2>
+        <p>Call or text for a quote on your vehicle and a time that works for you.</p>
+        <div class="phone">(979) 943-8787</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+19799438787">Call now</a>
+          <a class="btn btn-alt" href="sms:+19799438787">Send a text</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Bay City will be posted here soon: interiors brought back, exteriors shining, and tough jobs turned around.</p>
+      <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for interior, exterior and full details is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Brothers Mobile Detailing directly by phone, text, email or Facebook.</p>
+        <dl class="info">
+<div><dt>Phone and text</dt><dd class="sel">(979) 943-8787</dd></div>
+<div><dt>Email</dt><dd class="sel">hippmarc08@gmail.com</dd></div>
+<div><dt>Based in</dt><dd>Bay City, TX</dd></div>
+<div><dt>Service area</dt><dd>Bay City and nearby. We come to your home or workplace.</dd></div>
+<div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Brothers-Mobile-Detailing-100041438413223/" target="_blank" rel="noopener">Brothers Mobile Detailing &rarr;</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-sm">By appointment</h2>
+        <table class="hours" aria-label="Business hours">
+<tr><td>Monday to Sunday</td><td>Call or text to schedule</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detailing · Exterior detailing · Full inside and out · Tough jobs</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Brothers Mobile Detailing · Bay City, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "Brothers Mobile Detailing"], "pricing": ["Pricing", "Brothers Mobile Detailing"], "contact": ["Contact", "Bay City, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.body.setAttribute('data-route', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+</script>
+</body>
+</html>
