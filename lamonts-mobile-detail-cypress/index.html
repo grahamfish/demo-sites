@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lamont's Mobile Detail</title>
+<meta name="description" content="Mobile hand car washes and interior shampooing across Cypress, Hockley, Waller, Tomball and Magnolia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Garage-night look: graphite with acid-lime accent, condensed poster type, foam bubbles rising through the hero. */
+:root {
+  --ink: #121417;
+  --ink-2: #1c2026;
+  --bg: #f1f2ee;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5c6168;
+  --line: #d9dcd4;
+  --lime: #c6f135;
+  --lime-ink: #1a2200;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d0f11; --surface: #16191d; --fg: #ecefe6; --muted: #9ba1a8; --line: #272b31; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0d0f11; --surface: #16191d; --fg: #ecefe6; --muted: #9ba1a8; --line: #272b31; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 1rem/1.6 var(--body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--ink); color: #f3f5ee; }
+.hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-55deg, transparent 0 46px, rgba(198,241,53,.05) 46px 48px); }
+.foam { position: absolute; inset: 0; pointer-events: none; }
+.foam i { position: absolute; bottom: -60px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.5); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,.05) 60%); animation: up linear infinite; }
+@keyframes up { 0% { transform: translate(0,0) scale(.7); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(var(--dx), -640px) scale(1.1); opacity: 0; } }
+.hero .wrap { position: relative; padding-block: 1.3rem 5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1rem; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.45rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.brand-text span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .85rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; color: #c4c9cf; padding: .65rem .8rem; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--lime); box-shadow: inset 0 -2px 0 var(--lime); }
+
+.tag { display: inline-block; font: 800 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; background: rgba(198,241,53,.12); color: var(--lime); padding: .5rem .7rem; border-radius: 4px; }
+h1 { font: 400 clamp(3rem, 10vw, 7rem)/.9 var(--display); text-transform: uppercase; margin: 1.1rem 0 1.3rem; max-width: 11ch; }
+h1 .hl { color: var(--lime); }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #c9ced4; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 .95rem/1 var(--body); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; padding: 1.05rem 1.4rem; border-radius: 4px; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--lime); color: var(--lime-ink); }
+.btn-ghost { color: #f3f5ee; border: 2px solid #3a4048; }
+.areas-strip { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font: 700 .85rem/1 var(--body); text-transform: uppercase; letter-spacing: .1em; color: #8e959d; }
+.areas-strip b { color: #f3f5ee; font-weight: 800; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(2.1rem, 5.4vw, 3.4rem)/.98 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; }
+.label { font: 800 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.label::before { content: ""; display: inline-block; width: 18px; height: 3px; background: var(--lime); vertical-align: middle; margin-right: .5rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+.svc { position: relative; overflow: hidden; background: var(--ink-2); color: #eef1e8; border-radius: 6px; padding: 2rem 1.8rem; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
+.svc svg { position: absolute; top: 1.4rem; right: 1.4rem; width: 56px; height: 56px; color: var(--lime); }
+.svc h3 { font: 400 1.9rem/1 var(--display); text-transform: uppercase; margin: 0 0 .5rem; }
+.svc p { margin: 0; color: #b4bac1; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; counter-reset: s; }
+.step { padding: 1.4rem 0 0; border-top: 3px solid var(--fg); }
+.step::before { counter-increment: s; content: "0" counter(s); font: 400 2.4rem/1 var(--display); color: var(--lime); -webkit-text-stroke: 1px var(--fg); }
+.step h3 { font: 800 1.1rem/1.3 var(--body); margin: .6rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.chips li { background: var(--fg); color: var(--bg); font: 700 .85rem/1 var(--body); padding: .55rem .8rem; border-radius: 4px; }
+.muted { color: var(--muted); }
+
+.book { background: var(--ink); color: #f3f5ee; border-radius: 6px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1.1rem; border-left: 8px solid var(--lime); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c0c6cc; max-width: 52ch; }
+.mail { font: 400 clamp(1.3rem, 4.6vw, 2.3rem)/1.1 var(--display); color: var(--lime); overflow-wrap: anywhere; }
+
+.sub-h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon .label::before { display: none; }
+.soon-mark { width: 76px; height: 76px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.2rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(22px); }
+@media (prefers-reduced-motion: reduce) {
+  .foam { display: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Lamont's Mobile Detail LLC by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="foam" id="foam" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Lamont's Mobile Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 4h12v28h16v12H6z" fill="#c6f135"/><circle cx="34" cy="16" r="9" fill="none" stroke="#f3f5ee" stroke-width="2.5"/><circle cx="31" cy="13" r="2.4" fill="#f3f5ee"/><circle cx="41" cy="32" r="4" fill="none" stroke="#f3f5ee" stroke-width="2"/></svg>
+        <span class="brand-text">Lamont's <span>Mobile</span> Detail</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <span class="tag">Local mobile auto detail</span>
+      <h1>Hand washed. <span class="hl">Shampooed.</span> At your door.</h1>
+      <p class="lede">Lamont's Mobile Detail LLC comes to you for hand car washes and complete interior cleaning and shampooing, all across northwest Harris County and beyond.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="mailto:lamontsmobiledetail@gmail.com">Email to book</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+      <div class="areas-strip"><b>Serving</b><span>Cypress</span><span>Hockley</span><span>Waller</span><span>Tomball</span><span>Magnolia</span></div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <span class="tag" id="sub-eyebrow">Lamont's Mobile Detail</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Two things, done right</h2>
+      <p class="intro rise">A clean outside and a fresh inside. Tell Lamont's what you drive and what it needs.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10c2-4 4-6 5-7 1 1 3 3 5 7a5 5 0 0 1-10 0z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="19" r="1.4"/></svg>
+          <h3>Hand car wash</h3>
+          <p>Washed by hand, not by brushes. Paint, wheels and glass, done in your driveway or parking spot.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9a3 3 0 0 1 3-3h3v14"/><path d="M11 12h6a2 2 0 0 1 2 2v6"/><path d="M4 20h16"/></svg>
+          <h3>Interior cleaning and shampoo</h3>
+          <p>Complete interior cleaning, with seats and carpets shampooed to lift stains, spills and everyday grime.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">No drive. No wait.</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Send a message</h3><p>Email or message on Facebook with your vehicle and the service you want.</p></div>
+        <div class="step rise"><h3>Pick a time</h3><p>Lamont's sets a time that works and comes out to your home or workplace.</p></div>
+        <div class="step rise"><h3>Come back to clean</h3><p>Your car gets washed and shampooed while you get on with your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="rise">
+        <div class="label">Hours</div>
+        <h2>Flexible scheduling</h2>
+        <p class="muted">Appointments are set by message. Reach out with a day and time that suits you and Lamont's will confirm.</p>
+      </div>
+      <div class="rise">
+        <div class="label">Service area</div>
+        <h2>Northwest Houston area</h2>
+        <p class="muted">Mobile service across these communities:</p>
+        <ul class="chips"><li>Cypress</li><li>Hockley</li><li>Waller</li><li>Tomball</li><li>Magnolia</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="label" style="color:#9ba1a8">Ready to book</div>
+        <h2>Get your car on the schedule</h2>
+        <p>Send an email with your vehicle, your area and the service you want.</p>
+        <div class="mail">lamontsmobiledetail@gmail.com</div>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:lamontsmobiledetail@gmail.com">Email now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="8" fill="#c6f135"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes and interior shampoos from Cypress to Magnolia will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#c6f135" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, email for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Lamont's Mobile Detail LLC by email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Email</dt><dd><a href="mailto:lamontsmobiledetail@gmail.com">lamontsmobiledetail@gmail.com</a></dd></div>
+          <div><dt>Service area</dt><dd>Cypress, Hockley, Waller, Tomball and Magnolia, TX</dd></div>
+          <div><dt>Service type</dt><dd>Mobile. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/lamontdetails/" target="_blank" rel="noopener">facebook.com/lamontdetails</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="label">Services</div>
+        <h2 style="font-size:1.8rem">What we offer</h2>
+        <ul class="chips"><li>Hand car washes</li><li>Complete interior cleaning</li><li>Interior shampooing</li></ul>
+        <div class="label" style="margin-top:2rem">Hours</div>
+        <p class="muted">Flexible. Message to schedule.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Lamont's Mobile Detail LLC · Cypress / Tomball area, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "Lamont's Mobile Detail"], pricing: ['Pricing', "Lamont's Mobile Detail"], contact: ['Contact', 'Cypress to Magnolia'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  // Foam bubbles drifting up through the hero.
+  var foam = document.getElementById('foam');
+  if (foam && !reduce) {
+    for (var i = 0; i < 26; i++) {
+      var b = document.createElement('i'), s = 8 + Math.random() * 34;
+      b.style.width = b.style.height = s + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      b.style.animationDuration = (7 + Math.random() * 9) + 's';
+      b.style.animationDelay = (-Math.random() * 14) + 's';
+      foam.appendChild(b);
+    }
+  }
+})();
+</script>
+</body>
+</html>

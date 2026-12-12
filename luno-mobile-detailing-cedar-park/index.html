@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Luno Mobile Detailing</title>
+<meta name="description" content="Mobile car detailing in Cedar Park, TX: interior and exterior cleaning, ceramic coatings and paint protection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+
+:root {
+  --indigo: #24224f; --indigo-2: #3a3878; --pearl: #f1eee8; --gold: #c9a04a; --lilac: #c9c3e6;
+  --bg: #faf8f4; --surface: #ffffff; --fg: #1d1b3a; --muted: #5f5c78; --line: #e4e0d6;
+  --accent: #c9a04a; --accent-text: #8a6618; --accent-ink: #1d1b3a;
+  --display: "Fraunces", Georgia, serif; --body: "Outfit", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12112a; --surface: #1b1a3a; --fg: #eeebf7; --muted: #a8a4c4; --line: #2e2c55; --accent-text: #e2c27a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #12112a; --surface: #1b1a3a; --fg: #eeebf7; --muted: #a8a4c4; --line: #2e2c55; --accent-text: #e2c27a; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+section { padding-block: 4.5rem; }
+.intro { max-width: 60ch; margin: 0 0 2.5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .rise.pending { opacity: 1; transform: none; } }
+
+
+.ribbon { background: var(--indigo); color: #efe6cf; }
+.hero { position: relative; overflow: hidden; color: #f4f1ff; background: radial-gradient(90% 90% at 80% 20%, #4b4895 0%, transparent 60%), linear-gradient(170deg, #2e2c66 0%, var(--indigo) 55%, #17163a 100%); }
+.hero-inner { position: relative; padding-block: 1.4rem 4.5rem; }
+.brand { color: #fff; }
+.brand-text { font: 600 1.35rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text span { font: 500 .7rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-left: .35rem; }
+.links a { color: #d8d4f0; }
+.links a:hover { background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--indigo); background: #efe6cf; }
+.hero-home { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; margin-top: 2.5rem; }
+@media (max-width: 760px) { .hero-home { grid-template-columns: 1fr; } .moon-wrap { order: -1; max-width: 220px; } }
+.eyebrow { font: 500 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 500 clamp(2.5rem, 6.6vw, 4.8rem)/1.02 var(--display); letter-spacing: -.02em; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 i { color: #efe6cf; font-weight: 400; }
+.lede { font-size: 1.12rem; color: #cfcbe8; max-width: 46ch; margin: 0 0 2rem; }
+.btn { border-radius: 14px; }
+.btn-primary { background: var(--gold); color: #1d1b3a; box-shadow: 0 10px 30px rgba(201,160,74,.3); }
+.btn-ghost { color: #f4f1ff; border: 1px solid rgba(239,230,207,.35); }
+.btn-ghost:hover { background: rgba(255,255,255,.07); }
+.moon-wrap { width: 100%; max-width: 380px; justify-self: center; }
+.moon-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.orbit { transform-origin: 200px 200px; animation: spin 40s linear infinite; }
+.glint { animation: glint 6s ease-in-out infinite; }
+.phase { animation: phase 9s ease-in-out infinite alternate; }
+.halo { animation: breathe 5s ease-in-out infinite; transform-origin: 200px 200px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes phase { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
+@keyframes glint { 0%, 60%, 100% { opacity: 0; } 75% { opacity: .9; } }
+@keyframes breathe { 50% { transform: scale(1.05); opacity: .55; } }
+.hero-sub { margin-top: 3rem; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); margin-bottom: 0; }
+.sec-eyebrow { font: 600 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+h2 { font: 500 clamp(1.9rem, 4.4vw, 2.9rem)/1.08 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 3rem; }
+.svc { display: grid; grid-template-columns: 52px 1fr; gap: 1rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.svc .ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--accent-text); transition: background .25s ease, color .25s ease; }
+.svc:hover .ic { background: var(--indigo); color: #efe6cf; }
+.svc .ic svg { width: 24px; height: 24px; }
+.svc h3 { font: 600 1.2rem/1.2 var(--display); margin: .2rem 0 .3rem; }
+.svc p { margin: 0; color: var(--muted); }
+.phases { background: var(--surface); border-block: 1px solid var(--line); }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2.2rem; }
+.timeline div { position: relative; padding-top: 2.6rem; }
+.timeline div::before { content: ""; position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6eed8, var(--gold)); box-shadow: inset -8px 0 0 rgba(36,34,79,.55); }
+.timeline div:nth-child(2)::before { box-shadow: inset -2px 0 0 rgba(36,34,79,.55); }
+.timeline div:nth-child(3)::before { box-shadow: none; }
+.timeline b { display: block; font: 600 1.15rem/1.2 var(--display); margin-bottom: .3rem; }
+.timeline span { color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.muted { color: var(--muted); }
+.night { border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); background: linear-gradient(160deg, var(--indigo-2), var(--indigo)); color: #f4f1ff; text-align: center; display: grid; justify-items: center; gap: 1rem; }
+.night h2 { margin: 0; }
+.night p { margin: 0; color: #cfcbe8; max-width: 50ch; }
+.night .phone { font: 600 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); user-select: all; }
+.night .ctas { justify-content: center; }
+.list-dots { list-style: none; padding: 0; margin: 0; }
+.list-dots li { padding: .55rem 0 .55rem 1.4rem; border-bottom: 1px solid var(--line); position: relative; }
+.list-dots li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.soon-mark { color: var(--accent-text); }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Luno Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+
+  <div class="wrap hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Luno Mobile Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#efe6cf"/><path d="M30 8a17 17 0 1 0 0 32 14 14 0 0 1 0-32z" fill="#24224f"/><circle cx="35" cy="17" r="2" fill="#c9a04a"/><circle cx="38" cy="26" r="1.3" fill="#c9a04a"/></svg><span class="brand-text">Luno<span>Mobile Detailing</span></span></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-part="home">
+      <div>
+        <div class="eyebrow">Mobile detailing &middot; Cedar Park, TX</div>
+        <h1>A finish that <i>glows</i> like moonlight.</h1>
+        <p class="lede">Interior and exterior cleaning, ceramic coatings and paint protection, brought to you anywhere in Cedar Park and the areas around it.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+15122017366">Call (512) 201-7366</a>
+          <a class="btn btn-ghost" href="#contact">Contact Luno</a>
+        </div>
+      </div>
+      <div class="moon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="mg" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fbf6e8"/><stop offset=".6" stop-color="#e3d6b4"/><stop offset="1" stop-color="#b9a575"/></radialGradient>
+            <clipPath id="mc"><circle cx="200" cy="200" r="120"/></clipPath>
+            <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle class="halo" cx="200" cy="200" r="150" fill="none" stroke="#efe6cf" stroke-opacity=".25" stroke-width="1"/>
+          <g class="orbit"><circle cx="200" cy="200" r="178" fill="none" stroke="#c9a04a" stroke-opacity=".35" stroke-dasharray="2 10"/><circle cx="378" cy="200" r="6" fill="#c9a04a"/></g>
+          <circle cx="200" cy="200" r="120" fill="url(#mg)"/>
+          <g clip-path="url(#mc)">
+            <circle cx="160" cy="170" r="16" fill="#cbb98c" opacity=".5"/><circle cx="235" cy="240" r="22" fill="#cbb98c" opacity=".4"/><circle cx="240" cy="150" r="9" fill="#cbb98c" opacity=".5"/>
+            <g class="phase"><circle cx="300" cy="200" r="130" fill="#24224f" opacity=".72"/></g>
+            <rect class="glint" x="90" y="70" width="60" height="280" fill="url(#gl)" transform="rotate(25 200 200)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Luno Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Care for every surface</h2>
+      <p class="intro rise">Luno comes to your home or work, so your car gets cleaned and protected without a trip to the shop.</p>
+      <div class="svc-grid">
+        <div class="svc rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M6 16l2-6h8l2 6"/><circle cx="8" cy="18" r="1.4"/><circle cx="16" cy="18" r="1.4"/></svg></span><div><h3>Interior cleaning</h3><p>Seats, carpets, dash, door panels and glass, cleaned and refreshed.</p></div></div>
+        <div class="svc rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></span><div><h3>Exterior cleaning</h3><p>A careful hand wash, wheels and tires, and a spotless dry.</p></div></div>
+        <div class="svc rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><h3>Ceramic coatings</h3><p>A slick protective layer that helps paint stay glossy and easier to wash.</p></div></div>
+        <div class="svc rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><h3>Paint protection</h3><p>Guard your finish against Texas sun, dust and daily wear.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="phases">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">From dull to full shine</h2>
+      <div class="timeline">
+        <div class="rise"><b>Reach out</b><span>Call, text or email with your vehicle and the service you want.</span></div>
+        <div class="rise"><b>Luno comes to you</b><span>We arrive at your place anywhere in Cedar Park and nearby areas.</span></div>
+        <div class="rise"><b>Enjoy the glow</b><span>Step outside to a clean, protected car.</span></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap pair">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="muted rise">Call or text to find a time that works for you.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Cedar Park and nearby</h2>
+        <p class="muted rise">Fully mobile. We come to you anywhere in Cedar Park and the surrounding areas.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="night rise">
+        <div class="eyebrow">Ready for a glow-up?</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote, or send an email.</p>
+        <div class="phone">(512) 201-7366</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+15122017366">Call now</a><a class="btn btn-ghost" href="mailto:lunocardetailing@gmail.com">Email Luno</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M28 13a11 11 0 1 0 0 22 9 9 0 0 1 0-22z" fill="currentColor"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Before and after photos of interiors, coatings and paint protection jobs around Cedar Park will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M28 13a11 11 0 1 0 0 22 9 9 0 0 1 0-22z" fill="currentColor"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Prices for cleaning, ceramic coatings and paint protection are on the way. Until then, call or text for a quote.</p>
+    <div class="ctas"><a class="btn btn-primary" href="tel:+15122017366">Call or text for a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Reach Luno by phone, text or email. We come to you.</p>
+      <dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+15122017366">(512) 201-7366</a></dd></div><div><dt>Email</dt><dd class="sel">lunocardetailing@gmail.com</dd></div><div><dt>Based in</dt><dd>Cedar Park, TX</dd></div><div><dt>Service area</dt><dd>Cedar Park and nearby areas. Mobile, we come to you.</dd></div><div><dt>Hours</dt><dd>By appointment</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Luno-Mobile-Detailing/61566914183603/" target="_blank" rel="noopener">Luno Mobile Detailing &rarr;</a></dd></div></dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Services</div>
+      <h2 style="font-size:1.7rem">What to ask for</h2>
+      <ul class="list-dots"><li>Interior cleaning</li><li>Exterior cleaning</li><li>Ceramic coatings</li><li>Paint protection</li></ul>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>&copy; Luno Mobile Detailing &middot; Cedar Park, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var TITLES = {"work":["Our work","Luno Mobile Detailing"],"pricing":["Pricing","Luno Mobile Detailing"],"contact":["Contact","Cedar Park, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (TITLES[v]) { document.getElementById('sub-title').textContent = TITLES[v][0]; document.getElementById('sub-eyebrow').textContent = TITLES[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ocean Blue Mobile Detailing</title>
+<meta name="description" content="Mobile interior and exterior detailing in Pflugerville, Round Rock, Georgetown, Cedar Park and Austin. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  --deep: #05293d; --sea: #0a6f93; --foam: #8fe6d6; --sky: #d9f3f6;
+  --bg: #f3f9fa; --surface: #ffffff; --fg: #08202e; --muted: #4f6875; --line: #d3e6ea;
+  --accent: #0fb5c8; --accent-text: #087a8a; --accent-ink: #02232b;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "DM Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #04161f; --surface: #082331; --fg: #e3f3f6; --muted: #92b1bc; --line: #143a4b; --accent-text: #5fd6e3; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #04161f; --surface: #082331; --fg: #e3f3f6; --muted: #92b1bc; --line: #143a4b; --accent-text: #5fd6e3; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+section { padding-block: 4.5rem; }
+.intro { max-width: 60ch; margin: 0 0 2.5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .rise.pending { opacity: 1; transform: none; } }
+
+
+.ribbon { background: var(--foam); color: var(--deep); }
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0b86ad 0%, #075c7f 45%, var(--deep) 100%); }
+.hero-inner { position: relative; z-index: 2; padding-block: 1.4rem 9rem; }
+.sun { position: absolute; right: -80px; top: -80px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 65%); }
+.waves { position: absolute; left: 0; right: 0; bottom: -2px; height: 150px; z-index: 1; overflow: hidden; }
+.waves .layer { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; display: flex; }
+.waves .layer svg { width: 50%; height: 100%; flex: none; }
+.waves .l1 { animation: drift 18s linear infinite; opacity: .35; }
+.waves .l2 { animation: drift 12s linear infinite reverse; opacity: .55; height: 80%; }
+.waves .l3 { animation: drift 9s linear infinite; height: 55%; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.brand { color: #fff; }
+.brand-text { font: 700 1.15rem/1.05 var(--display); letter-spacing: -.01em; }
+.brand-text small { display: block; font: 500 .72rem/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--foam); }
+.links a { color: #dff6fa; }
+.links a:hover { background: rgba(255,255,255,.12); }
+.links a[aria-current="page"] { background: #fff; color: var(--deep); }
+.hero-home { margin-top: 3.5rem; max-width: 760px; }
+.pill { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: .45rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 500; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--foam); box-shadow: 0 0 0 0 rgba(143,230,214,.7); animation: ping 2s ease-out infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(143,230,214,0); } 100% { box-shadow: 0 0 0 0 rgba(143,230,214,0); } }
+h1 { font: 800 clamp(2.5rem, 7.4vw, 5rem)/.98 var(--display); letter-spacing: -.035em; margin: 1.1rem 0 1.1rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--foam); }
+.lede { font-size: 1.15rem; color: #d3eef4; max-width: 50ch; margin: 0 0 2rem; }
+.btn { border-radius: 999px; }
+.btn-primary { background: var(--foam); color: var(--deep); box-shadow: 0 10px 30px rgba(143,230,214,.35); }
+.btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.eyebrow { font: 600 .8rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--foam); }
+.hero-sub { margin-top: 3rem; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.sec-eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); }
+h2 { font: 800 clamp(1.9rem, 4.4vw, 2.9rem)/1.02 var(--display); letter-spacing: -.03em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 1.7rem; position: relative; overflow: hidden; }
+.tile::after { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 70%; background: radial-gradient(ellipse at center, rgba(15,181,200,.14), transparent 70%); transition: transform .4s ease; }
+.tile:hover::after { transform: translateY(-25%); }
+.tile svg { width: 40px; height: 40px; color: var(--accent-text); }
+.tile h3 { font: 700 1.3rem/1.15 var(--display); margin: .8rem 0 .4rem; }
+.tile p { margin: 0; color: var(--muted); }
+.flow { background: var(--surface); border-block: 1px solid var(--line); }
+.flow ol { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; }
+.flow li { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.flow li b { display: block; font: 700 1.15rem/1.2 var(--display); margin-bottom: .3rem; }
+.flow li span { color: var(--muted); }
+.areas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.areas span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; font-weight: 500; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.muted { color: var(--muted); }
+.callout { border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); color: #fff; background: radial-gradient(120% 120% at 100% 0%, #0b86ad, var(--deep) 70%); display: grid; gap: 1rem; }
+.callout h2 { margin: 0; }
+.callout p { margin: 0; color: #cfe9ef; max-width: 52ch; }
+.big-phone { font: 800 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); letter-spacing: -.02em; user-select: all; }
+.soon-mark { color: var(--accent-text); }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Ocean Blue Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true">
+    <div class="layer l1"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 60 C200 10 400 110 600 60 S1000 10 1200 60 V150 H0z" fill="#8fe6d6"/></svg><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 60 C200 10 400 110 600 60 S1000 10 1200 60 V150 H0z" fill="#8fe6d6"/></svg></div>
+    <div class="layer l2"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 70 C150 30 450 120 600 70 S1050 30 1200 70 V150 H0z" fill="#0fb5c8"/></svg><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 70 C150 30 450 120 600 70 S1050 30 1200 70 V150 H0z" fill="#0fb5c8"/></svg></div>
+    <div class="layer l3"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 70 C250 20 350 120 600 70 S950 20 1200 70 V150 H0z" fill="var(--bg)"/></svg><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 70 C250 20 350 120 600 70 S950 20 1200 70 V150 H0z" fill="var(--bg)"/></svg></div>
+  </div>
+  <div class="wrap hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Ocean Blue Mobile Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#8fe6d6"/><path d="M6 27c4 0 5-4 9-4s5 4 9 4 5-4 9-4 5 4 9 4v3a22 22 0 0 1-36 0z" fill="#05293d"/><path d="M12 22c3-6 8-9 15-9 4 0 7 1 9 3" stroke="#05293d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="15" r="2.4" fill="#05293d"/></svg><span class="brand-text">Ocean Blue<small>Mobile Detailing</small></span></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-part="home">
+      <span class="pill"><i></i> Same-day interior and exterior available</span>
+      <h1>A <em>fresh-water clean</em>, right where you park.</h1>
+      <p class="lede">Mobile detailing for Pflugerville, Round Rock, Georgetown, Cedar Park and Austin. We bring the gear to your driveway or office, so your car comes back clean without you going anywhere.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+15129566343">Call or text (512) 956-6343</a>
+        <a class="btn btn-ghost" href="#contact">See contact details</a>
+      </div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Ocean Blue Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">What we do</div>
+      <h2 class="rise">Inside, outside, or both</h2>
+      <p class="intro rise">Book one side of the car or the whole thing. Ask about same-day openings when you call.</p>
+      <div class="tiles">
+        <article class="tile rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M6 16l2-6h8l2 6"/><path d="M9 10V7h6v3"/><circle cx="8" cy="18" r="1.4"/><circle cx="16" cy="18" r="1.4"/></svg><h3>Interior detail</h3><p>Seats, carpets, mats, dash, vents, cup holders and glass, cleaned by hand.</p></article>
+        <article class="tile rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M10 13a2 2 0 0 0 2 2"/></svg><h3>Exterior detail</h3><p>Hand wash, wheels and tires, and a careful dry so the paint shines again.</p></article>
+        <article class="tile rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><h3>Full inside and out</h3><p>Interior and exterior in one visit, often available the same day you call.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="flow">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <ol>
+        <li class="rise"><b>Call or text</b><span>Tell us your vehicle and where it's parked, and pick a time.</span></li>
+        <li class="rise"><b>We roll up</b><span>Ocean Blue arrives at your home or work with everything needed.</span></li>
+        <li class="rise"><b>Grab your keys</b><span>Come back to a car that looks and smells clean.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap duo">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="muted rise">Times are set when you book. Call or text to check today's openings, including same-day slots.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">North Austin and nearby</h2>
+        <div class="areas rise"><span>Pflugerville</span><span>Round Rock</span><span>Georgetown</span><span>Cedar Park</span><span>Austin</span></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="callout rise">
+        <div class="eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote on your vehicle. Email works too.</p>
+        <div class="big-phone">(512) 956-6343</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+15129566343">Call now</a><a class="btn btn-ghost" href="mailto:oceanbluedetailing.atx@gmail.com">Send an email</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 28c3 0 4-3 7-3s4 3 7 3 4-3 7-3 4 3 7 3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Photos of real interiors and exteriors from around Pflugerville and North Austin will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 28c3 0 4-3 7-3s4 3 7 3 4-3 7-3 4 3 7 3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Package prices are on the way. Until then, call or text for a quick quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-primary" href="tel:+15129566343">Call or text for a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Reach Ocean Blue by phone, text or email. Same-day interior and exterior detailing is often available.</p>
+      <dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+15129566343">(512) 956-6343</a></dd></div><div><dt>Email</dt><dd class="sel">oceanbluedetailing.atx@gmail.com</dd></div><div><dt>Based in</dt><dd>Pflugerville, TX</dd></div><div><dt>Service area</dt><dd>Pflugerville, Round Rock, Georgetown, Cedar Park and Austin. We come to you.</dd></div><div><dt>Hours</dt><dd>By appointment</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Oceanbluepowerwash/" target="_blank" rel="noopener">Ocean Blue Mobile Detailing &rarr;</a></dd></div></dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Services</div>
+      <h2 style="font-size:1.6rem">What to ask for</h2>
+      <div class="areas"><span>Interior detail</span><span>Exterior detail</span><span>Full inside and out</span><span>Same-day service</span></div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>&copy; Ocean Blue Mobile Detailing &middot; Pflugerville, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var TITLES = {"work":["Our work","Ocean Blue Mobile Detailing"],"pricing":["Pricing","Ocean Blue Mobile Detailing"],"contact":["Contact","Pflugerville, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (TITLES[v]) { document.getElementById('sub-title').textContent = TITLES[v][0]; document.getElementById('sub-eyebrow').textContent = TITLES[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+
+
+</body>
+</html>

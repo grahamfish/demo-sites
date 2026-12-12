@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>J-Flo Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing in Kyle, TX: clay bar and wax, maintenance plans, interior and exterior details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+
+:root {
+  --night: #0b0c0a; --night-2: #151712; --lime: #c8f53b; --lime-dim: #9cc21f;
+  --bg: #f6f6f1; --surface: #ffffff; --fg: #12140f; --muted: #5c6154; --line: #dfe1d6;
+  --accent: #c8f53b; --accent-text: #4d6a00; --accent-ink: #0b0c0a;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif; --body: "Manrope", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e0f0c; --surface: #171914; --fg: #eef1e6; --muted: #a1a794; --line: #2a2d24; --accent-text: #c8f53b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0f0c; --surface: #171914; --fg: #eef1e6; --muted: #a1a794; --line: #2a2d24; --accent-text: #c8f53b; color-scheme: dark; }
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+section { padding-block: 4.5rem; }
+.intro { max-width: 60ch; margin: 0 0 2.5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .rise.pending { opacity: 1; transform: none; } }
+
+
+.ribbon { background: var(--night); color: var(--lime); border-bottom: 1px solid #2a2d24; }
+.hero { position: relative; overflow: hidden; background: var(--night); color: #f2f4ec; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-inner { position: relative; padding-block: 1.4rem 4.5rem; }
+.brand { color: #fff; }
+.brand-text { font: 400 1.5rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand-text b { color: var(--lime); font-weight: 400; }
+.links a { color: #cfd3c4; border: 1px solid transparent; }
+.links a:hover { border-color: #3a3e32; }
+.links a[aria-current="page"] { color: var(--night); background: var(--lime); }
+.hero-home { margin-top: 3.5rem; display: grid; gap: 1.4rem; }
+.tag { font: 800 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+h1 { font: 400 clamp(3.2rem, 12vw, 8.4rem)/.88 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .005em; }
+h1 .out { color: transparent; -webkit-text-stroke: 2px var(--lime); }
+h1 .line { display: block; overflow: hidden; }
+h1 .line > span { display: inline-block; animation: up .9s cubic-bezier(.2,.8,.2,1) both; }
+h1 .line:nth-child(2) > span { animation-delay: .12s; }
+h1 .line:nth-child(3) > span { animation-delay: .24s; }
+@keyframes up { from { transform: translateY(105%); } to { transform: none; } }
+.lede { font-size: 1.12rem; color: #c2c7b6; max-width: 48ch; margin: 0; }
+.btn { border-radius: 4px; text-transform: uppercase; letter-spacing: .06em; font-size: .92rem; }
+.btn-primary { background: var(--lime); color: var(--night); }
+.btn-primary:hover { box-shadow: 6px 6px 0 #f2f4ec; }
+.btn-ghost { color: #f2f4ec; border: 1.5px solid #4a4f40; }
+.strip { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; color: #9da392; font-size: .9rem; border-top: 1px solid #2a2d24; padding-top: 1.2rem; margin-top: .6rem; }
+.strip b { color: #f2f4ec; }
+.eyebrow { font: 800 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+.hero-sub { margin-top: 3rem; }
+.sub-h1 { font: 400 clamp(3rem, 10vw, 6rem)/.9 var(--display); text-transform: uppercase; margin: .6rem 0 0; }
+.sec-eyebrow { font: 800 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); }
+h2 { font: 400 clamp(2.2rem, 6vw, 3.8rem)/.95 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; letter-spacing: .01em; }
+.intro { color: var(--muted); }
+.rows { border-top: 2px solid var(--fg); }
+.row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: padding-left .25s ease; }
+.row:hover { padding-left: .6rem; }
+.row .n { font: 400 2.2rem/1 var(--display); color: var(--accent-text); }
+.row h3 { font: 800 1.25rem/1.2 var(--body); margin: 0 0 .25rem; }
+.row p { margin: 0; color: var(--muted); }
+.dark { background: var(--night); color: #f2f4ec; }
+.dark .intro { color: #a9ae9c; }
+.dark .sec-eyebrow { color: var(--lime); }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #2a2d24; border: 1px solid #2a2d24; margin-top: 2rem; }
+.plan div { background: var(--night-2); padding: 1.6rem; }
+.plan b { display: block; font: 400 1.6rem/1 var(--display); text-transform: uppercase; color: var(--lime); margin-bottom: .5rem; }
+.plan span { color: #b6bba9; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.muted { color: var(--muted); }
+.cta-band { background: var(--lime); color: var(--night); padding-block: 3.5rem; }
+.cta-band h2 { margin-top: 0; }
+.cta-band .phone { font: 400 clamp(2.2rem, 8vw, 4.4rem)/1 var(--display); user-select: all; margin: .4rem 0 1.4rem; }
+.cta-band .btn-primary { background: var(--night); color: var(--lime); }
+.cta-band .btn-primary:hover { box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
+.cta-band .btn-ghost { color: var(--night); border-color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips span { border: 1.5px solid var(--fg); padding: .45rem .8rem; font-weight: 700; font-size: .9rem; }
+.soon-mark { color: var(--accent-text); }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for J-Flo Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="flo" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="J-Flo Auto Detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="6" fill="#c8f53b"/><path d="M8 30c6 0 8-12 16-12s10 12 16 12" stroke="#0b0c0a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M8 37c6 0 8-8 16-8s10 8 16 8" stroke="#0b0c0a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/><path d="M27 8v9a4 4 0 0 1-8 0" stroke="#0b0c0a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><span class="brand-text">J-<b>Flo</b> Auto Detailing</span></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-part="home">
+      <div class="tag">Mobile detailing &middot; Kyle, TX</div>
+      <h1><span class="line"><span>Keep it</span></span><span class="line"><span class="out">flowing</span></span><span class="line"><span>clean.</span></span></h1>
+      <p class="lede">Clay bar and wax, full details and regular maintenance plans, done at your place in Kyle and nearby. You set the time, J-Flo brings the work to you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+15122035885">Call (512) 203-5885</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+      <div class="strip"><span><b>Mobile</b> service</span><span><b>Maintenance plans</b> available</span><span><b>Based in</b> Kyle, TX</span></div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">J-Flo Auto Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What J-Flo does</h2>
+      <p class="intro rise">Paint care and cleaning for daily drivers and trucks, from a one-time reset to a car that stays clean all year.</p>
+      <div class="rows">
+        <div class="row rise"><span class="n">01</span><div><h3>Clay bar and wax</h3><p>Pulls bonded grit out of the paint so it feels smooth, then locks the shine in with wax.</p></div></div>
+        <div class="row rise"><span class="n">02</span><div><h3>Exterior detail</h3><p>Hand wash, wheels, tires and glass for a clean, glossy finish.</p></div></div>
+        <div class="row rise"><span class="n">03</span><div><h3>Interior detail</h3><p>Vacuum, wipe-down and cleanup of seats, carpets, dash and cup holders.</p></div></div>
+        <div class="row rise"><span class="n">04</span><div><h3>Maintenance plans</h3><p>Regular visits that keep your vehicle looking fresh between big details.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Book. Park. Done.</h2>
+      <p class="intro rise">No drop-off, no waiting room.</p>
+      <div class="plan rise">
+        <div><b>1. Reach out</b><span>Call or text with your vehicle and what it needs.</span></div>
+        <div><b>2. We show up</b><span>J-Flo comes to your home or work in Kyle and the area around it.</span></div>
+        <div><b>3. Stay clean</b><span>Ask about a maintenance plan to keep it that way.</span></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap two">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <p class="muted rise">Call or text to see what times are open this week.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Kyle and nearby</h2>
+        <p class="muted rise">Based in Kyle, TX and fully mobile. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2 class="rise">Get on the schedule</h2>
+      <div class="phone rise">(512) 203-5885</div>
+      <div class="ctas rise"><a class="btn btn-primary" href="tel:+15122035885">Call or text</a><a class="btn btn-ghost" href="mailto:jflo.2019@yahoo.com">Email J-Flo</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 30c6 0 8-12 14-12s8 12 14 12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Before and after shots of real jobs around Kyle, like clay bar and wax results, will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail &rarr;</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 30c6 0 8-12 14-12s8 12 14 12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Prices for details and maintenance plans are on the way. For now, call or text for a quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-primary" href="tel:+15122035885">Call or text for a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section><div class="wrap contact">
+    <div>
+      <div class="sec-eyebrow">Get in touch</div>
+      <h2>Book or ask a question</h2>
+      <p class="intro">Call, text or email J-Flo to set up a detail or ask about a maintenance plan.</p>
+      <dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+15122035885">(512) 203-5885</a></dd></div><div><dt>Email</dt><dd class="sel">jflo.2019@yahoo.com</dd></div><div><dt>Based in</dt><dd>Kyle, TX</dd></div><div><dt>Service area</dt><dd>Kyle and nearby. Mobile, we come to you.</dd></div><div><dt>Hours</dt><dd>By appointment</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/JFLOAutoDetailng/" target="_blank" rel="noopener">J-Flo Auto Detailing &rarr;</a></dd></div></dl>
+    </div>
+    <div>
+      <div class="sec-eyebrow">Services</div>
+      <h2 style="font-size:2rem">What to ask for</h2>
+      <div class="chips"><span>Clay bar and wax</span><span>Exterior detail</span><span>Interior detail</span><span>Maintenance plans</span></div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>&copy; J-Flo Auto Detailing &middot; Kyle, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var TITLES = {"work":["Our work","J-Flo Auto Detailing"],"pricing":["Pricing","J-Flo Auto Detailing"],"contact":["Contact","Kyle, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (TITLES[v]) { document.getElementById('sub-title').textContent = TITLES[v][0]; document.getElementById('sub-eyebrow').textContent = TITLES[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var c = document.getElementById('flo'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, t = 0;
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (var k = 0; k < 7; k++) {
+      ctx.beginPath();
+      var base = H * (0.35 + k * 0.08), amp = 26 + k * 6, ph = t * (0.6 + k * 0.07) + k;
+      for (var x = -10; x <= W + 10; x += 8) {
+        var y = base + Math.sin(x / (180 + k * 20) + ph) * amp + Math.sin(x / 70 - ph * 1.3) * 6;
+        if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(200,245,59,' + (0.05 + k * 0.025) + ')';
+      ctx.lineWidth = k === 6 ? 2 : 1.2;
+      ctx.stroke();
+    }
+    t += 0.012;
+    if (!window.__reduce) requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size); frame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shine Bright Mobile Detail</title>
+<meta name="description" content="Mobile vehicle detailing and waxing based out of Galveston, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Island look: Gulf teal, sand and coral, retro-rounded display type, rolling waves and twinkling wax sparkles. */
+:root {
+  --sea: #0b5d66;
+  --sea-2: #127f86;
+  --sand: #fbf3e6;
+  --bg: #fbf3e6;
+  --surface: #ffffff;
+  --fg: #14303a;
+  --muted: #5a6f75;
+  --line: #eadbc4;
+  --coral: #ff6b57;
+  --coral-ink: #2b0702;
+  --display: "Righteous", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #08222a; --surface: #0d2f38; --fg: #eaf4f3; --muted: #9dbcbf; --line: #1a4450; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #08222a; --surface: #0d2f38; --fg: #eaf4f3; --muted: #9dbcbf; --line: #1a4450; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--coral); color: var(--coral-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(110% 90% at 50% 0%, #1aa3a3 0%, var(--sea) 55%, #08434b 100%); text-align: center; }
+.sparkles { position: absolute; inset: 0; pointer-events: none; }
+.sparkles svg { position: absolute; width: 18px; height: 18px; color: #fff6d8; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(45deg); } }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; pointer-events: none; overflow: hidden; }
+.waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
+.w1 { animation: slide 14s linear infinite; }
+.w2 { animation: slide 9s linear infinite reverse; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.hero .wrap { position: relative; padding-block: 1.3rem 9rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1rem; margin-bottom: 3.4rem; text-align: left; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.3rem/1 var(--display); }
+.brand-text span { color: #ffd7a8; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; background: rgba(0,0,0,.14); padding: .3rem; border-radius: 999px; }
+.links a { font: 700 .88rem/1 var(--body); text-decoration: none; color: #dff3f1; padding: .55rem .9rem; border-radius: 999px; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { background: var(--sand); color: var(--sea); }
+
+.pill { display: inline-block; font: 700 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; padding: .5rem .9rem; }
+h1 { font: 400 clamp(2.6rem, 8vw, 5.4rem)/1 var(--display); margin: 1.2rem auto 1.2rem; max-width: 14ch; text-wrap: balance; }
+h1 .glow { color: #ffd7a8; text-shadow: 0 0 28px rgba(255,215,168,.45); }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #d4eeec; margin: 0 auto 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--coral); color: var(--coral-ink); box-shadow: 0 10px 26px rgba(255,107,87,.35); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.9rem, 4.6vw, 2.8rem)/1.08 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.label { color: var(--coral); font: 800 .8rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+.center { text-align: center; }
+.center .intro { margin-inline: auto; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border-radius: 22px; padding: 2rem 1.6rem; text-align: center; box-shadow: 0 1px 0 var(--line), 0 16px 34px -22px rgba(11,93,102,.45); transition: transform .2s ease; }
+.svc:hover { transform: translateY(-4px) rotate(-.4deg); }
+.svc .ic { width: 64px; height: 64px; margin: 0 auto .9rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--sea-2), var(--sea)); color: #fff; }
+.svc .ic svg { width: 30px; height: 30px; }
+.svc h3 { font: 400 1.4rem/1.15 var(--display); margin: 0 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.band { background: var(--sea); color: #eaf6f5; }
+.band .label { color: #ffd7a8; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { background: rgba(255,255,255,.07); border-radius: 18px; padding: 1.5rem; }
+.step b { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--coral); color: var(--coral-ink); font: 400 1.2rem/1 var(--display); margin-bottom: .7rem; }
+.step h3 { font: 400 1.25rem/1.2 var(--display); margin: 0 0 .3rem; }
+.step p { margin: 0; color: #bfe0de; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+.card { background: var(--surface); border-radius: 22px; padding: 2rem; border: 1px solid var(--line); }
+.card p { color: var(--muted); margin: 0; }
+.card strong { color: var(--fg); }
+
+.book { background: linear-gradient(135deg, var(--coral), #ff9b6a); color: var(--coral-ink); border-radius: 28px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; text-align: center; justify-items: center; }
+.book h2 { margin: 0; }
+.book .label { color: var(--coral-ink); opacity: .75; }
+.book p { margin: 0; max-width: 50ch; }
+.phone { font: 400 clamp(2rem, 7vw, 3.2rem)/1 var(--display); }
+.book .btn-primary { background: var(--sea); color: #fff; box-shadow: none; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; color: var(--sea-2); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px dashed var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--coral); text-decoration: none; font-weight: 800; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.1rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(20px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .w1, .w2, .sparkles svg { animation: none; }
+  .sparkles { display: none; }
+  .rise, .btn, .svc { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Shine Bright Mobile Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path fill="rgba(251,243,230,.35)" d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path style="fill:var(--bg)" d="M0 85 Q200 55 400 85 T800 85 T1200 85 T1600 85 T2000 85 T2400 85 V120 H0Z"/></svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Shine Bright Mobile Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fbf3e6"/><path d="M8 30 Q16 24 24 30 T40 30 V38 Q32 44 24 44 Q14 44 8 38Z" fill="#127f86"/><path d="M24 7 L26.4 15.6 L35 18 L26.4 20.4 L24 29 L21.6 20.4 L13 18 L21.6 15.6Z" fill="#ff6b57"/></svg>
+        <span class="brand-text">Shine Bright <span>Mobile Detail</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <span class="pill">Mobile detailing · Galveston, TX</span>
+      <h1>Island salt off. <span class="glow">Bright shine</span> on.</h1>
+      <p class="lede">Shine Bright Mobile Detail is a mobile detail company based out of Galveston, specializing in vehicle detailing and waxing. We bring it to you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+14096929808">Call (409) 692-9808</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow">Shine Bright Mobile Detail</span>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap center">
+      <div class="label rise">What we do</div>
+      <h2 class="rise">Detailing and waxing, on the island</h2>
+      <p class="intro rise">Sun, sand and salty Gulf air are hard on a vehicle. Shine Bright comes to your home or work to clean it up and protect the finish.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14M6 16l1.5-5h9L18 16"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/><path d="M9 7l1-2M12 7V4.5M15 7l-1-2"/></svg></div>
+          <h3>Vehicle detailing</h3>
+          <p>A thorough clean for your car, truck or SUV, done at your location.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg></div>
+          <h3>Waxing</h3>
+          <p>Hand-applied wax for a deep gloss and a layer of protection against the coastal weather.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>We come to you</h3>
+          <p>Fully mobile. Your driveway, your office lot, wherever the vehicle is parked.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">Easy as a day at the beach</h2>
+      <div class="steps">
+        <div class="step rise"><b>1</b><h3>Call or text</h3><p>Tell us what you drive and whether you want a detail, a wax, or both.</p></div>
+        <div class="step rise"><b>2</b><h3>We roll up</h3><p>Shine Bright comes to you anywhere in the Galveston area.</p></div>
+        <div class="step rise"><b>3</b><h3>Shine on</h3><p>Step outside to a clean, glossy vehicle without leaving home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="label">Hours</div>
+        <h2 style="font-size:1.8rem">By appointment</h2>
+        <p>Call or text <strong>(409) 692-9808</strong> to find the next open time.</p>
+      </div>
+      <div class="card rise">
+        <div class="label">Service area</div>
+        <h2 style="font-size:1.8rem">Galveston and nearby</h2>
+        <p>Based out of <strong>Galveston, TX</strong>. Off the island? Call and ask if we can reach you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="label">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a quote and a time, or send us an email.</p>
+        <div class="phone">(409) 692-9808</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+14096929808">Call now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M24 12 L26 21 L35 24 L26 27 L24 36 L22 27 L13 24 L22 21Z" fill="#ff6b57"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details and wax jobs from around Galveston will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#ff6b57" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, call or text (409) 692-9808 for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Shine Bright Mobile Detail by phone, text, email or Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+14096929808">(409) 692-9808</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Kevingray29@yahoo.com">Kevingray29@yahoo.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Galveston, TX</dd></div>
+          <div><dt>Service area</dt><dd>Galveston and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Shine-Bright-Mobile-Detail-100057417160690/" target="_blank" rel="noopener">Shine Bright Mobile Detail</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="label">Services</div>
+        <h2 style="font-size:1.6rem">Detailing and waxing</h2>
+        <p>Vehicle detailing · Waxing · Fully mobile service</p>
+        <div class="label" style="margin-top:1.6rem">Hours</div>
+        <p>By appointment. Call or text to schedule.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Shine Bright Mobile Detail · Galveston, TX</span><span>Preview designed by Lakestate Digital</span></div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Shine Bright Mobile Detail'], pricing: ['Pricing', 'Shine Bright Mobile Detail'], contact: ['Contact', 'Galveston, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  // Wax sparkles twinkling across the hero.
+  var sp = document.getElementById('sparkles');
+  if (sp && !reduce) {
+    var star = '<path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4Z" fill="currentColor"/>';
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 18 18');
+      s.innerHTML = star;
+      var z = 8 + Math.random() * 16;
+      s.style.width = s.style.height = z + 'px';
+      s.style.left = (Math.random() * 96) + '%';
+      s.style.top = (Math.random() * 70) + '%';
+      s.style.animationDelay = (-Math.random() * 3.2) + 's';
+      s.style.animationDuration = (2.4 + Math.random() * 2.4) + 's';
+      sp.appendChild(s);
+    }
+  }
+})();
+</script>
+</body>
+</html>
