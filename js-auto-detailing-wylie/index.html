@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>J's Auto Detailing</title>
+<meta name="description" content="Auto detailing in Wylie, TX: exterior washes, interior cleaning, waxing and ceramic coating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Layout: warm cream hero with a spinning polish-swirl badge, editorial serif headings, navy and gold accents. */
+:root {
+  --navy: #1d2a44;
+  --navy-2: #24345a;
+  --gold: #c8963e;
+  --gold-soft: #ecd9b4;
+  --bg: #f7f1e6;
+  --surface: #fffaf1;
+  --fg: #1b2235;
+  --muted: #5f6475;
+  --line: #e4d9c5;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12172a; --surface: #1a2036; --fg: #f1ebdf; --muted: #aeb0bd; --line: #2c3450; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12172a; --surface: #1a2036; --fg: #f1ebdf; --muted: #aeb0bd; --line: #2c3450; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--navy); color: var(--gold-soft); font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.top { border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.35rem/1 var(--display); letter-spacing: -.01em; }
+.brand-text i { color: var(--gold); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 500 .95rem/1 var(--body); text-decoration: none; color: var(--muted); padding: .6rem .8rem; border-radius: 6px; }
+.links a:hover { color: var(--fg); }
+.links a[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
+
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; padding-block: 4rem 4.5rem; }
+.hero .wrap > * { min-width: 0; }
+.overline { font: 600 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 700 clamp(2.6rem, 6.6vw, 5rem)/1.02 var(--display); letter-spacing: -.025em; margin: 1rem 0 1.3rem; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+.lede { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease, background .15s ease; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-2); transform: translateY(-2px); }
+.btn-outline { border: 1.5px solid var(--fg); color: var(--fg); }
+.btn-outline:hover { background: var(--surface); }
+
+.badge { position: relative; width: min(360px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.swirl { position: absolute; inset: 14%; border-radius: 50%; background: conic-gradient(from 0deg, #1d2a44, #3a5286, #c8963e, #f3e2bd, #1d2a44 55%, #2c3e66, #c8963e, #1d2a44); filter: saturate(1.05); animation: spin 14s linear infinite; box-shadow: 0 30px 60px -25px rgba(29,42,68,.55); }
+.swirl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%); }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 30s linear infinite reverse; }
+.ring text { font: 600 13px var(--body); letter-spacing: .32em; fill: var(--fg); text-transform: uppercase; }
+.badge .core { position: absolute; inset: 37%; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font: 700 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); color: var(--navy); box-shadow: 0 0 0 4px var(--gold); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge .core { color: var(--gold-soft); } }
+:root[data-theme="dark"] .badge .core { color: var(--gold-soft); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-sub { padding-block: 3.5rem 1rem; }
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.4rem; }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 3rem)/1.06 var(--display); letter-spacing: -.02em; margin: .6rem 0 1rem; text-wrap: balance; }
+h2 em { font-style: italic; font-weight: 500; color: var(--gold); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 3rem; }
+.item { display: flex; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid var(--line); }
+.item .dot { flex: none; width: 12px; height: 12px; margin-top: .55rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--gold-soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .item .dot { box-shadow: 0 0 0 5px rgba(200,150,62,.25); } }
+.item h3 { font: 600 1.35rem/1.2 var(--display); margin: 0 0 .25rem; }
+.item p { margin: 0; color: var(--muted); }
+
+.story { background: var(--navy); color: #eef0f6; }
+.story .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center; }
+.story .wrap > * { min-width: 0; }
+.story blockquote { margin: 0; font: italic 500 clamp(1.6rem, 3.6vw, 2.3rem)/1.25 var(--display); color: var(--gold-soft); }
+.story p { color: #c3c8d8; margin: 0 0 1rem; }
+.story .overline { color: var(--gold); }
+.story ol { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 1rem; counter-reset: s; }
+.story li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; color: #dfe3ee; }
+.story li::before { content: counter(s); font: 700 1.6rem/1 var(--display); color: var(--gold); }
+.story li b { color: #fff; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem; }
+.fact h3 { font: 600 1.4rem/1.2 var(--display); margin: .5rem 0 .4rem; }
+.fact p { margin: 0; color: var(--muted); }
+
+.call { text-align: center; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: clamp(2rem, 6vw, 3.6rem) 1rem; }
+.call .num { display: inline-block; font: 700 clamp(2rem, 7vw, 3.4rem)/1 var(--display); text-decoration: none; margin: .6rem 0 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+.call .ctas { justify-content: center; }
+
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 86px; height: 86px; display: block; margin: 0 auto 1rem; }
+
+.contact-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+.contact-grid > * { min-width: 0; }
+.contact-grid .full { grid-column: 1 / -1; }
+@media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 600 .78rem/1.5 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--gold); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 2.6rem 3.4rem; }
+  .badge { width: min(280px, 80%); }
+}
+@media (max-width: 480px) {
+  .info > div { grid-template-columns: 1fr; gap: .2rem; }
+  .links a { padding: .55rem .55rem; font-size: .9rem; }
+  .menu { grid-template-columns: 1fr; }
+}
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: scale(.98) translateY(12px); }
+@media (prefers-reduced-motion: reduce) {
+  .swirl, .ring { animation: none; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for J's Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="J's Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1d2a44"/><circle cx="24" cy="24" r="18" fill="none" stroke="#c8963e" stroke-width="1.6"/><path d="M27 13v15a6 6 0 0 1-12 0" fill="none" stroke="#f7f1e6" stroke-width="3.4" stroke-linecap="round"/><path d="M33 12l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#c8963e"/></svg>
+        <span class="brand-text">J's <i>Auto</i> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" data-view-part="home">
+  <div class="wrap">
+    <div>
+      <div class="overline">Auto detailing · Wylie, Texas</div>
+      <h1>A finish worth <em>a second look.</em></h1>
+      <p class="lede">Exterior washes, interior cleaning, waxing and ceramic coating from a Wylie detailer who learned the trade from his dad.</p>
+      <div class="ctas">
+        <a class="btn btn-navy" href="tel:+14699758710">Call (469) 975-8710</a>
+        <a class="btn btn-outline" href="#contact">Contact J's</a>
+      </div>
+    </div>
+    <div class="badge" aria-hidden="true">
+      <div class="swirl"></div>
+      <svg class="ring" viewBox="0 0 300 300"><defs><path id="circ" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs><text><textPath href="#circ">J's Auto Detailing · Wylie, Texas · Wash · Wax · Coat ·</textPath></text></svg>
+      <div class="core">J's</div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-sub" data-view-part="sub" hidden>
+  <div class="wrap">
+    <div class="overline" id="sub-eyebrow">J's Auto Detailing</div>
+    <h1 id="sub-title">Our work</h1>
+  </div>
+</div>
+
+<main>
+<div class="view" id="view-home">
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="overline rise">The menu</div>
+      <h2 class="rise">Services, <em>done by hand</em></h2>
+      <p class="intro rise">Whether your car needs a quick refresh or lasting protection, J's has a service for it.</p>
+      <div class="menu">
+        <div class="item rise"><span class="dot"></span><div><h3>Exterior wash</h3><p>Careful hand wash, wheels and tires, and a spot-free dry.</p></div></div>
+        <div class="item rise"><span class="dot"></span><div><h3>Interior cleaning</h3><p>Vacuum, seats, carpets, dash, console and glass, cleaned with care.</p></div></div>
+        <div class="item rise"><span class="dot"></span><div><h3>Waxing</h3><p>A hand-applied wax that adds depth to the paint and helps it shed water.</p></div></div>
+        <div class="item rise"><span class="dot"></span><div><h3>Ceramic coating</h3><p>Longer-lasting protection and gloss for drivers who want the shine to stay.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <div class="rise">
+        <div class="overline">Our story</div>
+        <blockquote>Detailing runs in the family. J's owner took after his dad.</blockquote>
+      </div>
+      <div class="rise">
+        <div class="overline">How it works</div>
+        <ol>
+          <li><span><b>Reach out.</b> Call, text or message J's with your vehicle and what it needs.</span></li>
+          <li><span><b>Set a time.</b> Pick a day and time that works with your schedule.</span></li>
+          <li><span><b>Enjoy the shine.</b> Get your car back clean, protected and ready to drive.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap facts">
+      <div class="fact rise">
+        <div class="overline">Hours</div>
+        <h3>By appointment</h3>
+        <p>Call or text to find the next open time.</p>
+      </div>
+      <div class="fact rise">
+        <div class="overline">Service area</div>
+        <h3>Wylie, TX 75098</h3>
+        <p>Serving Wylie and the surrounding DFW area. Ask if you are nearby.</p>
+      </div>
+      <div class="fact rise">
+        <div class="overline">Follow along</div>
+        <h3>Instagram and Facebook</h3>
+        <p>See recent jobs at <a href="https://www.instagram.com/js_auto_.detailing/" target="_blank" rel="noopener">@js_auto_.detailing</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="call rise">
+        <div class="overline">Book your detail</div>
+        <h2>Ready for <em>that shine?</em></h2>
+        <a class="num" href="tel:+14699758710">(469) 975-8710</a>
+        <div class="ctas">
+          <a class="btn btn-navy" href="tel:+14699758710">Call or text</a>
+          <a class="btn btn-outline" href="mailto:jsautodetailingdfw@gmail.com">Send an email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c8963e" stroke-width="2" stroke-dasharray="3 4"/><path d="M24 13l2.6 6.4 6.4 2.6-6.4 2.6L24 31l-2.6-6.4L15 22l6.4-2.6z" fill="#c8963e"/></svg>
+      <div class="overline">Coming soon</div>
+      <h2>Before and after <em>gallery</em></h2>
+      <p class="intro">Photos of washes, interiors, wax jobs and ceramic coatings from around Wylie will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-navy" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3" fill="none" stroke="#c8963e" stroke-width="2"/><path d="M15 16h18M15 23h18M15 30h12" stroke="#c8963e" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="overline">Coming soon</div>
+      <h2>Packages and <em>prices</em></h2>
+      <p class="intro">The full price list is on the way. Until then, call or text J's for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-navy" href="tel:+14699758710">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section style="padding-top:2rem">
+    <div class="wrap contact-grid">
+      <div class="full">
+        <p class="intro" style="margin-bottom:1rem">Call, text, email or message J's Auto Detailing to book.</p>
+      </div>
+      <dl class="info">
+        <div><dt>Phone and text</dt><dd><a href="tel:+14699758710">(469) 975-8710</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:jsautodetailingdfw@gmail.com">jsautodetailingdfw@gmail.com</a></dd></div>
+        <div><dt>Based in</dt><dd>Wylie, TX 75098</dd></div>
+        <div><dt>Service area</dt><dd>Wylie and the surrounding DFW area</dd></div>
+        <div><dt>Hours</dt><dd>By appointment</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/100091712397777" target="_blank" rel="noopener">J's Auto Detailing</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/js_auto_.detailing/" target="_blank" rel="noopener">@js_auto_.detailing</a></dd></div>
+        <div><dt>Current site</dt><dd><a href="https://jordengrogan07.wixsite.com/jsautodetailing" target="_blank" rel="noopener">jsautodetailing on Wix</a></dd></div>
+      </dl>
+      <div class="fact">
+        <div class="overline">Services</div>
+        <h3>What J's offers</h3>
+        <p>Exterior washes · Interior cleaning · Waxing · Ceramic coating</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© J's Auto Detailing · Wylie, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'J\'s Auto Detailing'], pricing: ['Pricing', 'J\'s Auto Detailing'], contact: ['Contact', 'Wylie, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gotta Keep It Clean</title>
+<meta name="description" content="Mobile detailing and pressure washing in Sherman, TX. Hand washed, never rushed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: bright aqua hero with rising soap bubbles and a rolling wave edge, then playful rounded tiles in teal and sunshine yellow. */
+:root {
+  --aqua: #13b5c8;
+  --teal: #064e5a;
+  --teal-2: #0a6574;
+  --sun: #ffd23f;
+  --sun-ink: #2b2100;
+  --bg: #f2fbfc;
+  --surface: #ffffff;
+  --fg: #0b2e35;
+  --muted: #4d6c72;
+  --line: #cfe8ec;
+  --display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #061e23; --surface: #0b2a31; --fg: #e3f6f8; --muted: #97bcc2; --line: #164049; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #061e23; --surface: #0b2a31; --fg: #e3f6f8; --muted: #97bcc2; --line: #164049; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--sun); color: var(--sun-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(170deg, #1fc6d8 0%, #0f9fb3 45%, #0a6574 100%); }
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubbles span { position: absolute; bottom: -60px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.65); background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 12%, rgba(255,255,255,.12) 30%, rgba(255,255,255,.04) 70%); animation: up linear infinite; }
+@keyframes up { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(14px, -50vh); } 100% { transform: translate(-10px, -105vh); opacity: .2; } }
+.wave { position: absolute; left: 0; bottom: -1px; width: 200%; height: 60px; animation: roll 9s linear infinite; }
+.wave path { fill: var(--bg); }
+@keyframes roll { to { transform: translateX(-50%); } }
+.hero .wrap { position: relative; padding-block: 1.2rem 6.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.4rem/1 var(--display); letter-spacing: .01em; text-shadow: 0 2px 0 rgba(6,78,90,.35); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 800 .92rem/1 var(--body); text-decoration: none; color: #e4fbff; padding: .6rem .9rem; border-radius: 999px; }
+.links a:hover { background: rgba(255,255,255,.16); }
+.links a[aria-current="page"] { background: #fff; color: var(--teal); }
+
+.hero-copy { max-width: 720px; }
+.chip { display: inline-block; font: 800 .8rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.4); padding: .55rem .9rem; border-radius: 999px; }
+h1 { font: 400 clamp(2.8rem, 8.4vw, 5.8rem)/.98 var(--display); margin: 1.1rem 0 1.2rem; text-shadow: 0 4px 0 rgba(6,78,90,.35); text-wrap: balance; }
+h1 .hl { color: var(--sun); }
+.lede { font-size: 1.18rem; color: #e6fbff; max-width: 48ch; margin: 0 0 2rem; font-weight: 600; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.02rem/1 var(--body); text-decoration: none; padding: 1rem 1.45rem; border-radius: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-sun { background: var(--sun); color: var(--sun-ink); box-shadow: 0 5px 0 #c99d10; }
+.btn-sun:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #c99d10; }
+.btn-white { background: #fff; color: var(--teal); box-shadow: 0 5px 0 rgba(6,78,90,.35); }
+.btn-white:hover { transform: translateY(-2px); }
+.hero-sub h1 { margin-bottom: 0; }
+
+section { padding-block: 4.2rem; }
+.eyebrow { font: 800 .8rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow { color: var(--aqua); } }
+:root[data-theme="dark"] .eyebrow { color: var(--aqua); }
+h2 { font: 400 clamp(2rem, 4.8vw, 3.1rem)/1.02 var(--display); margin: .55rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: 1.5rem; transition: transform .2s ease, border-color .2s ease; }
+.tile:hover { transform: rotate(-1deg) translateY(-3px); border-color: var(--aqua); }
+.tile .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #e0f7fa; color: var(--teal); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile .ic { background: #0f3b44; color: var(--aqua); } }
+:root[data-theme="dark"] .tile .ic { background: #0f3b44; color: var(--aqua); }
+.tile .ic svg { width: 28px; height: 28px; }
+.tile h3 { font: 400 1.4rem/1.1 var(--display); margin: 1rem 0 .4rem; }
+.tile p { margin: 0; color: var(--muted); }
+.tile.sun { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); }
+.tile.sun p { color: #4a3b06; }
+.tile.sun .ic { background: rgba(255,255,255,.55); color: var(--sun-ink); }
+
+.words { background: var(--teal); color: #e4f8fb; border-radius: 32px; padding: clamp(1.8rem, 5vw, 3.4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; align-items: center; }
+.words > * { min-width: 0; }
+.words .big { font: 400 clamp(1.8rem, 4.2vw, 2.7rem)/1.1 var(--display); color: #fff; margin: 0; }
+.words .big .hl { color: var(--sun); }
+.words .eyebrow { color: var(--sun); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.steps li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; align-items: start; }
+.steps li b { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--sun); color: var(--sun-ink); font: 400 1.2rem/1 var(--display); }
+.steps h3 { font: 800 1.08rem/1.2 var(--body); margin: .15rem 0 .2rem; color: #fff; }
+.steps p { margin: 0; color: #b8e3ea; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 2px dashed var(--line); border-radius: 24px; padding: 1.6rem; }
+.box p { color: var(--muted); margin: .3rem 0 0; }
+.box strong { color: var(--fg); }
+
+.callout { text-align: center; padding-block: 1rem 0; }
+.callout .num { display: inline-block; font: 400 clamp(2.2rem, 8vw, 3.8rem)/1 var(--display); color: var(--teal-2); text-decoration: none; margin: .6rem 0 1.4rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .callout .num { color: var(--aqua); } }
+:root[data-theme="dark"] .callout .num { color: var(--aqua); }
+.callout .ctas { justify-content: center; }
+.callout .btn-white { border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+
+.soon { text-align: center; max-width: 620px; margin: 0 auto; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 92px; height: 92px; display: block; margin: 0 auto 1rem; }
+
+.info { margin: 0; background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: .4rem 1.4rem; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info > div:last-child { border-bottom: 0; }
+.info dt { font: 800 .78rem/1.5 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.info dd a { color: var(--teal-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a { color: var(--aqua); } }
+:root[data-theme="dark"] .info dd a { color: var(--aqua); }
+
+footer { padding-block: 2.2rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 2px dashed var(--line); padding-top: 1.6rem; }
+
+@media (max-width: 480px) {
+  .info { padding: .4rem 1rem; }
+  .info > div { grid-template-columns: 1fr; gap: .2rem; }
+  .links a { padding: .55rem .6rem; font-size: .86rem; }
+}
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.js .rise.pending { opacity: .001; transform: translateY(22px) scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .bubbles span, .wave { animation: none; }
+  .bubbles span { display: none; }
+  .rise, .btn, .tile { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Gotta Keep It Clean by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Gotta Keep It Clean home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd23f"/><circle cx="20" cy="27" r="10" fill="#fff" stroke="#064e5a" stroke-width="2.4"/><circle cx="32" cy="17" r="6" fill="#fff" stroke="#064e5a" stroke-width="2.4"/><circle cx="34" cy="31" r="3.4" fill="#fff" stroke="#064e5a" stroke-width="2"/><path d="M15 24a5 5 0 0 1 4-3.6" fill="none" stroke="#13b5c8" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-text">Gotta Keep It Clean</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy" data-view-part="home">
+      <span class="chip">Mobile detailing + pressure washing · Sherman, TX</span>
+      <h1>Hand washed. <span class="hl">Never rushed.</span></h1>
+      <p class="lede">Mobile detailing for cars, trucks and company vehicles around Sherman, plus pressure washing. Every vehicle is washed by hand, with time taken to get it right.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="tel:+19036478425">Call (903) 647-8425</a>
+        <a class="btn btn-white" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="chip" id="sub-eyebrow">Gotta Keep It Clean</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C120 0 240 0 360 30 S600 60 720 30 S960 0 1080 30 S1320 60 1440 30 V60 H0 Z"/></svg>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow rise">What we clean</div>
+      <h2 class="rise">From daily drivers to work trucks</h2>
+      <p class="intro rise">Gotta Keep It Clean comes to you with everything needed for a careful, by-hand job.</p>
+      <div class="tiles">
+        <article class="tile rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div>
+          <h3>Mobile detailing</h3>
+          <p>Inside and out, done at your home or work around Sherman.</p>
+        </article>
+        <article class="tile rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Hand wash</h3>
+          <p>No brushes, no shortcuts. Every vehicle is hand washed with care.</p>
+        </article>
+        <article class="tile rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg></div>
+          <h3>Company trucks</h3>
+          <p>Full details on work trucks and business vehicles, so your fleet looks sharp.</p>
+        </article>
+        <article class="tile sun rise">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h8l2 2h3M16 10l5-3M16 10l5 0M16 10l5 3"/><path d="M5 8v8h4"/></svg></div>
+          <h3>Pressure washing</h3>
+          <p>Pressure washing services too. Call or text to ask about your project.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="words rise">
+        <div>
+          <div class="eyebrow">In our words</div>
+          <p class="big">"I hand wash and <span class="hl">take my time</span> on all autos I clean."</p>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:1rem">How it works</div>
+          <ol class="steps">
+            <li><b>1</b><div><h3>Call or text</h3><p>Tell us about your vehicle or pressure washing job.</p></div></li>
+            <li><b>2</b><div><h3>We come to you</h3><p>Pick a time and we show up at your home or business.</p></div></li>
+            <li><b>3</b><div><h3>Clean, done right</h3><p>Hand washed and finished without rushing.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap pair">
+      <div class="box rise">
+        <div class="eyebrow">Hours</div>
+        <h2 style="font-size:1.9rem">By appointment</h2>
+        <p>Call or text to set a time that works for you.</p>
+      </div>
+      <div class="box rise">
+        <div class="eyebrow">Service area</div>
+        <h2 style="font-size:1.9rem">Sherman and nearby</h2>
+        <p>Based in <strong>Sherman, TX</strong> and serving the surrounding area. Not sure if you're in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap callout rise">
+      <div class="eyebrow">Book it</div>
+      <h2>Let's get it clean</h2>
+      <a class="num" href="tel:+19036478425">(903) 647-8425</a>
+      <div class="ctas">
+        <a class="btn btn-sun" href="tel:+19036478425">Call or text</a>
+        <a class="btn btn-white" href="mailto:Eselgallo72@gmail.com">Send an email</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="27" r="13" fill="none" stroke="#13b5c8" stroke-width="2.4"/><circle cx="35" cy="14" r="6" fill="none" stroke="#13b5c8" stroke-width="2.4"/><circle cx="38" cy="31" r="3" fill="#ffd23f"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real details, company trucks and pressure washing jobs from around Sherman will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-sun" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="8" fill="none" stroke="#13b5c8" stroke-width="2.4"/><path d="M15 17h18M15 24h18M15 31h11" stroke="#13b5c8" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for details and pressure washing is on the way. Until then, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-sun" href="tel:+19036478425">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap pair" style="align-items:start">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email or message Gotta Keep It Clean.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19036478425">(903) 647-8425</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Eselgallo72@gmail.com">Eselgallo72@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Sherman, TX</dd></div>
+          <div><dt>Service area</dt><dd>Sherman and nearby. Mobile service at your home or business.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Gotta-Keep-It-Clean-100093381229248/" target="_blank" rel="noopener">Gotta Keep It Clean</a></dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <div class="eyebrow">Services</div>
+        <p style="margin-top:.8rem">Mobile detailing · Full details · Hand washes · Company and work trucks · Pressure washing</p>
+        <div class="eyebrow" style="margin-top:1.6rem">Faster quotes</div>
+        <p>Text a photo of your vehicle or the area to be pressure washed for a quicker quote.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Gotta Keep It Clean · Sherman, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Gotta Keep It Clean'], pricing: ['Pricing', 'Gotta Keep It Clean'], contact: ['Contact', 'Sherman, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Soap bubbles drifting up through the hero.
+  var host = document.getElementById('bubbles');
+  if (host && !reduce) {
+    for (var i = 0; i < 18; i++) {
+      var b = document.createElement('span');
+      var s = 10 + Math.random() * 38;
+      b.style.width = s + 'px'; b.style.height = s + 'px';
+      b.style.left = (Math.random() * 96) + '%';
+      b.style.animationDuration = (7 + Math.random() * 9) + 's';
+      b.style.animationDelay = (-Math.random() * 14) + 's';
+      host.appendChild(b);
+    }
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

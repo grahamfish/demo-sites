@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>blackstar automotive detailing</title>
+<meta name="description" content="Automotive detailing in Edinburg and across the 956. Book online or text to schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; }
+.hero-inner { position: relative; z-index: 1; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+h2 { margin: .6rem 0 1rem; text-wrap: balance; }
+h2.mini { font-size: 1.6rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-text); font-weight: 600; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.book-sec { padding-top: 0; }
+.book { padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; justify-items: start; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { text-decoration: none; font-variant-numeric: tabular-nums; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.sub-h1 { margin: .6rem 0 0; }
+.hero-sub { padding-block: 1rem 3.5rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; display: grid; place-items: center; color: var(--accent-text); border: 2px dashed currentColor; border-radius: 50%; margin-bottom: 1rem; }
+.soon-mark svg { width: 34px; height: 34px; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; font-size: .85rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+:root {
+  --bg: #f3f4f7; --surface: #ffffff; --fg: #0c0e14; --muted: #5a6070; --line: #dde0e8;
+  --accent: #5ee6d7; --accent-text: #0b8478; --night: #07080d; --night-2: #11131d;
+  --ribbon-bg: #5ee6d7; --ribbon-fg: #04201d;
+  --display: "Syncopate", "Arial Black", sans-serif; --body: "Manrope", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0a0b11; --surface: #12141d; --fg: #e9ebf2; --muted: #9aa1b3; --line: #22263a; --accent-text: #5ee6d7; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0a0b11; --surface: #12141d; --fg: #e9ebf2; --muted: #9aa1b3; --line: #22263a; --accent-text: #5ee6d7; color-scheme: dark; }
+.hero { background: radial-gradient(70% 60% at 50% 120%, #123a4a 0%, transparent 70%), linear-gradient(180deg, #030409, var(--night-2)); color: #eef2f8; text-align: center; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.horizon { position: absolute; left: -10%; right: -10%; bottom: -60px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(94,230,215,.35), transparent); filter: blur(10px); }
+.nav { text-align: left; }
+.brand { color: #fff; }
+.brand-text { font: 700 .92rem/1 var(--display); letter-spacing: .08em; text-transform: lowercase; display: flex; flex-direction: column; gap: .3rem; }
+.brand-text small { font: 600 .62rem/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
+.links a { color: #c9cede; border-radius: 6px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.hero-home { padding-block: 3rem 5.5rem; display: flex; flex-direction: column; align-items: center; }
+.eyebrow { font: 600 .74rem/1.4 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(2rem, 6.4vw, 4.4rem)/1.08 var(--display); letter-spacing: -.02em; text-transform: uppercase; margin: 1rem 0 1.3rem; max-width: 16ch; text-wrap: balance; }
+h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+.lede { font-size: 1.1rem; color: #b8c0d3; max-width: 50ch; margin: 0 0 2rem; }
+.ctas { justify-content: center; }
+.btn { border-radius: 4px; letter-spacing: .02em; }
+.btn-primary { background: var(--accent); color: #04201d; box-shadow: 0 0 0 0 rgba(94,230,215,.5); animation: pulse 2.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(94,230,215,.45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(94,230,215,0); } }
+.btn-ghost { border: 1px solid rgba(255,255,255,.3); color: #fff; }
+.facts { list-style: none; padding: 0; margin: 2.6rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; font-size: .9rem; color: #a9b1c5; }
+.facts b { color: #fff; font-weight: 700; margin-right: .3rem; }
+.sub-h1 { font: 700 clamp(2rem, 6vw, 3.6rem)/1.05 var(--display); text-transform: uppercase; }
+h2 { font: 700 clamp(1.5rem, 3.6vw, 2.3rem)/1.15 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+h2.mini { font-size: 1.3rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; position: relative; }
+.svc::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--accent); transition: width .35s ease; }
+.svc:hover::after { width: 100%; }
+.svc h3 { font: 800 1.15rem/1.2 var(--body); }
+.band { background: var(--night); color: #e9ebf2; --muted: #9aa1b3; }
+.band .sec-eyebrow, .band .step::before { color: var(--accent); }
+.step::before { font: 700 2.4rem/1 var(--display); }
+.step h3 { font: 800 1.1rem/1.3 var(--body); }
+.book { background: linear-gradient(135deg, var(--night), #142a33); color: #eef2f8; border-radius: 4px; border: 1px solid rgba(94,230,215,.35); }
+.book .sec-eyebrow { color: var(--accent); }
+.book p { color: #b8c0d3; }
+.phone { font: 700 clamp(1.4rem, 4.5vw, 2.1rem)/1 var(--display); color: var(--accent); }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for blackstar automotive detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas><div class="horizon" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="blackstar automotive detailing home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#07080d" stroke="#5ee6d7" stroke-width="2"/><path d="M24 9l3.6 10.4L38 24l-10.4 3.6L24 38l-3.6-10.4L10 24l10.4-4.6z" fill="#5ee6d7"/><circle cx="24" cy="24" r="3" fill="#07080d"/></svg><span class="brand-text">blackstar<small>automotive detailing</small></span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Auto detailing · Edinburg, TX · Servicing the 956</div>
+      <h1>Paint so deep it <em>holds the stars.</em></h1>
+      <p class="lede">Detailing for sports cars, SUVs and sedans across Edinburg and the Rio Grande Valley. Book a time online, or DM or text to set it up.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://blackstarautomotivedetailing.setmore.com/" target="_blank" rel="noopener">Book online</a>
+        <a class="btn btn-ghost" href="sms:+19562216367">Text 956-221-6367</a>
+      </div>
+      <ul class="facts">
+        <li><b>Open daily</b> 7 AM to 6 PM</li>
+        <li><b>Online booking</b> through Setmore</li>
+        <li><b>Edinburg</b> and the 956</li>
+      </ul>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">blackstar automotive detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Every surface, every ride</h2>
+      <p class="intro rise">Sports cars, SUVs and sedans all get the same careful hands. Text a few photos and we will tell you what your vehicle needs.</p>
+      <div class="services">
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 4H6z"/><path d="M8 17v3M16 17v3"/></svg><h3>Interior detail</h3><p>Seats, carpets, dash, vents and glass, cleaned top to bottom. Tough stains on seats are worked out by hand.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior wash and detail</h3><p>A careful hand wash, wheels and tires, and a finish that leaves the paint glossy.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Sports cars and sedans</h3><p>Gentle methods and quality products for low-slung paint, trim and leather.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>SUVs and family cars</h3><p>Third rows, cargo areas and car seats: the spots family life hits hardest.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Booked in a minute</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Pick your time</h3><p>Book online through our Setmore page, or DM or text 956-221-6367.</p></div>
+        <div class="step rise"><h3>Tell us about the car</h3><p>Let us know the vehicle and what bothers you most: stains, dull paint, pet hair.</p></div>
+        <div class="step rise"><h3>Drive away shining</h3><p>Your vehicle is clean inside and out, ready for the road.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Open seven days</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Tuesday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Wednesday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Thursday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Friday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Saturday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Sunday</td><td>7 AM - 6 PM</td></tr>
+        </table>
+        
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Edinburg and the 956</h2>
+        <p class="area rise">Based in <strong>Edinburg, TX</strong> and servicing the 956, including McAllen and the surrounding Rio Grande Valley. Not sure if you are in range? Send a text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book-sec">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Get on the schedule</h2>
+        <p>Book online in under a minute, or DM or text us and we will find a time that works.</p>
+        <a class="phone" href="tel:+19562216367">(956) 221-6367</a>
+        <div class="ctas"><a class="btn btn-primary" href="https://blackstarautomotivedetailing.setmore.com/" target="_blank" rel="noopener">Book on Setmore</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <div class="soon-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><path d="M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></div>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Edinburg and the Valley are on the way: interiors brought back, stains gone and paint that shines.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <div class="soon-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package details and prices are coming soon. Until then, text 956-221-6367 with your vehicle for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19562216367">Call or text for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or DM or text us directly.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><span class="sel">(956) 221-6367</span></dd></div>
+          <div><dt>Email</dt><dd><span class="sel">blackstar.automotivedetailing@gmail.com</span></dd></div>
+          <div><dt>Based in</dt><dd>Edinburg, TX</dd></div>
+          <div><dt>Service area</dt><dd>Edinburg, McAllen and the 956</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://blackstarautomotivedetailing.setmore.com/" target="_blank" rel="noopener">Setmore booking page</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61566450680285" target="_blank" rel="noopener">blackstar automotive detailing</a></dd></div>
+          <div><dt>Hours</dt><dd>Every day, 7 AM to 6 PM</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="mini">Open seven days</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Monday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Tuesday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Wednesday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Thursday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Friday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Saturday</td><td>7 AM - 6 PM</td></tr>
+          <tr><td>Sunday</td><td>7 AM - 6 PM</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detail · Exterior wash and detail · Sports cars and sedans · SUVs and family cars</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© blackstar automotive detailing · Edinburg, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work":["Our work","blackstar automotive detailing"],"pricing":["Pricing","blackstar automotive detailing"],"contact":["Contact","Edinburg, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.documentElement.setAttribute('data-view', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  var c = document.getElementById('sky');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, stars = [], meteor = null, t = 0;
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = []; var n = Math.round(Math.min(220, W * H / 4200)); for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28, s: .01 + Math.random() * .03 }); }
+  function frame() {
+    t++; ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) { var s = stars[i]; var a = .35 + .65 * (0.5 + 0.5 * Math.sin(s.p + t * s.s));
+      ctx.fillStyle = 'rgba(230,245,255,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); }
+    if (!meteor && Math.random() < .006) meteor = { x: Math.random() * W * .7 + W * .2, y: Math.random() * H * .3, l: 0 };
+    if (meteor) { meteor.l += 1; var mx = meteor.x - meteor.l * 7, my = meteor.y + meteor.l * 3.5;
+      var g = ctx.createLinearGradient(mx, my, mx + 90, my - 45); g.addColorStop(0, 'rgba(94,230,215,.9)'); g.addColorStop(1, 'rgba(94,230,215,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + 90, my - 45); ctx.stroke();
+      if (meteor.l > 60) meteor = null; }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size); frame();
+})();
+</script>
+</body>
+</html>

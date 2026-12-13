@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apex Auto Detailing</title>
+<meta name="description" content="Professional mobile auto detailing in Wylie, TX and surrounding areas. Interior and exterior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: angled carbon hero with racing light streaks, then warm-grey pages with ruled service rows. */
+:root {
+  --carbon: #121214;
+  --carbon-2: #1c1c20;
+  --red: #e1262f;
+  --red-ink: #ffffff;
+  --bg: #f4f2f0;
+  --surface: #ffffff;
+  --fg: #18181b;
+  --muted: #615d5a;
+  --line: #ded9d4;
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e0e10; --surface: #17171a; --fg: #efece9; --muted: #a8a29d; --line: #2a2a2e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #17171a; --fg: #efece9; --muted: #a8a29d; --line: #2a2a2e; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.ribbon { background: var(--carbon); color: #f1f1f1; font: 600 .8rem/1.35 var(--body); text-align: center; border-bottom: 3px solid var(--red); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(70% 90% at 50% 0%, #2a2a31 0%, transparent 70%), var(--carbon); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 100%); }
+.streaks { position: absolute; inset: 0; pointer-events: none; }
+.streaks i { position: absolute; left: 0; height: 2px; width: 32%; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(225,38,47,.9), #fff); opacity: 0; animation: streak 2.8s cubic-bezier(.5,0,.2,1) infinite; }
+.streaks i:nth-child(1) { top: 22%; animation-delay: 0s; }
+.streaks i:nth-child(2) { top: 38%; animation-delay: .7s; width: 22%; }
+.streaks i:nth-child(3) { top: 55%; animation-delay: 1.4s; width: 40%; }
+.streaks i:nth-child(4) { top: 71%; animation-delay: 2.1s; width: 18%; }
+.streaks i:nth-child(5) { top: 84%; animation-delay: 1.05s; width: 28%; }
+.streaks i:nth-child(6) { top: 12%; animation-delay: 1.75s; width: 26%; }
+@keyframes streak { 0% { transform: translateX(-110%); opacity: 0; } 15% { opacity: .9; } 70% { opacity: .5; } 100% { transform: translateX(330%); opacity: 0; } }
+.hero .chev { position: absolute; right: -6%; top: 50%; width: min(620px, 70vw); transform: translateY(-50%); opacity: .07; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.3rem 6.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 800 1.4rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.brand-text span { color: var(--red); }
+.links { display: flex; flex-wrap: wrap; }
+.links a { font: 700 .95rem/1 var(--display); text-transform: uppercase; letter-spacing: .1em; text-decoration: none; color: #bdbdc4; padding: .7rem .85rem; border-bottom: 2px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+
+.center { text-align: center; max-width: 860px; margin: 0 auto; }
+.over { font: 700 .95rem/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--red); }
+h1 { font: 900 clamp(3rem, 10vw, 7rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; margin: 1rem 0 1.3rem; }
+h1 .out { color: transparent; -webkit-text-stroke: 2px #fff; }
+.lede { color: #c9c9cf; font-size: 1.15rem; max-width: 52ch; margin: 0 auto 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.center .ctas { justify-content: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: 800 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; padding: 1.05rem 1.6rem; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background .15s ease, transform .15s ease; }
+.btn-red { background: var(--red); color: var(--red-ink); }
+.btn-red:hover { background: #c71d25; transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.1); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.18); }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2.6rem; font: 600 .95rem/1.3 var(--body); color: #a9a9b1; }
+.stats b { color: #fff; }
+.hero-sub h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); margin-bottom: 0; }
+
+section { padding-block: 4.4rem; }
+.label { font: 700 .9rem/1 var(--display); letter-spacing: .26em; text-transform: uppercase; color: var(--red); }
+h2 { font: 800 clamp(2.1rem, 5vw, 3.4rem)/.95 var(--display); text-transform: uppercase; margin: .5rem 0 1rem; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.rows { border-top: 2px solid var(--fg); }
+.row { display: grid; grid-template-columns: 4.5rem 1fr 1.4fr; gap: 1.2rem; align-items: baseline; padding: 1.4rem 0; border-bottom: 1px solid var(--line); transition: padding .2s ease, background .2s ease; }
+.row:hover { background: var(--surface); padding-left: .8rem; }
+.row .n { font: 900 2rem/1 var(--display); color: var(--red); }
+.row h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: 0; }
+.row p { margin: 0; color: var(--muted); }
+
+.dark { background: var(--carbon-2); color: #ececf0; }
+.dark .intro { color: #a9a9b1; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.step { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); padding: 1.6rem; position: relative; }
+.step::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 4px; background: var(--red); }
+.step b { font: 900 1rem/1 var(--display); letter-spacing: .2em; color: var(--red); }
+.step h3 { font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; margin: .6rem 0 .4rem; color: #fff; }
+.step p { margin: 0; color: #b4b4bb; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.split > * { min-width: 0; }
+.panel { border-left: 4px solid var(--red); padding: .4rem 0 .4rem 1.4rem; }
+.panel p { color: var(--muted); margin: 0; }
+.panel strong { color: var(--fg); }
+
+.cta-bar { background: var(--red); color: #fff; padding: clamp(1.8rem, 5vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 24px 100%, 0 calc(100% - 24px)); }
+.cta-bar h2 { margin: 0; color: #fff; }
+.cta-bar .num { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); letter-spacing: .02em; text-decoration: none; color: #fff; }
+.cta-bar p { margin: .4rem 0 0; color: #ffe2e3; }
+.cta-bar .btn { background: var(--carbon); color: #fff; }
+
+.soon { text-align: center; max-width: 640px; margin: 0 auto; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 90px; height: 90px; display: block; margin: 0 auto 1rem; }
+
+.info { margin: 0; border-top: 2px solid var(--fg); }
+.info > div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 700 .9rem/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.tags span { font: 700 .9rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: .6rem .8rem; background: var(--surface); border: 1px solid var(--line); }
+
+footer { background: var(--carbon); color: #9a9aa2; padding-block: 2.2rem; font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 640px) {
+  .row { grid-template-columns: 3rem 1fr; }
+  .row p { grid-column: 2; }
+  .info > div { grid-template-columns: 1fr; gap: .2rem; }
+  .links a { padding: .6rem .55rem; font-size: .88rem; letter-spacing: .06em; }
+  h1 .out { -webkit-text-stroke-width: 1.5px; }
+}
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateX(-18px); }
+@media (prefers-reduced-motion: reduce) {
+  .streaks i { animation: none; opacity: 0; }
+  .rise, .btn, .row { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Apex Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="chev" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 55 L50 8 L95 55 L78 55 L50 26 L22 55 Z" fill="#fff"/></svg>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Apex Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42 L24 6 L44 42 Z" fill="#e1262f"/><path d="M14 42 L24 24 L34 42 Z" fill="#121214"/><path d="M9 36 h30" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>
+        <span class="brand-text"><span>Apex</span> Auto Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="center" data-view-part="home">
+      <div class="over">Mobile auto detailing · Wylie, TX</div>
+      <h1>Peak clean.<br><span class="out">Zero hassle.</span></h1>
+      <p class="lede">A professional mobile detailing company serving Wylie, Sachse and the surrounding areas. Interior and exterior work, done right where your car is parked.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="tel:+14699255148">Call or text 469-925-5148</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <div class="stats">
+        <span><b>Mobile</b> service, we come to you</span>
+        <span><b>Interior</b> and <b>exterior</b> specialists</span>
+        <span><b>Wylie</b> and Sachse area</span>
+      </div>
+    </div>
+
+    <div class="center hero-sub" data-view-part="sub" hidden>
+      <div class="over" id="sub-eyebrow">Apex Auto Detailing</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Built for daily drivers</h2>
+      <p class="intro rise">Apex specializes in interior and exterior detailing. Tell us what your vehicle needs and we will put together the right job for it.</p>
+      <div class="rows">
+        <div class="row rise"><span class="n">01</span><h3>Interior detail</h3><p>Vacuum, seats, carpets, mats, dash, console, vents and glass, cleaned top to bottom.</p></div>
+        <div class="row rise"><span class="n">02</span><h3>Exterior detail</h3><p>Hand wash, wheels, tires and trim, finished for a clean, glossy look.</p></div>
+        <div class="row rise"><span class="n">03</span><h3>Full inside and out</h3><p>Both together, for a vehicle that looks and feels refreshed.</p></div>
+        <div class="row rise"><span class="n">04</span><h3>At home or work</h3><p>Fully mobile. Your driveway, apartment lot or office parking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="label rise">How it works</div>
+      <h2 class="rise">Book. We roll up. Done.</h2>
+      <div class="steps">
+        <div class="step rise"><b>Step 1</b><h3>Call or text</h3><p>Reach Apex at 469-925-5148 and tell us about your vehicle.</p></div>
+        <div class="step rise"><b>Step 2</b><h3>Pick a time</h3><p>We set a time that fits your day and come to your location.</p></div>
+        <div class="step rise"><b>Step 3</b><h3>Drive clean</h3><p>Walk out to a detailed vehicle without leaving home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel rise">
+        <div class="label">Hours</div>
+        <h2 style="font-size:2rem">By appointment</h2>
+        <p>Every detail is scheduled ahead. <strong>Call or text</strong> to check the next open time.</p>
+      </div>
+      <div class="panel rise">
+        <div class="label">Service area</div>
+        <h2 style="font-size:2rem">Wylie, Sachse and nearby</h2>
+        <p>Based in <strong>Wylie, TX</strong> and serving the Wylie and Sachse area and surrounding communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-bar rise">
+        <div>
+          <h2>Ready when you are</h2>
+          <p>Call or text for a quote and the next open time.</p>
+        </div>
+        <a class="num" href="tel:+14699255148">469-925-5148</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42 L24 6 L44 42 Z" fill="none" stroke="#e1262f" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 20v10M24 34v2" stroke="#e1262f" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Real interiors and exteriors from around Wylie and Sachse will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-red" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" fill="none" stroke="#e1262f" stroke-width="2.4"/><path d="M15 16h18M15 24h18M15 32h11" stroke="#e1262f" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full pricing is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-red" href="tel:+14699255148">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email Apex Auto Detailing.</p>
+        <dl class="info">
+          <div><dt>Call or text</dt><dd><a href="tel:+14699255148">469-925-5148</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:LMautoservices@gmail.com">LMautoservices@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Wylie, TX</dd></div>
+          <div><dt>Service area</dt><dd>Wylie, Sachse and surrounding areas. Mobile service at your home or work.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/100090184401286" target="_blank" rel="noopener">Apex Auto Detailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="label">Services</div>
+        <div class="tags"><span>Interior detailing</span><span>Exterior detailing</span><span>Full inside and out</span><span>Mobile service</span></div>
+        <div class="cta-bar" style="margin-top:2rem">
+          <div><h2 style="font-size:1.8rem">Text us a photo</h2><p>Send a picture of your vehicle for a faster quote.</p></div>
+          <a class="btn" href="sms:+14699255148">Text Apex</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Apex Auto Detailing · Wylie, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Apex Auto Detailing'], pricing: ['Pricing', 'Apex Auto Detailing'], contact: ['Contact', 'Wylie, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

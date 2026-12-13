@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Space City Mobile Detailing</title>
+<meta name="description" content="Mobile car washes and detailing in Tomball, TX. Washes, wax and details for cars, trucks and SUVs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: a night-sky hero with a twinkling starfield and an orbiting ring around the headline; a cool lavender-white page below with rounded "capsule" cards. */
+:root {
+  --night: #0c0a26;
+  --night-2: #1a1550;
+  --violet: #7b5cff;
+  --mint: #5ef2c2;
+  --mint-ink: #04231a;
+  --bg: #f4f3fb;
+  --surface: #ffffff;
+  --fg: #16142e;
+  --muted: #5f5c7a;
+  --line: #e2dff2;
+  --display: "Syncopate", "Arial Black", sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e0c24; --surface: #17143a; --fg: #ecebfa; --muted: #a29fc4; --line: #2a2658; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e0c24; --surface: #17143a; --fg: #ecebfa; --muted: #a29fc4; --line: #2a2658; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--mint); color: var(--mint-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .5rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(70% 60% at 75% 30%, #2c2380 0%, transparent 70%), radial-gradient(50% 50% at 10% 90%, #3b1d6e 0%, transparent 70%), var(--night); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 .92rem/1.15 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.brand-text small { display: block; font: 500 .7rem/1.3 var(--body); letter-spacing: .22em; color: var(--mint); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: .25rem; }
+.links a { font: 500 .88rem/1 var(--body); text-decoration: none; padding: .55rem .9rem; border-radius: 999px; color: #d9d6f5; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { background: var(--mint); color: var(--mint-ink); font-weight: 700; }
+
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font: 700 .72rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--mint); }
+h1 { font: 700 clamp(1.9rem, 5.4vw, 3.7rem)/1.08 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 1rem 0 1.2rem; }
+h1 .glow { color: var(--mint); text-shadow: 0 0 24px rgba(94,242,194,.45); }
+.lede { font-size: 1.12rem; color: #cfcbef; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .98rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-mint { background: var(--mint); color: var(--mint-ink); box-shadow: 0 0 0 0 rgba(94,242,194,.5); }
+.btn-mint:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(94,242,194,.5); }
+.btn-ghost { border: 1px solid rgba(255,255,255,.3); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+.orbit { position: relative; width: min(320px, 100%); aspect-ratio: 1; margin-inline: auto; }
+.orbit svg { width: 100%; height: 100%; display: block; }
+.orbit .spin { transform-origin: 160px 160px; animation: orbit 14s linear infinite; }
+.orbit .spin2 { transform-origin: 160px 160px; animation: orbit 22s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.hero-sub h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); margin-bottom: 0; }
+
+section { padding-block: 4.4rem; }
+.label { font: 700 .72rem/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--violet); }
+h2 { font: 700 clamp(1.5rem, 3.6vw, 2.3rem)/1.15 var(--display); text-transform: uppercase; margin: .8rem 0 1rem; letter-spacing: -.01em; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.pods { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+.pod { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 1.7rem 1.5rem; position: relative; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.pod:hover { transform: translateY(-4px); border-color: var(--violet); }
+.pod::after { content: ""; position: absolute; width: 120px; height: 120px; right: -40px; top: -40px; border-radius: 50%; border: 1px dashed var(--line); }
+.pod svg { width: 36px; height: 36px; color: var(--violet); }
+.pod h3 { font: 700 1.2rem/1.2 var(--body); margin: .7rem 0 .35rem; }
+.pod p { margin: 0; color: var(--muted); }
+
+.space-band { background: var(--night); color: #fff; }
+.space-band .intro { color: #b8b4de; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.step .dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--mint); color: var(--mint); font: 700 1rem/1 var(--display); }
+.step h3 { font: 700 1.1rem/1.3 var(--body); margin: .3rem 0 .3rem; }
+.step p { margin: 0; color: #b8b4de; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 1.8rem; }
+.panel p { color: var(--muted); margin: 0 0 1rem; }
+.panel strong { color: var(--fg); }
+
+.book { border-radius: 32px; padding: clamp(2rem, 5vw, 3.4rem); background: radial-gradient(80% 120% at 100% 0%, #3a2c9e 0%, transparent 60%), var(--night-2); color: #fff; display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #cfcbef; max-width: 52ch; }
+.phone { font: 700 clamp(1.4rem, 5vw, 2.2rem)/1.1 var(--display); color: var(--mint); }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 90px; height: 90px; margin-bottom: 1rem; color: var(--violet); }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 700 .74rem/1.5 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--violet); font-weight: 700; text-decoration: none; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .orbit { width: 220px; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .5rem .65rem; font-size: .84rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .orbit .spin, .orbit .spin2 { animation: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Space City Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Space City Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="12" fill="#7b5cff"/><ellipse cx="24" cy="24" rx="22" ry="7" fill="none" stroke="#5ef2c2" stroke-width="2.4" transform="rotate(-24 24 24)"/><path d="M24 15.5c3 3.6 4.6 5.9 4.6 8.1a4.6 4.6 0 0 1-9.2 0c0-2.2 1.6-4.5 4.6-8.1z" fill="#fff"/></svg>
+        <span class="brand-text">Space City<small>Mobile Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Tomball, Texas · Mobile</div>
+          <h1>A shine that's <span class="glow">out of this world.</span></h1>
+          <p class="lede">Mobile washes, wax and detailing for cars, trucks and big SUVs in the Tomball area. We bring the detail to your driveway.</p>
+          <div class="ctas">
+            <a class="btn btn-mint" href="tel:+12818719237">Call (281) 871-9237</a>
+            <a class="btn btn-ghost" href="#contact">Contact us</a>
+          </div>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <defs><radialGradient id="pl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#a48cff"/><stop offset="1" stop-color="#3a24b8"/></radialGradient></defs>
+            <circle cx="160" cy="160" r="70" fill="url(#pl)"/>
+            <path d="M160 118c13 16 20 26 20 35a20 20 0 0 1-40 0c0-9 7-19 20-35z" fill="#fff" opacity=".92"/>
+            <circle cx="160" cy="160" r="112" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 7"/>
+            <circle cx="160" cy="160" r="148" fill="none" stroke="rgba(94,242,194,.25)"/>
+            <g class="spin"><circle cx="272" cy="160" r="9" fill="#5ef2c2"/><circle cx="272" cy="160" r="16" fill="none" stroke="rgba(94,242,194,.4)"/></g>
+            <g class="spin2"><circle cx="160" cy="12" r="6" fill="#fff"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Space City Mobile Detailing</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="label rise">Services</div>
+      <h2 class="rise">Washes, wax and full details</h2>
+      <p class="intro rise">From a quick wash to a full wash-and-wax detail on a big family hauler, every job is done by hand at your place.</p>
+      <div class="pods">
+        <article class="pod rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Car wash</h3><p>A careful hand wash, wheels and tires included, right where you park.</p>
+        </article>
+        <article class="pod rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/></svg>
+          <h3>Wash and wax</h3><p>A clean finish plus a coat of wax to bring back the gloss and protect the paint.</p>
+        </article>
+        <article class="pod rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h12v6M15 11h3l3 3v1h-6"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg>
+          <h3>Trucks and SUVs</h3><p>Big vehicles welcome, from pickups to full-size SUVs.</p>
+        </article>
+        <article class="pod rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Detailing</h3><p>Ask about a full detail for your vehicle. Call or text to talk it through.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-band">
+    <div class="wrap">
+      <div class="label rise" style="color:var(--mint)">How it works</div>
+      <h2 class="rise">Launch in three steps</h2>
+      <p class="intro rise">No drop-off, no waiting room. Just a phone call.</p>
+      <div class="steps">
+        <div class="step rise"><span class="dot">1</span><div><h3>Call or text</h3><p>Tell us your vehicle and pick a time.</p></div></div>
+        <div class="step rise"><span class="dot">2</span><div><h3>We come to you</h3><p>We roll up to your home and get to work.</p></div></div>
+        <div class="step rise"><span class="dot">3</span><div><h3>Enjoy the shine</h3><p>Step outside to a freshly detailed ride.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel rise">
+        <div class="label">Hours</div>
+        <h2>By appointment</h2>
+        <p>Appointments are set by phone or text. Call <strong>(281) 871-9237</strong> to find a time that works for you.</p>
+      </div>
+      <div class="panel rise">
+        <div class="label">Service area</div>
+        <h2>Tomball and nearby</h2>
+        <p>Based in <strong>Tomball, TX</strong> and serving the surrounding area. Not sure if we reach you? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="label" style="color:var(--mint)">Ready for liftoff</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote, or send an email with your vehicle and what it needs.</p>
+        <div class="phone">(281) 871-9237</div>
+        <div class="ctas"><a class="btn btn-mint" href="tel:+12818719237">Call now</a><a class="btn btn-ghost" href="mailto:Mikeyv713@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="currentColor" opacity=".25"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" transform="rotate(-24 24 24)"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs around Tomball, from quick washes to full wash-and-wax details, will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-mint" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="label">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full pricing is on the way. Until then, call or text (281) 871-9237 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-mint" href="tel:+12818719237">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="label">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email to schedule your wash or detail.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+12818719237">(281) 871-9237</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Mikeyv713@gmail.com">Mikeyv713@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Tomball, TX</dd></div>
+          <div><dt>Service area</dt><dd>Tomball and the surrounding area. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Spacecitydetailhtx/" target="_blank" rel="noopener">facebook.com/Spacecitydetailhtx</a></dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <div class="label">Services</div>
+        <h2 style="font-size:1.3rem">What we offer</h2>
+        <p>Car washes · Wash and wax · Detailing · Trucks and SUVs welcome</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Space City Mobile Detailing · Tomball, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Space City Mobile Detailing'], pricing: ['Pricing', 'Space City Mobile Detailing'], contact: ['Contact', 'Tomball, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    if (window.__sizeStars) window.__sizeStars();
+  }
+  window.addEventListener('hashchange', route);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Twinkling starfield with the occasional shooting star.
+  var c = document.getElementById('stars'), ctx = c.getContext && c.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, stars = [], shot = null, t = 0;
+  function size() {
+    if (!ctx) return;
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = Math.max(1, W * dpr); c.height = Math.max(1, H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    var n = Math.round(Math.min(220, W * H / 3500));
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .2, p: Math.random() * 6.28, s: .01 + Math.random() * .03 });
+    if (reduce) draw();
+  }
+  window.__sizeStars = size;
+  function draw() {
+    ctx.clearRect(0, 0, W, H); t++;
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i]; s.p += s.s;
+      ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p));
+      ctx.fillStyle = i % 9 === 0 ? '#5ef2c2' : '#ffffff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) {
+      if (!shot && Math.random() < .006) shot = { x: Math.random() * W * .6, y: Math.random() * H * .4, l: 0 };
+      if (shot) {
+        shot.l += 1; var x = shot.x + shot.l * 7, y = shot.y + shot.l * 3;
+        var g = ctx.createLinearGradient(x - 70, y - 30, x, y); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.9)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 70, y - 30); ctx.lineTo(x, y); ctx.stroke();
+        if (shot.l > 40) shot = null;
+      }
+      requestAnimationFrame(draw);
+    }
+  }
+  route();
+  if (ctx) { size(); window.addEventListener('resize', size); if (!reduce) draw(); }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
