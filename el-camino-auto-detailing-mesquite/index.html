@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>El Camino Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing in Mesquite, TX. Headlight restoration, deep interior cleaning and exterior washes at your home or work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a sunset highway hero (the road = "el camino") with a moving center line, then a warm sand page. */
+:root {
+  --asphalt: #1b1f27;
+  --asphalt-2: #262b36;
+  --sun: #f4a340;
+  --clay: #d4552a;       /* terracotta accent */
+  --clay-ink: #fff7ef;
+  --teal: #1f6f6b;
+  --bg: #f7f0e5;
+  --surface: #fffaf2;
+  --fg: #221c16;
+  --muted: #6b5f52;
+  --line: #e6d9c6;
+  --display: "Bowlby One SC", Impact, system-ui, sans-serif;
+  --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16130f; --surface: #201b16; --fg: #f3ebe0; --muted: #b3a593; --line: #3a3128; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #16130f; --surface: #201b16; --fg: #f3ebe0; --muted: #b3a593; --line: #3a3128; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.03rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--teal); color: #f2fbf9; font: 500 .82rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #2a1834 0%, #4a2340 45%, #9c3b36 calc(100% - 260px), #ee8a3c calc(100% - 180px), var(--asphalt) calc(100% - 179px), var(--asphalt-2) 100%); }
+.hero.compact { background: linear-gradient(180deg, #3b2140 0%, #8d3a3a 70%, #c65a33 100%); }
+.sunset { position: absolute; left: 50%; top: calc(100% - 180px); width: min(80vw, 460px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, #ffd27a 0%, #f6a43d 55%, rgba(246,164,61,0) 70%); opacity: .9; pointer-events: none; }
+.road { position: absolute; left: 0; right: 0; height: 180px; bottom: 0; pointer-events: none; perspective: 260px; overflow: hidden; }
+.road .plane { position: absolute; left: 50%; bottom: -10%; width: 70%; height: 140%; transform: translateX(-50%) rotateX(62deg); transform-origin: 50% 100%;
+  background: linear-gradient(90deg, transparent 0 6%, rgba(255,255,255,.55) 6% 7%, #2d323d 7% 93%, rgba(255,255,255,.55) 93% 94%, transparent 94%); }
+.road .dash { position: absolute; left: 50%; top: 0; bottom: 0; width: 3%; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, var(--sun) 0 40px, transparent 40px 90px); animation: drive 1.1s linear infinite; }
+@keyframes drive { from { background-position: 0 0; } to { background-position: 0 90px; } }
+.hero .wrap { position: relative; padding-block: 1.4rem 240px; }
+.hero.compact .wrap { padding-bottom: 3rem; }
+.hero.compact .sunset, .hero.compact .road { display: none; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 400 1.05rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 600 .7rem/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; color: #ffd9a8; margin-top: .25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .92rem/1 var(--body); text-decoration: none; color: #ffe9d2; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.links a[aria-current="page"] { background: #fff; color: var(--clay); }
+
+.eyebrow { font: 600 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #ffe0b8; }
+h1 { font: 400 clamp(2.4rem, 7.5vw, 5.2rem)/.98 var(--display); margin: .9rem 0 1.1rem; max-width: 14ch; text-wrap: balance; text-shadow: 0 4px 30px rgba(60,20,30,.35); }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #fff1e2; margin: 0 0 2rem; text-shadow: 0 1px 12px rgba(40,10,30,.6); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--clay); color: var(--clay-ink); box-shadow: 0 6px 0 #8f3417; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #8f3417; }
+.btn-ghost { background: rgba(255,255,255,.1); color: #fff; border: 2px solid rgba(255,255,255,.55); }
+.btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.8rem, 4.4vw, 2.7rem)/1.05 var(--display); margin: .6rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { color: var(--clay); font: 700 .8rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--clay); border-radius: 6px; padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease; }
+.svc:nth-child(2n) { border-top-color: var(--teal); }
+.svc:hover { transform: translateY(-4px) rotate(-.4deg); }
+.svc svg { width: 34px; height: 34px; color: var(--clay); }
+.svc h3 { font: 700 1.2rem/1.2 var(--body); margin: .3rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { position: relative; padding-left: 3.6rem; }
+.step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--asphalt); color: var(--sun); font: 400 1.2rem/1 var(--display); }
+.step h3 { font: 700 1.12rem/1.25 var(--body); margin: .2rem 0 .3rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.note { background: var(--surface); border: 1px dashed var(--clay); border-radius: 8px; padding: 1.3rem 1.4rem; color: var(--muted); }
+.note strong { color: var(--fg); }
+.story { font-size: 1.12rem; border-left: 4px solid var(--teal); padding-left: 1.2rem; color: var(--fg); max-width: 56ch; }
+
+.book { background: var(--asphalt); color: #fff; border-radius: 10px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,163,64,.55), transparent 70%); pointer-events: none; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #d9d2c7; max-width: 52ch; }
+.phone { font: 400 clamp(1.6rem, 5vw, 2.5rem)/1 var(--display); color: var(--sun); user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--clay); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .road .dash { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for El Camino Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="top">
+  <div class="sunset" aria-hidden="true"></div>
+  <div class="road" aria-hidden="true"><div class="plane"><div class="dash"></div></div></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="El Camino Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="10" fill="#d4552a"/>
+          <circle cx="24" cy="21" r="9" fill="#f4a340"/>
+          <rect x="2" y="24" width="44" height="22" rx="0" fill="#1b1f27"/>
+          <path d="M2 36v6a4 4 0 0 0 4 4h36a4 4 0 0 0 4-4v-6" fill="#1b1f27"/>
+          <path d="M20 46l3-22h2l3 22z" fill="#2d323d"/>
+          <path d="M23.6 28h.8l.3 4h-1.4zM23.2 35h1.6l.4 6h-2.4z" fill="#f4a340"/>
+        </svg>
+        <span class="brand-text">El Camino<small>Auto Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile auto detailing · Mesquite, TX</div>
+      <h1>The detail shop comes down your road.</h1>
+      <p class="lede">Deep interior cleaning, exterior washes and headlight restoration, done on-site at your home or job. Clear communication and on-time arrivals, every visit.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+12149516440">Call (214) 951-6440</a>
+        <a class="btn btn-ghost" href="#contact">Text or email us</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">El Camino Auto Detailing</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we take care of</h2>
+      <p class="intro rise">Every job is done right where your vehicle is parked. Tell us what it needs and we will bring the right setup.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 5 0 0 1 16 0"/><path d="M8 13l-1 5M16 13l1 5M12 8v2"/><path d="M3 17h18"/></svg>
+          <h3>Headlight restoration</h3>
+          <p>Cloudy, yellowed lenses cleared up so your headlights look sharp and light the road better.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/><path d="M4 20h16"/></svg>
+          <h3>Deep interior cleaning</h3>
+          <p>Seats, carpets, mats, dash, vents and glass. The everyday mess and the stuff in the cracks.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M10 13a2 2 0 0 0 2 2"/></svg>
+          <h3>Exterior wash</h3>
+          <p>Hand wash of the body, wheels and tires, finished with a clean, streak-free dry.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+          <h3>Full inside and out</h3>
+          <p>Interior and exterior together for a complete reset of your car, truck or SUV.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three stops, zero hassle</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call, text or email</h3><p>Tell us about your vehicle and what it needs. We will set a time that fits your day.</p></div>
+        <div class="step rise"><h3>We pull up on time</h3><p>We come to your house, your job, wherever the car is parked.</p></div>
+        <div class="step rise"><h3>Back on the road clean</h3><p>Look it over with us when we finish. No waiting rooms, no lost afternoon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Our story</div>
+        <h2 class="rise">Started as a hobby</h2>
+        <p class="story rise">El Camino started as a hobby, and it quickly became clear we wanted to give our customers the best service and the best results. There are a lot of detailers out there. What sets us apart is communication and punctuality with every customer.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Hours and area</div>
+        <h2 class="rise">Mesquite and nearby</h2>
+        <div class="note rise"><strong>By appointment.</strong> Based in Mesquite, TX 75149 and fully mobile. Call or text to book a time and to check whether we cover your neighborhood.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow" style="color:var(--sun)">Ready to roll</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a time and a quote on your vehicle, or send an email with a few details and photos.</p>
+        <div class="phone">(214) 951-6440</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+12149516440">Call now</a>
+          <a class="btn btn-ghost" href="mailto:Elcaminodetail@gmail.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="none" stroke="#d4552a" stroke-width="2.4"/><circle cx="24" cy="24" r="7" fill="none" stroke="#1f6f6b" stroke-width="2.4"/><rect x="34" y="14" width="5" height="3" rx="1" fill="#f4a340"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos from real jobs around Mesquite are on the way: restored headlights, cleaned-out interiors and fresh exterior washes.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h18l14 14-18 18L8 26z" fill="none" stroke="#d4552a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#1f6f6b"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing depends on the size and condition of your vehicle. Until the full list is posted, call or text for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+12149516440">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach us by phone, text or email. We will get back to you quickly.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+12149516440">(214) 951-6440</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Elcaminodetail@gmail.com">Elcaminodetail@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Mesquite, TX 75149</dd></div>
+          <div><dt>Service type</dt><dd>Fully mobile. We come to your home or workplace.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Call or text to set a time.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:1.6rem">What we do</h2>
+        <p class="intro" style="margin-bottom:1rem">Headlight restoration · Deep interior cleaning · Exterior washes · Full inside-and-out details</p>
+        <div class="note"><strong>Tip:</strong> send a couple of photos of your vehicle when you text or email and we can give you a more accurate quote.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© El Camino Auto Detailing · Mesquite, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var hero = document.querySelector('.hero');
+  var titles = { work: ['Our work', 'El Camino Auto Detailing'], pricing: ['Pricing', 'El Camino Auto Detailing'], contact: ['Contact', 'Mesquite, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('compact', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

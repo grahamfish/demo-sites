@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>H-Town Auto Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f1ef;--card:#ffffff;--ink:#17161a;--muted:#5b5862;--line:#e0dcd8;--night:#121116;--night2:#1d1b23;--accent:#e11d48;--accent-soft:#ff6b8a;--steel:#a7b0bd;--display:"Archivo Black",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+[hidden]{display:none!important} a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--accent);color:#fff;font:600 .8rem/1.35 var(--body);text-align:center} .ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--night) 0%,var(--night2) 60%,#2a1220 100%)}
+.pad{position:absolute;width:min(620px,120vw);aspect-ratio:1;right:-140px;top:50%;transform:translateY(-50%);border-radius:50%;pointer-events:none;opacity:.55}
+.pad::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0deg 3deg,rgba(255,255,255,0) 3deg 9deg);animation:spin 14s linear infinite}
+.pad::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.55) 0%,rgba(225,29,72,.12) 45%,rgba(0,0,0,0) 70%);border:2px solid rgba(255,255,255,.08)}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(167,176,189,.25);animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;z-index:1;padding-block:1.3rem 4.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3.2rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font:400 1.1rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.links{display:flex;flex-wrap:wrap;gap:0}
+.links a{font:600 .88rem/1 var(--body);text-decoration:none;color:rgba(255,255,255,.8);padding:.7rem .85rem;border-bottom:2px solid transparent;letter-spacing:.04em;text-transform:uppercase}
+.links a:hover{color:#fff}
+.links a[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
+.kicker{font:600 .8rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+h1{font:400 clamp(2.4rem,7.2vw,5rem)/.98 var(--display);margin:1rem 0 1.3rem;max-width:12ch;text-transform:uppercase;text-wrap:balance}
+h1 .shine{background:linear-gradient(100deg,#ff6b8a 0%,#ff6b8a 40%,#fff 50%,#ff6b8a 60%,#ff6b8a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.lede{font-size:1.12rem;max-width:46ch;color:rgba(255,255,255,.84);margin:0 0 1.9rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 .95rem/1 var(--body);text-decoration:none;padding:1rem 1.35rem;letter-spacing:.04em;text-transform:uppercase;transition:transform .15s ease,background .15s ease;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-a{background:var(--accent);color:#fff} .btn-l{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.btn-d{background:var(--night);color:#fff}
+.stamp{display:inline-flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;padding:1rem 1.2rem;border-left:4px solid var(--accent);background:rgba(255,255,255,.06)}
+.stamp div{font-size:.92rem;color:rgba(255,255,255,.85)} .stamp strong{display:block;font:400 1rem/1.2 var(--display);color:#fff;text-transform:uppercase}
+.sub h1{font-size:clamp(2.2rem,6.5vw,4rem);margin-bottom:0}
+section{padding-block:4.5rem}
+.eyebrow{color:var(--accent);font:700 .78rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+h2{font:400 clamp(1.7rem,4.2vw,2.6rem)/1.05 var(--display);margin:.6rem 0 1rem;text-transform:uppercase;text-wrap:balance}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.2rem}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.3rem .3rem;border-bottom:1px solid var(--line);transition:background .2s ease}
+.row:hover{background:var(--card)}
+.row .n{font:400 1.5rem/1 var(--display);color:var(--accent)}
+.row h3{font:600 1.15rem/1.25 var(--body);margin:0 0 .2rem} .row p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--night);color:#fff}
+.band .intro{color:rgba(255,255,255,.72)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:1.5rem}
+.step{border-top:2px solid rgba(255,255,255,.2);padding-top:1.2rem}
+.step .n{font:400 .8rem/1 var(--body);letter-spacing:.2em;color:var(--accent-soft);text-transform:uppercase;font-weight:700}
+.step h3{font:400 1.2rem/1.2 var(--display);margin:.6rem 0 .3rem;text-transform:uppercase} .step p{margin:0;color:rgba(255,255,255,.75)}
+.hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.tile{background:var(--card);border:1px solid var(--line);padding:1.6rem}
+.tile h3{font:400 1.3rem/1.2 var(--display);margin:.5rem 0;text-transform:uppercase} .tile p{margin:0;color:var(--muted)}
+.days{display:flex;gap:.35rem;margin-top:1rem;flex-wrap:wrap}
+.days span{width:2.4rem;height:2.4rem;display:grid;place-items:center;font:700 .78rem/1 var(--body);border:1px solid var(--line);color:var(--muted)}
+.days span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta{background:var(--night2);color:#fff;padding:clamp(2rem,5vw,3.2rem);display:grid;gap:1rem;border-left:6px solid var(--accent)}
+.cta h2{margin:0;color:#fff} .cta p{margin:0;color:rgba(255,255,255,.8)}
+.phone{font:400 clamp(1.8rem,6vw,2.6rem)/1 var(--display);user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center} .soon .intro{margin-inline:auto}
+.soon svg{width:80px;height:80px;margin-bottom:1rem;color:var(--accent)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start} .contact>*{min-width:0}
+.info{margin:0} .info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere} .info dd a{color:var(--accent);font-weight:700}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:640px){.pad{right:-45vw;opacity:.35}}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.links a{padding:.65rem .6rem}}
+@media (prefers-reduced-motion:reduce){.pad::before,.ring,h1 .shine{animation:none}.btn,.row{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for H-Town Auto Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <div class="pad" aria-hidden="true"><div class="ring"></div></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="H-Town Auto Detail home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#e11d48" stroke-width="3"/><circle cx="24" cy="24" r="14" fill="none" stroke="#a7b0bd" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 14v20M32 14v20M16 24h16" stroke="#fff" stroke-width="4" stroke-linecap="square"/></svg><b>H-Town Auto Detail</b></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div data-part="home">
+      <div class="kicker">Solo mobile detailer · Friendswood, TX</div>
+      <h1>Swirls out. <span class="shine">Gloss in.</span></h1>
+      <p class="lede">Washing, claying, sealing, waxing and paint correction, done by one detailer who comes to you on the weekend.</p>
+      <div class="ctas"><a class="btn btn-a" href="#contact">Book a weekend slot →</a><a class="btn btn-l" href="tel:+17138208205">(713) 820-8205</a></div>
+      <div class="stamp"><div><strong>Sat &amp; Sun</strong>7:00 AM – 4:00 PM</div><div><strong>Mobile</strong>We come to you</div></div>
+    </div>
+    <div class="sub" data-part="sub" hidden><div class="kicker">H-Town Auto Detail</div><h1 id="sub-title">Our work</h1></div>
+  </div>
+</header>
+<main>
+<div id="view-home">
+  <section><div class="wrap">
+    <div class="eyebrow">Services</div><h2>Paint care, start to finish</h2><p class="intro">Every job is handled by the same detailer from start to finish. Call or text for a quote on your vehicle.</p>
+    <div class="list">
+      <div class="row"><span class="n">01</span><div><h3>Washing</h3><p>A careful wash to get the surface clean before anything else touches the paint.</p></div></div>
+      <div class="row"><span class="n">02</span><div><h3>Claying</h3><p>Clay treatment lifts bonded contamination so paint feels smooth again.</p></div></div>
+      <div class="row"><span class="n">03</span><div><h3>Polishing &amp; paint correction</h3><p>Machine polishing to bring back depth and clarity.</p></div></div>
+      <div class="row"><span class="n">04</span><div><h3>Scratch &amp; swirl removal</h3><p>Swirl marks and light scratches worked out of the finish.</p></div></div>
+      <div class="row"><span class="n">05</span><div><h3>Sealing</h3><p>Paint sealant to protect the finish after it has been corrected.</p></div></div>
+      <div class="row"><span class="n">06</span><div><h3>Waxing</h3><p>A wax finish for warm shine and extra protection.</p></div></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="eyebrow">How it works</div><h2>Three easy steps</h2><p class="intro">Simple booking, no shop drop-off.</p>
+    <div class="steps">
+      <div class="step"><span class="n">Step 01</span><h3>Call or text</h3><p>Tell us about your vehicle and what you want done.</p></div>
+      <div class="step"><span class="n">Step 02</span><h3>Pick a weekend time</h3><p>Appointments run Saturday and Sunday, 7 AM to 4 PM.</p></div>
+      <div class="step"><span class="n">Step 03</span><h3>We come to you</h3><p>Your vehicle gets detailed at your place in the Friendswood area.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="hours">
+      <div class="tile"><div class="eyebrow">Hours</div><h3>Weekends only</h3><p>Saturday and Sunday, 7:00 AM – 4:00 PM. Closed Monday through Friday.</p>
+        <div class="days" aria-label="Open Saturday and Sunday"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="on">S</span><span class="on">S</span></div></div>
+      <div class="tile"><div class="eyebrow">Service area</div><h3>Friendswood, TX</h3><p>Mobile service based in Friendswood. Call or text to check whether your location is covered.</p></div>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="cta">
+    <div class="eyebrow">Ready when you are</div>
+    <h2>Book H-Town Auto Detail</h2><p>Call or text for weekend availability and a quote on your vehicle.</p>
+    <div class="phone">(713) 820-8205</div>
+  </div></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18" cy="21" r="4" fill="currentColor"/><path d="M8 35l11-9 7 6 6-5 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Before and after gallery</h2>
+  <p class="intro">Paint correction results from real H-Town Auto Detail jobs will be posted here soon.</p>
+  <div class="ctas"><a class="btn btn-d" href="#contact">Book a weekend slot →</a></div>
+</div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24l16-16h14v14L22 38z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="31" cy="15" r="3" fill="currentColor"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Packages and prices</h2>
+  <p class="intro">Full pricing is on the way. Until then, call or text for a quote on your vehicle.</p>
+  <div class="ctas"><a class="btn btn-d" href="#contact">Get a quote →</a></div>
+</div></section></div>
+<div id="view-contact" hidden><section><div class="wrap contact">
+  <div><div class="eyebrow">Get in touch</div><h2>Book or ask a question</h2>
+    <p class="intro">Reach H-Town Auto Detail by phone, text or email.</p>
+    <dl class="info">
+      <div><dt>Phone and text</dt><dd><a href="tel:+17138208205">(713) 820-8205</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:Htownautodetail@gmail.com">Htownautodetail@gmail.com</a></dd></div>
+      <div><dt>Based in</dt><dd>Friendswood, TX</dd></div>
+      <div><dt>Hours</dt><dd>Sat &amp; Sun, 7:00 AM – 4:00 PM</dd></div>
+      <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/h-town-auto-detail-friendswood-tx/" target="_blank" rel="noopener">Our Nextdoor page →</a></dd></div>
+    </dl></div>
+  <div><div class="eyebrow">Services</div><h2 style="font-size:1.6rem">What we do</h2>
+    <p class="intro" style="margin-bottom:1rem">Washing · Claying · Sealing · Waxing · Paint correction · Polishing · Scratch and swirl removal</p>
+    <div class="cta" style="padding:1.6rem"><p>Fastest way to book</p><div class="phone" style="font-size:1.8rem">(713) 820-8205</div></div></div>
+</div></section></div>
+</main>
+<footer><div class="wrap"><span>© H-Town Auto Detail · Friendswood, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+  var titles={work:'Our work',pricing:'Pricing',contact:'Contact'};
+  function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-part="home"]').hidden=v!=='home';document.querySelector('[data-part="sub"]').hidden=v==='home';
+    if(titles[v])document.getElementById('sub-title').textContent=titles[v];
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__r)window.scrollTo(0,0);window.__r=true;}
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

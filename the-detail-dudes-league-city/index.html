@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Detail Dudes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fdf6e9;--card:#fffdf8;--ink:#0b2540;--muted:#566578;--line:#efe2c8;--sea:#0e6ba8;--sea2:#0a4f80;--sky:#7cc6f2;--sun:#ffc23c;--sun-ink:#3d2600;--display:"Fredoka",system-ui,sans-serif;--body:"Rubik",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+[hidden]{display:none!important} a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--sun);color:var(--sun-ink);font:500 .8rem/1.35 var(--body);text-align:center} .ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0a4f80 0%,#0e6ba8 45%,#3fa3dc 100%)}
+.sun{position:absolute;width:220px;height:220px;right:8%;top:70px;border-radius:50%;background:radial-gradient(circle,#ffd86b 0%,#ffc23c 55%,rgba(255,194,60,0) 72%);animation:bob 7s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translateY(14px)}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.w1{animation:drift 12s linear infinite;opacity:.35}
+.w2{animation:drift 8s linear infinite reverse;opacity:.55;height:75%!important}
+.w3{animation:drift 16s linear infinite;height:50%!important}
+@keyframes drift{to{transform:translateX(-50%)}}
+.hero .wrap{position:relative;z-index:1;padding-block:1.3rem 9rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{font:700 1.35rem/1 var(--display)}
+.links{display:flex;flex-wrap:wrap;gap:.3rem}
+.links a{font:600 .95rem/1 var(--display);text-decoration:none;color:#fff;padding:.6rem .9rem;border-radius:12px}
+.links a:hover{background:rgba(255,255,255,.16)}
+.links a[aria-current="page"]{background:#fff;color:var(--sea2)}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font:600 .9rem/1 var(--display);color:var(--ink);background:var(--sun);padding:.5rem .85rem;border-radius:12px;transform:rotate(-2deg)}
+h1{font:700 clamp(2.6rem,7.6vw,5.2rem)/1 var(--display);margin:1.1rem 0 1.1rem;max-width:12ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{font-size:1.15rem;max-width:44ch;color:rgba(255,255,255,.92);margin:0 0 1.8rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 1.05rem/1 var(--display);text-decoration:none;padding:1rem 1.4rem;border-radius:14px;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn-a{background:var(--sun);color:var(--sun-ink)} .btn-l{background:#fff;color:var(--sea2)}
+.btn-d{background:var(--sea);color:#fff}
+.sub .wrap{padding-bottom:7rem}
+.sub h1{font-size:clamp(2.3rem,6.5vw,4rem);margin-bottom:0}
+section{padding-block:4.5rem}
+.eyebrow{color:var(--sea);font:600 .85rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+h2{font:700 clamp(1.9rem,4.5vw,2.8rem)/1.08 var(--display);margin:.5rem 0 1rem;text-wrap:balance}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.svc{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:.45rem;box-shadow:6px 6px 0 var(--sea);transition:transform .2s ease,box-shadow .2s ease}
+.svc:nth-child(2){box-shadow:6px 6px 0 var(--sun)} .svc:nth-child(3){box-shadow:6px 6px 0 var(--sky)}
+.svc:hover{transform:translate(-2px,-2px)}
+.svc svg{width:36px;height:36px;color:var(--sea)}
+.svc h3{font:700 1.35rem/1.15 var(--display);margin:.3rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.96rem}
+.band{background:var(--ink);color:#fff}
+.band .eyebrow{color:var(--sun)} .band .intro{color:rgba(255,255,255,.75)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:s;margin-top:1.5rem}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--sun);color:var(--sun-ink);font:700 1.6rem/1 var(--display);transform:rotate(-4deg)}
+.step h3{font:700 1.3rem/1.2 var(--display);margin:.8rem 0 .3rem} .step p{margin:0;color:rgba(255,255,255,.8)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.6rem}
+.box h3{font:700 1.35rem/1.2 var(--display);margin:.4rem 0} .box p{margin:0;color:var(--muted)}
+.pill{display:inline-block;margin:.25rem .3rem 0 0;padding:.35rem .7rem;border-radius:999px;background:#e5f2fb;color:var(--sea2);font-weight:600;font-size:.88rem}
+.cta{background:var(--sea);color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.2rem);display:grid;gap:1rem;position:relative;overflow:hidden}
+.cta h2{margin:0;color:#fff} .cta p{margin:0;color:rgba(255,255,255,.88)} .cta .eyebrow{color:var(--sun)}
+.phone{font:700 clamp(1.9rem,6vw,2.8rem)/1 var(--display);user-select:all}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center} .soon .intro{margin-inline:auto}
+.soon svg{width:84px;height:84px;margin-bottom:1rem;color:var(--sea)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start} .contact>*{min-width:0}
+.info{margin:0} .info>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere} .info dd a{color:var(--sea);font-weight:600}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:640px){.sun{width:150px;height:150px;right:-30px;top:110px;opacity:.75}}
+@media (max-width:480px){.info>div{grid-template-columns:1fr;gap:.2rem}.links a{padding:.55rem .65rem}}
+@media (prefers-reduced-motion:reduce){.sun,.w1,.w2,.w3{animation:none}.btn,.svc{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for The Detail Dudes by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q180 20 360 60 T720 60 T1080 60 T1440 60 T1800 60 T2160 60 T2520 60 T2880 60 V120 H0z" fill="#fdf6e9"/></svg>
+    <svg class="w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 50 Q240 10 480 50 T960 50 T1440 50 T1920 50 T2400 50 T2880 50 V120 H0z" fill="#fdf6e9"/></svg>
+    <svg class="w3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 50 Q120 25 240 50 T480 50 T720 50 T960 50 T1200 50 T1440 50 T1680 50 T1920 50 T2160 50 T2400 50 T2640 50 T2880 50 V120 H0z" fill="#fdf6e9"/></svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="The Detail Dudes home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="13" fill="#ffc23c"/><circle cx="24" cy="21" r="8" fill="#fff" opacity=".9"/><path d="M6 32c6-5 12-5 18 0s12 5 18 0v6a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7z" fill="#0e6ba8"/><path d="M6 36c6-4 12-4 18 0s12 4 18 0" fill="none" stroke="#fff" stroke-width="2"/></svg><b>The Detail Dudes</b></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div data-part="home">
+      <span class="kicker">Mobile detailing · League City &amp; Dickinson</span>
+      <h1>Clean cars, <em>inside &amp; out.</em></h1>
+      <p class="lede">A local mobile detailing business serving League City, Dickinson and nearby areas. We bring professional detailing to your driveway. Spots fill up fast.</p>
+      <div class="ctas"><a class="btn btn-a" href="#contact">Grab a spot →</a><a class="btn btn-l" href="tel:+18323403833">(832) 340-3833</a></div>
+    </div>
+    <div class="sub" data-part="sub" hidden><span class="kicker">The Detail Dudes</span><h1 id="sub-title">Our work</h1></div>
+  </div>
+</header>
+<main>
+<div id="view-home">
+  <section><div class="wrap">
+    <div class="eyebrow">Services</div><h2>Professional care, wherever you park</h2><p class="intro">Your car gets cared for inside and out without you leaving home. Call or text for a quote on your vehicle.</p>
+    <div class="grid">
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v-6a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v6"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/></svg><h3>Interior detailing</h3><p>The inside of your car cleaned top to bottom, seats, carpets and surfaces.</p></article>
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior detailing</h3><p>Outside care that brings back the shine on paint, wheels and glass.</p></article>
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 10l2 5v3h-2M5 18H3v-3h18"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg><h3>Mobile service</h3><p>We come to your home or work in League City, Dickinson and around.</p></article>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="eyebrow">How it works</div><h2>Three easy steps</h2><p class="intro">Booking takes a minute.</p>
+    <div class="steps">
+      <div class="step"><h3>Call or text</h3><p>Tell Jacob about your vehicle and what it needs.</p></div>
+      <div class="step"><h3>Lock in a spot</h3><p>Pick a time that works. Spots fill up quickly, so reach out early.</p></div>
+      <div class="step"><h3>We roll up</h3><p>We detail your car where it's parked while you get on with your day.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="two">
+      <div class="box"><div class="eyebrow">Hours</div><h3>By appointment</h3><p>Call or text to check open spots this week.</p></div>
+      <div class="box"><div class="eyebrow">Service area</div><h3>League City &amp; surrounding areas</h3><p><span class="pill">League City</span><span class="pill">Dickinson</span><span class="pill">Nearby areas</span></p></div>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="cta">
+    <div class="eyebrow">Ready when you are</div>
+    <h2>Book The Detail Dudes</h2><p>Call or text for availability and a quote on your vehicle.</p>
+    <div class="phone">(832) 340-3833</div>
+  </div></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18" cy="21" r="4" fill="currentColor"/><path d="M8 35l11-9 7 6 6-5 10 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Before and after gallery</h2>
+  <p class="intro">Photos of real Detail Dudes jobs around League City and Dickinson will be posted here soon.</p>
+  <div class="ctas"><a class="btn btn-d" href="#contact">Grab a spot →</a></div>
+</div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap soon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24l16-16h14v14L22 38z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="31" cy="15" r="3" fill="currentColor"/></svg>
+  <div class="eyebrow">Coming soon</div><h2>Packages and prices</h2>
+  <p class="intro">The full price menu is on the way. Until then, call or text for a quote on your vehicle.</p>
+  <div class="ctas"><a class="btn btn-d" href="#contact">Get a quote →</a></div>
+</div></section></div>
+<div id="view-contact" hidden><section><div class="wrap contact">
+  <div><div class="eyebrow">Get in touch</div><h2>Book or ask a question</h2>
+    <p class="intro">Reach The Detail Dudes by phone, text or email.</p>
+    <dl class="info">
+      <div><dt>Co-owner</dt><dd>Jacob</dd></div>
+      <div><dt>Phone and text</dt><dd><a href="tel:+18323403833">(832) 340-3833</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:jacob@thehaberers.com">jacob@thehaberers.com</a></dd></div>
+      <div><dt>Based in</dt><dd>Dickinson, TX</dd></div>
+      <div><dt>Service area</dt><dd>League City, Dickinson and surrounding areas</dd></div>
+      <div><dt>Links</dt><dd><a href="https://linktr.ee/thedetaildudesjd" target="_blank" rel="noopener">Linktree →</a></dd></div>
+      <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/league-city-detailing-dickinson-tx/" target="_blank" rel="noopener">Our Nextdoor page →</a></dd></div>
+    </dl></div>
+  <div><div class="eyebrow">Services</div><h2 style="font-size:1.7rem">What we do</h2>
+    <p class="intro" style="margin-bottom:1rem">Professional mobile detailing · Interior · Exterior</p>
+    <div class="cta" style="padding:1.6rem"><p>Fastest way to book</p><div class="phone" style="font-size:1.9rem">(832) 340-3833</div></div></div>
+</div></section></div>
+</main>
+<footer><div class="wrap"><span>© The Detail Dudes · League City &amp; Dickinson, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+  var titles={work:'Our work',pricing:'Pricing',contact:'Contact'};
+  function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('view-'+v))v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-part="home"]').hidden=v!=='home';document.querySelector('[data-part="sub"]').hidden=v==='home';
+    if(titles[v])document.getElementById('sub-title').textContent=titles[v];
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__r)window.scrollTo(0,0);window.__r=true;}
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
