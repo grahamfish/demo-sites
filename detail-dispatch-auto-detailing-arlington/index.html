@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Detail Dispatch Auto Detailing</title>
+<meta name="description" content="Hand washes and interior refreshes in Arlington, TX. Text (682) 593-5015 to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: night-navy dispatch board with a map grid and radar pings, a text-to-book ticket beside the headline, then a cool light page. */
+:root {
+  --navy: #0a1530; --navy-2: #12224a;
+  --bg: #f2f4f8; --surface: #ffffff; --fg: #0d1630; --muted: #58627a; --line: #d8dde8;
+  --accent: #ffd23f; --accent-ink: #1d1600; --accent-text: #7d5f00;
+  --ribbon-bg: #ffd23f; --ribbon-fg: #1d1600;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 8px; --pill: 6px; --card-radius: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #070d1f; --surface: #0e1834; --fg: #e6ebf6; --muted: #9aa6c2; --line: #1f2c50; --accent-text: #ffd23f; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #070d1f; --surface: #0e1834; --fg: #e6ebf6; --muted: #9aa6c2; --line: #1f2c50; --accent-text: #ffd23f; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-width: 0; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: var(--pill); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); }
+.note strong { color: var(--fg); }
+.book { border-radius: var(--card-radius); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; position: relative; overflow: hidden; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+.hero { color: #e9eefb; background:
+  linear-gradient(rgba(120,150,220,.08) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(90deg, rgba(120,150,220,.08) 1px, transparent 1px) 0 0 / 40px 40px,
+  radial-gradient(80% 90% at 75% 40%, var(--navy-2), var(--navy)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero > .wrap { padding-block: 1.4rem 4rem; }
+.nav { margin-bottom: 3rem; }
+.brand { color: #fff; }
+.brand-text { font: 700 1.1rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.brand-text span { color: var(--accent); }
+.links a { color: #b9c4de; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+.eyebrow { font: 600 .8rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: .5rem; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ee08f; box-shadow: 0 0 0 0 rgba(62,224,143,.6); animation: live 1.8s ease-out infinite; }
+@keyframes live { to { box-shadow: 0 0 0 10px rgba(62,224,143,0); } }
+h1, h2, h3 { font-family: var(--display); }
+h1 { font-weight: 700; font-size: clamp(2.4rem, 6.6vw, 4.6rem); line-height: 1; text-transform: uppercase; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 mark { background: none; color: var(--accent); }
+.lede { font-size: 1.1rem; max-width: 46ch; color: #c2cce4; margin: 0 0 2rem; }
+.btn { font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { box-shadow: 0 0 0 4px rgba(255,210,63,.25); }
+.btn-ghost { color: #fff; border: 1px solid rgba(185,196,222,.4); }
+.btn-ghost:hover { border-color: var(--accent); }
+.ticket { background: rgba(10,21,48,.7); border: 1px solid rgba(185,196,222,.25); border-radius: 12px; padding: 1.4rem; font: 500 .95rem/1.5 var(--body); backdrop-filter: blur(4px); }
+.ticket .t-head { display: flex; justify-content: space-between; gap: 1rem; font: 600 .75rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #8c99ba; padding-bottom: .9rem; border-bottom: 1px dashed rgba(185,196,222,.3); margin-bottom: .9rem; }
+.ticket .t-head b { color: #3ee08f; font-weight: 600; }
+.ticket dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .55rem 1rem; }
+.ticket dt { color: #8c99ba; font: 600 .78rem/1.6 var(--display); text-transform: uppercase; letter-spacing: .08em; }
+.ticket dd { margin: 0; color: #fff; overflow-wrap: anywhere; }
+.ticket .t-msg { margin-top: 1rem; background: #1d6bff; color: #fff; border-radius: 16px 16px 4px 16px; padding: .7rem 1rem; width: fit-content; max-width: 100%; margin-left: auto; animation: pop 6s ease-in-out infinite; }
+@keyframes pop { 0%, 8% { opacity: 0; transform: translateY(8px) scale(.96); } 14%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.hero-sub { padding-top: .5rem; }
+.sub-h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 0; }
+h2 { font-weight: 700; font-size: clamp(1.8rem, 4.2vw, 2.7rem); line-height: 1.05; text-transform: uppercase; margin: .6rem 0 1rem; }
+.svc { border-top: 3px solid var(--accent); }
+.svc h3 { font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: .02em; }
+.step::before { font: 700 2.8rem/1 var(--display); }
+.step h3 { font-size: 1.15rem; text-transform: uppercase; }
+.book { background: var(--navy); color: #e9eefb; border: 1px solid #22335f; background-image: linear-gradient(rgba(120,150,220,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,150,220,.07) 1px, transparent 1px); background-size: 32px 32px; }
+.book .sec-eyebrow { color: var(--accent); }
+.book p { color: #c2cce4; }
+.phone { font: 700 clamp(1.8rem, 6vw, 2.8rem)/1 var(--display); color: var(--accent); }
+.contact-h { font-size: 1.6rem; text-transform: uppercase; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Detail Dispatch Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Detail Dispatch Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="#ffd23f"/><path d="M24 11c-6 0-10.5 4.5-10.5 10.2C13.5 29 24 38 24 38s10.5-9 10.5-16.8C34.5 15.5 30 11 24 11z" fill="#0a1530"/><path d="M24 16.5c2.4 3 3.8 4.9 3.8 6.6a3.8 3.8 0 0 1-7.6 0c0-1.7 1.4-3.6 3.8-6.6z" fill="#ffd23f"/></svg>
+        <span class="brand-text">Detail <span>Dispatch</span></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Auto detailing · Arlington, TX</div>
+          <h1>Tired of your <mark>dirty car?</mark> Text us.</h1>
+          <p class="lede">A quality hand wash and an interior refresh, whether you're getting the car ready to sell or just doing some spring cleaning.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="sms:+16825935015">Text (682) 593-5015</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+        <aside class="ticket" aria-label="How to book">
+          <div class="t-head"><span>Dispatch ticket</span><b>Open</b></div>
+          <dl>
+            <dt>Text</dt><dd>(682) 593-5015</dd>
+            <dt>Area</dt><dd>Arlington, TX</dd>
+            <dt>Jobs</dt><dd>Hand wash · Interior refresh</dd>
+          </dl>
+          <div class="t-msg">Hi! My car needs a wash and interior clean. When are you free?</div>
+        </aside>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Detail Dispatch Auto Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we take care of</h2>
+      <p class="intro rise">The basics done right: a careful hand wash outside and a proper refresh inside.</p>
+      <div class="services">
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Hand wash</h3><p>A quality hand wash that takes the road grime off and brings the shine back.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 5H6z"/><path d="M8 18v2M16 18v2"/></svg><h3>Interior refresh</h3><p>Vacuum, wipe-down and glass so the cabin feels clean and fresh again.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><h3>Ready-to-sell clean-up</h3><p>Selling your car? A clean car makes a better first impression on buyers.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg><h3>Spring cleaning</h3><p>Clear out a season of dust, crumbs and clutter in one visit.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">From text to clean</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Send a text</h3><p>Text (682) 593-5015 with your car and what it needs.</p></div>
+        <div class="step rise"><h3>Get a time</h3><p>We reply with an open slot that fits your day.</p></div>
+        <div class="step rise"><h3>Drive clean</h3><p>Get your car back washed outside and refreshed inside.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booked by text</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Scheduling</td><td>By appointment</td></tr>
+          <tr><td>Best way to book</td><td>Text</td></tr>
+          <tr><td>Number</td><td>(682) 593-5015</td></tr>
+        </table>
+        <p class="note rise" style="margin-top:1rem">Text <strong>(682) 593-5015</strong> to check availability.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Arlington, Texas</h2>
+        <p class="note rise">Based in <strong>Arlington, TX</strong>. Outside Arlington? Send a text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Dispatch is open</div>
+        <h2>Try us out</h2>
+        <p>Text today to set up a hand wash or an interior refresh for your car.</p>
+        <div class="phone">(682) 593-5015</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+16825935015">Call (682) 593-5015</a>
+          <a class="btn btn-ghost" href="sms:+16825935015">Send a text</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real washes and interior refreshes from around Arlington will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Prices for washes and interior refreshes are on the way. Until then, text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Text is the fastest way to reach us. Email works too.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd class="sel">(682) 593-5015</dd></div>
+          <div><dt>Email</dt><dd class="sel">adibchowdhury32@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Arlington, TX</dd></div>
+          <div><dt>Services</dt><dd>Hand wash, interior refresh, ready-to-sell and spring clean-ups</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Text to book.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="contact-h">Booked by text</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Scheduling</td><td>By appointment</td></tr>
+          <tr><td>Best way to book</td><td>Text</td></tr>
+          <tr><td>Number</td><td>(682) 593-5015</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="note">Hand wash · Interior refresh · Ready-to-sell clean-up · Spring cleaning</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Detail Dispatch Auto Detailing · Arlington, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "Detail Dispatch"], "pricing": ["Pricing", "Detail Dispatch"], "contact": ["Contact", "Arlington, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.documentElement.setAttribute('data-view', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    window.dispatchEvent(new Event('routed'));
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+(function () {
+  // Radar pings spreading across the dispatch map.
+  var c = document.getElementById('fx'); if (!c || !c.getContext) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, pings = [], dots = [], frame = 0;
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = []; for (var i = 0; i < 14; i++) dots.push({ x: Math.round(Math.random() * W / 40) * 40, y: Math.round(Math.random() * H / 40) * 40 }); }
+  function ping() { var d = dots[Math.floor(Math.random() * dots.length)]; if (d) pings.push({ x: d.x, y: d.y, r: 0 }); }
+  function draw() {
+    ctx.clearRect(0, 0, W, H); frame++;
+    if (!reduce && frame % 70 === 0) ping();
+    for (var i = 0; i < dots.length; i++) { ctx.fillStyle = 'rgba(255,210,63,.35)'; ctx.beginPath(); ctx.arc(dots[i].x, dots[i].y, 2.2, 0, 6.283); ctx.fill(); }
+    for (var j = pings.length - 1; j >= 0; j--) {
+      var p = pings[j]; p.r += 1.1; var a = Math.max(0, .45 - p.r / 260);
+      ctx.strokeStyle = 'rgba(255,210,63,' + a + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(62,224,143,' + a * .7 + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .6, 0, 6.283); ctx.stroke();
+      if (a <= 0) pings.splice(j, 1);
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); ping(); window.addEventListener('resize', size); window.addEventListener('routed', size); draw();
+})();
+
+</script>
+</body>
+</html>

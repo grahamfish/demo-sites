@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shimmer Lane Mobile Detailing</title>
+<meta name="description" content="Mobile auto detailing, ceramic coating and headlight restoration in Temple, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+:root { --ink: #1b1030; --bg: #f7f4fc; --surface: #ffffff; --fg: #1a1428; --muted: #5d5470; --line: #e3dcef;
+ --accent: #f4d35e; --accent-strong: #7b4fd6; --accent-ink: #231600; --ribbon-bg: #f4d35e; --ribbon-fg: #231600;
+ --pearl: linear-gradient(100deg, #ffd6f5, #c9f0ff 30%, #e6d4ff 55%, #fff2c2 80%, #ffd6f5);
+ --display: "Syne", "Arial Black", system-ui, sans-serif; --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #120b1f; --surface: #1b1230; --fg: #efe9fb; --muted: #ab9fc6; --line: #2e2348; --accent-strong: #c3a6ff; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #120b1f; --surface: #1b1230; --fg: #efe9fb; --muted: #ab9fc6; --line: #2e2348; --accent-strong: #c3a6ff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; position: relative; z-index: 5; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 3; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+section { padding-block: 4.5rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-strong); font-weight: 600; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent-strong); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-strong); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+.phone { white-space: nowrap; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+/* Layout: centered hero on a night road; pearl-gradient headline and lane stripes rushing toward the viewer. */
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(70% 60% at 50% 110%, #5b2a86 0%, transparent 70%), linear-gradient(180deg, #0f0820, var(--ink)); }
+.hero-inner { position: relative; padding-block: 1.4rem 0; }
+.nav { margin-bottom: 3.5rem; }
+.brand { color: #fff; }
+.brand-text { font: 800 1.05rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.links a { color: #d8cdee; }
+.links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.links a[aria-current="page"] { background: var(--pearl); color: #1b1030; }
+.hero-home { text-align: center; padding-bottom: 1rem; }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #cbb8f0; }
+h1 { font: 800 clamp(2.6rem, 8.5vw, 6rem)/.95 var(--display); letter-spacing: -.03em; margin: 1rem auto 1.2rem; max-width: 14ch; text-wrap: balance; }
+h1 .pearl { background: var(--pearl); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pearl 7s linear infinite; }
+@keyframes pearl { to { background-position: -220% 0; } }
+.lede { font-size: 1.12rem; max-width: 50ch; margin: 0 auto 2rem; color: #dcd2ef; }
+.hero-home .ctas { justify-content: center; }
+.btn { border-radius: 14px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 30px rgba(244,211,94,.3); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); }
+.road { position: relative; height: 150px; margin-top: 3rem; perspective: 260px; overflow: hidden; }
+.road-plane { position: absolute; left: 50%; bottom: 0; width: 140%; height: 400px; transform: translateX(-50%) rotateX(62deg); transform-origin: bottom center;
+  background: linear-gradient(90deg, transparent 49.2%, #f4d35e 49.2%, #f4d35e 50.8%, transparent 50.8%) 0 0 / 100% 80px,
+              linear-gradient(90deg, transparent 18%, rgba(255,255,255,.35) 18%, rgba(255,255,255,.35) 18.6%, transparent 18.6%, transparent 81.4%, rgba(255,255,255,.35) 81.4%, rgba(255,255,255,.35) 82%, transparent 82%);
+  -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent); }
+.road-plane::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 40px, #1b1030 40px 80px); background-size: 100% 80px; animation: lanes .9s linear infinite; mix-blend-mode: normal;
+  -webkit-mask: linear-gradient(90deg, transparent 48.9%, #000 48.9%, #000 51.1%, transparent 51.1%); mask: linear-gradient(90deg, transparent 48.9%, #000 48.9%, #000 51.1%, transparent 51.1%); }
+@keyframes lanes { to { background-position: 0 80px; } }
+.hero-sub { text-align: center; padding-block: .5rem 3.5rem; }
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-bottom: 0; }
+body:not([data-view="home"]) .hero-inner { padding-bottom: 0; }
+h2 { font: 800 clamp(1.9rem, 4.4vw, 2.9rem)/1.02 var(--display); letter-spacing: -.02em; margin: .55rem 0 1rem; text-wrap: balance; }
+.h2-sm { font-size: 1.6rem; }
+.sec-eyebrow { color: var(--accent-strong); font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem 1.4rem 1.4rem; overflow: hidden; transition: transform .2s ease; }
+.svc::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pearl); background-size: 200% 100%; animation: pearl 6s linear infinite; }
+.svc:hover { transform: translateY(-4px); }
+.svc svg { width: 32px; height: 32px; color: var(--accent-strong); }
+.svc h3 { font: 700 1.2rem/1.15 var(--display); margin: .6rem 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--ink); color: #fff; }
+.band .sec-eyebrow { color: #cbb8f0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step { border-left: 2px dashed #f4d35e; padding-left: 1.2rem; }
+.step::before { counter-increment: s; content: "Lane " counter(s); display: block; font: 700 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #f4d35e; margin-bottom: .6rem; }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 .35rem; }
+.step p { margin: 0; color: #cfc4e6; }
+.book-sec { padding-top: 0; }
+.book { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::after { content: ""; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: var(--pearl); opacity: .55; filter: blur(30px); pointer-events: none; }
+.book > * { position: relative; z-index: 1; }
+.book h2 { margin: 0; } .book p { margin: 0; color: var(--muted); max-width: 52ch; }
+.phone { font: 800 clamp(1.4rem, 6vw, 2.6rem)/1 var(--display); text-decoration: none; color: var(--fg); }
+.book .btn-ghost { color: var(--fg); border-color: var(--line); background: transparent; }
+
+</style>
+</head>
+<body data-view="home">
+<div class="ribbon"><div class="wrap">Website preview made for Shimmer Lane Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  
+  <div class="wrap hero-inner">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Shimmer Lane Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="slg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6f5"/><stop offset=".5" stop-color="#c9f0ff"/><stop offset="1" stop-color="#f4d35e"/></linearGradient></defs><path d="M24 3l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="url(#slg)"/><path d="M24 15v18" stroke="#1b1030" stroke-width="2.2" stroke-dasharray="3 3"/></svg>
+        <span class="brand-text">Shimmer Lane</span>
+      </a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Temple, TX</div>
+<h1>Bring back the <span class="pearl">shimmer.</span></h1>
+<p class="lede">Mobile auto detailing, ceramic coating and headlight restoration from Caden and the Shimmer Lane crew. Cars, trucks, boats, RVs, motorcycles and even aircraft.</p>
+<div class="ctas">
+  <a class="btn btn-primary" href="tel:+12545634002">Call (254) 563-4002</a>
+  <a class="btn btn-ghost" href="#contact">Get in touch</a>
+</div>
+<div class="road" aria-hidden="true"><div class="road-plane"></div></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Shimmer Lane Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing for anything with a finish</h2>
+      <p class="intro rise">From a daily driver to a boat or an RV, Shimmer Lane brings the detail to you.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Automotive detailing</h3><p>Inside-and-out details for cars, trucks and SUVs, done at your home or work.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><h3>Ceramic coating</h3><p>A protective ceramic layer that keeps paint glossy and easier to clean.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Headlight restoration</h3><p>Cloudy, yellowed headlights cleared up so they look better and shine brighter.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg><h3>Boats and RVs</h3><p>Detailing for boats and RVs, so they're ready for the lake or the road.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Motorcycles</h3><p>Careful cleaning for bikes, from paint and chrome to the hard-to-reach spots.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><h3>Aircraft</h3><p>Detailing for aircraft owners who want their plane to look its best.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three lanes to a clean ride</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Reach out</h3><p>Call (254) 563-4002, email or message Shimmer Lane on Facebook.</p></div><div class="step rise"><h3>We come to you</h3><p>The detail happens at your home or workplace around Temple.</p></div><div class="step rise"><h3>Enjoy the shine</h3><p>Your vehicle comes back glossy, clean and protected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Out on the road six days</h2>
+        <table class="hours rise" aria-label="Business hours"><tr><td>Monday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Tuesday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Wednesday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Thursday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Friday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Saturday</td><td>8:30 am – 5:30 pm</td></tr><tr class="off"><td>Sunday</td><td>Closed</td></tr></table>
+        
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Temple and around</h2>
+        <p class="area rise">Based in <strong>Temple, TX</strong> and fully mobile, serving homes and businesses around the area. Not sure if you're in range? Give Caden a call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book-sec">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Ready for some shimmer?</h2>
+        <p>Call or email to set up a detail, ceramic coating or headlight restoration.</p>
+        <a class="phone" href="tel:+12545634002">(254) 563-4002</a>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+12545634002">Call now →</a><a class="btn btn-ghost" href="mailto:shimmerlanemobiledetailing@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Before and after photos of details, ceramic coatings and headlight restorations around Temple will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for details, ceramic coating and headlight restoration is on the way. Until then, call or email for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Caden and Shimmer Lane Mobile Detailing by phone, email or Facebook.</p>
+        <dl class="info"><div><dt>Owner</dt><dd>Caden</dd></div><div><dt>Phone</dt><dd class="sel">(254) 563-4002</dd></div><div><dt>Email</dt><dd class="sel">shimmerlanemobiledetailing@gmail.com</dd></div><div><dt>Based in</dt><dd>Temple, TX 76504</dd></div><div><dt>Service area</dt><dd>Temple and nearby. Fully mobile: we come to your home or business.</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/ShimmerLaneMobileDetailing/" target="_blank" rel="noopener">facebook.com/ShimmerLaneMobileDetailing →</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-sm">Out on the road six days</h2>
+        <table class="hours" aria-label="Business hours"><tr><td>Monday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Tuesday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Wednesday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Thursday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Friday</td><td>8:30 am – 5:30 pm</td></tr><tr><td>Saturday</td><td>8:30 am – 5:30 pm</td></tr><tr class="off"><td>Sunday</td><td>Closed</td></tr></table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Automotive detailing · Ceramic coating · Headlight restoration · Boats · RVs · Motorcycles · Aircraft</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Shimmer Lane Mobile Detailing · Temple, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ["Our work", 'Shimmer Lane Mobile Detailing'], pricing: ["Pricing", 'Shimmer Lane Mobile Detailing'], contact: ["Contact", 'Temple, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.body.setAttribute('data-view', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+  window.__reduce = reduce;
+})();
+
+
+</script>
+</body>
+</html>

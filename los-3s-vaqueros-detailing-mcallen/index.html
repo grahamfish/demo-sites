@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Los 3s Vaqueros Detailing LLC</title>
+<meta name="description" content="Mobile auto detailing across the Rio Grande Valley, based in McAllen, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg, var(--accent)); color: var(--ribbon-fg, var(--accent-ink)); font: 600 .8rem/1.3 var(--body); text-align: center; position: relative; z-index: 3; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; color: var(--hero-fg); background: var(--hero-bg); }
+.hero .wrap { position: relative; z-index: 2; padding-block: 1.6rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--hero-fg); min-width: 0; }
+.logo { width: 42px; height: 42px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--hero-muted); padding: .6rem .8rem; border-radius: var(--pill, 999px); }
+.links a:hover { color: var(--hero-fg); background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 600 .78rem/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--hero-muted); }
+h1 { margin: .9rem 0 1.2rem; text-wrap: balance; overflow-wrap: break-word; }
+.lede { font-size: 1.12rem; max-width: 48ch; color: var(--hero-muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1.1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius-btn, 10px); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,.06); color: var(--hero-fg); border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; font-size: .92rem; color: var(--hero-muted); }
+.facts b { color: var(--hero-fg); font-weight: 600; }
+section { padding-block: 4.5rem; }
+h2 { margin: .6rem 0 1rem; text-wrap: balance; overflow-wrap: break-word; }
+.h2-sm { font-size: 1.6rem !important; }
+.sec-eyebrow { color: var(--accent-strong, var(--accent)); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 14px); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-strong, var(--accent)); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-strong, var(--accent)); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--accent-strong, var(--accent)); font-weight: 600; }
+.note { color: var(--muted); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.book-sec { padding-top: 0; }
+.book { background: var(--book-bg); color: var(--hero-fg); border-radius: var(--radius-lg, 20px); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; position: relative; overflow: hidden; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: var(--hero-muted); max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; text-decoration: none; justify-self: start; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.sub-h1 { margin-bottom: 0; }
+.hero-sub { padding-block: .5rem 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-strong, var(--accent)); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-strong, var(--accent)); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .9rem !important; } .nav { margin-bottom: 2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+:root { --bg:#f7f0e4; --surface:#fffaf2; --fg:#2b1a0f; --muted:#6e5544; --line:#e6d6bf;
+  --accent:#2bb3a8; --accent-ink:#0d211f; --accent-strong:#167f77;
+  --ribbon-bg:#2bb3a8; --ribbon-fg:#0d211f;
+  --hero-fg:#fbf1df; --hero-muted:#e3cfb3;
+  --hero-bg: radial-gradient(70% 60% at 78% 18%, #c8642a 0%, transparent 60%), radial-gradient(80% 70% at 10% 110%, #5a2b14 0%, transparent 60%), linear-gradient(170deg,#3c2010,#1e0f07);
+  --book-bg: linear-gradient(160deg,#3c2010,#1e0f07);
+  --display:"Rye", Georgia, serif; --body:"Libre Franklin", system-ui, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1a100a; --surface:#24170e; --fg:#f4e7d4; --muted:#bfa58b; --line:#3d2a1b; --accent-strong:#43c9bd; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#1a100a; --surface:#24170e; --fg:#f4e7d4; --muted:#bfa58b; --line:#3d2a1b; --accent-strong:#43c9bd; color-scheme: dark; }
+h1 { font: 400 clamp(2.4rem, 7.2vw, 5rem)/1.02 var(--display); letter-spacing: .01em; max-width: 14ch; }
+h1 em { font-style: normal; color: #f4b35e; }
+h2 { font: 400 clamp(1.7rem, 4.2vw, 2.6rem)/1.1 var(--display); }
+.svc h3, .step h3 { font: 800 1.15rem/1.2 var(--body); }
+.step::before { font: 400 2.6rem/1 var(--display); }
+.brand-text { font: 400 1.15rem/1 var(--display); letter-spacing: .02em; }
+.phone { font: 400 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); color: #f4b35e; }
+.btn-primary { box-shadow: 0 8px 22px rgba(43,179,168,.35); }
+.svc { border-style: dashed; border-width: 1.5px; }
+.lasso { position: absolute; right: -60px; top: 40px; width: min(640px, 80vw); height: auto; opacity: .55; pointer-events: none; z-index: 1; }
+.lasso path { fill: none; stroke: #e8b673; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: rope 4.5s cubic-bezier(.5,.1,.2,1) .3s forwards; }
+.lasso .knot { stroke-dasharray: 6 9; animation: rope 4.5s ease .3s forwards, spin 18s linear 5s infinite; transform-origin: 380px 200px; }
+@keyframes rope { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.stars3 { display: inline-flex; gap: .35rem; margin-left: .2rem; vertical-align: middle; }
+.stars3 svg { width: 18px; height: 18px; fill: #f4b35e; animation: twinkle 3s ease-in-out infinite; }
+.stars3 svg:nth-child(2) { animation-delay: .5s; } .stars3 svg:nth-child(3) { animation-delay: 1s; }
+@keyframes twinkle { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+.dust { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:14px; background: repeating-linear-gradient(90deg,#2bb3a8 0 22px,#f4b35e 22px 44px,#c8642a 44px 66px); opacity:.9; z-index: 2; }
+@media (max-width: 600px) { .lasso { top: auto; bottom: 10px; right: -120px; opacity: .35; } }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Los 3s Vaqueros Detailing LLC by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <svg class="lasso" viewBox="0 0 760 420" aria-hidden="true"><path d="M20 400 C 160 330, 220 260, 300 230"/><path class="knot" d="M300 230 C 280 120, 420 80, 520 110 C 640 145, 650 260, 540 300 C 430 340, 300 320, 300 230 Z"/></svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Los 3s Vaqueros Detailing LLC home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L43 13 V30 C43 38 34 44 24 46 C14 44 5 38 5 30 V13 Z" fill="#2bb3a8"/><path d="M24 7.5 L40 15 V29.5 C40 36 32.5 41 24 42.6 C15.5 41 8 36 8 29.5 V15 Z" fill="#2b1a0f"/><g fill="#f4b35e"><path d="M15 20l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/><path d="M24 15l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/><path d="M33 20l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></g><path d="M15 34 q9 5 18 0" stroke="#2bb3a8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="brand-text">Los 3s Vaqueros</span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile auto detailing · McAllen &amp; the RGV <span class="stars3" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 0l1.5 3.2 3.5.4-2.6 2.4.7 3.5L5 7.8 1.9 9.5l.7-3.5L0 3.6l3.5-.4z"/></svg><svg viewBox="0 0 10 10"><path d="M5 0l1.5 3.2 3.5.4-2.6 2.4.7 3.5L5 7.8 1.9 9.5l.7-3.5L0 3.6l3.5-.4z"/></svg><svg viewBox="0 0 10 10"><path d="M5 0l1.5 3.2 3.5.4-2.6 2.4.7 3.5L5 7.8 1.9 9.5l.7-3.5L0 3.6l3.5-.4z"/></svg></span></div>
+      <h1>Valley dust out. <em>Shine</em> rides in.</h1>
+      <p class="lede">Los 3s Vaqueros Detailing brings mobile auto detailing to your driveway, inside and out, anywhere in the Rio Grande Valley. Call, text or email to set up your detail.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+19566009126">Call (956) 600-9126</a><a class="btn btn-ghost" href="#contact">Contact us</a></div>
+      <div class="facts"><span><b>Fully mobile</b> we come to you</span><span><b>Based in</b> McAllen, TX</span><span><b>Serving</b> the RGV</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Los 3s Vaqueros Detailing LLC</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Inside, outside, on site</h2>
+      <p class="intro rise">Every detail is done where your vehicle already is: at home, at work or wherever is easiest for you in the Valley.</p>
+      <div class="services"><article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 4H6zM8 17v3M15 17v3"/></svg>
+          <h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass cleaned up so the cab feels fresh again.</p></article>
+<article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior detailing</h3><p>Hand wash and exterior detail to bring the shine back to paint, wheels and trim.</p></article>
+<article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V8h11v7M14 10h4l3 3v2h-7"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg>
+          <h3>Mobile service</h3><p>No drop-off and no waiting room. We bring the detail to your driveway.</p></article></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps"><div class="step rise"><h3>Reach out</h3><p>Call, text or email us and tell us about your vehicle.</p></div><div class="step rise"><h3>We ride out</h3><p>We come to your home or work anywhere in the RGV.</p></div><div class="step rise"><h3>Enjoy the shine</h3><p>Walk out to a clean, refreshed vehicle.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        
+        <p class="note rise">Details are scheduled by appointment. Call or text <strong>(956) 600-9126</strong> to find a time that works for you.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">McAllen and the whole Valley</h2>
+        <p class="area rise">Based in <strong>McAllen, TX</strong> and serving drivers across the <strong>Rio Grande Valley</strong>. Not sure if you are in range? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+  <section class="book-sec">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Saddle up for a cleaner ride</h2>
+        <p>Call or text for a quote and to book your mobile detail. You can also email us any time.</p>
+        <a class="phone" href="tel:+19566009126">(956) 600-9126</a>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:los3svaquerosdetailing@gmail.com">Email us</a><a class="btn btn-ghost" href="https://www.facebook.com/p/Los-3s-Vaqueros-Detailing-LLC-100087262103708/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Photos of real details from around McAllen and the Valley will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Get in touch</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="sec-eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Package pricing is on the way. Until then, call or text for a quick quote on your vehicle.</p>
+    <div class="ctas"><a class="btn btn-primary" href="tel:+19566009126">Call or text (956) 600-9126</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Los 3s Vaqueros Detailing by phone, text, email or Facebook.</p>
+        <dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+19566009126">(956) 600-9126</a></dd></div><div><dt>Email</dt><dd><span class="sel">los3svaquerosdetailing@gmail.com</span></dd></div><div><dt>Based in</dt><dd>McAllen, TX</dd></div><div><dt>Service area</dt><dd>Rio Grande Valley. We come to you.</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Los-3s-Vaqueros-Detailing-LLC-100087262103708/" target="_blank" rel="noopener">Los 3s Vaqueros Detailing LLC</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-sm">By appointment</h2>
+        
+        <p class="note">Details are scheduled by appointment. Call or text <strong>(956) 600-9126</strong> to find a time that works for you.</p>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detailing · Exterior detailing · Mobile service</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© Los 3s Vaqueros Detailing LLC · McAllen, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "Los 3s Vaqueros Detailing"], pricing: ['Pricing', "Los 3s Vaqueros Detailing"], contact: ['Contact', 'McAllen, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.documentElement.setAttribute('data-view', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  var c = document.getElementById('dust'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, P = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function mk(init) { return { x: init ? Math.random()*W : -10, y: H*0.35 + Math.random()*H*0.65, r: .6+Math.random()*2.2, v: .2+Math.random()*.7, a: .15+Math.random()*.45, p: Math.random()*6 }; }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    for (var i=0;i<P.length;i++) { var p=P[i];
+      if (!reduce) { p.x += p.v; p.p += .02; p.y += Math.sin(p.p)*.25; if (p.x > W+10) P[i] = mk(false); }
+      ctx.fillStyle = 'rgba(244,190,120,' + p.a + ')'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); for (var k=0;k<Math.round(Math.min(110, W*H/7000));k++) P.push(mk(true));
+  window.addEventListener('resize', size); draw();
+
+})();
+</script>
+</body>
+</html>

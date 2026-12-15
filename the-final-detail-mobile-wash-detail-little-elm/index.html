@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Final Detail Mobile Wash &amp; Detail</title>
+<meta name="description" content="Mobile car wash and detailing from Daekota in Little Elm, Frisco and nearby. Call or text to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: asphalt-dark hero with streaking speed lines and a rolling checkered-flag band, then a light concrete page. */
+:root {
+  --asphalt: #131416; --asphalt-2: #1d1f23;
+  --bg: #f2f2ef; --surface: #ffffff; --fg: #141518; --muted: #5a5d63; --line: #dcdcd6;
+  --accent: #c8f031; --accent-ink: #111300; --accent-text: #4a6400;
+  --ribbon-bg: #c8f031; --ribbon-fg: #111300;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 4px; --pill: 4px; --card-radius: 6px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e0f11; --surface: #17191c; --fg: #ecede8; --muted: #a3a6ab; --line: #2a2c31; --accent-text: #c8f031; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0f11; --surface: #17191c; --fg: #ecede8; --muted: #a3a6ab; --line: #2a2c31; --accent-text: #c8f031; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { background: var(--ribbon-bg); color: var(--ribbon-fg); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-width: 0; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: var(--pill); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: var(--radius); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc svg { width: 34px; height: 34px; color: var(--accent-text); }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent-text); }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.note { color: var(--muted); }
+.note strong { color: var(--fg); }
+.book { border-radius: var(--card-radius); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.2rem; position: relative; overflow: hidden; }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+.hero { background: radial-gradient(90% 70% at 100% 0%, #2a2d33 0%, transparent 60%), linear-gradient(180deg, var(--asphalt-2), var(--asphalt)); color: #fff; padding-bottom: 46px; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero > .wrap { padding-block: 1.4rem 3.6rem; }
+.checker { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 2;
+  background-image: conic-gradient(#fff 25%, #131416 0 50%, #fff 0 75%, #131416 0);
+  background-size: 46px 46px; animation: roll 6s linear infinite; border-top: 3px solid var(--accent); }
+@keyframes roll { to { background-position: 92px 0; } }
+.nav { margin-bottom: 3.2rem; }
+.brand { color: #fff; }
+.brand-text { font: 900 1.35rem/0.95 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.brand-text small { display: block; font: 700 .62rem/1.3 var(--body); letter-spacing: .2em; color: var(--accent); }
+.links a { color: #cfd1d4; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; }
+h1 { font-weight: 900; font-size: clamp(3rem, 10vw, 7rem); line-height: .86; letter-spacing: .005em; margin: 1rem 0 1.3rem; max-width: 11ch; }
+h1 em { font-style: normal; color: var(--accent); display: inline-block; animation: nudge 3.2s cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 78% { transform: translateX(10px) skewX(-8deg); } 86% { transform: translateX(-2px); } }
+.lede { font-size: 1.12rem; max-width: 46ch; color: #c9ccd1; margin: 0 0 2rem; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 6px 6px 0 #000; }
+.btn-primary:hover { box-shadow: 8px 8px 0 #000; }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { border-color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.4rem; font-size: .92rem; color: #b4b8be; }
+.facts b { color: #fff; }
+.sub-h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin-bottom: 0; }
+.hero-sub { padding-top: .5rem; }
+h2 { font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: .95; margin: .6rem 0 1rem; }
+.svc { border-left: 4px solid var(--accent); }
+.svc h3 { font-weight: 800; font-size: 1.5rem; line-height: 1; }
+.step::before { font: 900 3.4rem/1 var(--display); }
+.step h3 { font-weight: 800; font-size: 1.4rem; }
+.book { background: var(--asphalt); color: #fff; border-bottom: 10px solid transparent; border-image: repeating-linear-gradient(90deg, #fff 0 14px, #131416 14px 28px) 10; }
+.book .sec-eyebrow { color: var(--accent); }
+.book p { color: #c9ccd1; }
+.phone { font: 900 clamp(2rem, 7vw, 3.2rem)/1 var(--display); color: var(--accent); }
+.contact-h { font-size: 1.9rem; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for The Final Detail Mobile Wash &amp; Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="The Final Detail Mobile Wash &amp; Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="6" fill="#c8f031"/><g fill="#131416"><rect x="2" y="2" width="11" height="11"/><rect x="24" y="2" width="11" height="11"/><rect x="13" y="13" width="11" height="11"/><rect x="35" y="13" width="11" height="11"/></g><path d="M28 22c3.6 4.4 5.8 7.3 5.8 10.1a5.8 5.8 0 0 1-11.6 0c0-2.8 2.2-5.7 5.8-10.1z" fill="#131416"/></svg>
+        <span class="brand-text">The Final Detail<small>Mobile wash &amp; detail</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="eyebrow">Mobile wash and detail · Little Elm and Frisco area</div>
+      <h1>The last <em>word</em> in clean.</h1>
+      <p class="lede">Washes and detailing that come to your driveway. Daekota brings the setup to you, works through the car inside and out, and you get your afternoon back.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+16122315269">Call or text Daekota</a>
+        <a class="btn btn-ghost" href="#contact">Contact details</a>
+      </div>
+      <div class="facts">
+        <span><b>We come to you</b> at home or work</span>
+        <span><b>Owner-operated</b> by Daekota</span>
+        <span><b>Based in</b> Little Elm, TX</span>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">The Final Detail Mobile Wash &amp; Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Wash it, detail it, done</h2>
+      <p class="intro rise">Whether the car just needs a good wash or a full reset after months of daily driving, it all happens where the car is parked.</p>
+      <div class="services">
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Mobile car wash</h3><p>A proper hand wash at your home or workplace, without a trip to the car wash line.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 5H6z"/><path d="M8 18v2M16 18v2"/></svg><h3>Interior detailing</h3><p>Seats, carpets, mats, dash and glass. Good for cars that see a lot of daily use.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Exterior detailing</h3><p>A deeper clean for paint, wheels and trim so the outside looks cared for again.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><h3>Full detail, inside and out</h3><p>The complete package for when the whole car needs a fresh start.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three laps to a clean car</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or text</h3><p>Reach Daekota at (612) 231-5269 and tell him what the car needs.</p></div>
+        <div class="step rise"><h3>Pick a time and place</h3><p>Choose a time that works, at home or at work.</p></div>
+        <div class="step rise"><h3>Cross the finish line</h3><p>Walk out to a clean car. No waiting room, no drive across town.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booked by appointment</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Scheduling</td><td>By appointment</td></tr>
+          <tr><td>Best way to book</td><td>Call or text</td></tr>
+          <tr><td>Where</td><td>Your driveway or workplace</td></tr>
+        </table>
+        <p class="note rise" style="margin-top:1rem">Call or text <strong>(612) 231-5269</strong> to check the next open time.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Little Elm, Frisco and nearby</h2>
+        <p class="note rise">Based in <strong>Little Elm, TX</strong> and working across the Frisco area and nearby North Texas towns. Not sure if you're in range? Call or text and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text Daekota directly to set a time and get a quote for your vehicle.</p>
+        <div class="phone">(612) 231-5269</div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="tel:+16122315269">Call (612) 231-5269</a>
+          <a class="btn btn-ghost" href="sms:+16122315269">Send a text</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real jobs from around Little Elm and Frisco will be posted here soon: interiors brought back to life and paint with the shine back.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Prices for washes and details are on the way. Until then, call or text Daekota for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Daekota directly by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Owner</dt><dd>Daekota</dd></div>
+          <div><dt>Phone and text</dt><dd class="sel">(612) 231-5269</dd></div>
+          <div><dt>Email</dt><dd class="sel">thefinaldetail2020@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Little Elm, TX</dd></div>
+          <div><dt>Service area</dt><dd>Little Elm, Frisco and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Call or text to book.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="contact-h">Booked by appointment</h2>
+        <table class="hours" aria-label="Business hours">
+          <tr><td>Scheduling</td><td>By appointment</td></tr>
+          <tr><td>Best way to book</td><td>Call or text</td></tr>
+          <tr><td>Where</td><td>Your driveway or workplace</td></tr>
+        </table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="note">Mobile car wash · Interior detailing · Exterior detailing · Full detail, inside and out</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© The Final Detail Mobile Wash &amp; Detail · Little Elm, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "The Final Detail"], "pricing": ["Pricing", "The Final Detail"], "contact": ["Contact", "Little Elm, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    document.documentElement.setAttribute('data-view', v);
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    window.dispatchEvent(new Event('routed'));
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+
+(function () {
+  // Speed lines streaking across the asphalt.
+  var c = document.getElementById('fx'); if (!c || !c.getContext) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, lines = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mk(init) { return { x: init ? Math.random() * W : W + Math.random() * 200, y: Math.random() * H, len: 40 + Math.random() * 180, v: 3 + Math.random() * 9, a: .05 + Math.random() * .18, lime: Math.random() < .18 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (!reduce) { l.x -= l.v; if (l.x + l.len < 0) lines[i] = mk(false); }
+      var g = ctx.createLinearGradient(l.x, 0, l.x + l.len, 0);
+      var col = l.lime ? '200,240,49' : '255,255,255';
+      g.addColorStop(0, 'rgba(' + col + ',' + l.a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.strokeStyle = g; ctx.lineWidth = l.lime ? 2 : 1.2; ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(l.x + l.len, l.y); ctx.stroke();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); var n = Math.round(Math.min(70, W * H / 7000)); for (var k = 0; k < n; k++) lines.push(mk(true));
+  window.addEventListener('resize', size); window.addEventListener('routed', size); draw();
+})();
+
+</script>
+</body>
+</html>
