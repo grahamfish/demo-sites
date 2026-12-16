@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blaque Ice Automotive</title>
+<meta name="description" content="Mobile waterless car wash and detailing in Killeen, Texas. Ceramic-coated exterior, glass, wheels and trim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: black-ice night. Jet black with a glacier-cyan accent; frost crystals slowly grow across the hero "glass" and melt away. */
+:root {
+  --jet: #07090c;
+  --jet-2: #10151c;
+  --ice: #7fe3ff;
+  --ice-2: #c9f4ff;
+  --ice-ink: #021219;
+  --bg: #f2f6f8;
+  --surface: #ffffff;
+  --fg: #0b1117;
+  --muted: #55636f;
+  --line: #d7e1e7;
+  --display: "Michroma", "Eurostile", system-ui, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b0f14; --surface: #121920; --fg: #e7f1f6; --muted: #93a6b3; --line: #22303b; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b0f14; --surface: #121920; --fg: #e7f1f6; --muted: #93a6b3; --line: #22303b; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--ice); color: var(--ice-ink); font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #eaf8ff; background:
+  radial-gradient(70% 60% at 80% 10%, rgba(127,227,255,.16), transparent 60%),
+  radial-gradient(60% 60% at 10% 100%, rgba(80,140,170,.18), transparent 60%),
+  linear-gradient(180deg, var(--jet-2), var(--jet)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 400 .82rem/1.15 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.brand-text small { display: block; font: 600 .62rem/1.2 var(--body); letter-spacing: .32em; color: var(--ice); margin-top: .25rem; }
+.links { display: flex; gap: .2rem; flex-wrap: wrap; }
+.links a { text-decoration: none; font: 600 .88rem/1 var(--body); padding: .55rem .8rem; border-radius: 6px; color: #b9cad4; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.links a[aria-current="page"] { color: var(--ice-ink); background: var(--ice); }
+
+.eyebrow { font: 700 .74rem/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
+h1 { font: 400 clamp(1.9rem, 6.2vw, 4.2rem)/1.08 var(--display); letter-spacing: -.01em; margin: 1rem 0 1.3rem; max-width: 15ch; text-transform: uppercase; }
+h1 .frost { color: transparent; -webkit-text-stroke: 1.2px var(--ice-2); }
+.lede { font-size: 1.13rem; max-width: 48ch; color: #bcd0db; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 .98rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 4px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--ice); color: var(--ice-ink); box-shadow: 0 0 0 1px rgba(127,227,255,.4), 0 10px 30px rgba(127,227,255,.25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(127,227,255,.6), 0 14px 34px rgba(127,227,255,.35); }
+.btn-ghost { color: #eaf8ff; border: 1px solid rgba(201,244,255,.35); }
+.btn-ghost:hover { background: rgba(201,244,255,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.4rem; }
+.chips span { font: 600 .82rem/1 var(--body); padding: .55rem .8rem; border: 1px solid rgba(201,244,255,.22); border-radius: 999px; color: #cfe3ec; background: rgba(7,9,12,.45); }
+.sub-h1 { margin-bottom: 0; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 400 clamp(1.35rem, 3.6vw, 2.1rem)/1.2 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+h3 { font: 800 1.1rem/1.3 var(--body); margin: 0 0 .4rem; }
+.sec-eyebrow { font: 800 .74rem/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: #0b8fb5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-eyebrow { color: var(--ice); } }
+:root[data-theme="dark"] .sec-eyebrow { color: var(--ice); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.svc { background: var(--surface); padding: 1.6rem 1.4rem; position: relative; }
+.svc .num { font: 400 .72rem/1 var(--display); color: #0b8fb5; letter-spacing: .1em; }
+.svc svg { width: 30px; height: 30px; color: var(--fg); margin: 1rem 0 .8rem; display: block; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--jet); color: #e3f1f7; }
+.band .sec-eyebrow { color: var(--ice); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; margin-top: 2rem; counter-reset: s; }
+.step { border-top: 1px solid rgba(127,227,255,.35); padding-top: 1.2rem; counter-increment: s; }
+.step::before { content: "0" counter(s); font: 400 1.6rem/1 var(--display); color: var(--ice); display: block; margin-bottom: .9rem; }
+.step p { color: #a9bcc7; margin: 0; }
+
+.split { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .split { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.6rem; }
+.area { color: var(--muted); margin: 0; }
+.pill-list { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.pill-list span { font: 600 .85rem/1 var(--body); padding: .5rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(135deg, #0e1a22, var(--jet)); color: #eaf8ff; border-radius: 14px; padding: 2.6rem 1.6rem; }
+@media (min-width: 700px) { .book { padding: 3rem; } }
+.book::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(127,227,255,.25), transparent 70%); }
+.book p { color: #b5c9d4; max-width: 50ch; }
+.book .sec-eyebrow { color: var(--ice); }
+.phone { font: 400 clamp(1.4rem, 5vw, 2.2rem)/1.2 var(--display); margin: 1rem 0 1.6rem; }
+.phone a { text-decoration: none; }
+
+.soon { text-align: center; max-width: 640px; }
+.soon .intro { margin-inline: auto; }
+.soon .ctas { justify-content: center; }
+.soon-mark { width: 64px; height: 64px; color: #0b8fb5; margin-bottom: 1rem; }
+
+.contact { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .contact { grid-template-columns: 1.3fr 1fr; } }
+.info { margin: 0; display: grid; gap: 0; }
+.info div { display: grid; grid-template-columns: 1fr; gap: .15rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 560px) { .info div { grid-template-columns: 11rem 1fr; } }
+.info dt { font: 700 .78rem/1.6 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.6rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: 0; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) { .rise, .btn { transition: none; } .js .rise.pending { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Blaque Ice Automotive by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="frost" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Blaque Ice Automotive home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="#07090c" stroke="#7fe3ff" stroke-width="2"/><g stroke="#c9f4ff" stroke-width="2.2" stroke-linecap="round"><path d="M24 12v24M13.6 18l20.8 12M34.4 18L13.6 30"/><path d="M24 12l-3 3M24 12l3 3M24 36l-3-3M24 36l3-3" stroke-width="1.6"/></g></svg>
+        <span class="brand-text">Blaque Ice<small>Automotive</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile car wash · Killeen, TX</div>
+      <h1>Ice-cold <span class="frost">gloss.</span> No hose needed.</h1>
+      <p class="lede">Waterless washing and detailing that comes to you. A ceramic-coated finish on paint, glass and wheels, and faded black trim brought back to life.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+12542937310">Call or text (254) 293-7310</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <div class="chips"><span>We come to you</span><span>Waterless method</span><span>Ceramic-coated exterior</span></div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Blaque Ice Automotive</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we bring to your driveway</h2>
+      <p class="intro rise">Blaque Ice is a mobile service. No water hookup and no trip across town: the wash happens wherever your vehicle is parked.</p>
+      <div class="services">
+        <article class="svc rise">
+          <span class="num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/><path d="M4 4l16 16"/></svg>
+          <h3>Waterless wash</h3>
+          <p>A wash without a hose or bucket of runoff, using a waterless wash and detailer product. Works in a driveway, a lot or a parking garage.</p>
+        </article>
+        <article class="svc rise">
+          <span class="num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg>
+          <h3>Ceramic-coated exterior</h3>
+          <p>A ceramic-coated finish across the paint for a slick, glossy surface that sheds dust and grime.</p>
+        </article>
+        <article class="svc rise">
+          <span class="num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20"/></svg>
+          <h3>Glass and wheels</h3>
+          <p>The coating covers glass and wheels too, so windows stay clear and rims stay easier to clean.</p>
+        </article>
+        <article class="svc rise">
+          <span class="num">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18M5 15l2-5h10l2 5"/><path d="M3 18h18" stroke-dasharray="2 2"/></svg>
+          <h3>Dark trim treatment</h3>
+          <p>Faded, chalky black plastic trim treated and restored to a deep, rich black.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps. Zero hose.</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or text</h3><p>Tell us what you drive, where it is parked and when works for you.</p></div>
+        <div class="step rise"><h3>We pull up</h3><p>We arrive with everything needed. No water or power hookup from you.</p></div>
+        <div class="step rise"><h3>Ice-cold shine</h3><p>Walk out to a glossy, protected vehicle, without leaving home or work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="sec-eyebrow">Hours</div>
+        <h2>By appointment</h2>
+        <p class="area">Scheduling is done by phone or text. Call <strong>(254) 293-7310</strong> to check the next open slot. Posted hours will be added here.</p>
+      </div>
+      <div class="card rise">
+        <div class="sec-eyebrow">Service area</div>
+        <h2>Killeen, Texas</h2>
+        <p class="area">Based in <strong>Killeen, TX</strong> and coming to homes, apartments and workplaces around town. Not sure if you are in range? Just ask.</p>
+        <div class="pill-list"><span>Homes</span><span>Apartments</span><span>Workplaces</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your waterless detail</h2>
+        <p>Call or text for a quote on your car, truck or SUV, or send an email and we will get back to you.</p>
+        <div class="phone"><a href="tel:+12542937310">(254) 293-7310</a></div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="sms:+12542937310">Send a text</a>
+          <a class="btn btn-ghost" href="mailto:blaqueiceautomotive@gmail.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 14v20M15.3 19l17.4 10M32.7 19L15.3 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real waterless washes and ceramic-coated finishes from around Killeen are on the way.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a wash</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for washes, ceramic-coated finishes and trim treatment will be posted here. Until then, call or text for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+12542937310">Call or text for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">The fastest way to book is a call or text. Email works too.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+12542937310">(254) 293-7310</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:blaqueiceautomotive@gmail.com">blaqueiceautomotive@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Killeen, TX</dd></div>
+          <div><dt>Service type</dt><dd>Mobile: we come to you</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/BlaqueIceAutomotive/" target="_blank" rel="noopener">facebook.com/BlaqueIceAutomotive</a></dd></div>
+        </dl>
+      </div>
+      <aside class="card">
+        <div class="sec-eyebrow">Services</div>
+        <h2>What we do</h2>
+        <div class="pill-list"><span>Waterless wash</span><span>Mobile detailing</span><span>Ceramic-coated exterior</span><span>Glass</span><span>Wheels</span><span>Dark trim treatment</span></div>
+        <div class="ctas" style="margin-top:1.6rem"><a class="btn btn-primary" href="sms:+12542937310">Text to book</a></div>
+      </aside>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Blaque Ice Automotive · Killeen, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Blaque Ice Automotive'], pricing: ['Pricing', 'Blaque Ice Automotive'], contact: ['Contact', 'Killeen, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Frost crystals: branching ice lines grow in from the edges, glint, then melt away and regrow.
+  var c = document.getElementById('frost');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function edgePoint() {
+    var side = Math.random();
+    if (side < .4) return { x: W * (.55 + Math.random() * .45), y: Math.random() * H * .25 };
+    if (side < .75) return { x: W - Math.random() * W * .18, y: Math.random() * H };
+    return { x: Math.random() * W, y: H - Math.random() * H * .15 };
+  }
+  function flake() {
+    var p = edgePoint();
+    return { x: p.x, y: p.y, len: 18 + Math.random() * 46, rot: Math.random() * Math.PI, t: 0, speed: .004 + Math.random() * .006, life: 1 };
+  }
+  function arm(len, grow) {
+    var L = len * grow;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(L, 0);
+    for (var b = 1; b <= 3; b++) {
+      var at = len * b / 4; if (at > L) break;
+      var bl = (len * .28) * (1 - b / 5) * Math.min(1, (L - at) / (len * .25) + .2);
+      ctx.moveTo(at, 0); ctx.lineTo(at + bl * .6, -bl); ctx.moveTo(at, 0); ctx.lineTo(at + bl * .6, bl);
+    }
+    ctx.stroke();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      if (!reduce) { f.t += f.speed; if (f.t > 2.2) flakes[i] = f = flake(); }
+      var grow = Math.min(1, f.t), fade = f.t < 1.4 ? 1 : Math.max(0, 1 - (f.t - 1.4) / .8);
+      if (reduce) { grow = 1; fade = .8; }
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot + (reduce ? 0 : f.t * .05));
+      ctx.strokeStyle = 'rgba(201,244,255,' + (0.34 * fade).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.lineCap = 'round';
+      for (var a = 0; a < 6; a++) { ctx.rotate(Math.PI / 3); arm(f.len, grow); }
+      if (grow >= 1 && fade > .6) {
+        var g = ctx.createRadialGradient(0, 0, 0, 0, 0, f.len * .5);
+        g.addColorStop(0, 'rgba(127,227,255,' + (0.18 * fade).toFixed(3) + ')'); g.addColorStop(1, 'rgba(127,227,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, f.len * .5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  var n = Math.round(Math.max(8, Math.min(26, W * H / 26000)));
+  for (var k = 0; k < n; k++) { var f = flake(); f.t = Math.random() * 2; flakes.push(f); }
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xclusive Mobile Wash</title>
+<meta name="description" content="Local mobile car wash and detailing in Odessa and the Permian Basin. Website preview by Lakestate Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Xclusive Mobile Wash: a Permian Basin dusk. Indigo sky into a burnt-orange horizon, a pumpjack nodding on the skyline, and a spray of rinse water catching the last light. */
+:root {
+  --sky: #1d1538;
+  --sky-2: #3a1f4d;
+  --ember: #ff7a35;
+  --sand: #f6c98b;
+  --teal: #2ed3c0;
+  --teal-ink: #062521;
+  --bg: #fbf6f0;
+  --surface: #ffffff;
+  --fg: #1e1729;
+  --muted: #645a6e;
+  --line: #ece1d4;
+  --display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141020; --surface: #1c1730; --fg: #f3ecf8; --muted: #ab9fb8; --line: #2e2645; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141020; --surface: #1c1730; --fg: #f3ecf8; --muted: #ab9fb8; --line: #2e2645; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--ember); color: #2a0f00; font: 700 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 45%, #a8414a 78%, var(--ember) 100%); }
+.scene { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; width: 100%; pointer-events: none; }
+.sun { position: absolute; left: 62%; bottom: 14%; width: clamp(120px, 22vw, 240px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe2a8 0%, #ffb15c 55%, rgba(255,122,53,0) 72%); opacity: .9; animation: set 14s ease-in-out infinite alternate; }
+@keyframes set { from { transform: translateY(0); } to { transform: translateY(18px); } }
+.beam { transform-origin: 610px 120px; animation: nod 3.2s ease-in-out infinite; }
+.rod { animation: rod 3.2s ease-in-out infinite; }
+@keyframes nod { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes rod { 0%, 100% { transform: translateY(-12px); } 50% { transform: translateY(12px); } }
+.drop { fill: var(--teal); opacity: 0; animation: spray 2.4s ease-out infinite; }
+@keyframes spray { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.hero .wrap { position: relative; padding-block: 1.4rem 9rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 900 1.55rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.brand-text span { color: var(--teal); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 .9rem/1 var(--body); text-decoration: none; color: #ddd3ea; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--teal-ink); background: var(--teal); }
+.eyebrow { font: 700 .8rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
+h1 { font: 900 clamp(3rem, 10vw, 6.6rem)/.88 var(--display); text-transform: uppercase; margin: .9rem 0 1.2rem; max-width: 10ch; letter-spacing: .005em; text-wrap: balance; }
+h1 span { color: var(--teal); }
+.lede { font-size: 1.12rem; max-width: 44ch; color: #eadff3; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 10px; transition: transform .15s ease, filter .15s ease; }
+.btn-primary { background: var(--teal); color: var(--teal-ink); }
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(2.1rem, 5vw, 3.2rem)/.98 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.kick { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #c3541c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kick { color: var(--ember); } }
+:root[data-theme="dark"] .kick { color: var(--ember); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; border-top: 5px solid var(--ember); transition: transform .2s ease; }
+.svc:nth-child(2) { border-top-color: #c2456a; }
+.svc:nth-child(3) { border-top-color: #6c3fa0; }
+.svc:nth-child(4) { border-top-color: var(--teal); }
+.svc:hover { transform: translateY(-4px); }
+.svc h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: 0 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); }
+
+.dusk { background: linear-gradient(180deg, var(--sky), #2a1844); color: #f3ecf8; }
+.dusk .intro { color: #c8bcd6; }
+.dusk .kick { color: var(--sand); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.step { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 1.5rem; }
+.step b { font: 900 3rem/1 var(--display); color: var(--teal); }
+.step h3 { font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; margin: .4rem 0 .4rem; }
+.step p { margin: 0; color: #c8bcd6; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.7rem; }
+.tile h3 { font: 800 1.8rem/1 var(--display); text-transform: uppercase; margin: .6rem 0 .5rem; }
+.tile p { margin: 0; color: var(--muted); }
+.tile strong { color: var(--fg); }
+
+.book { border-radius: 22px; padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: 1rem; color: #fff; background: linear-gradient(120deg, var(--sky) 0%, #6b2c58 60%, var(--ember) 130%); }
+.book .kick { color: var(--sand); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #eadff3; max-width: 50ch; }
+.phone { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); letter-spacing: .02em; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin-bottom: 0; }
+.hero.sub .wrap { padding-bottom: 6rem; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 700 .78rem/1.5 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: inherit; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sel { user-select: all; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.chips span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .85rem; font-size: .92rem; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: 1.3rem; } .hero .wrap { padding-bottom: 7rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) { .sun, .beam, .rod, .drop { animation: none; } .rise, .btn, .svc { transition: none; } .js .rise.pending { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Xclusive Mobile Wash by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero" id="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="scene" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 200 L90 186 L170 196 L260 178 L330 190 L420 172 L520 188 L600 176 L700 192 L780 180 L880 194 L1000 184 V260 H0 Z" fill="#3a1d3c" opacity=".75"/>
+    <g fill="#1b1026">
+      <path d="M0 230 L1000 222 V260 H0 Z"/>
+      <!-- pumpjack -->
+      <path d="M590 228 L610 124 L630 228 Z" />
+      <rect x="560" y="222" width="130" height="8"/>
+      <g class="beam"><rect x="520" y="116" width="190" height="9" rx="3"/><path d="M700 104 C722 104 734 116 734 132 L716 132 C716 124 710 118 700 118 Z"/><circle cx="530" cy="121" r="12"/></g>
+      <rect class="rod" x="722" y="132" width="3" height="80"/>
+      <rect x="712" y="206" width="22" height="22"/>
+      <!-- truck + car being rinsed -->
+      <path d="M150 226 L150 204 C150 198 154 194 160 194 L196 194 L212 178 L246 178 L262 194 L288 196 C294 196 298 200 298 206 L298 226 Z"/>
+      <circle cx="176" cy="226" r="11"/><circle cx="272" cy="226" r="11"/>
+      <rect x="322" y="200" width="6" height="26"/>
+    </g>
+    <g>
+      <circle class="drop" cx="326" cy="196" r="3" style="--dx:-60px;--dy:-30px;animation-delay:0s"/>
+      <circle class="drop" cx="326" cy="196" r="2.5" style="--dx:-80px;--dy:-10px;animation-delay:.4s"/>
+      <circle class="drop" cx="326" cy="196" r="2" style="--dx:-45px;--dy:-44px;animation-delay:.8s"/>
+      <circle class="drop" cx="326" cy="196" r="3" style="--dx:-95px;--dy:-24px;animation-delay:1.2s"/>
+      <circle class="drop" cx="326" cy="196" r="2" style="--dx:-70px;--dy:-48px;animation-delay:1.6s"/>
+      <circle class="drop" cx="326" cy="196" r="2.5" style="--dx:-110px;--dy:-6px;animation-delay:2s"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Xclusive Mobile Wash home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c8 10 14 17 14 25a14 14 0 0 1-28 0c0-8 6-15 14-25z" fill="#2ed3c0"/><path d="M17 22l14 14M31 22L17 36" stroke="#1d1538" stroke-width="4.2" stroke-linecap="round"/></svg>
+        <span class="brand-text">X<span>clusive</span> Mobile Wash</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile car wash · Odessa, TX</div>
+      <h1>West Texas dust? <span>Gone.</span></h1>
+      <p class="lede">A local mobile car wash for the Permian Basin. We come to your home, yard or job site and wash and detail your vehicle on the spot.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+14325562491">Call (432) 556-2491</a>
+        <a class="btn btn-ghost" href="#contact">Book a wash</a>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Xclusive Mobile Wash</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kick rise">Services</div>
+      <h2 class="rise">Washed where you are</h2>
+      <p class="intro rise">Caliche, oilfield grime and road dust don't stand a chance. Call to talk through what your vehicle needs.</p>
+      <div class="services">
+        <article class="svc rise"><h3>Mobile car wash</h3><p>A full hand wash at your location, from cars to work trucks.</p></article>
+        <article class="svc rise"><h3>Auto detailing</h3><p>Deeper cleaning inside and out when a wash isn't enough.</p></article>
+        <article class="svc rise"><h3>Trucks and SUVs</h3><p>Big vehicles and daily drivers that work hard in the Basin.</p></article>
+        <article class="svc rise"><h3>Cards accepted</h3><p>Pay by credit card on site, no cash needed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dusk">
+    <div class="wrap">
+      <div class="kick rise">How it works</div>
+      <h2 class="rise">Three steps, zero drive</h2>
+      <div class="steps">
+        <div class="step rise"><b>01</b><h3>Call or text</h3><p>Tell us what you drive and where it's parked.</p></div>
+        <div class="step rise"><b>02</b><h3>We pull up</h3><p>We arrive at your home, yard or workplace ready to wash.</p></div>
+        <div class="step rise"><b>03</b><h3>Back on the road</h3><p>Clean vehicle, no trip to the car wash, no line.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="tile rise">
+        <div class="kick">Hours</div>
+        <h3>By appointment</h3>
+        <p>Call or text <strong>(432) 556-2491</strong> to check today's openings.</p>
+      </div>
+      <div class="tile rise">
+        <div class="kick">Service area</div>
+        <h3>Odessa &amp; the Permian Basin</h3>
+        <p>Based in <strong>Odessa, TX</strong> and serving the surrounding Permian Basin. Ask if you're further out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kick">Ready when you are</div>
+        <h2>Book your wash</h2>
+        <p>Call or text for a time and a quote, or send an email.</p>
+        <div class="phone">(432) 556-2491</div>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:Jgonzales7179@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#ff7a35" stroke-width="2" stroke-dasharray="5 4"/><path d="M24 11c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#2ed3c0"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of dusty trucks and cars cleaned up around Odessa will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a wash</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#ff7a35" stroke-width="2" stroke-dasharray="5 4"/><path d="M16 19h16M16 25h16M16 31h10" stroke="#2ed3c0" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="kick">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Full pricing is on the way. For now, call or text with your vehicle for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+14325562491">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kick">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email to set up your wash.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a class="sel" href="tel:+14325562491">(432) 556-2491</a></dd></div>
+          <div><dt>Email</dt><dd><a class="sel" href="mailto:Jgonzales7179@gmail.com">Jgonzales7179@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Odessa, TX</dd></div>
+          <div><dt>Service area</dt><dd>Odessa and the Permian Basin. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Payment</dt><dd>Credit cards accepted</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Xclusivemobilewash/" target="_blank" rel="noopener">Xclusive Mobile Wash</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kick">Services</div>
+        <h2 style="font-size:2rem">What we do</h2>
+        <div class="chips"><span>Mobile car wash</span><span>Auto detailing</span><span>Trucks and SUVs</span><span>On-site service</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Xclusive Mobile Wash · Odessa, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Xclusive Mobile Wash'], pricing: ['Pricing', 'Xclusive Mobile Wash'], contact: ['Contact', 'Odessa, TX'] };
+  var hero = document.getElementById('hero');
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    hero.classList.toggle('sub', v !== 'home');
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

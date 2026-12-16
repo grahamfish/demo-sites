@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Auto X Mobile Detailing</title>
+<meta name="description" content="Paint correction and detailing in Odessa, TX. Website preview by Lakestate Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Auto X: graphite paint under a work light, electric-lime accents, a polisher orbit that clears swirl marks in the hero. */
+:root {
+  --night: #0f1113;
+  --graphite: #1a1d21;
+  --steel: #2a2f35;
+  --lime: #c6f432;
+  --lime-ink: #141a00;
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5b6168;
+  --line: #dcdfd9;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101214; --surface: #171a1d; --fg: #eceee9; --muted: #9ba2a9; --line: #2a2f35; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101214; --surface: #171a1d; --fg: #eceee9; --muted: #9ba2a9; --line: #2a2f35; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 3px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #f2f4ef; background: radial-gradient(70% 90% at 78% 40%, #2c3238 0%, transparent 70%), linear-gradient(180deg, var(--graphite), var(--night)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(135deg, var(--lime) 0 14px, transparent 14px 28px); opacity: .9; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 700 1.1rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text b { color: var(--lime); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #c9cdc4; padding: .6rem .8rem; border-radius: 4px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+.tag { display: inline-flex; gap: .6rem; align-items: center; font: 600 .78rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+.tag::before { content: ""; width: 28px; height: 2px; background: var(--lime); }
+h1 { font: 700 clamp(2.5rem, 7.6vw, 5.4rem)/.95 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 1rem 0 1.3rem; max-width: 13ch; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--lime); }
+.lede { font-size: 1.12rem; max-width: 48ch; color: #c3c8c0; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.35rem; border-radius: 4px; transition: transform .15s ease, background .15s ease; }
+.btn-primary { background: var(--lime); color: var(--lime-ink); clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { color: #f2f4ef; border: 1px solid rgba(255,255,255,.28); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.4rem; font-size: .92rem; color: #aab0a6; }
+.facts b { color: #fff; font-weight: 600; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.8rem)/1.02 var(--display); text-transform: uppercase; margin: .7rem 0 1rem; text-wrap: balance; }
+.kicker { font: 600 .78rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: #5f7a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--lime); } }
+:root[data-theme="dark"] .kicker { color: var(--lime); }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.svc { background: var(--surface); padding: 1.7rem 1.5rem; position: relative; transition: background .2s ease; }
+.svc:hover { background: color-mix(in srgb, var(--surface) 88%, var(--lime)); }
+.svc .num { font: 700 .85rem/1 var(--display); color: var(--muted); letter-spacing: .1em; }
+.svc h3 { font: 700 1.3rem/1.15 var(--display); text-transform: uppercase; margin: .8rem 0 .5rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.dark { background: var(--graphite); color: #eef0ea; }
+.dark .intro { color: #aab0a6; }
+.dark .kicker { color: var(--lime); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; margin-top: 2rem; }
+.step { border-top: 2px solid var(--lime); padding-top: 1.1rem; }
+.step span { font: 700 .8rem/1 var(--display); color: var(--lime); letter-spacing: .14em; }
+.step h3 { font: 700 1.2rem/1.2 var(--display); text-transform: uppercase; margin: .6rem 0 .4rem; }
+.step p { margin: 0; color: #aab0a6; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 1.6rem; }
+.panel h3 { font: 700 1.25rem/1.2 var(--display); text-transform: uppercase; margin: 0 0 .5rem; }
+.panel p { margin: 0; color: var(--muted); }
+.panel strong { color: var(--fg); }
+
+.book { background: var(--night); color: #f2f4ef; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; position: relative; overflow: hidden; }
+.book::before { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border: 2px solid var(--lime); transform: rotate(45deg); opacity: .25; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #b5bbb1; max-width: 52ch; }
+.phone { font: 700 clamp(1.7rem, 5vw, 2.6rem)/1 var(--display); color: var(--lime); letter-spacing: .02em; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 600 .78rem/1.4 var(--display); letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: inherit; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sel { user-select: all; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.chips span { border: 1px solid var(--line); background: var(--surface); padding: .45rem .75rem; font-size: .9rem; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .95rem; } .nav { margin-bottom: 2.2rem; } }
+
+.rise { transition: opacity .6s ease, transform .6s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) { .rise, .btn, .svc { transition: none; } .js .rise.pending { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">Website preview made for Auto X Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="orbit" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Auto X Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="#c6f432"/><path d="M13 13l22 22M35 13L13 35" stroke="#0f1113" stroke-width="6" stroke-linecap="square"/><circle cx="24" cy="24" r="4.5" fill="#c6f432" stroke="#0f1113" stroke-width="2.5"/></svg>
+        <span class="brand-text">Auto <b>X</b> Mobile Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="tag">Detailing · Odessa, TX</div>
+      <h1>Swirls out. <em>Gloss</em> back in.</h1>
+      <p class="lede">Paint correction, overspray removal and full detailing for cars and trucks around Odessa. Clarity you can see in the reflection.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+14322028294">Call (432) 202-8294</a>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
+      </div>
+      <div class="facts">
+        <span><b>Paint correction</b> specialists</span>
+        <span><b>Trucks</b> and cars welcome</span>
+        <span><b>Based in</b> Odessa, TX</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="tag" id="sub-eyebrow">Auto X Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">What we do to your paint</h2>
+      <p class="intro rise">Every job starts with a close look at the finish under good light. Then we fix what's there, not just cover it up.</p>
+      <div class="services">
+        <article class="svc rise"><div class="num">01</div><h3>Paint correction</h3><p>Machine polishing that takes out swirl marks and haze to bring back gloss and clarity.</p></article>
+        <article class="svc rise"><div class="num">02</div><h3>Overspray removal</h3><p>Paint overspray lifted off body panels and glass without harming the finish underneath.</p></article>
+        <article class="svc rise"><div class="num">03</div><h3>Exterior detailing</h3><p>A careful wash and decontamination that gets the paint truly clean before anything else.</p></article>
+        <article class="svc rise"><div class="num">04</div><h3>Interior detailing</h3><p>Seats, carpets, dash and glass cleaned up so the cabin matches the outside.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">From dull to dialed-in</h2>
+      <div class="steps">
+        <div class="step rise"><span>STEP 01</span><h3>Call or message</h3><p>Tell us about the vehicle and what's bugging you about the paint or interior.</p></div>
+        <div class="step rise"><span>STEP 02</span><h3>Inspect and plan</h3><p>We look at the finish and recommend the right level of work for it.</p></div>
+        <div class="step rise"><span>STEP 03</span><h3>Drive away glossy</h3><p>Drive away with deeper color and a finish that reflects like it should.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel rise">
+        <div class="kicker">Hours</div>
+        <h3 style="margin-top:.7rem">By appointment</h3>
+        <p>Call or text <strong>(432) 202-8294</strong> to check availability and set up a time.</p>
+      </div>
+      <div class="panel rise">
+        <div class="kicker">Service area</div>
+        <h3 style="margin-top:.7rem">Odessa and nearby</h3>
+        <p>Based in <strong>Odessa, TX 79762</strong>, working on vehicles across Odessa and the surrounding Permian Basin. Ask if you're not sure we cover your area.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call, text or email for a quote on paint correction, overspray removal or a full detail.</p>
+        <div class="phone">(432) 202-8294</div>
+        <div class="ctas"><a class="btn btn-primary" href="mailto:Autoxmobiledetailing@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="none" stroke="#c6f432" stroke-width="2" stroke-dasharray="5 4"/><path d="M15 15l18 18M33 15L15 33" stroke="currentColor" stroke-width="3"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Side-by-side shots of corrected paint, overspray jobs and interiors from around Odessa will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="none" stroke="#c6f432" stroke-width="2" stroke-dasharray="5 4"/><path d="M15 19h18M15 25h18M15 31h11" stroke="currentColor" stroke-width="3"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Every paint job is different, so pricing depends on the vehicle and its condition. Call or text for a quote until full pricing is posted.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+14322028294">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Auto X by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a class="sel" href="tel:+14322028294">(432) 202-8294</a></dd></div>
+          <div><dt>Email</dt><dd><a class="sel" href="mailto:Autoxmobiledetailing@gmail.com">Autoxmobiledetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Odessa, TX 79762</dd></div>
+          <div><dt>Service area</dt><dd>Odessa and the surrounding area</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Auto-x-mobile-detailing-61557156756300/" target="_blank" rel="noopener">Auto X Mobile Detailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.6rem">What to ask about</h2>
+        <div class="chips"><span>Paint correction</span><span>Overspray removal</span><span>Exterior detailing</span><span>Interior detailing</span><span>Trucks and cars</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Auto X Mobile Detailing · Odessa, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Auto X Mobile Detailing'], pricing: ['Pricing', 'Auto X Mobile Detailing'], contact: ['Contact', 'Odessa, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // A polisher pad orbits across the panel: swirl scratches ahead of it, clean gloss behind.
+  var c = document.getElementById('orbit');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, swirls = [], t = 0;
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    swirls = [];
+    var n = Math.round(Math.min(140, W * H / 5000));
+    for (var i = 0; i < n; i++) swirls.push({ x: Math.random() * W, y: Math.random() * H, r: 8 + Math.random() * 30, a: Math.random() * Math.PI * 2, s: .6 + Math.random() * 1.6, life: 1 });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += reduce ? 0 : 0.006;
+    var px = W * (0.55 + 0.33 * Math.sin(t)), py = H * (0.5 + 0.28 * Math.sin(t * 1.7));
+    for (var i = 0; i < swirls.length; i++) {
+      var s = swirls[i];
+      var d = Math.hypot(s.x - px, s.y - py);
+      if (d < 110) s.life = Math.max(0, s.life - 0.06);
+      else if (s.life < 1 && !reduce) s.life = Math.min(1, s.life + 0.0015);
+      if (s.life <= 0.01) continue;
+      ctx.strokeStyle = 'rgba(220,226,214,' + (0.09 * s.life) + ')';
+      ctx.lineWidth = s.s * .6;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, s.a, s.a + 1.6); ctx.stroke();
+    }
+    var g = ctx.createRadialGradient(px, py, 4, px, py, 120);
+    g.addColorStop(0, 'rgba(198,244,50,0.16)'); g.addColorStop(.6, 'rgba(198,244,50,0.05)'); g.addColorStop(1, 'rgba(198,244,50,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(198,244,50,0.35)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(px, py, 44 + Math.sin(t * 40) * 2, 0, Math.PI * 2); ctx.stroke();
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>
