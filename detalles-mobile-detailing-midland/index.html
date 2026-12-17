@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Detalles Mobile Detailing</title>
+<meta name="description" content="Detalles Mobile Detailing and Car Wash: mobile auto detailing and car washes in Midland, TX. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: a warm, light editorial hero with soap foam drifting up behind an italic serif headline, then cream sections with terracotta accents. */
+:root {
+  --cream: #fbf5ec;
+  --sand: #f3e6d3;
+  --bg: #fbf5ec;
+  --surface: #ffffff;
+  --fg: #2a1d16;
+  --muted: #74604f;
+  --line: #ead9c3;
+  --terra: #c4532d;
+  --terra-deep: #9c3c1b;
+  --teal: #1f5f63;
+  --accent-ink: #fff8f1;
+  --display: "DM Serif Display", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1b1410; --surface: #241b16; --sand: #2a201a; --fg: #f6ebdf; --muted: #c2ab96; --line: #3a2c23; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1b1410; --surface: #241b16; --sand: #2a201a; --fg: #f6ebdf; --muted: #c2ab96; --line: #3a2c23; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--teal); color: #eaf6f5; font: 500 .82rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(80% 90% at 90% 10%, #f7d9c4 0%, transparent 60%), linear-gradient(180deg, var(--sand), var(--bg)); }
+.foam { position: absolute; inset: 0; pointer-events: none; }
+.foam span { position: absolute; bottom: -80px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(255,255,255,.35) 45%, rgba(196,83,45,.08) 70%, transparent 72%); box-shadow: inset 0 0 0 1px rgba(196,83,45,.12); animation: drift linear infinite; }
+@keyframes drift { 0% { transform: translate(0,0) scale(.8); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx, 20px), -720px) scale(1.1); opacity: 0; } }
+.hero .wrap { position: relative; padding-block: 1.3rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--fg); }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.6rem/1 var(--display); }
+.brand-text small { display: block; font: 700 .64rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--terra); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 500 .92rem/1 var(--body); text-decoration: none; color: var(--muted); padding: .6rem .85rem; border-radius: 999px; }
+.links a:hover { color: var(--fg); background: rgba(196,83,45,.08); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--terra); }
+.eyebrow { font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
+h1 { font: 400 clamp(2.8rem, 8.5vw, 6rem)/.98 var(--display); margin: 1rem 0 1.3rem; max-width: 13ch; letter-spacing: -.01em; }
+h1 em { color: var(--terra); }
+.lede { font-size: 1.15rem; max-width: 46ch; color: var(--muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--terra); color: var(--accent-ink); box-shadow: 0 10px 24px rgba(196,83,45,.28); }
+.btn-primary:hover { transform: translateY(-2px); background: var(--terra-deep); }
+.btn-ghost { border: 1.5px solid var(--fg); color: var(--fg); }
+.btn-ghost:hover { background: var(--fg); color: var(--bg); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.6rem; font-size: .95rem; color: var(--muted); }
+.facts b { color: var(--fg); }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--terra); font: 700 .76rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+h2 { font: 400 clamp(2.1rem, 5vw, 3.2rem)/1.02 var(--display); margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.7rem; transition: transform .25s ease, box-shadow .25s ease; }
+.svc:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(42,29,22,.08); }
+.svc .ico { width: 52px; height: 52px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; color: var(--terra); }
+.svc svg { width: 26px; height: 26px; }
+.svc h3 { font: 400 1.55rem/1.1 var(--display); margin: 1rem 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.band { background: var(--teal); color: #eaf6f5; }
+.band .sec-eyebrow { color: #f7c9b0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #f7c9b0; font: 400 1.6rem/1 var(--display); color: #f7c9b0; margin-bottom: .8rem; }
+.step h3 { font: 400 1.45rem/1.1 var(--display); margin: 0 0 .4rem; }
+.step p { margin: 0; color: #c8e2e0; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem 1.4rem; color: var(--muted); }
+.note strong { color: var(--fg); }
+
+.book { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; text-align: center; justify-items: center; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: var(--muted); max-width: 52ch; }
+.phone { font: 400 clamp(2rem, 6vw, 3rem)/1 var(--display); color: var(--terra); user-select: all; }
+
+.sub-h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--terra); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--terra); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.35rem; } }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .foam span { animation: none; opacity: 0; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Detalles Mobile Detailing and Car Wash by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="foam" id="foam" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Detalles Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c4532d"/><path d="M15 13h8.5c7 0 11 4.4 11 11s-4 11-11 11H15z" fill="none" stroke="#fff8f1" stroke-width="3.2" stroke-linejoin="round"/><circle cx="31" cy="14" r="3" fill="#fbf5ec"/><circle cx="36" cy="19.5" r="1.8" fill="#fbf5ec"/></svg>
+        <span class="brand-text">Detalles<small>Mobile Detailing &amp; Car Wash</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing &amp; car wash · Midland, TX</div>
+      <h1>It's all in the <em>details.</em></h1>
+      <p class="lede">Detalles brings professional auto detailing and car washes to you in Midland. Pick a time online, and your vehicle gets cleaned right where it's parked.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://bookedin.com/book/detalles" target="_blank" rel="noopener">Book online</a>
+        <a class="btn btn-ghost" href="tel:+14325589241">Call (432) 558-9241</a>
+      </div>
+      <div class="facts">
+        <span><b>Mobile</b> service in Midland</span>
+        <span><b>Detailing + car wash</b></span>
+        <span><b>Online booking</b> any time</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Detalles Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Care for every corner of your car</h2>
+      <p class="intro rise">Whether it needs a quick wash or a proper detail, Detalles does the work at your home or office so you don't lose an afternoon.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Mobile car wash</h3>
+          <p>A thorough hand wash at your driveway or parking spot, no car wash line required.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div>
+          <h3>Interior detailing</h3>
+          <p>Seats, carpets, dash, console and glass cleaned up so the cabin feels fresh again.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></div>
+          <h3>Exterior detailing</h3>
+          <p>Paint, wheels, trim and glass given careful attention for a clean, glossy finish.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg></div>
+          <h3>Full detail</h3>
+          <p>Inside and out together, for when your car needs a complete reset.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three easy steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Book online</h3><p>Choose your service and a time on the Detalles booking page, or call to set it up.</p></div>
+        <div class="step rise"><h3>We come to you</h3><p>Detalles arrives at your home or work, ready to clean.</p></div>
+        <div class="step rise"><h3>Enjoy the details</h3><p>Step out to a clean car without ever leaving your day behind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Find a time that fits</h2>
+        <p class="note rise"><strong>Open times are on the booking page.</strong> See available slots at bookedin.com/book/detalles, or call (432) 558-9241.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Midland, Texas</h2>
+        <p class="area rise">Based in <strong>Midland, TX</strong>, coming to homes, apartments and workplaces around town. Not sure if you're in range? Just call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Reserve a time online in under a minute, or call or email Detalles with any questions.</p>
+        <div class="phone">(432) 558-9241</div>
+        <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="https://bookedin.com/book/detalles" target="_blank" rel="noopener">Book online</a><a class="btn btn-ghost" href="mailto:angelramirez@detalles432.net">Email</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="31" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="35" cy="34" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before &amp; after gallery</h2>
+      <p class="intro">Photos from real Detalles jobs around Midland are coming soon. Check back to see the difference the details make.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://bookedin.com/book/detalles" target="_blank" rel="noopener">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages &amp; prices</h2>
+      <p class="intro">A full price list is on the way. For now, see services on the booking page or call (432) 558-9241 for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+14325589241">Call for a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach Detalles by phone or email.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd class="sel"><a href="tel:+14325589241">(432) 558-9241</a></dd></div>
+          <div><dt>Email</dt><dd class="sel"><a href="mailto:angelramirez@detalles432.net">angelramirez@detalles432.net</a></dd></div>
+          <div><dt>Book online</dt><dd><a href="https://bookedin.com/book/detalles" target="_blank" rel="noopener">bookedin.com/book/detalles</a></dd></div>
+          <div><dt>Based in</dt><dd>Midland, TX</dd></div>
+          <div><dt>Service area</dt><dd>Midland and nearby. We come to your home or workplace.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:2rem">What we offer</h2>
+        <p class="area">Mobile car wash · Interior detailing · Exterior detailing · Full inside-and-out detail</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Detalles Mobile Detailing and Car Wash · Midland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Detalles Mobile Detailing'], pricing: ['Pricing', 'Detalles Mobile Detailing'], contact: ['Contact', 'Midland, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Soap foam drifting up behind the headline.
+  var foam = document.getElementById('foam');
+  if (foam && !reduce) {
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('span'), d = 10 + Math.random() * 46;
+      s.style.width = s.style.height = d + 'px';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      s.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+      foam.appendChild(s);
+    }
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

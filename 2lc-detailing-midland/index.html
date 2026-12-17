@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2LC Detailing</title>
+<meta name="description" content="2LC Detailing: mobile interior and exterior detailing, paint correction and ceramic coating across Midland, Odessa and the Permian Basin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a midnight "ceramic" hero with a hexagon coating grid that lights up under a moving gloss sweep, then a cool slate page with violet-to-cyan accents. */
+:root {
+  --night: #070a14;
+  --night-2: #10162a;
+  --bg: #f2f4f9;
+  --surface: #ffffff;
+  --fg: #0f1424;
+  --muted: #59627a;
+  --line: #dde2ee;
+  --cyan: #2fd3e6;
+  --violet: #7b5cff;
+  --accent: #5b6cff;
+  --accent-ink: #ffffff;
+  --grad: linear-gradient(100deg, var(--violet), var(--cyan));
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b0f1c; --surface: #121a2e; --fg: #e8ecf7; --muted: #9aa5c2; --line: #212b45; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b0f1c; --surface: #121a2e; --fg: #e8ecf7; --muted: #9aa5c2; --line: #212b45; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--grad); color: #fff; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(70% 80% at 80% 0%, rgba(123,92,255,.28), transparent 60%), radial-gradient(60% 70% at 0% 100%, rgba(47,211,230,.16), transparent 60%), linear-gradient(170deg, var(--night-2), var(--night)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 700 1.35rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; color: #c5cde3; padding: .6rem .85rem; border-radius: 8px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: #fff; background: rgba(123,92,255,.35); box-shadow: inset 0 0 0 1px rgba(47,211,230,.5); }
+.eyebrow { font: 600 .78rem/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: var(--cyan); }
+h1 { font: 700 clamp(2.6rem, 7.6vw, 5.4rem)/.98 var(--display); text-transform: uppercase; margin: 1rem 0 1.3rem; max-width: 13ch; letter-spacing: -.005em; }
+h1 .gloss { background: linear-gradient(100deg, #b9a8ff 0%, #ffffff 30%, #8ef1fb 55%, #b9a8ff 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gloss 6s ease-in-out infinite; }
+@keyframes gloss { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.lede { font-size: 1.12rem; max-width: 48ch; color: #c5cde3; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 28px rgba(91,108,255,.4); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(47,211,230,.35); }
+.btn-ghost { color: #fff; border: 1px solid rgba(197,205,227,.35); background: rgba(255,255,255,.04); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.page-btn-ghost { color: var(--fg); border: 1px solid var(--line); background: var(--surface); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.6rem; font-size: .93rem; color: #aab4cf; }
+.facts b { color: #fff; }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { font: 600 .78rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+h2 { font: 700 clamp(1.9rem, 4.6vw, 2.9rem)/1.02 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.svc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(47,211,230,.14) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+.svc:hover { transform: translateY(-4px); border-color: var(--accent); }
+.svc:hover::after { transform: translateX(120%); }
+.svc svg { width: 34px; height: 34px; color: var(--accent); }
+.svc h3 { font: 700 1.2rem/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: .7rem 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: linear-gradient(170deg, var(--night-2), var(--night)); color: #e8ecf7; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 2rem; counter-reset: s; }
+.step { border: 1px solid rgba(197,205,227,.16); border-radius: 14px; padding: 1.4rem; background: rgba(255,255,255,.03); }
+.step::before { counter-increment: s; content: "STEP 0" counter(s); font: 600 .78rem/1 var(--display); letter-spacing: .2em; color: var(--cyan); }
+.step h3 { font: 700 1.2rem/1.15 var(--display); text-transform: uppercase; margin: .7rem 0 .4rem; }
+.step p { margin: 0; color: #aab4cf; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.hours tr.off td:last-child { color: var(--violet); font-weight: 700; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.chips span { font: 600 .85rem/1 var(--body); padding: .55rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--night-2), var(--night)); color: #fff; border-radius: 20px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; }
+.book::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 100% 0%, rgba(123,92,255,.3), transparent 60%); pointer-events: none; }
+.book > * { position: relative; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c5cde3; max-width: 52ch; }
+.book .sec-eyebrow { color: var(--cyan); }
+.phone { font: 700 clamp(1.9rem, 6vw, 2.8rem)/1 var(--display); letter-spacing: .03em; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 600 .78rem/1.4 var(--display); letter-spacing: .12em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.15rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  h1 .gloss { animation: none; }
+  .rise, .svc, .btn, .svc::after { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for 2LC Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="hex" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="2LC Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#2fd3e6"/></linearGradient></defs><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="url(#lg)"/><path d="M24 10l12 7v14l-12 7-12-7V17z" fill="#070a14"/><path d="M17 27c3-6 9-9 15-8-4 1-7 4-8.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="brand-text"><span>2LC</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing · Permian Basin</div>
+      <h1><span class="gloss">Deep gloss.</span> Delivered to your door.</h1>
+      <p class="lede">2LC Detailing brings interior and exterior detailing, paint correction and ceramic coating to you across Midland, Odessa and the surrounding Permian Basin.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+14322240612">Call (432) 224-0612</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <span><b>Mobile</b> across Midland &amp; Odessa</span>
+        <span><b>Ceramic coating</b> &amp; paint correction</span>
+        <span><b>Open</b> Mon–Sat, 8 AM–8 PM</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">2LC Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Clean, corrected, protected</h2>
+      <p class="intro rise">From a full interior reset to long-lasting paint protection, 2LC does the work wherever your vehicle is parked.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Interior detailing</h3>
+          <p>Seats, carpets, dash, vents and glass cleaned so the cabin looks and feels fresh.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Exterior detailing</h3>
+          <p>A careful wash and detail of paint, wheels, trim and glass for a clean, sharp finish.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <h3>Paint correction</h3>
+          <p>Machine polishing to reduce swirls and dullness and bring back depth in the paint.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+          <h3>Ceramic coating</h3>
+          <p>A durable protective layer that adds gloss and makes washing off West Texas dust easier.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise" style="color:var(--cyan)">How it works</div>
+      <h2 class="rise">Three steps to a fresh finish</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or email</h3><p>Tell 2LC what you drive and what it needs: a clean, a correction or a coating.</p></div>
+        <div class="step rise"><h3>We come to you</h3><p>Mobile service at your home or work anywhere around Midland and Odessa.</p></div>
+        <div class="step rise"><h3>Drive away glossy</h3><p>Step out to a vehicle that's clean inside and protected outside.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Six days a week</h2>
+        <table class="hours rise" aria-label="Business hours">
+          <tr><td>Monday</td><td>8 AM – 8 PM</td></tr>
+          <tr><td>Tuesday</td><td>8 AM – 8 PM</td></tr>
+          <tr><td>Wednesday</td><td>8 AM – 8 PM</td></tr>
+          <tr><td>Thursday</td><td>8 AM – 8 PM</td></tr>
+          <tr><td>Friday</td><td>8 AM – 8 PM</td></tr>
+          <tr><td>Saturday</td><td>8 AM – 8 PM</td></tr>
+          <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">The Permian Basin</h2>
+        <p class="area rise">Mobile detailing in <strong>Midland</strong>, <strong>Odessa</strong> and the surrounding Permian Basin. Not sure if you're in range? Call and ask.</p>
+        <div class="chips rise"><span>Midland</span><span>Odessa</span><span>Surrounding Permian Basin</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or email 2LC for a time and a quote on your vehicle.</p>
+        <div class="phone">(432) 224-0612</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+14322240612">Call now</a><a class="btn btn-ghost" href="mailto:2lcdetailing@gmail.com">Email 2LC</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l17 10v20L24 44 7 34V14z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M16 28c3-6 9-9 16-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before &amp; after gallery</h2>
+      <p class="intro">Photos of real 2LC jobs are on the way: corrected paint, fresh ceramic coatings and interiors brought back to life around Midland and Odessa.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 19h18M15 25h18M15 31h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages &amp; prices</h2>
+      <p class="intro">Pricing for detailing, paint correction and ceramic coating is coming soon. Every vehicle is different, so call or email for a quote in the meantime.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+14322240612">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach 2LC Detailing by phone or email, Monday through Saturday.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd class="sel"><a href="tel:+14322240612">(432) 224-0612</a></dd></div>
+          <div><dt>Email</dt><dd class="sel"><a href="mailto:2lcdetailing@gmail.com">2lcdetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Midland, TX</dd></div>
+          <div><dt>Service area</dt><dd>Midland, Odessa and the surrounding Permian Basin. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>Monday–Saturday, 8 AM–8 PM · Sunday closed</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:1.7rem">What we do</h2>
+        <p class="area">Interior detailing · Exterior detailing · Paint correction · Ceramic coating</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2LC Detailing · Midland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', '2LC Detailing'], pricing: ['Pricing', '2LC Detailing'], contact: ['Contact', 'Midland · Odessa'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+    if (window.__hexSize) window.__hexSize();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Hexagon "coating" grid lit by a slow diagonal gloss sweep.
+  var c = document.getElementById('hex');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, R = 26, cells = [], t0 = performance.now();
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = Math.max(1, W * dpr); c.height = Math.max(1, H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cells = []; var w = Math.sqrt(3) * R, h = 1.5 * R;
+    for (var row = -1; row * h < H + R; row++) for (var col = -1; col * w < W + w; col++) cells.push({ x: col * w + (row % 2 ? w / 2 : 0), y: row * h, p: Math.random() });
+    if (reduce) draw(t0 + 2500);
+  }
+  window.__hexSize = size;
+  function hexPath(x, y, r) { ctx.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i + Math.PI / 6; ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } ctx.closePath(); }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    var span = W + H, sweep = ((now - t0) / 7000 % 1) * (span + 600) - 300;
+    for (var i = 0; i < cells.length; i++) {
+      var k = cells[i], d = Math.abs((k.x + k.y) - sweep), glow = Math.max(0, 1 - d / 260);
+      var a = 0.05 + glow * 0.45 + Math.sin(now / 1400 + k.p * 6.28) * 0.02;
+      hexPath(k.x, k.y, R - 2);
+      ctx.strokeStyle = 'rgba(' + Math.round(123 + (47 - 123) * glow) + ',' + Math.round(92 + (211 - 92) * glow) + ',' + Math.round(255 + (230 - 255) * glow) + ',' + a.toFixed(3) + ')';
+      ctx.lineWidth = 1; ctx.stroke();
+      if (glow > 0.55) { ctx.fillStyle = 'rgba(47,211,230,' + ((glow - 0.55) * 0.12).toFixed(3) + ')'; ctx.fill(); }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  window.addEventListener('resize', size);
+  if (!reduce) requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

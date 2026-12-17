@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wildcats Mobile Wash</title>
+<meta name="description" content="Mobile wash, wax and inside-and-out detailing in Midland, TX. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a dark asphalt hero with three amber claw marks that tear across on load, then a warm sand page. */
+:root {
+  --night: #141210;
+  --night-2: #221d18;
+  --bg: #f6f1e8;
+  --surface: #fffdf8;
+  --fg: #1c1814;
+  --muted: #6b5f52;
+  --line: #e6dccb;
+  --accent: #f2a516;
+  --accent-deep: #c97c00;
+  --accent-ink: #1d1200;
+  --display: "Teko", "Arial Narrow", Impact, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16130f; --surface: #1f1a15; --fg: #f3ebdf; --muted: #b3a593; --line: #342b22; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #16130f; --surface: #1f1a15; --fg: #f3ebdf; --muted: #b3a593; --line: #342b22; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--accent); color: var(--accent-ink); font: 600 .82rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background:
+  radial-gradient(70% 90% at 100% 0%, rgba(242,165,22,.18), transparent 60%),
+  repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px),
+  linear-gradient(170deg, var(--night-2), var(--night)); }
+.claws { position: absolute; right: -4%; top: 8%; width: min(62vw, 640px); height: auto; pointer-events: none; opacity: .9; }
+.claws path { fill: none; stroke: url(#clawGrad); stroke-linecap: round; stroke-width: 26; stroke-dasharray: 900; stroke-dashoffset: 900; animation: tear 1s cubic-bezier(.7,0,.2,1) forwards; }
+.claws path:nth-child(2) { animation-delay: .12s; stroke-width: 30; }
+.claws path:nth-child(3) { animation-delay: .24s; }
+@keyframes tear { to { stroke-dashoffset: 0; } }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.7rem/.9 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.brand-text small { display: block; font: 600 .7rem/1 var(--body); letter-spacing: .28em; color: var(--accent); margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .92rem/1 var(--body); text-decoration: none; color: #e9dfcf; padding: .6rem .85rem; border-radius: 6px; }
+.links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.links a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.eyebrow { font: 600 .8rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(3.2rem, 10vw, 7rem)/.82 var(--display); text-transform: uppercase; margin: 1rem 0 1.3rem; max-width: 11ch; letter-spacing: .01em; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.15rem; max-width: 46ch; color: #e0d6c6; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 0 var(--accent-deep); }
+.btn-primary:hover { transform: translateY(2px); box-shadow: 0 6px 0 var(--accent-deep); }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.3); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2.6rem; font-size: .95rem; color: #cfc3b1; }
+.facts b { color: #fff; }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-deep); font: 700 .8rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+h2 { font: 700 clamp(2.3rem, 5.5vw, 3.6rem)/.9 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem 1.5rem 1.5rem; overflow: hidden; transition: transform .2s ease; }
+.svc::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--accent); transform: scaleX(.18); transform-origin: left; transition: transform .35s ease; }
+.svc:hover { transform: translateY(-4px); }
+.svc:hover::before { transform: scaleX(1); }
+.svc svg { width: 36px; height: 36px; color: var(--accent-deep); }
+.svc h3 { font: 600 1.7rem/1 var(--display); text-transform: uppercase; margin: .6rem 0 .3rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.band { background: var(--night); color: #f3ebdf; }
+.band .sec-eyebrow { color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: s; }
+.step { border-left: 3px solid var(--accent); padding-left: 1.1rem; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 700 2.6rem/1 var(--display); color: var(--accent); }
+.step h3 { font: 600 1.5rem/1 var(--display); text-transform: uppercase; margin: .3rem 0 .4rem; }
+.step p { margin: 0; color: #cfc3b1; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.note { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 1.2rem 1.3rem; color: var(--muted); }
+.note strong { color: var(--fg); }
+
+.book { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--night-2), var(--night)); color: #fff; border-radius: 12px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #d8ccb9; max-width: 52ch; }
+.phone { font: 700 clamp(2.2rem, 7vw, 3.4rem)/1 var(--display); color: var(--accent); letter-spacing: .02em; user-select: all; }
+
+.sub-h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--accent-deep); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: 1.4rem; } .claws { width: 92vw; top: 30%; opacity: .45; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .claws path { animation: none; stroke-dashoffset: 0; }
+  .rise, .svc, .btn, .svc::before { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Wildcats Mobile Wash by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <svg class="claws" viewBox="0 0 600 420" aria-hidden="true">
+    <defs><linearGradient id="clawGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".15"/><stop offset=".5" stop-color="#f2a516"/><stop offset="1" stop-color="#c97c00" stop-opacity=".2"/></linearGradient></defs>
+    <path d="M160 30 C 260 140, 330 260, 380 400"/>
+    <path d="M280 10 C 370 130, 440 250, 480 400"/>
+    <path d="M400 20 C 480 130, 540 240, 575 380"/>
+  </svg>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Wildcats Mobile Wash home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10l8 5h20l8-5-2 16c0 9-7.5 16-16 16S8 35 8 26z" fill="#f2a516"/><path d="M17 26l3 1.6M31 26l-3 1.6" stroke="#141210" stroke-width="2.6" stroke-linecap="round"/><path d="M20 34c2.5 2 5.5 2 8 0" stroke="#141210" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 30v2.5" stroke="#141210" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="brand-text">Wildcats<small>Mobile Wash</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile wash &amp; detail · Midland, TX</div>
+      <h1>Wash. Wax. <em>Inside &amp; out.</em></h1>
+      <p class="lede">Wildcats Mobile Wash brings the wash, wax and full detail to your driveway or parking lot in Midland. One vehicle or the whole household, on a schedule that works for you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+15203289379">Call or text (520) 328-9379</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <div class="facts">
+        <span><b>We come to you</b> anywhere in Midland</span>
+        <span><b>Cars, trucks &amp; SUVs</b></span>
+        <span><b>Recurring service</b> for multiple vehicles</span>
+      </div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Wildcats Mobile Wash</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">What we do</h2>
+      <p class="intro rise">Hand-done washing and detailing for your daily driver or work truck, without the trip to the car wash.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
+          <h3>Mobile hand wash</h3>
+          <p>A full exterior wash done by hand, right where you park at home or work.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Wash &amp; wax</h3>
+          <p>Wash plus a coat of wax for a deeper shine and a little protection from the West Texas sun and dust.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Interior detail</h3>
+          <p>Vacuum, wipe-down and a careful clean of seats, dash, console and glass.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg>
+          <h3>Trucks inside &amp; out</h3>
+          <p>Full inside-and-out details for pickups and work trucks that see a lot of caliche and oilfield dust.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15l2 2 3-3"/></svg>
+          <h3>Recurring service</h3>
+          <p>Keep the whole family's vehicles clean on a regular schedule. Ask about setting up repeat visits.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Clean car, zero driving</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or text</h3><p>Tell us what you drive, what it needs and where it's parked.</p></div>
+        <div class="step rise"><h3>We show up</h3><p>We arrive at your home or job with everything needed to do the work on site.</p></div>
+        <div class="step rise"><h3>You get the keys back clean</h3><p>Inside and out, ready to go. Book the next one whenever you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Call to schedule</h2>
+        <p class="note rise"><strong>Appointment only.</strong> Call or text <strong>(520) 328-9379</strong> and we'll find a time that fits your day.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Midland and nearby</h2>
+        <p class="area rise">Based in <strong>Midland, TX</strong> and coming to homes, apartments and workplaces around town. Outside Midland? Call and ask whether we can get to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow" style="color:var(--accent)">Ready when you are</div>
+        <h2>Book your wash</h2>
+        <p>Call or text for a time and a quote for your vehicle. Email works too.</p>
+        <div class="phone">(520) 328-9379</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+15203289379">Call now</a><a class="btn btn-ghost" href="mailto:martinq06@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 31l11-10 9 8 6-5 12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="33" cy="18" r="3" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before &amp; after gallery</h2>
+      <p class="intro">Photos of real Wildcats jobs around Midland are on the way: trucks cleaned inside and out, fresh wax and spotless interiors.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a wash</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h18l14 14-18 18L8 26z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages &amp; prices</h2>
+      <p class="intro">Price list coming soon. Every vehicle is a little different, so for now call or text (520) 328-9379 for a quick quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+15203289379">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email to set up a wash or a recurring visit.</p>
+        <dl class="info">
+          <div><dt>Phone &amp; text</dt><dd class="sel"><a href="tel:+15203289379">(520) 328-9379</a></dd></div>
+          <div><dt>Email</dt><dd class="sel"><a href="mailto:martinq06@gmail.com">martinq06@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Midland, TX 79705</dd></div>
+          <div><dt>Service area</dt><dd>Midland and nearby. We come to your home or workplace.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Call or text to schedule.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:2rem">Inside &amp; out</h2>
+        <p class="area">Mobile hand wash · Wash &amp; wax · Interior detailing · Trucks inside and out · Recurring service for multiple vehicles</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Wildcats Mobile Wash · Midland, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Wildcats Mobile Wash'], pricing: ['Pricing', 'Wildcats Mobile Wash'], contact: ['Contact', 'Midland, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>
