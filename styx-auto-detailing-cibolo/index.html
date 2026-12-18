@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Styx Auto Detailing</title>
+<meta name="description" content="Auto detailing from Cibolo, TX, serving a wide area from the 210 to the 512.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+
+:root{--abyss:#041012;--deep:#0a2225;--mint:#2fe6b9;--mist:#9fbdb8;
+--bg:#eef4f3;--surface:#ffffff;--fg:#0b1d1f;--muted:#4f6664;--line:#d3e1df;
+--accent:#2fe6b9;--accent-ink:#02140f;--accent-text:#0b7f66;--hero-fg:#e6f4f1;
+--ribbon-bg:#2fe6b9;--ribbon-fg:#02140f;--radius:4px;--pill:4px;
+--display:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061517;--surface:#0b2023;--fg:#e2f1ee;--muted:#93b0ac;--line:#173538;--accent-text:#4ff0c6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061517;--surface:#0b2023;--fg:#e2f1ee;--muted:#93b0ac;--line:#173538;--accent-text:#4ff0c6;color-scheme:dark}
+
+
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+[hidden]{display:none!important} a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-fg);font:600 .8rem/1.35 var(--body);text-align:center}
+.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:var(--hero-fg)}
+.hero .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;min-width:0}
+.brand svg{width:42px;height:42px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;padding:.6rem .8rem;border-radius:var(--pill)}
+.links a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.35rem;border-radius:var(--radius);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px)}
+section{padding-block:4.5rem}
+.eyebrow{color:var(--accent-text);font:700 .78rem/1 var(--body);letter-spacing:.15em;text-transform:uppercase}
+h2{font-family:var(--display);margin:.6rem 0 1rem;text-wrap:balance}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc svg{width:34px;height:34px;color:var(--accent-text)}
+.svc h3{font-family:var(--display);font-size:1.2rem;line-height:1.15;margin:.4rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step;margin-top:2rem}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font:400 2.8rem/1 var(--display);color:var(--accent-text)}
+.step h3{font-family:var(--display);font-size:1.15rem;line-height:1.2;margin:0}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.split>*{min-width:0}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.area{color:var(--muted)} .area strong{color:var(--fg)}
+.book{border-radius:calc(var(--radius) * 1.6);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.1rem}
+.book h2{margin:0} .book p{margin:0;max-width:54ch}
+.phone{font:400 clamp(1.7rem,5vw,2.5rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.phone a{text-decoration:none}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}
+.soon-mark{width:72px;height:72px;color:var(--accent-text);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.contact>*{min-width:0}
+.info{margin:0;display:grid}
+.info>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.info dd a{color:var(--accent-text);font-weight:700;text-decoration:none}
+.sub-title{font-family:var(--display);margin:.7rem 0 0;line-height:1}
+@media (max-width:520px){.info>div{grid-template-columns:1fr;gap:.2rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rise,.svc,.btn{transition:none}.js .rise.pending{opacity:1;transform:none}}
+
+
+.hero{background:linear-gradient(180deg,var(--abyss) 0%,var(--deep) 100%)}
+.hero .wrap{padding-block:1.4rem 6.5rem}
+.nav{margin-bottom:3.5rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(47,230,185,.18)}
+.wordmark{font:700 1.3rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.wordmark b{color:var(--mint);font-weight:700}
+.links a{color:var(--mist);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.links a:hover{color:#fff}
+.kicker{font:600 .8rem/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--mint)}
+.hero h1{font:700 clamp(2.8rem,9vw,6.4rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:1rem 0 1.3rem;max-width:11ch}
+.hero h1 span{color:transparent;-webkit-text-stroke:2px var(--mint)}
+.lede{font-size:1.12rem;max-width:46ch;color:var(--mist);margin:0 0 2rem}
+.btn{text-transform:uppercase;letter-spacing:.06em;font-size:.92rem}
+.btn-primary{box-shadow:0 0 0 0 rgba(47,230,185,.5);animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(47,230,185,.45)}70%,100%{box-shadow:0 0 0 14px rgba(47,230,185,0)}}
+.btn-ghost{color:#e6f4f1;border:1px solid rgba(159,189,184,.45)}
+.btn-ghost:hover{border-color:var(--mint)}
+.codes{display:flex;align-items:center;gap:1rem;margin-top:2.4rem;font:600 .95rem/1 var(--display);letter-spacing:.12em;color:var(--mist)}
+.codes b{font-size:1.6rem;color:#fff}
+.codes i{flex:0 1 120px;height:2px;background:linear-gradient(90deg,var(--mint),transparent)}
+.river{position:absolute;left:0;right:0;bottom:0;height:150px;width:100%;pointer-events:none}
+.river path{fill:none;stroke-linecap:round}
+.river .w1{stroke:rgba(47,230,185,.55);stroke-width:2;animation:flow 7s linear infinite}
+.river .w2{stroke:rgba(47,230,185,.3);stroke-width:2;animation:flow 11s linear infinite}
+.river .w3{stroke:rgba(159,189,184,.22);stroke-width:1.5;animation:flow 15s linear infinite reverse}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-400px)}}
+.sub-title{font-size:clamp(2.4rem,7vw,4.4rem);text-transform:uppercase}
+.hero:has(.hero-sub:not([hidden])) .wrap{padding-bottom:4.5rem}
+h2{font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1}
+.svc{border-left:3px solid var(--accent)}
+.book{background:linear-gradient(180deg,var(--abyss),var(--deep));color:#e6f4f1;border:1px solid rgba(47,230,185,.25)}
+.book p{color:var(--mist)} .book .eyebrow{color:var(--mint)}
+.book .btn-ghost{color:#e6f4f1}
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Styx Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <svg class="river" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0 70 Q100 40 200 70 T400 70 T600 70 T800 70 T1000 70 T1200 70 T1400 70 T1600 70 T1800 70 T2000 70"/>
+    <path class="w2" d="M0 100 Q100 75 200 100 T400 100 T600 100 T800 100 T1000 100 T1200 100 T1400 100 T1600 100 T1800 100 T2000 100"/>
+    <path class="w3" d="M0 125 Q100 105 200 125 T400 125 T600 125 T800 125 T1000 125 T1200 125 T1400 125 T1600 125 T1800 125 T2000 125"/>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Styx Auto Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="#2fe6b9" stroke-width="2.5"/><path d="M10 20c3.5-3 7-3 10.5 0s7 3 10.5 0 5-2.5 7-1.5M10 28c3.5-3 7-3 10.5 0s7 3 10.5 0 5-2.5 7-1.5" fill="none" stroke="#2fe6b9" stroke-width="2.6" stroke-linecap="round"/><path d="M10 36h28" stroke="#9fbdb8" stroke-width="2" stroke-linecap="round"/></svg><span class="wordmark">Styx <b>Auto</b> Detailing</span></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-part="home">
+      <div class="kicker">Auto detailing · Cibolo, TX</div>
+      <h1>Cross over <span>to clean.</span></h1>
+      <p class="lede">Detailing packages out of Cibolo for drivers all across the area. Schedule on Facebook, or call or text to set it up.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://www.facebook.com/styxdetailing/" target="_blank" rel="noopener">Schedule on Facebook</a><a class="btn btn-ghost" href="tel:+18304020990">(830) 402-0990</a></div>
+      <div class="codes"><span>From the <b>210</b></span><i></i><span>to the <b>512</b></span></div>
+    </div>
+    <div class="hero-sub" data-part="sub" hidden>
+      <div class="kicker" id="sub-eyebrow">Styx Auto Detailing</div>
+      <h1 class="sub-title" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow rise">Services</div>
+      <h2 class="rise">Detailing packages for every ride</h2>
+      <p class="intro rise">Styx Auto Detailing runs out of Cibolo and covers a wide area, from the 210 to the 512. Pick a package, book a time, and get your vehicle back clean.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 4H6z"/><path d="M8 17v3M16 17v3"/></svg><h3>Interior detailing</h3><p>Seats, carpets, dash and glass cleaned up so the cabin feels fresh again.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior detailing</h3><p>Wash, wheels and finish work to bring the shine back to the outside.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg><h3>Full detail packages</h3><p>Inside and out together for the complete reset.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><h3>Easy online booking</h3><p>Schedule right on Facebook at @styxdetailing.</p></article></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow rise">How it works</div>
+      <h2 class="rise">Booked in three moves</h2>
+      <div class="steps"><div class="step rise"><h3>Choose a package</h3><p>Look over the packages and pick the one your vehicle needs.</p></div><div class="step rise"><h3>Schedule it</h3><p>Book on Facebook @styxdetailing, or call or text (830) 402-0990.</p></div><div class="step rise"><h3>Roll out clean</h3><p>Get your vehicle back detailed and ready to drive.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <table class="hours rise" aria-label="Hours"><tr><td>Booking</td><td>Facebook @styxdetailing</td></tr><tr><td>Phone or text</td><td>(830) 402-0990</td></tr><tr><td>Email</td><td>styxdetailing@gmail.com</td></tr></table>
+        <p class="area rise" style="margin-top:1rem">Appointment times are set when you schedule.</p>
+      </div>
+      <div>
+        <div class="eyebrow rise">Service area</div>
+        <h2 class="rise">From the 210 to the 512</h2>
+        <p class="area rise">Based in <strong>Cibolo, TX</strong> and serving a wide area across the <strong>210 and 512</strong> area codes, from San Antonio up toward Austin. Ask if you're not sure you're covered.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="eyebrow">Your ride is waiting</div>
+        <h2>Schedule your detail</h2>
+        <p>Book on Facebook, or call or text to pick a package and a time.</p>
+        <div class="phone"><a href="tel:+18304020990">(830) 402-0990</a></div>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.facebook.com/styxdetailing/" target="_blank" rel="noopener">Schedule on Facebook</a><a class="btn btn-ghost" href="sms:+18304020990">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section><div class="wrap soon"><svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="15" width="22" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 30l6-6 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="eyebrow">Coming soon</div>
+    <h2>Before and after gallery</h2>
+    <p class="intro">Before and after photos of Styx jobs from across the 210 and 512 will be posted here soon.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Get in touch</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section><div class="wrap soon"><svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="eyebrow">Coming soon</div>
+    <h2>Packages and prices</h2>
+    <p class="intro">Full package pricing is on the way. Until then, call, text or message on Facebook for current packages.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+  </div></section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Schedule on Facebook, or reach out by phone, text or email.</p>
+        <dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+18304020990">(830) 402-0990</a></dd></div><div><dt>Email</dt><dd><a href="mailto:styxdetailing@gmail.com">styxdetailing@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Cibolo, TX</dd></div><div><dt>Service area</dt><dd>From the 210 to the 512</dd></div><div><dt>Book online</dt><dd><a href="https://www.facebook.com/styxdetailing/" target="_blank" rel="noopener">Facebook @styxdetailing &rarr;</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <table class="hours" aria-label="Hours"><tr><td>Booking</td><td>Facebook @styxdetailing</td></tr><tr><td>Phone or text</td><td>(830) 402-0990</td></tr><tr><td>Email</td><td>styxdetailing@gmail.com</td></tr></table>
+        <div class="eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detailing · Exterior detailing · Full detail packages · Easy online booking</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© Styx Auto Detailing · Cibolo, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+
+(function(){
+  document.documentElement.classList.add('js');
+  var TITLES = {work:["Our work","Styx Auto Detailing"],pricing:["Pricing","Styx Auto Detailing"],contact:["Contact","Cibolo, TX"]};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v)) v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-part="sub"]').hidden=v==='home';
+    if(TITLES[v]){document.getElementById('sub-title').textContent=TITLES[v][0];document.getElementById('sub-eyebrow').textContent=TITLES[v][1];}
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(window.__routed) window.scrollTo(0,0);
+    window.__routed=true;
+  }
+  window.addEventListener('hashchange',route); route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce=reduce;
+  var items=[].slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh)el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending'))io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prime Mobile Auto Detail</title>
+<meta name="description" content="Laredo-based mobile auto detailing. We come to your doorstep in Laredo and the Coastal Bend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Commissioner:wght@400;500;600;700;800&display=swap">
+<style>
+/* Sun-baked border-town light: a warm sand hero with a slow-turning sun and italic, speed-slanted type. */
+:root{--sand:#f6e7d2;--clay:#c4502a;--clay-2:#a63f1e;--teal:#0f5c5a;--night:#1f1a17;
+--bg:#fbf5ec;--surface:#ffffff;--fg:#231c17;--muted:#6b5a4c;--line:#ead9c3;
+--accent:#0f5c5a;--accent-ink:#fff8ee;--accent-text:#b2461f;--hero-fg:#231c17;--lede:#5a4a3d;--eyebrow:#a63f1e;
+--ribbon-bg:#0f5c5a;--ribbon-fg:#fff3e2;--nav-hover:rgba(35,28,23,.07);--ghost-line:rgba(35,28,23,.3);
+--btn-shadow:0 10px 24px rgba(15,92,90,.28);--radius:18px;--radius-btn:999px;--pill:999px;
+--book-bg:linear-gradient(135deg,#0f5c5a,#0a3f3e);--book-fg:#fff6ea;--book-eyebrow:#ffc89e;
+--display:"Fugaz One","Arial Black",system-ui,sans-serif;--body:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+--brand-font:400 1.15rem/1 "Fugaz One",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120f;--surface:#211a15;--fg:#f6eadb;--muted:#bba893;--line:#3a2e25;--accent-text:#ff9a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17120f;--surface:#211a15;--fg:#f6eadb;--muted:#bba893;--line:#3a2e25;--accent-text:#ff9a6b;color-scheme:dark}
+
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+[hidden]{display:none!important} a{color:inherit} img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-fg);font:600 .8rem/1.35 var(--body);text-align:center}
+.ribbon .wrap{padding-block:.55rem}
+.hero{position:relative;overflow:hidden;color:var(--hero-fg)}
+.hero>.wrap{position:relative;z-index:2;padding-block:1.4rem 4rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;min-width:0}
+.logo{width:42px;height:42px;flex:none}
+.brand-text{font:var(--brand-font);line-height:1;letter-spacing:var(--brand-track,0)}
+.links{display:flex;flex-wrap:wrap;gap:.25rem}
+.links a{font:600 .9rem/1 var(--body);text-decoration:none;padding:.6rem .85rem;border-radius:var(--pill);opacity:.88}
+.links a:hover{opacity:1;background:var(--nav-hover)}
+.links a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);opacity:1}
+.eyebrow{font:700 .78rem/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--eyebrow)}
+h1{font-family:var(--display);margin:.9rem 0 1.2rem;text-wrap:balance}
+.lede{font-size:1.13rem;max-width:46ch;margin:0 0 2rem;color:var(--lede)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border-radius:var(--radius-btn);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:var(--btn-shadow)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--ghost-line);color:inherit}
+.btn-ghost:hover{background:var(--nav-hover)}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.2rem;font-size:.93rem;color:var(--lede)}
+.facts b{color:var(--hero-fg);font-weight:700}
+section{padding-block:4.5rem}
+h2{font-family:var(--display);font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.05;margin:.6rem 0 1rem;text-wrap:balance}
+.sec-eyebrow{color:var(--accent-text);font:700 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent-text)}
+.svc svg{width:34px;height:34px;color:var(--accent-text)}
+.svc h3{font-family:var(--display);font-size:1.25rem;line-height:1.15;margin:.4rem 0 0}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step;margin-top:2rem}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step::before{counter-increment:step;content:"0" counter(step);font:400 3rem/1 var(--display);color:var(--accent-text)}
+.step h3{font-family:var(--display);font-size:1.15rem;margin:0}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.split>*,.contact>*{min-width:0}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.area{color:var(--muted)} .area strong{color:var(--fg)}
+.book{background:var(--book-bg);color:var(--book-fg);border-radius:calc(var(--radius) + 6px);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.2rem;position:relative;overflow:hidden}
+.book h2{margin:0} .book p{margin:0;max-width:52ch;opacity:.85}
+.book .sec-eyebrow{color:var(--book-eyebrow)}
+.phone{font:400 clamp(1.7rem,5vw,2.6rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.phone a{text-decoration:none}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.sub-h1{font-size:clamp(2.4rem,7vw,4.4rem);margin-bottom:0}
+.hero-sub{padding-block:.5rem 0}
+.soon{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:2rem}
+.soon .intro{margin-inline:auto}
+.soon-mark{width:76px;height:76px;color:var(--accent-text);margin-bottom:1rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start}
+.info{margin:0;display:grid}
+.info>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding-top:.15rem}
+.info dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.info dd a{color:var(--accent-text);font-weight:700;text-decoration:none}
+.note{font-size:.9rem;color:var(--muted);margin-top:1rem}
+@media (max-width:520px){.info>div{grid-template-columns:1fr;gap:.2rem}.brand-text{font-size:.92em}.nav{margin-bottom:2.2rem}}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.js .rise.pending{opacity:.001;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rise.pending{opacity:1;transform:none}}
+
+
+.hero{background:linear-gradient(180deg,#fde9cf 0%,#f7d2a8 62%,#eeb684 100%)}
+.sunwrap{position:absolute;right:-140px;top:40px;width:560px;height:560px;z-index:1;pointer-events:none}
+.sunwrap .rays{transform-origin:280px 280px;animation:spin 60s linear infinite}
+.sunwrap .disc{animation:pulse 6s ease-in-out infinite;transform-origin:280px 280px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.hero>.wrap{padding-bottom:5.5rem}
+.speed{position:absolute;left:0;right:0;bottom:0;height:56px;z-index:1;overflow:hidden;pointer-events:none}
+.speed i{position:absolute;height:6px;border-radius:6px;background:#c4502a;opacity:.85;left:-40%;animation:zoom 4.5s cubic-bezier(.5,0,.3,1) infinite}
+.speed i{height:4px}
+.speed i:nth-child(1){bottom:42px;width:34%;}
+.speed i:nth-child(2){bottom:30px;width:22%;background:#0f5c5a;animation-delay:.7s}
+.speed i:nth-child(3){bottom:18px;width:46%;animation-delay:1.5s;opacity:.55}
+.speed i:nth-child(4){bottom:6px;width:18%;background:#0f5c5a;animation-delay:2.3s;opacity:.7}
+@keyframes zoom{0%{transform:translateX(0)}100%{transform:translateX(380%)}}
+h1.big{font-size:clamp(2.7rem,8.4vw,5.8rem);line-height:.95;font-style:normal;max-width:11ch;letter-spacing:-.01em}
+h1.big em{font-style:normal;color:var(--clay)}
+.brand-text b{color:var(--clay);font-weight:400}
+.tag{display:inline-flex;gap:.45rem;align-items:center;background:rgba(255,255,255,.65);border:1px solid rgba(35,28,23,.12);padding:.45rem .8rem;border-radius:999px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fa37a;box-shadow:0 0 0 4px rgba(47,163,122,.2)}
+.hero .sub-h1{color:var(--night)}
+.svc{border-top:4px solid var(--clay)}
+.book::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffb47a 0%,rgba(255,180,122,0) 70%);opacity:.5}
+@media (max-width:700px){.sunwrap{right:-260px;top:120px;opacity:.55}}
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Prime Mobile Auto Detail by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <svg class="sunwrap" viewBox="0 0 560 560" aria-hidden="true"><g class="rays" stroke="#e98b4e" stroke-width="10" stroke-linecap="round" opacity=".55"><line x1="470.0" y1="280.0" x2="542.0" y2="280.0"/><line x1="458.5" y1="345.0" x2="526.2" y2="369.6"/><line x1="425.5" y1="402.1" x2="480.7" y2="448.4"/><line x1="375.0" y1="444.5" x2="411.0" y2="506.9"/><line x1="313.0" y1="467.1" x2="325.5" y2="538.0"/><line x1="247.0" y1="467.1" x2="234.5" y2="538.0"/><line x1="185.0" y1="444.5" x2="149.0" y2="506.9"/><line x1="134.5" y1="402.1" x2="79.3" y2="448.4"/><line x1="101.5" y1="345.0" x2="33.8" y2="369.6"/><line x1="90.0" y1="280.0" x2="18.0" y2="280.0"/><line x1="101.5" y1="215.0" x2="33.8" y2="190.4"/><line x1="134.5" y1="157.9" x2="79.3" y2="111.6"/><line x1="185.0" y1="115.5" x2="149.0" y2="53.1"/><line x1="247.0" y1="92.9" x2="234.5" y2="22.0"/><line x1="313.0" y1="92.9" x2="325.5" y2="22.0"/><line x1="375.0" y1="115.5" x2="411.0" y2="53.1"/><line x1="425.5" y1="157.9" x2="480.7" y2="111.6"/><line x1="458.5" y1="215.0" x2="526.2" y2="190.4"/></g><circle class="disc" cx="280" cy="280" r="160" fill="#f0a060"/><circle cx="280" cy="280" r="120" fill="#f6b77a"/></svg>
+  <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Prime Mobile Auto Detail home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0f5c5a"/><path d="M14 34l6-20h9a6 6 0 0 1 0 12h-7" fill="none" stroke="#fff3e2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="34" r="3.5" fill="#f0a060"/></svg><span class="brand-text">Prime <b>Mobile</b> Detail</span></a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <span class="tag eyebrow">Mobile detailing · Laredo, TX</span>
+      <h1 class="big">The deep clean comes <em>to your door.</em></h1>
+      <p class="lede">Prime is a Laredo-based mobile auto detail company. From crumbs and spills to the hard-to-reach places, we clean every detail right in your driveway.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="sms:+19569510557">Text to book →</a>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+      <div class="facts"><span><b>We come to you</b> anywhere in Laredo</span><span><b>Also serving</b> the Coastal Bend</span><span><b>Book by text</b> (956) 951-0557</span></div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Prime Mobile Auto Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Inside and out, at your doorstep</h2>
+      <p class="intro rise">Every detail is done at your home or work, so you never have to sit in a waiting room. Text us what you drive and what it needs.</p>
+      <div class="services">
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H7z"/><path d="M5 13h12l1 4H5zM7 17v3M16 17v3"/></svg><h3>Interior detailing</h3><p>Seats, carpets, dash, vents and cup holders. Crumbs, spills and the mess from everyday life cleaned out.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Exterior wash and detail</h3><p>A careful hand wash and detail on the outside, so the paint and wheels look sharp again.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Deep clean</h3><p>The hard-to-reach places most washes skip, cleaned with care.</p></article>
+        <article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><h3>Mobile service</h3><p>We bring everything to your driveway in Laredo and the Coastal Bend.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three steps to a clean ride</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Send a text</h3><p>Text (956) 951-0557 with your vehicle and the service you want.</p></div>
+        <div class="step rise"><h3>Pick a time</h3><p>We set a time that works for you, at home or at work.</p></div>
+        <div class="step rise"><h3>We roll up</h3><p>Prime arrives and details your vehicle while you get on with your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Book any day</h2>
+        <table class="hours rise" aria-label="Hours"><tr><td>Monday – Sunday</td><td>By appointment</td></tr></table>
+        <p class="note rise">Text to check the next open slot. Ask about current interior detailing specials.</p>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Laredo and the Coastal Bend</h2>
+        <p class="area rise">Based in <strong>Laredo, TX</strong>, serving homes and workplaces across the city and out into the <strong>Coastal Bend</strong>. Not sure if you are in range? Just text and ask.</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Your car deserves a reset</h2>
+        <p>Text Prime to book a mobile detail, or send an email with any questions.</p>
+        <div class="phone"><a href="tel:+19569510557">(956) 951-0557</a></div>
+        <div class="ctas"><a class="btn btn-primary" style="background:#f0a060;color:#231c17" href="sms:+19569510557">Text to book →</a><a class="btn btn-ghost" style="border-color:rgba(255,246,234,.4)" href="mailto:Prime.impressions956@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real interiors and exteriors from around Laredo will be posted here soon. In the meantime, check the Facebook page for recent jobs.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package prices are on the way. Until then, text (956) 951-0557 for a quick quote on your vehicle and ask about current specials.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote →</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">The fastest way to book is a text. You can also call or email any time.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19569510557">(956) 951-0557</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Prime.impressions956@gmail.com">Prime.impressions956@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Laredo, TX</dd></div>
+          <div><dt>Service area</dt><dd>Laredo and the Coastal Bend. We come to your home or workplace.</dd></div>
+          <div><dt>Website</dt><dd><a href="https://www.primeimpressions956.com" target="_blank" rel="noopener">primeimpressions956.com →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Prime-Mobile-Auto-Detail-LLC-61566739402919/" target="_blank" rel="noopener">Prime Mobile Auto Detail LLC →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">Book any day</h2>
+        <table class="hours" aria-label="Hours"><tr><td>Monday – Sunday</td><td>By appointment</td></tr></table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Interior detailing · Exterior wash and detail · Deep clean · Mobile service</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Prime Mobile Auto Detail · Laredo, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  document.documentElement.classList.add('js');
+  var titles={"work":["Our work","Prime Mobile Auto Detail"],"pricing":["Pricing","Prime Mobile Auto Detail"],"contact":["Contact","Laredo, TX"]};
+  function route(){
+    var v=(location.hash||'#home').slice(1);
+    if(!document.getElementById('view-'+v)) v='home';
+    ['home','work','pricing','contact'].forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+    document.querySelector('[data-view-part="home"]').hidden=v!=='home';
+    document.querySelector('[data-view-part="sub"]').hidden=v==='home';
+    if(titles[v]){document.getElementById('sub-title').textContent=titles[v][0];document.getElementById('sub-eyebrow').textContent=titles[v][1];}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(a){
+      if(a.getAttribute('data-nav')===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
+    document.body.setAttribute('data-route',v);
+    if(window.__routed) window.scrollTo(0,0);
+    window.__routed=true;
+  }
+  window.addEventListener('hashchange',route); route();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce=reduce;
+  var items=Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh=window.innerHeight||800;
+    items.forEach(function(el){if(el.getBoundingClientRect().top>vh) el.classList.add('pending');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){if(el.classList.contains('pending')) io.observe(el);});
+    setTimeout(function(){items.forEach(function(el){el.classList.remove('pending');});},4000);
+  }
+})();
+
+</script>
+</body>
+</html>
