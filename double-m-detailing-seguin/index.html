@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Double M Detailing</title>
+<meta name="description" content="Licensed mobile auto detailing servicing Seguin, TX and surrounding areas. Message to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Bright river-day look: Guadalupe teal, coral and foam white, split hero with rolling suds waves. */
+:root {
+  --teal: #0f6e6a;
+  --teal-2: #0a4f4c;
+  --teal-soft: #d7efec;
+  --coral: #ff6b4a;
+  --coral-ink: #2a0c04;
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --fg: #10282a;
+  --muted: #557072;
+  --line: #e1e8e4;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1a1b; --surface: #112628; --fg: #e6f2f0; --muted: #9dbab8; --line: #1d3a3c; --teal-soft: #143334; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1a1b; --surface: #112628; --fg: #e6f2f0; --muted: #9dbab8; --line: #1d3a3c; --teal-soft: #143334; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--fg); color: #e9f4f2; font: 500 .8rem/1.35 var(--body); text-align: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ribbon { background: var(--coral); color: var(--coral-ink); } }
+:root[data-theme="dark"] .ribbon { background: var(--coral); color: var(--coral-ink); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--teal-soft); }
+.hero .wrap { position: relative; padding-block: 1.2rem 0; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 800 1.25rem/1 var(--display); letter-spacing: -.01em; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; background: var(--surface); padding: .3rem; border-radius: 14px; border: 1px solid var(--line); }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .55rem .85rem; border-radius: 10px; color: var(--muted); }
+.links a:hover { color: var(--fg); }
+.links a[aria-current="page"] { background: var(--teal); color: #fff; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; padding-bottom: 6.5rem; }
+.hero-grid > * { min-width: 0; }
+.pill { display: inline-flex; align-items: center; gap: .5rem; font: 700 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--teal); background: var(--surface); border: 1px solid var(--line); padding: .5rem .8rem; border-radius: 999px; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill { color: #7fd6cf; } }
+:root[data-theme="dark"] .pill { color: #7fd6cf; }
+h1 { font: 800 clamp(2.6rem, 7.4vw, 5.4rem)/.95 var(--display); letter-spacing: -.035em; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 mark { background: none; color: var(--coral); }
+.lede { font-size: 1.15rem; max-width: 44ch; color: var(--muted); margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--coral); color: var(--coral-ink); box-shadow: 0 6px 0 #c94a2e; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #c94a2e; }
+.btn-ghost { background: var(--surface); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--teal); }
+.mono { position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: center; }
+.mono svg { width: 100%; height: 100%; }
+.bubble { position: absolute; border-radius: 50%; border: 2px solid rgba(15,110,106,.35); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 40%, transparent 70%); animation: float 9s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; z-index: 1; pointer-events: none; overflow: hidden; }
+.waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; left: 0; }
+.w1 { animation: drift 14s linear infinite; }
+.w2 { animation: drift 9s linear infinite reverse; opacity: .6; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.hero-sub { padding-bottom: 6rem; }
+
+section { padding-block: 4.5rem; }
+h2 { font: 800 clamp(1.9rem, 4.6vw, 3rem)/1 var(--display); letter-spacing: -.03em; margin: .6rem 0 1rem; text-wrap: balance; }
+.kicker { font: 700 .8rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; transition: transform .2s ease, box-shadow .2s ease; }
+.svc:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 14px 30px rgba(15,110,106,.12); }
+.ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ico { color: #7fd6cf; } }
+:root[data-theme="dark"] .ico { color: #7fd6cf; }
+.ico svg { width: 28px; height: 28px; }
+.svc h3 { font: 700 1.3rem/1.15 var(--display); letter-spacing: -.02em; margin: 1rem 0 .35rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.band { background: var(--teal); color: #eaf7f5; border-radius: 32px; margin-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.band .kicker { color: #ffd0c4; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; counter-reset: s; }
+.step { background: rgba(255,255,255,.08); border-radius: 20px; padding: 1.4rem; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--coral); color: var(--coral-ink); font: 800 1.1rem/1 var(--display); }
+.step h3 { font: 700 1.2rem/1.2 var(--display); margin: .9rem 0 .3rem; }
+.step p { margin: 0; color: #cfe8e5; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem; }
+.tile h2 { font-size: 1.8rem; }
+.tile p { color: var(--muted); margin: 0; }
+.tile strong { color: var(--fg); }
+
+.book { background: var(--fg); color: #eef7f5; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1rem; position: relative; overflow: hidden; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .book { background: var(--teal-2); } }
+:root[data-theme="dark"] .book { background: var(--teal-2); }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #bcd6d3; max-width: 52ch; }
+.mail { font: 700 clamp(1.15rem, 3.6vw, 1.7rem)/1.2 var(--display); overflow-wrap: anywhere; user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 80px; height: 80px; color: var(--teal); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--coral); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; padding-bottom: 5.5rem; } .mono { max-width: 220px; justify-self: start; } }
+@media (max-width: 520px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .5rem .6rem; } }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .w1, .w2, .bubble { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Double M Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Double M Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#0f6e6a"/><path d="M9 33V16l6 9 6-9v17M27 33V16l6 9 6-9v17" stroke="#fff" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="10" r="4" fill="#ff6b4a"/></svg>
+        <span class="brand-text">Double M Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-grid" data-view-part="home">
+      <div>
+        <span class="pill"><i></i>Licensed · Seguin, TX</span>
+        <h1>Fresh, clean and <mark>done right</mark> in Seguin.</h1>
+        <p class="lede">Mobile auto detailing servicing Seguin and the surrounding areas. Send a message to book and Double M comes to you, even for the vehicles that see the hardest use.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://www.facebook.com/p/Double-M-Detailing-100083346931815/" target="_blank" rel="noopener">Message to book</a>
+          <a class="btn btn-ghost" href="#contact">Contact details</a>
+        </div>
+      </div>
+      <div class="mono" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#0f6e6a" stroke-width="3"/><circle cx="100" cy="100" r="78" fill="none" stroke="#0f6e6a" stroke-width="1.2" stroke-dasharray="4 6"/><path d="M48 132V70l22 33 22-33v62M108 132V70l22 33 22-33v62" stroke="#0f6e6a" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="152" cy="54" r="9" fill="#ff6b4a"/></svg>
+        <span class="bubble" style="width:46px;height:46px;left:-6%;top:12%"></span>
+        <span class="bubble" style="width:26px;height:26px;right:4%;bottom:8%;animation-delay:-3s"></span>
+        <span class="bubble" style="width:18px;height:18px;left:12%;bottom:2%;animation-delay:-5s"></span>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <span class="pill" id="sub-eyebrow"><i></i>Double M Detailing</span>
+      <h1 id="sub-title" style="margin-bottom:0">Our work</h1>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w2" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0V90H0z" fill="#0f6e6a" opacity=".35"/></svg>
+    <svg class="w1" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 60c90-24 180-24 270 0s180 24 270 0 180-24 270 0 180 24 270 0 180-24 270 0 90 24 90 24V90H0z" style="fill:var(--bg)"/></svg>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker rise">Services</div>
+      <h2 class="rise">What Double M takes care of</h2>
+      <p class="intro rise">Every job is done by hand at your home or workplace around Seguin. Not sure what you need? Send a message and ask.</p>
+      <div class="services">
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div>
+          <h3>Interior detailing</h3>
+          <p>Deep cleaning for heavily used interiors: seats, carpets, mats, dash and every crevice in between.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Exterior wash and detail</h3>
+          <p>A thorough hand wash, wheels and tires, finished so your paint looks clean and bright.</p>
+        </article>
+        <article class="svc rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg></div>
+          <h3>Trucks and SUVs</h3>
+          <p>Work trucks and family haulers welcome. Bigger vehicles get the same careful attention.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker rise">How it works</div>
+      <h2 class="rise">Booking is as easy as a message</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Send a message</h3><p>Reach out on Facebook Messenger or by email with your vehicle and what it needs.</p></div>
+        <div class="step rise"><h3>Pick a time</h3><p>Settle on a day and a spot that works for you, at home or at work.</p></div>
+        <div class="step rise"><h3>Come back to clean</h3><p>Double M handles the rest on site. You just enjoy the result.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="tile rise">
+        <div class="kicker">Hours</div>
+        <h2>By appointment</h2>
+        <p>Times are set when you book. <strong>Message the Facebook page</strong> or email to check availability.</p>
+      </div>
+      <div class="tile rise">
+        <div class="kicker">Service area</div>
+        <h2>Seguin and nearby</h2>
+        <p>Servicing <strong>Seguin, TX</strong> and the surrounding areas. If you're just outside town, ask and we'll let you know.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Send a message on Facebook, or email Double M directly with your vehicle and the service you're after.</p>
+        <div class="mail">Doublemdetail@gmail.com</div>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.facebook.com/p/Double-M-Detailing-100083346931815/" target="_blank" rel="noopener">Message on Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="currentColor"/><path d="M8 35l10-9 7 6 6-5 9 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Double M jobs around Seguin will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, send a message or email for a quick quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">The fastest way to book is a message on Facebook. Email works too.</p>
+        <dl class="info">
+          <div><dt>Email</dt><dd class="sel">Doublemdetail@gmail.com</dd></div>
+          <div><dt>Book</dt><dd><a href="https://www.facebook.com/p/Double-M-Detailing-100083346931815/" target="_blank" rel="noopener">Message on Facebook →</a></dd></div>
+          <div><dt>Based in</dt><dd>Seguin, TX</dd></div>
+          <div><dt>Service area</dt><dd>Seguin and surrounding areas. Mobile, we come to you.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Double-M-Detailing-100083346931815/" target="_blank" rel="noopener">Double M Detailing →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.7rem">By appointment</h2>
+        <p class="intro" style="margin-bottom:1.5rem">Message to check open days and times.</p>
+        <div class="kicker">Services</div>
+        <p class="intro">Interior detailing · Exterior wash and detail · Trucks and SUVs · Mobile service at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Double M Detailing · Seguin, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Double M Detailing'], pricing: ['Pricing', 'Double M Detailing'], contact: ['Contact', 'Seguin, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) {
+      document.getElementById('sub-title').textContent = titles[v][0];
+      document.getElementById('sub-eyebrow').innerHTML = '<i></i>' + titles[v][1];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

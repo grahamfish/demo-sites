@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Details Matter</title>
+<meta name="description" content="Mobile auto, aircraft and boat detailing in Longview and East Texas. Veteran owned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root { --navy:#0c1b2c; --navy-2:#13283f; --accent:#d9a441; --accent-ink:#231503; --accent-text:#8a5f12;
+  --bg:#f6f3ec; --surface:#fffdf8; --fg:#0f1b29; --muted:#5d6672; --line:#e2dccd;
+  --display:"Big Shoulders Display", "Arial Narrow", system-ui, sans-serif; --body:"Source Sans 3", system-ui, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b1420; --surface:#111d2c; --fg:#e9edf2; --muted:#9aa9ba; --line:#1f2f44; --accent-text:#e0b25c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0b1420; --surface:#111d2c; --fg:#e9edf2; --muted:#9aa9ba; --line:#1f2f44; --accent-text:#e0b25c; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ribbon { font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 2; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-width: 0; }
+.logo { width: 40px; height: 40px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 600 .9rem/1 var(--body); text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+section { padding-block: 4.5rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.svc { display: flex; flex-direction: column; gap: .5rem; transition: transform .2s ease, border-color .2s ease; }
+.svc:hover { transform: translateY(-4px); }
+.svc svg { width: 34px; height: 34px; }
+.svc h3 { margin: .4rem 0 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; margin-top: 2rem; }
+.step { display: flex; flex-direction: column; gap: .4rem; }
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--muted); }
+.area { color: var(--muted); }
+.area strong { color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.chips li { font-size: .88rem; font-weight: 600; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.book { display: grid; gap: 1.2rem; padding: clamp(2rem, 5vw, 3.5rem); }
+.book h2 { margin: 0; }
+.book p { margin: 0; max-width: 52ch; }
+.phone { font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.hero-sub { padding-block: 2.5rem 1rem; position: relative; z-index: 2; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 72px; height: 72px; margin-bottom: 1rem; color: var(--accent); }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; display: grid; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text, var(--accent)); font-weight: 600; text-decoration: none; }
+.sel { user-select: all; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } }
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+
+
+/* Layout: an instrument-panel hero: navy field, brass type and an attitude indicator gently rolling; warm paper page below with hairline rules. */
+.ribbon { background: var(--accent); color: var(--accent-ink); }
+.hero { position: relative; overflow: hidden; color: #eef2f6; background: linear-gradient(180deg, var(--navy-2), var(--navy)); border-bottom: 4px solid var(--accent); }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; padding-block: 1.4rem 4rem; }
+.brand { color: #fff; }
+.brand-text { font: 800 1.5rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.links a { color: #c9d3de; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 2.5rem; align-items: center; margin-top: 3rem; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .gauge { max-width: 240px; } }
+.eyebrow { font: 700 .8rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 900 clamp(3rem, 9vw, 6.2rem)/.88 var(--display); text-transform: uppercase; margin: .8rem 0 1.2rem; letter-spacing: .01em; text-wrap: balance; }
+h1 .gold { color: var(--accent); }
+.lede { font-size: 1.15rem; color: #c3cfdb; max-width: 46ch; margin: 0 0 1.6rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.badges li { font: 700 .82rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: .55rem .8rem; border: 1px solid rgba(217,164,65,.6); color: #f1d9a6; }
+.btn { border-radius: 0; text-transform: uppercase; letter-spacing: .06em; font-size: .92rem; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.gauge { width: 100%; max-width: 340px; justify-self: center; }
+.gauge svg { display: block; width: 100%; height: auto; }
+.horizon { transform-origin: 100px 100px; animation: roll 9s ease-in-out infinite; }
+@keyframes roll { 0%, 100% { transform: rotate(-7deg) translateY(4px); } 50% { transform: rotate(6deg) translateY(-5px); } }
+.sub-h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin-bottom: 0; }
+h2 { font: 800 clamp(2.1rem, 5vw, 3.2rem)/.95 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.h2-small { font-size: 1.8rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 1.5rem; }
+:root[data-theme="dark"] .svc { border-top-color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .svc { border-top-color: var(--accent); } }
+.svc svg { color: var(--accent-text); }
+.svc h3 { font: 800 1.45rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.band { background: var(--navy); color: #eef2f6; }
+.band .step p { color: #b7c4d2; }
+.band .sec-eyebrow { color: var(--accent); }
+.step::before { counter-increment: step; content: "0" counter(step); font: 900 2.8rem/1 var(--display); color: var(--accent); }
+.step h3 { font: 800 1.4rem/1.05 var(--display); text-transform: uppercase; }
+.book { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); }
+.book p { color: var(--muted); }
+.phone { font: 900 clamp(2rem, 6vw, 3rem)/1 var(--display); letter-spacing: .02em; }
+
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Details Matter by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  
+  <div class="wrap hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Details Matter home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0c1b2c" stroke="#d9a441" stroke-width="2.5"/><path d="M9 24h30" stroke="#d9a441" stroke-width="2"/><path d="M14 31l10-17 10 17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#d9a441"/></svg><span class="brand-text">Details Matter</span></a>
+      <div class="links"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></div>
+    </nav>
+    <div class="hero-home" data-view-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing · Longview &amp; East Texas</div>
+          <h1>Auto. Aircraft. <span class="gold">Boat.</span></h1>
+          <p class="lede">Mobile detailing for what you drive, fly and float, with paint correction and ceramic coating when it needs more than a wash.</p>
+          <ul class="badges"><li>Mobile</li><li>Insured</li><li>Veteran owned</li></ul>
+          <div class="ctas">
+            <a class="btn btn-primary" href="tel:+19033874500">Call (903) 387-4500</a>
+            <a class="btn btn-ghost" href="#contact">Contact details</a>
+          </div>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><clipPath id="dial"><circle cx="100" cy="100" r="78"/></clipPath></defs>
+            <circle cx="100" cy="100" r="96" fill="#091522" stroke="#d9a441" stroke-width="3"/>
+            <g clip-path="url(#dial)"><g class="horizon">
+              <rect x="-40" y="-40" width="280" height="140" fill="#2b5c8a"/>
+              <rect x="-40" y="100" width="280" height="140" fill="#5a3d22"/>
+              <path d="M-40 100h280" stroke="#fff" stroke-width="2"/>
+              <path d="M80 80h40M88 60h24M80 120h40M88 140h24" stroke="#fff" stroke-width="2" stroke-opacity=".8"/>
+            </g></g>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#0c1b2c" stroke-width="4"/>
+            <path d="M58 102h28l8 8 6-8h0 6l8 8h0l0 0M114 102h28" stroke="#d9a441" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="100" cy="102" r="4" fill="#d9a441"/>
+            <g stroke="#e9edf2" stroke-width="2"><path d="M100 8v12"/><path d="M54 20l6 10"/><path d="M146 20l-6 10"/><path d="M20 54l10 6"/><path d="M180 54l-10 6"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Details Matter</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing for land, sky and water</h2>
+      <p class="intro rise">Details Matter is a mobile, insured, veteran-owned detailing business serving Longview and East Texas.</p>
+      <div class="services"><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg><h3>Auto detailing</h3><p>Mobile detailing for cars, trucks and SUVs, inside and out.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l8-1 4-8h2l-2 8 6 1 2-2h1l-1 4 1 4h-1l-2-2-6 1 2 8h-2l-4-8-8-1z"/></svg><h3>Aircraft detailing</h3><p>Careful cleaning for aircraft, done where your plane is parked.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 4h-13z"/><path d="M12 4v11M12 5l6 8h-6"/></svg><h3>Boat and watercraft</h3><p>Detailing for boats and watercraft, ready for the lake.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M20 12h-2M12 20v-2M4 12h2"/></svg><h3>Paint correction</h3><p>Machine polishing to remove swirls and bring back clarity.</p></article><article class="svc rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Ceramic coating</h3><p>Long-lasting gloss and protection that makes upkeep easier.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Simple from start to finish</h2>
+      <div class="steps"><div class="step rise"><h3>Call or message</h3><p>Tell us what you&#x27;ve got: car, truck, plane or boat, and what it needs.</p></div><div class="step rise"><h3>We come to you</h3><p>Mobile service at your home, hangar, dock or workplace.</p></div><div class="step rise"><h3>Ready to go</h3><p>Clean, protected and ready for the road, runway or water.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">Booking a time</h2>
+        <table class="hours rise" aria-label="Business hours"><tr><td>Appointments</td><td>Call or text to schedule</td></tr></table>
+        
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Longview and East Texas</h2>
+        <p class="area rise">Based in <strong>Longview, TX</strong>, serving the surrounding East Texas area. Call to check if you're in range.</p>
+        <ul class="chips rise"><li>Longview</li><li>East Texas</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Schedule your detail</h2>
+        <p>Call, text or email for a quote on your vehicle, aircraft or boat.</p>
+        <div class="phone">(903) 387-4500</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19033874500">Call now</a><a class="btn btn-ghost" style="color:inherit;border-color:var(--line)" href="#contact">All contact details</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="13" y="16" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="4.2" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real cars, aircraft and boats from around East Texas will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get in touch</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M17 20h14M17 26h14M17 32h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for auto, aircraft and boat detailing is on the way. Until then, call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach Details Matter by phone, text, email or Facebook.</p>
+        <dl class="info"><div><dt>Phone and text</dt><dd class="sel">(903) 387-4500</dd></div><div><dt>Email</dt><dd class="sel">detailsmatteretx@gmail.com</dd></div><div><dt>Based in</dt><dd>Longview, TX</dd></div><div><dt>Service area</dt><dd>Mobile: Longview and East Texas</dd></div><div><dt>Website</dt><dd><a href="https://detailsmatteretx.com/" target="_blank" rel="noopener">detailsmatteretx.com →</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Details-Matter-100088367477609/" target="_blank" rel="noopener">Details Matter →</a></dd></div></dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 class="h2-small">Booking a time</h2>
+        <table class="hours" aria-label="Business hours"><tr><td>Appointments</td><td>Call or text to schedule</td></tr></table>
+        <div class="sec-eyebrow" style="margin-top:2rem">Services</div>
+        <p class="area">Auto detailing · Aircraft detailing · Boat and watercraft · Paint correction · Ceramic coating</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Details Matter · Longview, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = {"work": ["Our work", "Details Matter"], "pricing": ["Pricing", "Details Matter"], "contact": ["Contact", "Longview, TX"]};
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__reduce = reduce;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+
+</script>
+<script>
+/* Attitude indicator roll is CSS. */
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MVP Custom Detailing</title>
+<meta name="description" content="Mobile detailing and power washing in Weatherford, TX. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: deep-teal varsity hero with giant outlined MVP letters and a pressure-wash mist sweep; jersey-stripe accents and scoreboard tiles below. */
+:root {
+  --teal: #062f35;
+  --teal-2: #0b4048;
+  --bg: #f1f5f4;
+  --surface: #ffffff;
+  --fg: #0d2226;
+  --muted: #557075;
+  --line: #d4e0df;
+  --gold: #ffc83d;          /* varsity gold */
+  --gold-ink: #2a1c00;
+  --aqua: #39d3c8;
+  --accent-text: #00776e;
+  --display: "Graduate", "Rockwell", Georgia, serif;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #071a1d; --surface: #0d2529; --fg: #e6f1ef; --muted: #93b1b0; --line: #1b3a3f; --accent-text: #39d3c8; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #071a1d; --surface: #0d2529; --fg: #e6f1ef; --muted: #93b1b0; --line: #1b3a3f; --accent-text: #39d3c8; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.02rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--gold); color: var(--gold-ink); font: 600 .8rem/1.3 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(80% 90% at 15% 0%, var(--teal-2), transparent 70%), var(--teal); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 9px, var(--aqua) 9px 14px); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.big { position: absolute; right: -2%; top: 50%; transform: translateY(-46%); font: 400 clamp(9rem, 30vw, 24rem)/1 var(--display); color: transparent; -webkit-text-stroke: 2px rgba(255,200,61,.18); letter-spacing: -.02em; pointer-events: none; user-select: none; white-space: nowrap; }
+.hero .wrap { position: relative; padding-block: 1.4rem 4.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font: 400 1.05rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 700 .72rem/1.3 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--aqua); margin-top: .2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 700 1rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #bcd3d2; padding: .6rem .8rem; border-radius: 4px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.links a[aria-current="page"] { color: var(--gold-ink); background: var(--gold); }
+
+.eyebrow { font: 700 .95rem/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 400 clamp(2.4rem, 7.4vw, 5.2rem)/1 var(--display); margin: .9rem 0 1.2rem; max-width: 12ch; }
+h1 .pop { color: var(--gold); display: inline-block; animation: pop .8s cubic-bezier(.3,1.6,.5,1) .3s both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.lede { font-size: 1.15rem; color: #c3d8d6; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1.1rem/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.5rem; border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--gold); color: var(--gold-ink); box-shadow: 0 6px 0 #c7950f; }
+.btn-primary:hover { transform: translateY(2px); box-shadow: 0 4px 0 #c7950f; }
+.btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { border-color: var(--aqua); }
+.board { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.6rem; }
+.board div { background: rgba(0,0,0,.25); border: 1px solid rgba(57,211,200,.3); border-radius: 6px; padding: .6rem .9rem; font: 600 .95rem/1.2 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: #d7ebe9; }
+.board b { color: var(--aqua); margin-right: .35rem; }
+
+section { padding-block: 4.5rem; }
+.sec-eyebrow { color: var(--accent-text); font: 700 .95rem/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; }
+h2 { font: 400 clamp(1.8rem, 4.4vw, 2.7rem)/1.08 var(--display); margin: .6rem 0 1rem; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+.svc { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.6rem 1.5rem 1.5rem 1.5rem; overflow: hidden; transition: transform .2s ease; }
+.svc::before { content: ""; position: absolute; right: 18px; top: 0; bottom: 0; width: 22px; background: linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 13px, var(--aqua) 13px 22px); opacity: .5; }
+.svc:hover { transform: translateY(-4px) rotate(-.4deg); }
+.svc .jersey { font: 400 2.2rem/1 var(--display); color: var(--accent-text); }
+.svc h3 { font: 700 1.55rem/1.05 var(--cond); text-transform: uppercase; letter-spacing: .02em; margin: .6rem 0 .4rem; padding-right: 2.5rem; }
+.svc p { margin: 0; color: var(--muted); padding-right: 2.5rem; }
+
+.band { background: var(--teal); color: #fff; }
+.band .sec-eyebrow { color: var(--gold); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 2rem; counter-reset: s; }
+.step { border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); padding: 1.5rem; }
+.step::before { counter-increment: s; content: "#" counter(s); display: block; font: 400 2.4rem/1 var(--display); color: var(--gold); margin-bottom: .6rem; }
+.step h3 { font: 700 1.35rem/1.1 var(--cond); text-transform: uppercase; margin: 0 0 .3rem; }
+.step p { margin: 0; color: #b4cecc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--gold); border-radius: 10px; padding: 1.6rem; }
+.tile p { margin: 0 0 .8rem; color: var(--muted); }
+.tile p:last-child { margin: 0; }
+.tile strong { color: var(--fg); }
+
+.book { position: relative; overflow: hidden; background: var(--teal); color: #fff; border-radius: 16px; padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; }
+.book::after { content: "MVP"; position: absolute; right: -10px; bottom: -40px; font: 400 10rem/1 var(--display); color: transparent; -webkit-text-stroke: 2px rgba(57,211,200,.2); pointer-events: none; }
+.book > * { position: relative; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #c3d8d6; max-width: 52ch; }
+.book .sec-eyebrow { color: var(--gold); }
+.phone { font: 400 clamp(1.6rem, 5.5vw, 2.5rem)/1 var(--display); color: var(--gold); user-select: all; }
+
+.hero-sub { padding-block: .4rem 0; }
+.sub-h1 { font-size: clamp(2.3rem, 7vw, 4.2rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 86px; height: 86px; color: var(--accent-text); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font: 700 .9rem/1.4 var(--cond); letter-spacing: .12em; text-transform: uppercase; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .big { top: 62%; } }
+
+.rise { transition: opacity .6s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.js .rise.pending { opacity: .001; transform: translateY(26px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  h1 .pop { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for MVP Custom Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="big" aria-hidden="true">MVP</div>
+  <canvas id="mist" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="MVP Custom Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h32v26c0 7-7 12-16 15C15 42 8 37 8 30z" fill="#ffc83d"/><path d="M11 7h26v22.5c0 5.5-5.6 9.6-13 12.2-7.4-2.6-13-6.7-13-12.2z" fill="#062f35"/><path d="M15 27V15l4.5 7 4.5-7 4.5 7 4.5-7v12" fill="none" stroke="#ffc83d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 33h12" stroke="#39d3c8" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="brand-text">MVP Custom<small>Detailing · Weatherford</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <div class="eyebrow">Mobile detailing &amp; power washing · Weatherford, TX</div>
+      <h1>Your ride, <span class="pop">MVP</span> clean.</h1>
+      <p class="lede">Mobile detailing and power washing in Weatherford. We bring the gear to your driveway, so your vehicle gets star treatment without leaving home.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+19403298662">Call or text</a>
+        <a class="btn btn-ghost" href="#services">See the lineup</a>
+      </div>
+      <div class="board">
+        <div><b>01</b>Mobile detailing</div>
+        <div><b>02</b>Power washing</div>
+        <div><b>03</b>We come to you</div>
+      </div>
+    </div>
+    <div class="hero-sub" data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">MVP Custom Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">The lineup</div>
+      <h2 class="rise">Detailing and power washing</h2>
+      <p class="intro rise">Two services, one visit. Get your vehicle detailed and the surfaces around it washed while we're there.</p>
+      <div class="services">
+        <article class="svc rise"><div class="jersey">01</div><h3>Interior detail</h3><p>Seats, carpets, dash, console and glass cleaned up and refreshed.</p></article>
+        <article class="svc rise"><div class="jersey">02</div><h3>Exterior detail</h3><p>Hand wash, wheels and tires, and a finish that makes your paint pop.</p></article>
+        <article class="svc rise"><div class="jersey">03</div><h3>Full detail</h3><p>Inside and out in one visit, for a vehicle that looks game-day ready.</p></article>
+        <article class="svc rise"><div class="jersey">04</div><h3>Power washing</h3><p>High-pressure cleaning that knocks the grime off the surfaces around your home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Game plan</div>
+      <h2 class="rise">How it works</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Call or message</h3><p>Reach out by phone, text or Facebook and tell us what needs cleaning.</p></div>
+        <div class="step rise"><h3>We show up</h3><p>We come to your home or workplace in Weatherford with everything we need.</p></div>
+        <div class="step rise"><h3>Victory lap</h3><p>Enjoy a clean ride, and a clean driveway too if you added power washing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-eyebrow rise">Hours</div>
+        <h2 class="rise">By appointment</h2>
+        <div class="tile rise"><p>Every job is scheduled ahead so we can give it full attention.</p><p><strong>Call or text (940) 329-8662</strong> to book your spot.</p></div>
+      </div>
+      <div>
+        <div class="sec-eyebrow rise">Service area</div>
+        <h2 class="rise">Weatherford and nearby</h2>
+        <div class="tile rise"><p>Based in <strong>Weatherford, TX</strong> and serving Parker County neighbors. Not sure if you're in range? Just ask.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Your turn</div>
+        <h2>Book your detail</h2>
+        <p>Call, text or message on Facebook for a quote on detailing or power washing.</p>
+        <div class="phone">(940) 329-8662</div>
+        <div class="ctas"><a class="btn btn-primary" href="tel:+19403298662">Call now</a><a class="btn btn-ghost" href="sms:+19403298662">Send a text</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h32v26c0 7-7 12-16 15C15 42 8 37 8 30z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M17 22l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Highlight reel</h2>
+      <p class="intro">Before and after photos of real detailing and power washing jobs around Weatherford are on the way.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M13 19h22M13 25h22M13 31h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for detailing and power washing is on the way. Until then, call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text, email or message on Facebook.</p>
+        <dl class="info">
+          <div><dt>Phone and text</dt><dd><a href="tel:+19403298662">(940) 329-8662</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">mvpcustomdetailing@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Weatherford, TX</dd></div>
+          <div><dt>Service area</dt><dd>Weatherford and nearby. Fully mobile: we come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment. Call or text to book.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61563602310106" target="_blank" rel="noopener">MVP Custom Detailing →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Services</div>
+        <h2 style="font-size:1.6rem">The lineup</h2>
+        <div class="tile"><p>Mobile detailing (interior, exterior, full) · Power washing</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© MVP Custom Detailing · Weatherford, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'MVP Custom Detailing'], pricing: ['Pricing', 'MVP Custom Detailing'], contact: ['Contact', 'Weatherford, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home','work','pricing','contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Pressure-wash mist: a nozzle sweeps back and forth across the hero, spraying a fan of droplets.
+  var c = document.getElementById('mist');
+  if (!c || !c.getContext || reduce) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, drops = [], t = 0;
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function frame() {
+    t += 0.008;
+    var nx = W * (0.5 + 0.45 * Math.sin(t)), ny = -10;
+    for (var k = 0; k < 6; k++) {
+      var a = Math.PI / 2 + (Math.random() - 0.5) * 0.55 + Math.cos(t) * 0.25, sp = 6 + Math.random() * 6;
+      drops.push({ x: nx, y: ny, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, r: .6 + Math.random() * 1.6 });
+    }
+    ctx.clearRect(0, 0, W, H);
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var d = drops[i];
+      d.x += d.vx; d.y += d.vy; d.vy += 0.05; d.vx *= 0.99; d.life -= 0.012;
+      if (d.life <= 0 || d.y > H + 10) { drops.splice(i, 1); continue; }
+      ctx.fillStyle = 'rgba(160,240,232,' + (d.life * 0.35).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size); frame();
+})();
+</script>
+</body>
+</html>

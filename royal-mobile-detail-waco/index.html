@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Royal Mobile Detail</title>
+<meta name="description" content="Mobile detailing in Waco, TX for vehicle owners and local businesses. Book online and Royal Mobile Detail comes to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Regal look: deep plum velvet, gold leaf and ivory, centered hero with twinkling gold dust. */
+:root {
+  --plum: #2a1240;
+  --plum-2: #3e1b5e;
+  --plum-3: #170a24;
+  --gold: #e3b955;
+  --gold-2: #f6dc94;
+  --gold-ink: #241604;
+  --bg: #faf6ee;
+  --surface: #ffffff;
+  --fg: #22142f;
+  --muted: #6a5a76;
+  --line: #e8dfd0;
+  --accent-text: #7a4fa3;
+  --display: "Cinzel", Georgia, "Times New Roman", serif;
+  --body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #130a1d; --surface: #1d1129; --fg: #f1eaf6; --muted: #b3a3c0; --line: #33224a; --accent-text: #e3b955; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #130a1d; --surface: #1d1129; --fg: #f1eaf6; --muted: #b3a3c0; --line: #33224a; --accent-text: #e3b955; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.03rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.ribbon { background: var(--plum-3); color: var(--gold-2); font: 500 .8rem/1.35 var(--body); text-align: center; border-bottom: 1px solid rgba(227,185,85,.35); }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #f6f0fb; text-align: center; background:
+  radial-gradient(60% 55% at 50% 0%, rgba(227,185,85,.18), transparent 70%),
+  radial-gradient(100% 80% at 50% 120%, var(--plum-2), transparent 70%),
+  linear-gradient(180deg, var(--plum), var(--plum-3)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: 1.3rem 4.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.4rem; text-align: left; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: #fff; }
+.logo { width: 44px; height: 44px; flex: none; }
+.brand-text { font: 700 1.05rem/1.05 var(--display); letter-spacing: .08em; }
+.brand-text small { display: block; font: 500 .66rem/1.3 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.links a { font: 500 .92rem/1 var(--body); text-decoration: none; color: #ddd0ea; padding: .6rem .9rem; border-radius: 999px; }
+.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.links a[aria-current="page"] { color: var(--gold-ink); background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+.crown { width: 70px; height: 46px; margin: 0 auto 1rem; display: block; }
+.eyebrow { font: 500 .8rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 800 clamp(2.4rem, 7vw, 5rem)/1.04 var(--display); letter-spacing: .02em; margin: 1rem auto 1.3rem; max-width: 16ch; text-wrap: balance; }
+.foil { background: linear-gradient(110deg, #b8862c 0%, #f6dc94 22%, #e3b955 38%, #fff3cf 50%, #e3b955 62%, #b8862c 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 7s ease-in-out infinite; }
+@keyframes foil { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.lede { font-size: 1.15rem; max-width: 50ch; color: #dccfe8; margin: 0 auto 2.1rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); letter-spacing: .02em; text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--gold-ink); box-shadow: 0 10px 28px rgba(227,185,85,.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(227,185,85,.42); }
+.btn-ghost { color: #fff; border: 1px solid rgba(227,185,85,.55); }
+.btn-ghost:hover { background: rgba(227,185,85,.1); }
+.rule { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 2.6rem auto 0; color: #cbbad9; font-size: .92rem; flex-wrap: wrap; }
+.rule span { display: inline-flex; align-items: center; gap: .5rem; }
+.rule span + span::before { content: "◆"; color: var(--gold); font-size: .6rem; margin-right: .5rem; }
+
+section { padding-block: 4.8rem; }
+.center { text-align: center; }
+h2 { font: 700 clamp(1.8rem, 4.2vw, 2.7rem)/1.1 var(--display); letter-spacing: .02em; margin: .7rem 0 1rem; text-wrap: balance; }
+.sec-eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--accent-text); }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.6rem; }
+.center .intro { margin-inline: auto; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; text-align: left; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1.8rem 1.6rem; position: relative; transition: transform .2s ease, box-shadow .2s ease; }
+.svc::after { content: ""; position: absolute; left: 1.6rem; right: 1.6rem; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.svc:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(42,18,64,.12); }
+.svc svg { width: 32px; height: 32px; color: var(--gold); }
+.svc h3 { font: 700 1.2rem/1.2 var(--display); margin: .8rem 0 .4rem; }
+.svc p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.band { background: var(--plum); color: #f3ecf8; }
+.band .sec-eyebrow { color: var(--gold); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; margin-top: 2.4rem; counter-reset: s; }
+.step { text-align: center; }
+.step::before { counter-increment: s; content: counter(s, upper-roman); display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto .9rem; border: 1px solid var(--gold); border-radius: 50%; font: 700 1.2rem/1 var(--display); color: var(--gold); }
+.step h3 { font: 700 1.15rem/1.2 var(--display); margin: 0 0 .35rem; }
+.step p { margin: 0 auto; color: #cdbddb; max-width: 30ch; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1.8rem; }
+.card h2 { font-size: 1.6rem; margin-top: .5rem; }
+.card p { color: var(--muted); margin: 0; }
+.card strong { color: var(--fg); }
+
+.book { background: radial-gradient(80% 120% at 50% 0%, var(--plum-2), var(--plum-3)); color: #fff; border-radius: 6px; padding: clamp(2rem, 5vw, 3.6rem); text-align: center; border: 1px solid rgba(227,185,85,.4); }
+.book .sec-eyebrow { color: var(--gold); }
+.book h2 { margin: .6rem 0 .8rem; }
+.book p { margin: 0 auto 1.2rem; color: #d6c8e3; max-width: 50ch; }
+.phone { font: 700 clamp(1.6rem, 5vw, 2.4rem)/1 var(--display); letter-spacing: .04em; color: var(--gold-2); margin-bottom: 1.4rem; font-variant-numeric: tabular-nums; }
+
+.sub-h1 { font-size: clamp(2.3rem, 6.5vw, 4.2rem); margin-bottom: 0; }
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: 2rem; }
+.soon .intro { margin-inline: auto; }
+.soon-mark { width: 76px; height: 76px; color: var(--gold); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.sel { user-select: all; }
+footer { padding-block: 2.5rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (max-width: 520px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .foil { animation: none; }
+  .rise, .svc, .btn { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Royal Mobile Detail LLC by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Royal Mobile Detail home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#e3b955" stroke-width="2"/><path d="M12 31l-2-14 8 6 6-10 6 10 8-6-2 14z" fill="#e3b955"/><rect x="12" y="33" width="24" height="3.5" rx="1" fill="#e3b955"/><circle cx="24" cy="12" r="2" fill="#f6dc94"/></svg>
+        <span class="brand-text">ROYAL<small>Mobile Detail</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-view-part="home">
+      <svg class="crown" viewBox="0 0 70 46" aria-hidden="true"><path d="M6 38 2 10l16 12L35 2l17 20 16-12-4 28z" fill="none" stroke="#e3b955" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 43h54" stroke="#e3b955" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Mobile detailing · Waco, Texas</div>
+      <h1>Give your ride the <span class="foil">royal treatment.</span></h1>
+      <p class="lede">Royal Mobile Detail brings professional detailing to vehicle owners and local businesses across Waco. Book a time and Ronald comes to you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://book.squareup.com/appointments/8e03nx45hm12q2/location/LD3RFMJT8K50A/services" target="_blank" rel="noopener">Book an appointment</a>
+        <a class="btn btn-ghost" href="#contact">Contact Ronald</a>
+      </div>
+      <div class="rule"><span>Fully mobile</span><span>Cars, trucks and SUVs</span><span>Business vehicles welcome</span></div>
+    </div>
+    <div data-view-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Royal Mobile Detail</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section class="center">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">Services</div>
+      <h2 class="rise">Detailing, delivered to your door</h2>
+      <p class="intro rise">Whether it's your daily driver or a vehicle your business depends on, every detail is done by hand where it's parked.</p>
+      <div class="services">
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1-3h6l1 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          <h3>Interior detailing</h3>
+          <p>Seats, carpets, dash, consoles and glass cleaned so the cabin feels fresh again.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Exterior detailing</h3>
+          <p>A careful hand wash and finish that brings the shine back to paint, wheels and trim.</p>
+        </article>
+        <article class="svc rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg>
+          <h3>Business vehicles</h3>
+          <p>Detailing for local businesses, done on site so your vehicles stay on the job.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band center">
+    <div class="wrap">
+      <div class="sec-eyebrow rise">How it works</div>
+      <h2 class="rise">Three simple steps</h2>
+      <div class="steps">
+        <div class="step rise"><h3>Book online</h3><p>Pick a service and see real-time availability on the booking page.</p></div>
+        <div class="step rise"><h3>Ronald arrives</h3><p>Royal Mobile Detail comes to your home or business, ready to work.</p></div>
+        <div class="step rise"><h3>Enjoy the shine</h3><p>Step outside to a clean vehicle without losing your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card rise">
+        <div class="sec-eyebrow">Hours</div>
+        <h2>By appointment</h2>
+        <p>Open times are listed on the <strong>online booking page</strong>. You can also call or text <strong>(737) 309-9536</strong> to set something up.</p>
+      </div>
+      <div class="card rise">
+        <div class="sec-eyebrow">Service area</div>
+        <h2>Waco and nearby</h2>
+        <p>Based in <strong>Waco, TX</strong>, serving homes and local businesses around the area. Ask if you're not sure whether you're in range.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="sec-eyebrow">Ready when you are</div>
+        <h2>Book your royal treatment</h2>
+        <p>Choose a time online, or call or text Ronald for a quote on your vehicle.</p>
+        <div class="phone sel">(737) 309-9536</div>
+        <div class="ctas"><a class="btn btn-primary" href="https://book.squareup.com/appointments/8e03nx45hm12q2/location/LD3RFMJT8K50A/services" target="_blank" rel="noopener">Book online</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M13 31l-1.5-11 6.5 5 6-8 6 8 6.5-5L35 31z" fill="currentColor"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Royal Mobile Detail jobs from around Waco will be posted here soon.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg class="soon-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M16 19h16M16 25h16M16 31h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="sec-eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">A full price list is on the way. Until then, check current services on the booking page, or call or text for a quote.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online any time, or reach Ronald directly by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Owner</dt><dd>Ronald</dd></div>
+          <div><dt>Phone and text</dt><dd class="sel">(737) 309-9536</dd></div>
+          <div><dt>Email</dt><dd class="sel">royalmobiledetail@outlook.com</dd></div>
+          <div><dt>Based in</dt><dd>Waco, TX</dd></div>
+          <div><dt>Service area</dt><dd>Waco and nearby. Vehicle owners and local businesses.</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://book.squareup.com/appointments/8e03nx45hm12q2/location/LD3RFMJT8K50A/services" target="_blank" rel="noopener">Square booking page →</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Ronthadetaildon" target="_blank" rel="noopener">Royal Mobile Detail LLC →</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Hours</div>
+        <h2 style="font-size:1.6rem">By appointment</h2>
+        <p class="intro" style="margin-bottom:1.5rem">Real-time availability is shown on the booking page.</p>
+        <div class="sec-eyebrow">Services</div>
+        <p class="intro">Interior detailing · Exterior detailing · Business and fleet vehicles · Mobile service at your location</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Royal Mobile Detail LLC · Waco, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Royal Mobile Detail'], pricing: ['Pricing', 'Royal Mobile Detail'], contact: ['Contact', 'Waco, Texas'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-view-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-view-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+
+  // Twinkling gold dust drifting upward.
+  var c = document.getElementById('dust');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, motes = [];
+  function size() { var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mote(init) { return { x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.8, s: .15 + Math.random() * .45, p: Math.random() * 6.28, w: .01 + Math.random() * .03 }; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (!reduce) { m.y -= m.s; m.x += Math.sin(m.p) * .2; m.p += m.w; if (m.y < -10) motes[i] = mote(false); }
+      var a = .35 + .55 * Math.abs(Math.sin(m.p));
+      ctx.fillStyle = 'rgba(246,220,148,' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+      if (m.r > 1.9) { ctx.strokeStyle = 'rgba(246,220,148,' + (a * .5).toFixed(3) + ')'; ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(m.x - m.r * 3, m.y); ctx.lineTo(m.x + m.r * 3, m.y); ctx.moveTo(m.x, m.y - m.r * 3); ctx.lineTo(m.x, m.y + m.r * 3); ctx.stroke(); }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size();
+  var n = Math.round(Math.min(110, W * H / 7000));
+  for (var k = 0; k < n; k++) motes.push(mote(true));
+  window.addEventListener('resize', size);
+  draw();
+})();
+</script>
+</body>
+</html>
