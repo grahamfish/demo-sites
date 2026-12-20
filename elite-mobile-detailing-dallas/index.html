@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elite Mobile Detailing</title>
+<meta name="description" content="Mobile auto detailing in Dallas and surrounding areas. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..900;1,6..96,500..700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: black-lacquer hero with a car silhouette that draws itself in gold, then warm ivory pages. */
+:root {
+  --night: #0c0b09;
+  --night-2: #1a1712;
+  --gold: #c9a45c;
+  --gold-hi: #f1d898;
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --fg: #1b1813;
+  --muted: #6c6355;
+  --line: #e4dccb;
+  --display: "Bodoni Moda", Didot, Georgia, serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12100c; --surface: #1b1813; --fg: #f1ebdd; --muted: #b3a891; --line: #2f2a20; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12100c; --surface: #1b1813; --fg: #f1ebdd; --muted: #b3a891; --line: #2f2a20; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.ribbon { background: var(--gold); color: #1b1408; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; color: #f4ecdb; background:
+  radial-gradient(70% 60% at 75% 30%, rgba(201,164,92,.16), transparent 70%),
+  linear-gradient(180deg, var(--night-2), var(--night)); }
+.hero .wrap { position: relative; padding-block: 1.4rem 3.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 700 1.25rem/1 var(--display); letter-spacing: .02em; }
+.brand-text small { display: block; font: 600 .62rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin-top: .35rem; }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .82rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: #cfc4ad; padding: .6rem .75rem; border-bottom: 1px solid transparent; }
+.links a:hover { color: #fff; }
+.links a[aria-current="page"] { color: var(--gold-hi); border-bottom-color: var(--gold); }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+.eyebrow { font: 600 .74rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 600 clamp(2.5rem, 7vw, 4.8rem)/1.02 var(--display); margin: 1rem 0 1.2rem; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--gold-hi); }
+.lede { font-size: 1.1rem; color: #d4cab4; max-width: 44ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .9rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.5rem; border-radius: 2px; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1b1408; }
+.btn-gold:hover { transform: translateY(-2px); }
+.btn-line { border: 1px solid rgba(241,216,152,.5); color: var(--gold-hi); }
+.btn-line:hover { background: rgba(241,216,152,.08); }
+
+.car { width: 100%; height: auto; display: block; }
+.car .body { fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s ease forwards .3s; }
+.car .wheel { fill: none; stroke: var(--gold-hi); stroke-width: 2.2; stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 1.4s ease forwards 2.2s; }
+.car .glint { fill: url(#glint); opacity: 0; animation: glint 4s ease-in-out 3.4s infinite; }
+.car .floor { stroke: rgba(201,164,92,.35); stroke-width: 1; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes glint { 0% { opacity: 0; transform: translateX(-160px); } 20% { opacity: 1; } 60% { opacity: 0; transform: translateX(360px); } 100% { opacity: 0; transform: translateX(360px); } }
+
+.rule { display: flex; align-items: center; gap: 1rem; margin-top: 2.4rem; color: #b7ab92; font-size: .9rem; flex-wrap: wrap; }
+.rule span + span::before { content: "◆"; color: var(--gold); font-size: .6rem; margin-right: 1rem; vertical-align: middle; }
+
+section { padding-block: 4.5rem; }
+.kicker { font: 600 .74rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+:root:not([data-theme="dark"]) .kicker { color: #9a7a35; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--gold); } }
+h2 { font: 600 clamp(2rem, 4.6vw, 3rem)/1.08 var(--display); margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.6rem; }
+
+.svc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--line); }
+.svc { padding: 1.8rem 1.4rem 1.8rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 3rem 1fr; gap: .2rem 1rem; }
+.svc .num { font: italic 600 1.6rem/1 var(--display); color: var(--gold); grid-row: span 2; }
+.svc h3 { font: 600 1.35rem/1.2 var(--display); margin: 0; }
+.svc p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.dark { background: var(--night); color: #efe6d3; }
+.dark .intro, .dark p { color: #c4b99f; }
+.dark .kicker { color: var(--gold) !important; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: rgba(201,164,92,.25); border: 1px solid rgba(201,164,92,.25); }
+.step { background: var(--night); padding: 2rem 1.6rem; }
+.step b { display: block; font: italic 600 2.6rem/1 var(--display); color: var(--gold); margin-bottom: .8rem; }
+.step h3 { font: 600 1.25rem/1.2 var(--display); margin: 0 0 .4rem; color: #fff; }
+.step p { margin: 0; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+.split > * { min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 2rem; }
+.card p { color: var(--muted); margin: 0 0 1rem; }
+.card strong { color: var(--fg); }
+.phone { font: 600 clamp(1.7rem, 5vw, 2.4rem)/1.1 var(--display); color: var(--fg); text-decoration: none; display: inline-block; margin: .4rem 0 1.2rem; }
+.book { text-align: center; background: linear-gradient(180deg, var(--night-2), var(--night)); color: #f4ecdb; padding: clamp(2.5rem, 6vw, 4rem) 1.5rem; border: 1px solid rgba(201,164,92,.35); }
+.book h2 { margin-top: .6rem; }
+.book p { color: #cdbf9f; max-width: 50ch; margin: 0 auto 1.6rem; }
+.book .ctas { justify-content: center; }
+.book .phone { color: var(--gold-hi); }
+
+.sub-h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); margin-bottom: 0; }
+.soon { text-align: center; max-width: 640px; margin: 0 auto; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 80px; height: 80px; color: var(--gold); margin-bottom: 1rem; }
+.btn-dark { background: var(--fg); color: var(--bg); }
+
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 600 .72rem/1.6 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: #9a7a35; text-decoration: none; }
+.dark-mode-link { color: var(--gold); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: 1.05rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.fade { transition: opacity .8s ease, transform .8s ease; }
+.js .fade.wait { opacity: .001; transform: translateY(14px); }
+@media (prefers-reduced-motion: reduce) {
+  .car .body, .car .wheel { animation: none; stroke-dashoffset: 0; }
+  .car .glint { animation: none; }
+  .fade { transition: none; } .js .fade.wait { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Elite Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Elite Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="6" width="36" height="36" transform="rotate(45 24 24)" fill="none" stroke="#c9a45c" stroke-width="2"/>
+          <rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)" fill="#c9a45c"/>
+          <path d="M19 17h10M19 24h8M19 31h10M19 17v14" stroke="#0c0b09" stroke-width="2.6" stroke-linecap="square" fill="none"/>
+        </svg>
+        <span class="brand-text">Elite<small>Mobile Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile auto detailing · Dallas, TX</div>
+          <h1>A finish worth <em>stepping back</em> to admire.</h1>
+          <p class="lede">Mobile auto detailing for Dallas and the surrounding areas. We bring the detail to your driveway or workplace, so your car comes back to life while you get on with your day.</p>
+          <div class="ctas">
+            <a class="btn btn-gold" href="tel:+14697396206">Call (469) 739-6206</a>
+            <a class="btn btn-line" href="#contact">Get a free quote</a>
+          </div>
+        </div>
+        <svg class="car" viewBox="0 0 520 220" role="img" aria-label="Line drawing of a car">
+          <defs>
+            <linearGradient id="glint" x1="0" x2="1"><stop offset="0" stop-color="#f1d898" stop-opacity="0"/><stop offset=".5" stop-color="#f1d898" stop-opacity=".55"/><stop offset="1" stop-color="#f1d898" stop-opacity="0"/></linearGradient>
+            <clipPath id="carclip"><path d="M30 150 L40 118 Q46 104 64 100 L150 92 Q188 60 236 52 L318 50 Q356 52 392 84 L450 96 Q482 102 488 126 L492 150 Z"/></clipPath>
+          </defs>
+          <line class="floor" x1="0" y1="178" x2="520" y2="178"/>
+          <path class="body" d="M30 150 L40 118 Q46 104 64 100 L150 92 Q188 60 236 52 L318 50 Q356 52 392 84 L450 96 Q482 102 488 126 L492 150 L440 150 M372 150 L172 150 M104 150 L30 150 M170 92 L196 66 Q214 58 236 58 L268 58 L268 92 Z M282 58 L316 58 Q344 60 370 88 L282 92 Z M60 122 L84 122 M454 118 L478 120"/>
+          <circle class="wheel" cx="138" cy="152" r="25"/>
+          <circle class="wheel" cx="406" cy="152" r="25"/>
+          <g clip-path="url(#carclip)"><rect class="glint" x="20" y="40" width="90" height="120" transform="skewX(-20)"/></g>
+        </svg>
+      </div>
+      <div class="rule"><span>We come to you</span><span>Dallas &amp; surrounding areas</span><span>Free quotes</span></div>
+    </div>
+    <div data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Elite Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="kicker fade">What we do</div>
+      <h2 class="fade">Detailing, delivered</h2>
+      <p class="intro fade">Every job is done on site, at your home or office, anywhere in Dallas and nearby. Tell us about your vehicle and we will put together a free quote.</p>
+      <div class="svc-list">
+        <article class="svc fade"><span class="num">i.</span><h3>Interior detailing</h3><p>Seats, carpets, dash, vents, door panels and glass, cleaned the careful way.</p></article>
+        <article class="svc fade"><span class="num">ii.</span><h3>Exterior detailing</h3><p>A thorough hand wash and finish for paint, wheels, tires and trim.</p></article>
+        <article class="svc fade"><span class="num">iii.</span><h3>Full inside and out</h3><p>Interior and exterior together, for the car that needs a complete reset.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="kicker fade">How it works</div>
+      <h2 class="fade">Three easy steps</h2>
+      <p class="intro fade">No drop-off, no waiting room.</p>
+      <div class="steps">
+        <div class="step fade"><b>01</b><h3>Reach out</h3><p>Call, text or email with your vehicle and the service you want.</p></div>
+        <div class="step fade"><b>02</b><h3>Get your free quote</h3><p>We confirm the price and pick a time that suits you.</p></div>
+        <div class="step fade"><b>03</b><h3>We come to you</h3><p>Your car is detailed right where it is parked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card fade">
+        <div class="kicker">Hours</div>
+        <h2 style="font-size:1.9rem">By appointment</h2>
+        <p>Appointments are booked around your schedule. Call or text to find the next open time.</p>
+        <a class="phone" href="tel:+14697396206">(469) 739-6206</a>
+      </div>
+      <div class="card fade">
+        <div class="kicker">Service area</div>
+        <h2 style="font-size:1.9rem">Dallas and surrounding areas</h2>
+        <p>Based in <strong>Dallas, TX</strong> and fully mobile across the city and nearby suburbs. Not sure if you are in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book fade">
+        <div class="kicker">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Call or text for a free quote, or send an email with your vehicle and the service you are after.</p>
+        <a class="phone" href="tel:+14697396206">(469) 739-6206</a>
+        <div class="ctas">
+          <a class="btn btn-gold" href="mailto:Elitemobiledetail90@gmail.com">Email us</a>
+          <a class="btn btn-line" href="#contact">All contact details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" transform="rotate(45 24 24)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Elite Mobile Detailing jobs from around Dallas will be posted here soon.</p>
+      <a class="btn btn-dark" href="#contact">Get a free quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" transform="rotate(45 24 24)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M18 21h12M18 27h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="kicker">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Package pricing is on the way. Until then, quotes are always free: call or text (469) 739-6206 with your vehicle.</p>
+      <a class="btn btn-dark" href="tel:+14697396206">Call for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach us by phone, text or email for a free quote.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+14697396206">(469) 739-6206</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Elitemobiledetail90@gmail.com">Elitemobiledetail90@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Dallas, TX</dd></div>
+          <div><dt>Service area</dt><dd>Dallas and surrounding areas. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/elitemobiledetaill/" target="_blank" rel="noopener">@elitemobiledetaill</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="kicker">Services</div>
+        <h2 style="font-size:1.9rem">Mobile auto detailing</h2>
+        <p>Interior detailing · Exterior detailing · Full inside and out</p>
+        <p>Every service is done on site at your home or workplace. Quotes are free.</p>
+        <a class="btn btn-dark" href="tel:+14697396206">Call now</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Elite Mobile Detailing · Dallas, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Elite Mobile Detailing'], pricing: ['Pricing', 'Elite Mobile Detailing'], contact: ['Contact', 'Dallas, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+    reveal();
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' }) : null;
+  function reveal() {
+    document.querySelectorAll('.view:not([hidden]) .fade').forEach(function (el) {
+      if (!io) return;
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight) { el.classList.add('wait'); io.observe(el); }
+    });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

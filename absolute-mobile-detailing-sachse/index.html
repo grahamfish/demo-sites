@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Absolute Mobile Detailing</title>
+<meta name="description" content="Mobile detailing in Sachse, TX. We come to where you are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: graphite hero with rising soap bubbles and a lime crosshair, then a crisp grid page with lime accents. */
+:root {
+  --graphite: #16181b;
+  --graphite-2: #23262b;
+  --lime: #c4f53b;
+  --lime-ink: #142000;
+  --bg: #f2f3ef;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5d6268;
+  --line: #d9dcd4;
+  --accent-text: #4c6b00;
+  --display: "Syne", "Arial Black", system-ui, sans-serif;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1113; --surface: #181b1e; --fg: #eef0ea; --muted: #a2a8ad; --line: #2a2e33; --accent-text: var(--lime); color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1113; --surface: #181b1e; --fg: #eef0ea; --muted: #a2a8ad; --line: #2a2e33; --accent-text: var(--lime); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.ribbon { background: var(--lime); color: var(--lime-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--graphite); color: #eef0ea; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 44px 44px; }
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubbles span { position: absolute; bottom: -60px; border-radius: 50%; border: 1.5px solid rgba(196,245,59,.55); background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 12%, rgba(196,245,59,.10) 40%, transparent 72%); animation: rise linear infinite; }
+@keyframes rise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(-45vh) translateX(14px); } 100% { transform: translateY(-95vh) translateX(-10px); opacity: 0; } }
+.hero .wrap { position: relative; padding-block: 1.3rem 4rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 800 1.05rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand-text span { color: var(--lime); }
+.links { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid rgba(255,255,255,.18); }
+.links a { font: 600 .85rem/1 var(--body); text-decoration: none; color: #c9cdd1; padding: .7rem .9rem; }
+.links a + a { border-left: 1px solid rgba(255,255,255,.18); }
+.links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.links a[aria-current="page"] { background: var(--lime); color: var(--lime-ink); }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.4rem; align-items: end; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.4fr 1fr; } }
+.eyebrow { font: 600 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--lime); display: flex; align-items: center; gap: .6rem; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--lime); }
+h1 { font: 800 clamp(2.6rem, 8.4vw, 6rem)/.95 var(--display); letter-spacing: -.02em; margin: 1rem 0 1.3rem; text-transform: uppercase; text-wrap: balance; }
+h1 .out { color: transparent; -webkit-text-stroke: 2px var(--lime); }
+.lede { font-size: 1.12rem; color: #c3c8cc; max-width: 46ch; margin: 0 0 2rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; font: 700 .98rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; transition: transform .15s ease, background .15s ease; }
+.btn-lime { background: var(--lime); color: var(--lime-ink); }
+.btn-lime:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #fff; }
+.btn-out { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+.btn-out:hover { background: rgba(255,255,255,.08); }
+.btn-dark { background: var(--fg); color: var(--bg); }
+
+.quote { position: relative; border: 1px solid rgba(255,255,255,.18); background: rgba(22,24,27,.7); padding: 1.8rem 1.6rem 1.6rem; }
+.quote .cross { position: absolute; top: -22px; right: 18px; width: 44px; height: 44px; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.quote p { font: 700 1.3rem/1.35 var(--display); margin: 0 0 .8rem; }
+.quote small { color: #9da3a8; font-size: .85rem; }
+
+section { padding-block: 4.5rem; }
+.idx { font: 700 .8rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+h2 { font: 800 clamp(1.9rem, 4.6vw, 3rem)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: .7rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.8rem 1.5rem; background: var(--surface); position: relative; transition: background .2s ease; }
+.cell::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--lime); transition: width .35s ease; }
+.cell:hover::after { width: 100%; }
+.cell svg { width: 30px; height: 30px; color: var(--accent-text); }
+.cell h3 { font: 700 1.15rem/1.2 var(--display); margin: .9rem 0 .4rem; text-transform: uppercase; }
+.cell p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.strip { background: var(--graphite); color: #e9ece6; }
+.strip .intro, .strip p { color: #a9afb4; }
+.strip .idx { color: var(--lime); }
+.row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
+.row3 > div { border-left: 3px solid var(--lime); padding-left: 1.2rem; }
+.row3 h3 { font: 700 1.1rem/1.25 var(--display); text-transform: uppercase; margin: 0 0 .4rem; color: #fff; }
+.row3 p { margin: 0; }
+.row3 b { display: block; font: 800 .8rem/1 var(--body); letter-spacing: .16em; color: var(--lime); margin-bottom: .7rem; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.4rem; }
+.split > * { min-width: 0; }
+.box { border: 1px solid var(--line); background: var(--surface); padding: 1.8rem; }
+.box p { color: var(--muted); margin: 0; }
+.box strong { color: var(--fg); }
+.phone { display: inline-block; font: 800 clamp(1.7rem, 5.4vw, 2.6rem)/1 var(--display); text-decoration: none; margin: .5rem 0 1.4rem; }
+.cta { background: var(--lime); color: var(--lime-ink); padding: clamp(2rem, 5vw, 3.4rem); display: grid; gap: .6rem; }
+.cta h2 { margin: 0; }
+.cta p { margin: 0 0 .6rem; max-width: 52ch; }
+.cta .btn-dark { background: var(--lime-ink); color: var(--lime); }
+
+.sub-h1 { font-size: clamp(2.4rem, 8vw, 4.6rem); margin-bottom: 0; }
+.soon { max-width: 640px; margin: 0 auto; text-align: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 80px; height: 80px; color: var(--accent-text); margin-bottom: 1rem; }
+
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.info dt { font: 600 .78rem/1.7 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: .9rem; } .links a { padding: .65rem .7rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.slide { transition: opacity .6s ease, transform .6s ease; }
+.js .slide.wait { opacity: .001; transform: translateX(-22px); }
+@media (prefers-reduced-motion: reduce) {
+  .bubbles, .quote .cross { animation: none; display: none; }
+  .slide { transition: none; } .js .slide.wait { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Absolute Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="hero">
+  <div class="bubbles" aria-hidden="true">
+    <span style="left:6%;width:22px;height:22px;animation-duration:11s;animation-delay:0s"></span>
+    <span style="left:18%;width:12px;height:12px;animation-duration:8s;animation-delay:2s"></span>
+    <span style="left:31%;width:30px;height:30px;animation-duration:14s;animation-delay:4s"></span>
+    <span style="left:47%;width:16px;height:16px;animation-duration:9s;animation-delay:1s"></span>
+    <span style="left:58%;width:26px;height:26px;animation-duration:12s;animation-delay:6s"></span>
+    <span style="left:71%;width:10px;height:10px;animation-duration:7s;animation-delay:3s"></span>
+    <span style="left:83%;width:34px;height:34px;animation-duration:15s;animation-delay:.5s"></span>
+    <span style="left:93%;width:14px;height:14px;animation-duration:10s;animation-delay:5s"></span>
+  </div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Absolute Mobile Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="#c4f53b"/>
+          <path d="M12 37L24 10l12 27M16.5 28h15" stroke="#16181b" stroke-width="4" fill="none" stroke-linejoin="miter"/>
+          <circle cx="37" cy="11" r="3.2" fill="#16181b"/>
+        </svg>
+        <span class="brand-text">Absolute <span>Mobile</span> Detailing</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mobile detailing · Sachse, TX</div>
+          <h1>Every <span class="out">single</span> detail.</h1>
+          <p class="lede">We come to where you're located, so you never have to leave the house to get your vehicle cleaned. Interior and exterior detailing, done right in your driveway.</p>
+          <div class="ctas">
+            <a class="btn btn-lime" href="tel:+19724156390">Call (972) 415-6390</a>
+            <a class="btn btn-out" href="#contact">Contact us</a>
+          </div>
+        </div>
+        <div class="quote">
+          <svg class="cross" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="none" stroke="#c4f53b" stroke-width="2"/><path d="M22 2v12M22 30v12M2 22h12M30 22h12" stroke="#c4f53b" stroke-width="2"/><circle cx="22" cy="22" r="3" fill="#c4f53b"/></svg>
+          <p>Perfection in every single detail, and nothing less.</p>
+          <small>The standard on every job</small>
+        </div>
+      </div>
+    </div>
+    <div data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Absolute Mobile Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <div class="idx slide">01 / Services</div>
+      <h2 class="slide">Detailing that comes to you</h2>
+      <p class="intro slide">Fully mobile service for your car, truck or SUV, at home or at work. Call or text to talk through what your vehicle needs.</p>
+      <div class="grid">
+        <article class="cell slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11"/><path d="M6 14h12"/></svg><h3>Interior detailing</h3><p>Vacuum, seats, carpets, dash, door panels and glass.</p></article>
+        <article class="cell slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg><h3>Exterior detailing</h3><p>Hand wash, wheels and tires, and a clean, glossy finish.</p></article>
+        <article class="cell slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><h3>Full detail</h3><p>Inside and out together, with attention to every single detail.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div class="idx slide">02 / How it works</div>
+      <h2 class="slide">Stay home. We handle it.</h2>
+      <p class="intro slide">Three steps, zero trips to a car wash.</p>
+      <div class="row3">
+        <div class="slide"><b>STEP 01</b><h3>Call or text</h3><p>Tell us your vehicle and the service you want.</p></div>
+        <div class="slide"><b>STEP 02</b><h3>Pick a time</h3><p>We set a time that works around your day.</p></div>
+        <div class="slide"><b>STEP 03</b><h3>We pull up</h3><p>Your vehicle is detailed right where it is parked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="box slide">
+        <div class="idx">03 / Hours</div>
+        <h2 style="font-size:1.7rem">By appointment</h2>
+        <p>Call or text to check the next opening.</p>
+        <a class="phone" href="tel:+19724156390">(972) 415-6390</a>
+      </div>
+      <div class="box slide">
+        <div class="idx">04 / Service area</div>
+        <h2 style="font-size:1.7rem">Sachse and nearby</h2>
+        <p>Based in <strong>Sachse, TX</strong>. We come to homes and workplaces in Sachse and the surrounding area. Not sure if you are in range? Just ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta slide">
+        <div class="idx" style="color:var(--lime-ink)">Book it</div>
+        <h2>Get your detail on the calendar</h2>
+        <p>Call or text for a quote and the next open time, or send an email.</p>
+        <div class="ctas">
+          <a class="btn btn-dark" href="tel:+19724156390">Call (972) 415-6390</a>
+          <a class="btn btn-dark" href="mailto:Shawnlong8@yahoo.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 2v10M24 36v10M2 24h10M36 24h10" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="idx">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Absolute Mobile Detailing jobs are on the way.</p>
+      <a class="btn btn-dark" href="#contact">Book a detail</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M16 20h16M16 26h16M16 32h10" stroke="currentColor" stroke-width="2.4"/></svg>
+      <div class="idx">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing is coming soon. Until then, call or text (972) 415-6390 for a quote on your vehicle.</p>
+      <a class="btn btn-dark" href="tel:+19724156390">Call for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="idx">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Reach us by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+19724156390">(972) 415-6390</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Shawnlong8@yahoo.com">Shawnlong8@yahoo.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Sachse, TX</dd></div>
+          <div><dt>Service area</dt><dd>Sachse and the surrounding area. We come to you.</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/AbsoluteDetails/" target="_blank" rel="noopener">facebook.com/AbsoluteDetails</a></dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <div class="idx">Services</div>
+        <h2 style="font-size:1.7rem">Mobile detailing</h2>
+        <p style="margin-bottom:1.2rem">Interior detailing · Exterior detailing · Full details. All done at your location.</p>
+        <a class="btn btn-dark" href="tel:+19724156390">Call now</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Absolute Mobile Detailing · Sachse, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Absolute Mobile Detailing'], pricing: ['Pricing', 'Absolute Mobile Detailing'], contact: ['Contact', 'Sachse, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+    reveal();
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' }) : null;
+  function reveal() {
+    if (!io) return;
+    document.querySelectorAll('.view:not([hidden]) .slide').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('wait'); io.observe(el); }
+    });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

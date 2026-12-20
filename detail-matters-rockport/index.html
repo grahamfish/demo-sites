@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Detail Matters</title>
+<meta name="description" content="Family-owned auto detailing in Rockport, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Concept: a Gulf Coast morning on Aransas Bay. Sand and sea-glass, rolling layered waves under the hero, a soft coral accent and a gentle sun glint. */
+:root {
+  --sand: #f6f0e6;
+  --shell: #fffdf8;
+  --sea: #0e5f63;
+  --sea-2: #1b8a8a;
+  --glass: #a8dcd1;
+  --sky: #dff1ef;
+  --fg: #173236;
+  --muted: #5b6f70;
+  --line: #e4dccd;
+  --coral: #ef6a4c;
+  --coral-ink: #ffffff;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--sand); color: var(--fg); font: 400 1.02rem/1.65 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.ribbon { background: var(--sea); color: #eafaf7; font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #fbe9d7 0%, var(--sky) 55%, #c9ebe4 100%); }
+.sun { position: absolute; width: 360px; height: 360px; right: -60px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,160,.95) 0%, rgba(255,200,150,.45) 40%, transparent 70%); animation: glow 7s ease-in-out infinite; pointer-events: none; }
+@keyframes glow { 50% { transform: scale(1.08); opacity: .85; } }
+.waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 120px; overflow: hidden; pointer-events: none; }
+.waves .layer { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+.waves .l1 { animation: drift 18s linear infinite; opacity: .5; }
+.waves .l2 { animation: drift 12s linear infinite reverse; opacity: .7; bottom: -8px; }
+.waves .l3 { animation: drift 9s linear infinite; bottom: -18px; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.3rem 8.5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--sea); }
+.logo { width: 42px; height: 42px; flex: none; }
+.brand-text { font: 800 1.35rem/1 var(--display); letter-spacing: -.01em; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.links a { font: 700 .9rem/1 var(--body); text-decoration: none; color: var(--sea); padding: .6rem .85rem; border-radius: 999px; }
+.links a:hover { background: rgba(14,95,99,.08); }
+.links a[aria-current="page"] { background: var(--sea); color: #fff; }
+
+.pill { display: inline-block; font: 700 .78rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--sea); background: rgba(255,255,255,.7); padding: .5rem .85rem; border-radius: 999px; }
+h1 { font: 800 clamp(2.5rem, 7vw, 5rem)/1 var(--display); color: var(--sea); letter-spacing: -.02em; margin: 1rem 0 1.1rem; max-width: 13ch; text-wrap: balance; }
+h1 i { font-style: italic; font-weight: 500; color: var(--coral); }
+.lede { font-size: 1.15rem; color: #2e4d50; max-width: 44ch; margin: 0 0 1.9rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-coral { background: var(--coral); color: var(--coral-ink); box-shadow: 0 10px 24px rgba(239,106,76,.3); }
+.btn-coral:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(239,106,76,.4); }
+.btn-sea { background: #fff; color: var(--sea); box-shadow: inset 0 0 0 2px var(--sea); }
+.btn-sea:hover { background: var(--sky); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.chips span { background: rgba(255,255,255,.75); border-radius: 999px; padding: .4rem .8rem; font-size: .88rem; color: #2e4d50; font-weight: 600; }
+
+.sub { padding-bottom: 0; }
+.sub h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin-bottom: 0; }
+
+/* Sections */
+section { padding-block: 4.4rem; }
+.eyebrow { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+h2 { font: 700 clamp(1.9rem, 4.4vw, 2.8rem)/1.08 var(--display); color: var(--sea); letter-spacing: -.015em; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 2.4rem; }
+
+.shells { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.shell-card { background: var(--shell); border-radius: 26px 26px 26px 6px; padding: 1.7rem; box-shadow: 0 1px 0 var(--line), 0 12px 30px rgba(14,95,99,.06); transition: transform .25s ease; }
+.shell-card:hover { transform: translateY(-4px); }
+.shell-card .ico { width: 50px; height: 50px; border-radius: 50%; background: var(--sky); color: var(--sea); display: grid; place-items: center; margin-bottom: .9rem; }
+.shell-card .ico svg { width: 26px; height: 26px; }
+.shell-card h3 { font: 700 1.3rem/1.15 var(--display); color: var(--sea); margin: 0 0 .4rem; }
+.shell-card p { margin: 0; color: var(--muted); }
+
+.bay { background: var(--sea); color: #e6f6f3; position: relative; }
+.bay h2 { color: #fff; }
+.bay .eyebrow { color: var(--glass); }
+.bay .intro { color: #bfe3dc; }
+.tide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; counter-reset: n; }
+.tide div { position: relative; padding-left: 3.6rem; }
+.tide div::before { counter-increment: n; content: counter(n); position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--glass); color: var(--sea); font: 800 1.2rem/1 var(--display); }
+.tide h3 { font: 700 1.2rem/1.2 var(--display); margin: .2rem 0 .3rem; color: #fff; }
+.tide p { margin: 0; color: #bfe3dc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: start; }
+.card { background: var(--shell); border-radius: 20px; padding: 1.6rem; box-shadow: 0 1px 0 var(--line); }
+.card p { margin: 0 0 .7rem; color: var(--muted); }
+.card p:last-child { margin: 0; }
+.card strong { color: var(--fg); }
+
+.book { border-radius: 32px; padding: clamp(1.8rem, 5vw, 3.4rem); background: linear-gradient(135deg, #fbe9d7, #c9ebe4); display: grid; gap: 1rem; }
+.book h2 { margin: 0; }
+.book p { margin: 0; color: #2e4d50; max-width: 52ch; }
+.big { font: 800 clamp(1.7rem, 5.5vw, 2.6rem)/1 var(--display); color: var(--sea); user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 90px; height: 90px; margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+dl.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--sea-2); }
+.sel { user-select: all; }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+
+.rise { transition: opacity .8s ease, transform .8s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(20px); }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .links a { padding: .55rem .6rem; } .brand-text { font-size: 1.15rem; } .sun { width: 240px; height: 240px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sun, .waves .layer { animation: none; }
+  .rise, .btn, .shell-card { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Detail Matters by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true">
+    <svg class="layer l1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z" fill="#7cc6bb"/></svg>
+    <svg class="layer l2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70 Q200 35 400 70 T800 70 T1200 70 T1600 70 T2000 70 T2400 70 V120 H0Z" fill="#1b8a8a"/></svg>
+    <svg class="layer l3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 80 Q120 55 240 80 T480 80 T720 80 T960 80 T1200 80 T1440 80 T1680 80 T1920 80 T2160 80 T2400 80 V120 H0Z" fill="#f6f0e6"/></svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Detail Matters home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0e5f63"/><path d="M8 29 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#a8dcd1" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 35 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M24 9 l2 5.2 5.2 2 -5.2 2 -2 5.2 -2 -5.2 -5.2 -2 5.2 -2z" fill="#ef6a4c"/></svg>
+        <span class="brand-text">Detail Matters</span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-part="home">
+      <span class="pill">Family owned · Rockport, Texas</span>
+      <h1>Because every <i>detail</i> matters.</h1>
+      <p class="lede">Locally owned, family-run auto detailing on the Texas coast. Salt air, sand and kids' road-trip messes, handled with care.</p>
+      <div class="ctas">
+        <a class="btn btn-coral" href="https://www.yelp.com/biz/detail-matters-rockport" target="_blank" rel="noopener">Book online</a>
+        <a class="btn btn-sea" href="tel:+13612054083">Call (361) 205-4083</a>
+      </div>
+      <div class="chips"><span>Locally owned</span><span>Family run</span><span>Rockport &amp; Aransas County</span></div>
+    </div>
+    <div class="sub" data-part="sub" hidden>
+      <span class="pill" id="sub-pill">Detail Matters</span>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-home" class="view">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow rise">Services</div>
+      <h2 class="rise">Coastal living is hard on a car</h2>
+      <p class="intro rise">Between beach sand, salty breezes and busy family life, vehicles on the coast take a beating. Detail Matters brings them back.</p>
+      <div class="shells">
+        <article class="shell-card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Interior detailing</h3><p>Seats, carpets, crumbs and sand pulled out of every corner, so the inside feels new again.</p>
+        </article>
+        <article class="shell-card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg></div>
+          <h3>Exterior detailing</h3><p>A careful wash to lift salt spray and road grime and leave the paint looking its best.</p>
+        </article>
+        <article class="shell-card rise">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg></div>
+          <h3>Full detail</h3><p>Inside and out together for a complete reset. Great before a trip or after a long season.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bay">
+    <div class="wrap">
+      <div class="eyebrow rise">How it works</div>
+      <h2 class="rise">Easy as a day at the beach</h2>
+      <p class="intro rise">Booking takes a minute, online or by phone.</p>
+      <div class="tide">
+        <div class="rise"><h3>Book a time</h3><p>Request an appointment online or give us a call.</p></div>
+        <div class="rise"><h3>We get to work</h3><p>Your vehicle gets the careful, hands-on attention a family business gives.</p></div>
+        <div class="rise"><h3>Enjoy the shine</h3><p>Pick up a car that looks and feels clean, inside and out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow rise">Service area</div>
+        <h2 class="rise">Rockport and around the bay</h2>
+        <p class="intro rise" style="margin-bottom:0">Based in Rockport, Texas, serving the local community. Not sure if we cover your area? Just ask.</p>
+      </div>
+      <div class="card rise">
+        <div class="eyebrow" style="margin-bottom:.8rem">Hours</div>
+        <p><strong>Weekdays</strong> from 8:00 AM. Call or book online to check the times that are open.</p>
+        <p>Questions? Email <strong class="sel">detailmatters23@gmail.com</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="book rise">
+        <div class="eyebrow">Ready for a clean car?</div>
+        <h2>Book your detail</h2>
+        <p>Request a time online or call to talk through what your vehicle needs.</p>
+        <div class="big">(361) 205-4083</div>
+        <div class="ctas"><a class="btn btn-coral" href="https://www.yelp.com/biz/detail-matters-rockport" target="_blank" rel="noopener">Book online</a><a class="btn btn-sea" href="mailto:detailmatters23@gmail.com">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#1b8a8a" stroke-width="2" stroke-dasharray="4 5"/><path d="M10 28 q3.5 -4 7 0 t7 0 t7 0 t7 0" stroke="#0e5f63" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 11 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" fill="#ef6a4c"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real vehicles from around Rockport are on the way.</p>
+      <div class="ctas"><a class="btn btn-coral" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-pricing" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#1b8a8a" stroke-width="2" stroke-dasharray="4 5"/><path d="M15 18h18M15 25h18M15 32h11" stroke="#0e5f63" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="eyebrow">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing is coming soon. Until then, call or email for a quote on your vehicle.</p>
+      <div class="ctas"><a class="btn btn-coral" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-contact" class="view" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Book online, call, or send an email.</p>
+        <dl class="info">
+          <div><dt>Phone</dt><dd><a href="tel:+13612054083">(361) 205-4083</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">detailmatters23@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Rockport, TX</dd></div>
+          <div><dt>Service area</dt><dd>Rockport and surrounding areas</dd></div>
+          <div><dt>Book online</dt><dd><a href="https://www.yelp.com/biz/detail-matters-rockport" target="_blank" rel="noopener">Request on Yelp</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Detail-Matters-100095061201261/" target="_blank" rel="noopener">Detail Matters</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 style="font-size:1.6rem">A family business</h2>
+        <div class="card">
+          <p>Detail Matters is a locally owned family business based in Rockport, Texas.</p>
+          <p><strong>Services:</strong> interior, exterior and full auto detailing</p>
+          <p><strong>Hours:</strong> weekdays from 8:00 AM, call to confirm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Detail Matters · Rockport, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Gallery'], pricing: ['Pricing', 'Packages'], contact: ['Contact', 'Rockport, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-pill').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

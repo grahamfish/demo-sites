@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wilson's Precision Detailing</title>
+<meta name="description" content="Automotive and marine detailing in Abilene, TX for cars, trucks, SUVs and boats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Concept: an engineer's drawing table. A blueprint-grid hero where a reticle locks onto a car outline and dimension lines draw in. Brass on deep marine navy. */
+:root {
+  --navy: #0c2233;
+  --navy-2: #123248;
+  --grid: rgba(140, 200, 230, .12);
+  --paper: #f3f1ec;
+  --surface: #ffffff;
+  --fg: #142230;
+  --muted: #5a6875;
+  --line: #dcd7cc;
+  --brass: #c9973f;
+  --brass-ink: #1d1404;
+  --cyan: #7fd3f0;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--fg); font: 400 1rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.ribbon { background: var(--brass); color: var(--brass-ink); font: 600 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #eaf3f8; background:
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+  radial-gradient(90% 90% at 75% 30%, var(--navy-2), var(--navy)); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: .55; animation: scan 6s linear infinite; }
+@keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(640px); } }
+.hero .wrap { position: relative; z-index: 1; padding-block: 1.4rem 3.6rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: #fff; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-text { font: 700 1.05rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.brand-text small { display: block; font: 500 .66rem/1.4 var(--body); letter-spacing: .22em; color: var(--brass); }
+.links { display: flex; flex-wrap: wrap; gap: .2rem; }
+.links a { font: 600 .82rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #b9cfdc; padding: .6rem .75rem; border: 1px solid transparent; }
+.links a:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+.links a[aria-current="page"] { color: var(--brass); border-color: var(--brass); }
+
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.tag { font: 600 .78rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); display: inline-flex; gap: .6rem; align-items: center; }
+.tag::before { content: ""; width: 28px; height: 1px; background: var(--cyan); }
+h1 { font: 700 clamp(2.4rem, 6.4vw, 4.6rem)/.98 var(--display); text-transform: uppercase; letter-spacing: -.005em; margin: 1rem 0 1.2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--brass); }
+.lede { font-size: 1.1rem; color: #bcd0dc; max-width: 46ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .92rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.35rem; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: transform .15s ease, filter .15s ease; }
+.btn-brass { background: var(--brass); color: var(--brass-ink); }
+.btn-brass:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-line { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.btn-line:hover { background: rgba(255,255,255,.12); }
+.readout { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 2rem; font: 500 .82rem/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: #9fb8c7; }
+.readout b { color: var(--cyan); font-weight: 600; }
+
+.drawing { width: 100%; height: auto; display: block; }
+.drawing .outline { fill: none; stroke: #d9ecf6; stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.6s ease-out .3s forwards; }
+.drawing .dim { stroke: var(--brass); stroke-width: 1; fill: none; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.2s ease-out 2.4s forwards; }
+.drawing .dimtxt { fill: var(--brass); font: 600 11px var(--display); letter-spacing: .12em; opacity: 0; animation: fade .6s ease 3.2s forwards; }
+.drawing .reticle { transform-origin: 300px 150px; animation: lock 2.8s cubic-bezier(.3,.8,.3,1) .2s both, spin 14s linear 3s infinite; }
+.drawing .reticle circle, .drawing .reticle line { stroke: var(--cyan); fill: none; stroke-width: 1.2; }
+.drawing .pulse { fill: var(--cyan); animation: blink 1.6s ease-in-out 3s infinite; opacity: 0; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes lock { 0% { transform: translate(-140px, -60px) scale(1.8); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(0,0) scale(1); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+.sub { padding-block: .4rem 0; }
+.sub h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 0; }
+
+/* Sections */
+section { padding-block: 4.4rem; }
+.sec-tag { font: 600 .76rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+h2 { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.05 var(--display); text-transform: uppercase; margin: .6rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 62ch; margin: 0 0 2.4rem; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.spec { background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.6rem; position: relative; transition: background .2s ease; }
+.spec:hover { background: #fbf8f1; }
+.spec .no { font: 600 .74rem/1 var(--display); letter-spacing: .18em; color: var(--brass); }
+.spec h3 { font: 700 1.2rem/1.15 var(--display); text-transform: uppercase; margin: .7rem 0 .45rem; }
+.spec p { margin: 0; color: var(--muted); font-size: .95rem; }
+.spec svg { position: absolute; top: 1.4rem; right: 1.4rem; width: 28px; height: 28px; color: var(--navy-2); opacity: .55; }
+
+.dark { background: var(--navy); color: #e6eff5; }
+.dark .intro { color: #a9bfcc; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: s; }
+.flow div { border-top: 2px solid var(--brass); padding-top: 1.1rem; }
+.flow div::before { counter-increment: s; content: "STEP 0" counter(s); font: 600 .76rem/1 var(--display); letter-spacing: .2em; color: var(--cyan); }
+.flow h3 { font: 700 1.15rem/1.2 var(--display); text-transform: uppercase; margin: .6rem 0 .35rem; }
+.flow p { margin: 0; color: #a9bfcc; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.note { background: var(--surface); border: 1px solid var(--line); padding: 1.6rem; }
+.note p { color: var(--muted); margin: 0 0 .8rem; }
+.note p:last-child { margin: 0; }
+.note strong { color: var(--fg); }
+
+.cta-panel { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, var(--navy-2); color: #fff; padding: clamp(1.8rem, 5vw, 3.2rem); display: grid; gap: 1rem; }
+.cta-panel h2 { margin: 0; }
+.cta-panel p { margin: 0; color: #bcd0dc; max-width: 52ch; }
+.big { font: 700 clamp(1.6rem, 5vw, 2.5rem)/1 var(--display); letter-spacing: .04em; color: var(--brass); user-select: all; }
+
+.soon { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 84px; height: 84px; color: var(--brass); margin-bottom: 1rem; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; }
+.contact > * { min-width: 0; }
+dl.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px dashed var(--line); }
+.info dt { font: 600 .76rem/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+.info dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.info dd a { color: #8a5f14; font-weight: 600; }
+.sel { user-select: all; }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.rise { transition: opacity .7s ease, transform .7s ease; }
+.js .rise.pending { opacity: .001; transform: translateY(18px); }
+
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .drawing { max-width: 460px; } }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .2rem; } .brand-text { font-size: .92rem; } .links a { padding: .55rem .55rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .drawing .reticle, .drawing .pulse { animation: none; }
+  .drawing .outline, .drawing .dim { animation: none; stroke-dashoffset: 0; }
+  .drawing .dimtxt { animation: none; opacity: 1; }
+  .drawing .pulse { opacity: 1; }
+  .rise, .btn, .spec { transition: none; }
+  .js .rise.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Wilson's Precision Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Wilson's Precision Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="#c9973f" stroke-width="2"/><circle cx="24" cy="24" r="12" fill="none" stroke="#7fd3f0" stroke-width="2"/><path d="M24 6v10M24 32v10M6 24h10M32 24h10" stroke="#7fd3f0" stroke-width="2"/><path d="M17.5 20l2.6 9 3.9-7 3.9 7 2.6-9" fill="none" stroke="#c9973f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand-text">Wilson's Precision<small>Detailing · Abilene TX</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+
+    <div data-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="tag">Automotive + marine detailing</div>
+          <h1>Detailing done to <em>tolerance.</em></h1>
+          <p class="lede">Careful, thorough detailing for cars, trucks, SUVs and boats around Abilene. For daily drivers, family haulers and company vehicles alike.</p>
+          <div class="ctas">
+            <a class="btn btn-brass" href="tel:+13255186550">Call (325) 518-6550</a>
+            <a class="btn btn-line" href="#contact">Get a quote</a>
+          </div>
+          <div class="readout">
+            <span><b>Cars</b> · trucks · SUVs</span>
+            <span><b>Boats</b> too</span>
+            <span><b>Individual</b> + corporate clients</span>
+          </div>
+        </div>
+        <svg class="drawing" viewBox="0 0 600 300" role="img" aria-label="Technical drawing of a vehicle being measured">
+          <path class="outline" d="M60 210 L80 170 Q95 150 130 146 L210 140 Q250 104 300 98 L380 96 Q430 98 470 140 L520 150 Q548 158 552 190 L552 210 Z M130 146 L210 140 M300 98 L300 140 M210 140 L470 140"/>
+          <circle class="outline" cx="160" cy="214" r="30"/>
+          <circle class="outline" cx="460" cy="214" r="30"/>
+          <path class="dim" d="M60 262 L552 262 M60 254 V270 M552 254 V270"/>
+          <text class="dimtxt" x="306" y="284" text-anchor="middle">FULL INSPECTION · EVERY PANEL</text>
+          <path class="dim" d="M574 98 V244 M566 98 H582 M566 244 H582"/>
+          <g class="reticle">
+            <circle cx="300" cy="150" r="46"/>
+            <circle cx="300" cy="150" r="30" stroke-dasharray="6 8"/>
+            <line x1="300" y1="92" x2="300" y2="118"/><line x1="300" y1="182" x2="300" y2="208"/>
+            <line x1="242" y1="150" x2="268" y2="150"/><line x1="332" y1="150" x2="358" y2="150"/>
+          </g>
+          <circle class="pulse" cx="300" cy="150" r="4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="sub" data-part="sub" hidden>
+      <div class="tag" id="sub-tag">Wilson's Precision Detailing</div>
+      <h1 id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-home" class="view">
+  <section>
+    <div class="wrap">
+      <div class="sec-tag rise">Services</div>
+      <h2 class="rise">On land and on the water</h2>
+      <p class="intro rise">Wilson's Precision Detailing works on vehicles and boats for both individual owners and businesses. Call or text to talk through what yours needs.</p>
+      <div class="specs">
+        <article class="spec rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l1.6-5h12.8L20 16M7 11l1.2-3h7.6L17 11"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg>
+          <div class="no">01</div><h3>Cars</h3>
+          <p>Inside-and-out detailing for sedans, coupes and everyday commuters.</p>
+        </article>
+        <article class="spec rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V9h10v6M13 11h4l3 3v1H13"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg>
+          <div class="no">02</div><h3>Trucks and SUVs</h3>
+          <p>Bigger vehicles, bigger messes. Cabs, cargo areas and the dust West Texas leaves behind.</p>
+        </article>
+        <article class="spec rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 4h-13z"/><path d="M12 4v11M12 5l6 8h-6"/></svg>
+          <div class="no">03</div><h3>Boats</h3>
+          <p>Marine detailing to get your boat ready for the lake and keep it looking sharp.</p>
+        </article>
+        <article class="spec rise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6M8 10h2M14 10h2"/></svg>
+          <div class="no">04</div><h3>Corporate clients</h3>
+          <p>Company cars and work vehicles kept presentable for the people who drive and ride in them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-tag rise">How it works</div>
+      <h2 class="rise">Simple from first call to final wipe</h2>
+      <p class="intro rise">No forms, no runaround. Just a conversation and a clean vehicle.</p>
+      <div class="flow">
+        <div class="rise"><h3>Reach out</h3><p>Call, text or email with your vehicle or boat and what it needs.</p></div>
+        <div class="rise"><h3>Get a quote</h3><p>Talk through the job and settle on a time that works for you.</p></div>
+        <div class="rise"><h3>Precision detail</h3><p>Every surface gets attention, done carefully and without shortcuts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-tag rise">Service area</div>
+        <h2 class="rise">Abilene and the Big Country</h2>
+        <p class="intro rise" style="margin-bottom:0">Based in Abilene, Texas. If you're nearby and not sure whether you're covered, just ask.</p>
+      </div>
+      <div class="note rise">
+        <div class="sec-tag" style="margin-bottom:.8rem">Hours</div>
+        <p><strong>By appointment.</strong> Call or text (325) 518-6550 to check availability.</p>
+        <p>Email works too: <strong class="sel">wilsonsprecision@gmail.com</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-panel rise">
+        <div class="sec-tag">Ready when you are</div>
+        <h2>Book your detail</h2>
+        <p>Car, truck, SUV or boat: call or text for a quote and a time that fits your schedule.</p>
+        <div class="big">(325) 518-6550</div>
+        <div class="ctas"><a class="btn btn-brass" href="tel:+13255186550">Call now</a><a class="btn btn-line" href="mailto:wilsonsprecision@gmail.com">Email</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 10v6M24 32v6M10 24h6M32 24h6" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="sec-tag">Coming soon</div>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real cars, trucks and boats from around Abilene are on the way.</p>
+      <div class="ctas"><a class="btn btn-brass" href="#contact">Book a detail</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-pricing" class="view" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M14 18h20M14 25h20M14 32h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+      <div class="sec-tag">Coming soon</div>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing for vehicles and boats is coming soon. Until then, call or text for a quote on yours.</p>
+      <div class="ctas"><a class="btn btn-brass" href="#contact">Get a quote</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-contact" class="view" hidden>
+  <section>
+    <div class="wrap contact">
+      <div>
+        <div class="sec-tag">Get in touch</div>
+        <h2>Request a quote</h2>
+        <p class="intro">Reach Wilson's Precision Detailing by phone, text or email.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+13255186550">(325) 518-6550</a></dd></div>
+          <div><dt>Email</dt><dd class="sel">wilsonsprecision@gmail.com</dd></div>
+          <div><dt>Based in</dt><dd>Abilene, TX</dd></div>
+          <div><dt>Service area</dt><dd>Abilene and surrounding areas</dd></div>
+          <div><dt>Clients</dt><dd>Individual owners and corporate accounts</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Wilsons-Precision-Detailing-100057604601323/" target="_blank" rel="noopener">Wilson's Precision Detailing</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-tag">Services</div>
+        <h2 style="font-size:1.5rem">What we detail</h2>
+        <div class="note">
+          <p><strong>Automotive:</strong> cars, trucks and SUVs</p>
+          <p><strong>Marine:</strong> boats</p>
+          <p><strong>Hours:</strong> by appointment, call or text to schedule</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Wilson's Precision Detailing · Abilene, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', 'Gallery'], pricing: ['Pricing', 'Packages'], contact: ['Contact', 'Abilene, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-tag').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.__routed) window.scrollTo(0, 0);
+    window.__routed = true;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > vh) el.classList.add('pending'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove('pending'); }); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

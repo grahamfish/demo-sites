@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Philthy's Auto Detailing</title>
+<meta name="description" content="Auto detailing by appointment in North Richland Hills, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: cream "garage sign" hero with a spinning appointment stamp and a scrolling marquee, checkered racing trim, red and black throughout. */
+:root {
+  --cream: #f4ead3;
+  --red: #c4152f;
+  --red-dk: #8f0d21;
+  --black: #151313;
+  --mustard: #e8b730;
+  --bg: #fbf6ea;
+  --surface: #fffdf7;
+  --fg: #1d1a18;
+  --muted: #675f55;
+  --line: #e4d8bf;
+  --display: "Alfa Slab One", Rockwell, Georgia, serif;
+  --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141110; --surface: #1d1917; --fg: #f3ead8; --muted: #b4a892; --line: #332c26; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141110; --surface: #1d1917; --fg: #f3ead8; --muted: #b4a892; --line: #332c26; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 1.04rem/1.6 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 700px) { .wrap { padding-left: 28px; padding-right: 28px; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+.ribbon { background: var(--black); color: var(--cream); font: 500 .8rem/1.35 var(--body); text-align: center; }
+.ribbon .wrap { padding-block: .55rem; }
+.checker { height: 14px; background: conic-gradient(var(--black) 25%, #fff 0 50%, var(--black) 0 75%, #fff 0) 0 0 / 14px 14px; }
+
+.hero { background: var(--cream); color: var(--black); position: relative; overflow: hidden; }
+.hero .wrap { position: relative; padding-block: 1.3rem 3rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.logo { width: 48px; height: 48px; flex: none; }
+.brand-text { font: 400 1.25rem/1 var(--display); color: var(--red); }
+.brand-text small { display: block; font: 700 .72rem/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--black); margin-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.links a { font: 700 .95rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: .55rem .8rem; border: 2px solid var(--black); background: #fff; }
+.links a:hover { background: var(--mustard); }
+.links a[aria-current="page"] { background: var(--red); color: #fff; border-color: var(--red); }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: 1.5fr 1fr; } }
+.eyebrow { font: 700 .95rem/1 var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--red-dk); }
+h1 { font: 400 clamp(2.6rem, 8vw, 5.4rem)/.98 var(--display); margin: .9rem 0 1.2rem; color: var(--black); text-wrap: balance; }
+h1 .red { color: var(--red); }
+.lede { font-size: 1.15rem; color: #3f3a34; max-width: 46ch; margin: 0 0 1.8rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 1.1rem/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.4rem; border: 2px solid var(--black); box-shadow: 4px 4px 0 var(--black); transition: transform .12s ease, box-shadow .12s ease; }
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
+.btn-red { background: var(--red); color: #fff; }
+.btn-white { background: #fff; color: var(--black); }
+.btn-mustard { background: var(--mustard); color: var(--black); }
+
+.stamp { justify-self: center; width: min(260px, 70vw); aspect-ratio: 1; position: relative; }
+.stamp svg { width: 100%; height: 100%; }
+.stamp .ring { animation: turn 22s linear infinite; transform-origin: 50% 50%; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.stamp .shine { animation: wipe 3.5s ease-in-out infinite; }
+@keyframes wipe { 0%, 30% { transform: translateX(-140px); } 70%, 100% { transform: translateX(140px); } }
+
+.marquee { background: var(--red); color: #fff; overflow: hidden; border-block: 3px solid var(--black); }
+.marquee .track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+.marquee span { font: 700 1.25rem/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; padding: .9rem 1.4rem; white-space: nowrap; }
+.marquee span::after { content: "★"; color: var(--mustard); margin-left: 2.8rem; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+section { padding-block: 4.5rem; }
+.tag { display: inline-block; font: 700 .9rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; background: var(--black); color: var(--cream); padding: .4rem .6rem; }
+h2 { font: 400 clamp(1.9rem, 4.6vw, 3rem)/1.05 var(--display); margin: .9rem 0 1rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 58ch; margin: 0 0 2.4rem; }
+
+.signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.3rem; }
+.sign { background: var(--surface); border: 3px solid var(--fg); padding: 1.5rem; box-shadow: 6px 6px 0 var(--red); }
+.sign h3 { font: 400 1.35rem/1.15 var(--display); margin: 0 0 .5rem; }
+.sign p { margin: 0; color: var(--muted); }
+.sign .no { font: 700 .85rem/1 var(--cond); letter-spacing: .16em; color: var(--red); display: block; margin-bottom: .8rem; }
+
+.garage { background: var(--black); color: var(--cream); }
+.garage .intro, .garage p { color: #c7bca7; }
+.garage .tag { background: var(--mustard); color: var(--black); }
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem; counter-reset: lane; }
+.lane { border-top: 4px solid var(--red); padding-top: 1.1rem; }
+.lane::before { counter-increment: lane; content: "0" counter(lane); font: 400 2.4rem/1 var(--display); color: var(--mustard); display: block; margin-bottom: .6rem; }
+.lane h3 { font: 700 1.4rem/1.1 var(--cond); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .4rem; color: #fff; }
+.lane p { margin: 0; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.split > * { min-width: 0; }
+.plate { border: 3px solid var(--fg); background: var(--surface); padding: 1.8rem; }
+.plate p { color: var(--muted); margin: 0; }
+.plate strong { color: var(--fg); }
+.phone { display: inline-block; font: 400 clamp(1.7rem, 5.4vw, 2.5rem)/1 var(--display); text-decoration: none; color: var(--red); margin: .6rem 0 0; }
+
+.callout { background: var(--red); color: #fff; border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--black); padding: clamp(2rem, 5vw, 3.2rem); }
+.callout h2 { margin-top: .6rem; }
+.callout p { max-width: 50ch; margin: 0 0 1.6rem; color: #ffe3e6; }
+.callout .phone { color: #fff; margin-bottom: 1.4rem; }
+.callout .tag { background: var(--mustard); color: var(--black); }
+
+.sub-h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); margin-bottom: 0; }
+.soon { max-width: 640px; margin: 0 auto; text-align: center; }
+.soon .intro { margin-inline: auto; }
+.soon svg { width: 84px; height: 84px; margin-bottom: 1rem; }
+
+.info { margin: 0; }
+.info > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 2px solid var(--line); }
+.info dt { font: 700 .9rem/1.5 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info dd a { color: var(--red); text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info dd a { color: #ff6b80; } }
+:root[data-theme="dark"] .info dd a { color: #ff6b80; }
+@media (max-width: 480px) { .info > div { grid-template-columns: 1fr; gap: .15rem; } .brand-text { font-size: 1.05rem; } }
+
+footer { padding-block: 2.4rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.drop { transition: opacity .5s ease, transform .5s cubic-bezier(.3,1.4,.5,1); }
+.js .drop.wait { opacity: .001; transform: translateY(-16px) rotate(-1.5deg); }
+@media (prefers-reduced-motion: reduce) {
+  .stamp .ring, .stamp .shine, .marquee .track { animation: none; }
+  .drop, .btn { transition: none; } .js .drop.wait { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Philthy's Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<div class="checker" aria-hidden="true"></div>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Philthy's Auto Detailing home">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 2l19 8v14c0 11-8 19-19 22C13 43 5 35 5 24V10z" fill="#c4152f" stroke="#151313" stroke-width="2"/>
+          <path d="M18 34V14h7.5a6 6 0 0 1 0 12H18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/>
+          <path d="M31 33l3-3M34 36l3-3" stroke="#e8b730" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Philthy's<small>Auto Detailing</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div data-part="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Auto detailing · North Richland Hills, TX</div>
+          <h1>Filthy in. <span class="red">Philthy's</span> out.</h1>
+          <p class="lede">Hands-on auto detailing in North Richland Hills, by appointment. Daily drivers, trucks, classics and sports cars all get the same careful attention.</p>
+          <div class="ctas">
+            <a class="btn btn-red" href="tel:+18178057792">Call (817) 805-7792</a>
+            <a class="btn btn-white" href="#contact">Book an appointment</a>
+          </div>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <path id="circ" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/>
+              <clipPath id="disc"><circle cx="100" cy="100" r="58"/></clipPath>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="#151313"/>
+            <g class="ring"><text font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#f4ead3"><textPath href="#circ">BY APPOINTMENT ★ NORTH RICHLAND HILLS ★ </textPath></text></g>
+            <circle cx="100" cy="100" r="58" fill="#c4152f" stroke="#e8b730" stroke-width="3"/>
+            <g clip-path="url(#disc)"><rect class="shine" x="70" y="30" width="26" height="140" fill="#fff" opacity=".22" transform="skewX(-18)"/></g>
+            <text x="100" y="96" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="26" fill="#fff">SHINE</text>
+            <text x="100" y="122" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="#e8b730">HAND DETAILED</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div data-part="sub" hidden>
+      <div class="eyebrow" id="sub-eyebrow">Philthy's Auto Detailing</div>
+      <h1 class="sub-h1" id="sub-title">Our work</h1>
+    </div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Interior detailing</span><span>Exterior detailing</span><span>Classic cars</span><span>Sports cars</span><span>Trucks &amp; SUVs</span><span>By appointment</span>
+  <span>Interior detailing</span><span>Exterior detailing</span><span>Classic cars</span><span>Sports cars</span><span>Trucks &amp; SUVs</span><span>By appointment</span>
+</div></div>
+
+<main>
+<div class="view" id="view-home">
+  <section>
+    <div class="wrap">
+      <span class="tag drop">The menu</span>
+      <h2 class="drop">What we do</h2>
+      <p class="intro drop">Every vehicle is detailed by hand. Call or text to talk through what yours needs and set up a time.</p>
+      <div class="signs">
+        <article class="sign drop"><span class="no">No. 1</span><h3>Interior detailing</h3><p>Seats, carpets, dash, vents and glass cleaned out the right way.</p></article>
+        <article class="sign drop"><span class="no">No. 2</span><h3>Exterior detailing</h3><p>Hand wash and finish for paint, wheels, tires and trim.</p></article>
+        <article class="sign drop"><span class="no">No. 3</span><h3>Classics &amp; sports cars</h3><p>Antique, classic and sports cars handled with extra patience.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="garage">
+    <div class="wrap">
+      <span class="tag drop">How it works</span>
+      <h2 class="drop">Three easy laps</h2>
+      <p class="intro drop">Getting your car detailed shouldn't be a hassle.</p>
+      <div class="lanes">
+        <div class="lane drop"><h3>Call or text</h3><p>Tell us about your vehicle and what you're after.</p></div>
+        <div class="lane drop"><h3>Book a time</h3><p>Pick an appointment that fits your week.</p></div>
+        <div class="lane drop"><h3>Pick up the shine</h3><p>Drive away with a car you're proud of.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="plate drop">
+        <span class="tag">Hours</span>
+        <h2 style="font-size:1.8rem">By appointment</h2>
+        <p>All work is booked ahead. Call or text for the next open slot.</p>
+        <a class="phone" href="tel:+18178057792">(817) 805-7792</a>
+      </div>
+      <div class="plate drop">
+        <span class="tag">Where</span>
+        <h2 style="font-size:1.8rem">North Richland Hills</h2>
+        <p>Based in <strong>North Richland Hills, TX 76180</strong>, serving drivers in and around North Richland Hills.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="callout drop">
+        <span class="tag">Book it</span>
+        <h2>Let's get it clean</h2>
+        <p>Call or text to book your appointment, or email with your vehicle and the service you want.</p>
+        <a class="phone" href="tel:+18178057792">(817) 805-7792</a>
+        <div class="ctas">
+          <a class="btn btn-mustard" href="mailto:philthysdetailing@gmail.com">Email us</a>
+          <a class="btn btn-white" href="https://www.facebook.com/philthysautodetailing/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-work" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 8v14c0 11-8 19-19 22C13 43 5 35 5 24V10z" fill="none" stroke="#c4152f" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="6" fill="#e8b730"/></svg>
+      <span class="tag">Coming soon</span>
+      <h2>Before and after gallery</h2>
+      <p class="intro">Photos of real Philthy's jobs, from daily drivers to classics, will be posted here soon.</p>
+      <a class="btn btn-red" href="#contact">Book an appointment</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-pricing" hidden>
+  <section>
+    <div class="wrap soon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" fill="none" stroke="#c4152f" stroke-width="2.4" stroke-dasharray="4 4"/><path d="M15 19h18M15 25h18M15 31h11" stroke="#e8b730" stroke-width="2.6"/></svg>
+      <span class="tag">Coming soon</span>
+      <h2>Packages and prices</h2>
+      <p class="intro">Pricing is on the way. Until then, call or text (817) 805-7792 for a quote on your vehicle.</p>
+      <a class="btn btn-red" href="tel:+18178057792">Call for a quote</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <section>
+    <div class="wrap split">
+      <div>
+        <span class="tag">Get in touch</span>
+        <h2>Book or ask a question</h2>
+        <p class="intro">Call, text or email to set up an appointment.</p>
+        <dl class="info">
+          <div><dt>Phone / text</dt><dd><a href="tel:+18178057792">(817) 805-7792</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:philthysdetailing@gmail.com">philthysdetailing@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>North Richland Hills, TX 76180</dd></div>
+          <div><dt>Hours</dt><dd>By appointment</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/philthysautodetailing/" target="_blank" rel="noopener">facebook.com/philthysautodetailing</a></dd></div>
+        </dl>
+      </div>
+      <div class="plate">
+        <span class="tag">Services</span>
+        <h2 style="font-size:1.8rem">Auto detailing</h2>
+        <p style="margin-bottom:1.4rem">Interior detailing · Exterior detailing · Classic and sports cars · Trucks and SUVs</p>
+        <a class="btn btn-red" href="tel:+18178057792">Call now</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="checker" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <span>© Philthy's Auto Detailing · North Richland Hills, TX</span>
+    <span>Preview designed by Lakestate Digital</span>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var titles = { work: ['Our work', "Philthy's Auto Detailing"], pricing: ['Pricing', "Philthy's Auto Detailing"], contact: ['Contact', 'North Richland Hills, TX'] };
+  function route() {
+    var v = (location.hash || '#home').slice(1);
+    if (!document.getElementById('view-' + v)) v = 'home';
+    ['home', 'work', 'pricing', 'contact'].forEach(function (k) { document.getElementById('view-' + k).hidden = k !== v; });
+    document.querySelector('[data-part="home"]').hidden = v !== 'home';
+    document.querySelector('[data-part="sub"]').hidden = v === 'home';
+    if (titles[v]) { document.getElementById('sub-title').textContent = titles[v][0]; document.getElementById('sub-eyebrow').textContent = titles[v][1]; }
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+    reveal();
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' }) : null;
+  function reveal() {
+    if (!io) return;
+    document.querySelectorAll('.view:not([hidden]) .drop').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('wait'); io.observe(el); }
+    });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
