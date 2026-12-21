@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Johnny’s Mobile Detailing | Corpus Christi, TX</title>
+<meta name="description" content="Mobile interior detailing and exterior washes in Corpus Christi, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+dd{overflow-wrap:anywhere}
+
+:root{--deep:#0b3b40;--sea:#1b7a78;--foam:#dff1ea;--sand:#fbf4e6;--coral:#c8432b;--sun:#ffb84a;--ink:#10292c;--mute:#48656a;--d:"Bricolage Grotesque","Trebuchet MS",sans-serif;--b:"Figtree",system-ui,sans-serif}
+body{background:var(--sand);color:var(--ink);font:400 1.05rem/1.6 var(--b)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+.ribbon{background:var(--deep);color:#fff;text-align:center;font:600 .82rem/1.35 var(--b);padding:.6rem 16px}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.15rem/1.05 var(--d);color:var(--deep)}
+.brand svg{width:46px}
+.links{display:flex;gap:.2rem;margin-left:-.7rem}
+.links a{padding:.6rem .7rem;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--sun)}.links a[aria-current]{border-color:var(--coral)}
+h1,h2,h3{font-family:var(--d);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7.4vw,5.4rem);font-weight:800;color:var(--deep)}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;color:var(--deep)}
+h3{font-size:1.4rem;font-weight:700}
+.hero{position:relative;background:linear-gradient(#fbf4e6,#ffe3b0 78%,#ffd08a);overflow:hidden}
+.hero .w{position:relative;z-index:2;padding-block:clamp(2.2rem,6vw,4.5rem) 0}
+.hero p{max-width:43ch;font-size:1.2rem;margin:1.3rem 0 1.7rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font:700 1.05rem/1 var(--b);padding:1.05rem 1.4rem;border-radius:999px;transition:background .2s}
+.btn:hover{background:#a53420}.btn.alt{background:var(--deep)}.btn.alt:hover{background:var(--sea)}
+.sun{position:absolute;z-index:0;right:9%;bottom:70px;width:clamp(170px,30vw,360px);aspect-ratio:1;border-radius:50%;background:var(--sun);animation:rise 2.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(75%)}to{transform:none}}
+.scene{position:relative;z-index:1;height:clamp(200px,27vw,300px);margin-top:1rem}
+.scene svg{position:absolute;left:0;bottom:0}
+.wave{width:200%;height:46%}
+.w1{animation:drift 22s linear infinite}.w2{animation:drift 13s linear infinite reverse;height:32%!important}
+@keyframes drift{to{transform:translateX(-50%)}}
+.truck{width:clamp(270px,44vw,470px);left:auto!important;right:6%;bottom:9%!important;z-index:2}
+.truck .glint{animation:glint 4.5s ease-in-out 2s infinite}
+@keyframes glint{0%,55%{transform:translateX(-140px)}100%{transform:translateX(520px)}}
+section{padding-block:clamp(3.2rem,8vw,5.5rem)}
+.jobs{border-top:2px solid var(--deep);margin-top:2.2rem}
+.jobs li{display:grid;grid-template-columns:1fr 1.5fr;gap:.4rem 2rem;padding:1.5rem 0;border-bottom:1px solid #cdbf9f}
+.jobs p{color:var(--mute)}
+.shift{background:var(--deep);color:#fff}.shift h2{color:#fff}
+.shift .w{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.shift p{color:#cfe5e2;margin-top:1rem;max-width:46ch}
+.shift .num{max-width:none;font:800 clamp(2.9rem,6.6vw,4.8rem)/.9 var(--d);color:var(--sun);letter-spacing:-.05em}
+.num small{display:block;font:600 1.05rem/1.4 var(--b);letter-spacing:0;color:#fff;margin-top:.8rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:2rem}
+.steps li{border-radius:4px 28px 28px 28px;background:var(--foam);padding:1.6rem}
+.steps p{color:var(--mute);margin-top:.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.two p{margin-top:.9rem;color:var(--mute)}.two b{color:var(--ink)}
+.end{background:var(--sun)}.end .tel{display:block;font:800 clamp(2.3rem,8.6vw,5.6rem)/1 var(--d);letter-spacing:-.04em;color:var(--deep);text-decoration:none;margin:1rem 0 1.4rem;white-space:nowrap}
+.page{min-height:56vh}.page h1{font-size:clamp(2.6rem,7vw,4.6rem)}.page .lead{max-width:50ch;font-size:1.15rem;margin:1.2rem 0 1.8rem;color:var(--mute)}
+.info{margin-top:1.5rem;border-top:2px solid var(--deep)}.info div{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1.5rem;padding:1rem 0;border-bottom:1px solid #cdbf9f}
+.info dt{font-weight:700;color:var(--sea)}.info a{font-weight:600}
+footer{background:var(--deep);color:#cfe5e2;font-size:.92rem}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;padding-block:1.6rem}
+@media(max-width:760px){.shift .w,.steps,.two,.jobs li,.info div{grid-template-columns:1fr}.two{gap:2.2rem}.shift .w{gap:2rem}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Johnny’s Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="w"><a class="brand" href="#home" aria-label="Johnny’s Mobile Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0b3b40"/><circle cx="24" cy="25" r="10" fill="#ffb84a"/><path d="M4 28q5-5 10 0t10 0 10 0 10 0v3a21 21 0 0 1-40 0z" fill="#c8432b"/></svg><span>Johnny’s<br>Mobile Detailing</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div class="view" id="view-home"><div class="hero"><div class="sun"></div><div class="w"><h1>You work the hours. We’ll clean the truck.</h1><p>Mobile detailing in Corpus Christi, brought to where you are. Inside first, with a wash on the outside.</p><div class="btns"><a class="btn" href="tel:+13615630873">Call or text (361) 563-0873</a><a class="btn alt" href="#contact">See contact details</a></div></div><div class="scene"><svg class="wave w1" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b7a78" d="M0 40 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 V120 H0Z"/></svg><svg class="truck" viewBox="0 0 480 190" aria-hidden="true"><defs><clipPath id="tb"><path d="M14 92h196l8-54q3-14 18-14h92q12 0 20 11l38 50 58 10q18 4 18 22v34H14z"/></clipPath></defs><path fill="#c8432b" d="M14 92h196l8-54q3-14 18-14h92q12 0 20 11l38 50 58 10q18 4 18 22v34H14z"/><g clip-path="url(#tb)"><path class="glint" fill="#fff" opacity=".45" d="M20 0h34L4 170h-34z"/></g><path fill="#0b3b40" d="M232 82l6-38q1-6 8-6h36v44zM294 38h32q7 0 12 7l28 37h-72z"/><path fill="#10292c" d="M6 146h466v12H6z"/><path stroke="#8f2c1b" stroke-width="3" d="M288 84v62M214 92v54"/><path fill="#ffb84a" d="M442 104h20v13h-20z"/><g fill="#10292c"><circle cx="98" cy="154" r="34"/><circle cx="386" cy="154" r="34"/></g><g fill="#dff1ea"><circle cx="98" cy="154" r="16"/><circle cx="386" cy="154" r="16"/></g></svg><svg class="wave w2" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#0b3b40" d="M0 40 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 q100 -34 200 0 q100 34 200 0 V120 H0Z"/></svg></div></div>
+<section><div class="w"><h2>What gets done</h2><ul class="jobs"><li><h3>Complete interior cleaning</h3><p>A thorough inside detail for cabins that see dirt, dust and long days.</p></li><li><h3>Basic exterior wash</h3><p>Added to an interior detail so the outside matches the inside.</p></li><li><h3>Work truck details</h3><p>For the truck you live out of all week and never have time to clean.</p></li></ul></div></section>
+<section class="shift"><div class="w"><div><h2>Built for people with no spare time</h2><p>If you’re on the job most of the week, cleaning your truck is the last thing you want to do with a day off. Send a message, pick a time, and it’s handled where you’re parked.</p></div><p class="num">7am–9pm<small>Listed hours are 7:00 AM to 9:00 PM. Call or text to confirm your day.</small></p></div></section>
+<section><div class="w"><h2>How it works</h2><ol class="steps"><li><h3>Reach out</h3><p>Call, text or message the Facebook page to reserve your vehicle’s next detail.</p></li><li><h3>Set the spot</h3><p>Say what you drive, what shape it’s in and where it will be.</p></li><li><h3>Get back in</h3><p>We come to your location and you climb into a clean cab.</p></li></ol></div></section>
+<section style="padding-top:0"><div class="w two"><div><h2>Service area</h2><p><b>Corpus Christi, TX.</b> Mobile service at your location. Outside the city? Call or text to ask.</p></div><div><h2>Hours</h2><p><b>7:00 AM to 9:00 PM</b> as listed online. Call or text to confirm availability for your day.</p></div></div></section>
+<section class="end"><div class="w"><h2>Reserve your next detail</h2><a class="tel" href="tel:+13615630873">361.563.0873</a><a class="btn alt" href="https://www.facebook.com/61555970616922" target="_blank" rel="noopener">Message on Facebook</a></div></section></div>
+<div class="view" id="view-work" hidden><section class="page"><div class="w"><h1>Before and after photos, coming soon</h1><p class="lead">Real jobs from around Corpus Christi will go here. For now, recent posts are on the Facebook page.</p><a class="btn" href="https://www.facebook.com/61555970616922" target="_blank" rel="noopener">See the Facebook page</a></div></section></div>
+<div class="view" id="view-pricing" hidden><section class="page"><div class="w"><h1>Prices, coming soon</h1><p class="lead">The cost depends on the vehicle and the shape it’s in. Call or text with what you drive to get a quote.</p><a class="btn" href="tel:+13615630873">Get a quote: (361) 563-0873</a></div></section></div>
+<div class="view" id="view-contact" hidden><section class="page"><div class="w"><h1>Call, text or message</h1><dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+13615630873">(361) 563-0873</a></dd></div><div><dt>Email</dt><dd><a href="mailto:arredondojohnny@yahoo.com">arredondojohnny@yahoo.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61555970616922" target="_blank" rel="noopener">Johnny’s Mobile Detailing</a></dd></div><div><dt>Based in</dt><dd>Corpus Christi, TX</dd></div><div><dt>Service</dt><dd>Mobile, at your location</dd></div><div><dt>Hours</dt><dd>7:00 AM to 9:00 PM as listed online. Call or text to confirm.</dd></div><div><dt>Services</dt><dd>Complete interior cleaning, basic exterior wash, work truck details</dd></div></dl></div></section></div>
+</main>
+<footer><div class="w"><span>© Johnny’s Mobile Detailing, Corpus Christi, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var keys=['home','work','pricing','contact'],first=true,base=document.title;
+function route(){var v=(location.hash||'#home').slice(1);if(keys.indexOf(v)<0)v='home';
+keys.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+document.title=(v==='home'?'':v.charAt(0).toUpperCase()+v.slice(1)+' | ')+base;
+if(!first)window.scrollTo(0,0);first=false;}
+window.addEventListener('hashchange',route);route();})();
+</script>
+</body>
+</html>

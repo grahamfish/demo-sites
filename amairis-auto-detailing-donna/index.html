@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amairis Auto Detailing | Donna, TX</title>
+<meta name="description" content="Evening and weekend auto detailing at your home across the Rio Grande Valley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+dd{overflow-wrap:anywhere}
+
+:root{--wine:#3d0b22;--wine2:#5f1636;--rose:#f3b6a4;--blush:#fbeee8;--ink:#2a0a18;--mute:#75505e;--line:#e2c5bd;--d:"Gloock","Didot","Bodoni MT",Georgia,serif;--b:"Hanken Grotesk",system-ui,sans-serif}
+body{background:var(--blush);color:var(--ink);font:400 1.06rem/1.65 var(--b)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}main section:not(.dark) :focus-visible{outline-color:var(--wine2)}
+.w{max-width:1040px;margin:auto;padding-inline:22px}
+.ribbon{background:var(--rose);text-align:center;font:600 .82rem/1.35 var(--b);padding:.6rem 16px}
+header{background:var(--wine);color:#fff}
+header .w{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding-block:1.5rem .6rem}
+.brand{text-decoration:none;text-align:center;font:400 1.7rem/1 var(--d);display:grid;justify-items:center;gap:.5rem}
+.brand svg{width:44px}.brand small{display:block;font:500 .95rem/1 var(--b);color:var(--rose);margin-top:.45rem}
+.links{display:flex;gap:clamp(.3rem,3vw,1.6rem)}.links a{text-decoration:none;padding:.6rem .5rem;color:#f0d6d3}.links a:hover{color:#fff}
+.links a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--rose)}
+h1,h2{font-family:var(--d);font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7.6vw,5.6rem)}h2{font-size:clamp(2rem,4.6vw,3.2rem)}h3{font:400 1.5rem/1.2 var(--d)}
+.dark{background:var(--wine);color:#fff}
+.hero{text-align:center;padding-block:clamp(2.2rem,6vw,4rem) 0;overflow:hidden}
+.hero p{max-width:40ch;margin:1.3rem auto 1.8rem;font-size:1.18rem;color:#f0d6d3}
+.car{width:min(100%,980px);margin:1.5rem auto 0;display:block;overflow:visible}
+.car .ln{fill:none;stroke:#8d3a5b;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.car .lt{fill:none;stroke:#ffe1d6;stroke-width:3.500;stroke-linecap:round;stroke-dasharray:150 1350;animation:trace 7s linear infinite;filter:drop-shadow(0 0 7px #f3b6a4)}
+@keyframes trace{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+.car .beam{animation:glow 7s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.35}50%{opacity:.8}}
+.btn{display:inline-block;background:var(--rose);color:var(--ink);text-decoration:none;font:700 1.02rem/1 var(--b);padding:1.1rem 1.6rem;transition:background .2s}
+.btn:hover{background:#ffd4c6}section:not(.dark)>.w>.btn{background:var(--wine2);color:#fff}section:not(.dark)>.w>.btn:hover{background:var(--wine)}
+section{padding-block:clamp(3.4rem,8vw,6rem)}
+.menu{columns:2;column-gap:4rem;margin-top:2.2rem}
+.menu li{break-inside:avoid;padding:0 0 1.7rem}.menu p{color:var(--mute);margin-top:.35rem}
+.sched .w{display:grid;grid-template-columns:1fr 1.35fr;gap:3.5rem;align-items:center}.sched p{color:#f0d6d3;margin-top:1rem}
+.wk{display:grid;gap:.6rem}
+.wk li{display:grid;grid-template-columns:3rem 1fr;gap:.8rem;align-items:center}
+.bar{position:relative;height:38px;background:var(--wine2)}
+.bar i{position:absolute;inset-block:0;background:var(--rose);transform-origin:0 50%;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.wk .ev i{left:80.770%;right:0}.wk .we i{left:0;right:7.690%}
+.bar span{position:absolute;top:50%;transform:translateY(-50%);font:600 .9rem/1 var(--b);white-space:nowrap}
+.ev span{right:calc(19.230% + 10px);color:#fff}.we span{left:12px;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2rem;border-block:1px solid var(--line)}
+.steps li{padding:1.6rem 1.5rem 1.6rem 0}.steps li+li{border-left:1px solid var(--line);padding-left:1.5rem}.steps p,.area p{color:var(--mute);margin-top:.5rem}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-top:0}
+.end{text-align:center}.end .tel{display:block;font:400 clamp(2.3rem,8.4vw,5.4rem)/1.1 var(--d);text-decoration:none;margin:.8rem 0 1.2rem;color:var(--rose);white-space:nowrap}
+.page{min-height:52vh}.page h1{font-size:clamp(2.5rem,6.500vw,4.400rem)}.page .lead{max-width:46ch;margin:1.2rem 0 1.8rem;font-size:1.13rem;color:var(--mute)}
+.info{margin-top:1.8rem;columns:2;column-gap:3.5rem}.info div{break-inside:avoid;border-top:1px solid var(--line);padding:1rem 0 1.3rem}.info dt{color:var(--mute);font-size:.95rem}.info dd{font:600 1.12rem/1.5 var(--b)}
+footer{background:var(--ink);color:#e6c8c5;text-align:center;font-size:.92rem;padding:1.6rem 20px}
+@media(max-width:760px){.menu,.info{columns:1}.sched .w,.steps,.area{grid-template-columns:1fr}.sched .w{gap:2rem}.area{gap:2rem}.steps li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Amairis Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="w"><a class="brand" href="#home" aria-label="Amairis Auto Detailing home"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="none" stroke="#f3b6a4" stroke-width="2" d="M22 1l21 21-21 21L1 22z"/><path fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M14 30l8-18 8 18M17 24h10"/></svg><span>Amairis<small>Auto Detailing</small></span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div class="view" id="view-home"><section class="dark hero"><div class="w"><h1>Detailing for after work and all weekend</h1><p>Premium auto detailing across the Rio Grande Valley, at your home, when you’re actually there.</p><a class="btn" href="tel:+19566277706">Call (956) 627-7706</a></div><svg class="car" viewBox="0 0 980 262" aria-hidden="true"><defs><linearGradient id="bm" x1="1" x2="0"><stop offset="0" stop-color="#f3b6a4" stop-opacity="0"/><stop offset="1" stop-color="#ffe1d6" stop-opacity=".55"/></linearGradient></defs><path class="beam" fill="url(#bm)" d="M912 176L1300 120V300L912 200z"/><path class="ln" d="M60 214 Q48 168 96 154 Q190 132 286 126 Q372 66 478 62 Q600 58 690 120 Q812 126 884 158 Q924 176 916 214"/><path class="ln" d="M316 128Q388 80 478 77H494V128zM510 128V77Q590 78 654 126zM500 128V214M60 214H176M304 214H706M834 214H916M880 170l30 8"/><circle class="ln" cx="240" cy="214" r="48"/><circle class="ln" cx="240" cy="214" r="26"/><circle class="ln" cx="770" cy="214" r="48"/><circle class="ln" cx="770" cy="214" r="26"/><path class="lt" pathLength="1500" d="M60 214 Q48 168 96 154 Q190 132 286 126 Q372 66 478 62 Q600 58 690 120 Q812 126 884 158 Q924 176 916 214"/></svg></section>
+<section><div class="w"><h2>The detailing menu</h2><ul class="menu"><li><h3>Interior detailing</h3><p>Vacuuming, steaming and interior protection.</p></li><li><h3>Hand wash</h3><p>A careful wash done by hand.</p></li><li><h3>Wax and paint protection</h3><p>Protection for your paint and exterior.</p></li><li><h3>Engine cleaning</h3><p>The part most washes skip.</p></li><li><h3>Touchless wash</h3><p>A wash with no contact on the paint.</p></li><li><h3>Pickup and delivery</h3><p>Can’t be there? Ask about having your vehicle picked up.</p></li></ul></div></section>
+<section class="dark sched"><div class="w"><div><h2>Open when you’re off</h2><p>Weekday evenings, and most of Saturday and Sunday. Call ahead to hold a time.</p></div><ul class="wk"><li><b>Mon</b><div class="bar ev"><i></i><span>6:30 to 9:00 PM</span></div></li><li><b>Tue</b><div class="bar ev"><i></i><span>6:30 to 9:00 PM</span></div></li><li><b>Wed</b><div class="bar ev"><i></i><span>6:30 to 9:00 PM</span></div></li><li><b>Thu</b><div class="bar ev"><i></i><span>6:30 to 9:00 PM</span></div></li><li><b>Fri</b><div class="bar ev"><i></i><span>6:30 to 9:00 PM</span></div></li><li><b>Sat</b><div class="bar we"><i></i><span>8:00 AM to 8:00 PM</span></div></li><li><b>Sun</b><div class="bar we"><i></i><span>8:00 AM to 8:00 PM</span></div></li></ul></div></section>
+<section><div class="w"><h2>How a visit works</h2><ol class="steps"><li><h3>Ask for a quote</h3><p>Call with your vehicle and what you’d like done.</p></li><li><h3>Choose an evening or weekend</h3><p>Pick a time that fits around your week.</p></li><li><h3>Stay home</h3><p>Your vehicle is detailed at your place while you relax.</p></li></ol></div></section>
+<section class="w area"><div><h2>Service area</h2><p>Donna and Alamo, TX, and across the Rio Grande Valley.</p></div><div><h2>Payment</h2><p>Credit cards accepted. Call for a quote on your vehicle.</p></div></section>
+<section class="dark end"><div class="w"><h2>Book your evening or weekend</h2><a class="tel" href="tel:+19566277706">(956) 627-7706</a><a class="btn" href="https://www.facebook.com/AmairisAutoDetailing/" target="_blank" rel="noopener">Message on Facebook</a></div></section></div>
+<div class="view" id="view-work" hidden><section class="page"><div class="w"><h1>The gallery is coming soon</h1><p class="lead">Before and after photos from around the Valley will be shown here.</p><a class="btn" href="https://www.facebook.com/AmairisAutoDetailing/" target="_blank" rel="noopener">See photos on Facebook</a></div></section></div>
+<div class="view" id="view-pricing" hidden><section class="page"><div class="w"><h1>Prices are coming soon</h1><p class="lead">Until they’re posted, call with your vehicle and the service you want for a quote.</p><a class="btn" href="tel:+19566277706">Call (956) 627-7706</a></div></section></div>
+<div class="view" id="view-contact" hidden><section class="page"><div class="w"><h1>Contact Amairis Auto Detailing</h1><dl class="info"><div><dt>Phone</dt><dd><a href="tel:+19566277706">(956) 627-7706</a></dd></div><div><dt>Email</dt><dd><a href="mailto:Amairis1215@icloud.com">Amairis1215@icloud.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/AmairisAutoDetailing/" target="_blank" rel="noopener">AmairisAutoDetailing</a></dd></div><div><dt>Based in</dt><dd>Donna and Alamo, TX</dd></div><div><dt>Service area</dt><dd>Across the Rio Grande Valley, at your home</dd></div><div><dt>Monday to Friday</dt><dd>6:30 PM to 9:00 PM</dd></div><div><dt>Saturday and Sunday</dt><dd>8:00 AM to 8:00 PM</dd></div><div><dt>Services</dt><dd>Interior detailing, hand wash, wax and paint protection, engine cleaning, touchless wash</dd></div></dl></div></section></div>
+</main>
+<footer>© Amairis Auto Detailing, Donna, TX. Preview designed by Lakestate Digital.</footer>
+<script>
+(function(){
+var keys=['home','work','pricing','contact'],first=true,base=document.title;
+function route(){var v=(location.hash||'#home').slice(1);if(keys.indexOf(v)<0)v='home';
+keys.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+document.title=(v==='home'?'':v.charAt(0).toUpperCase()+v.slice(1)+' | ')+base;
+if(!first)window.scrollTo(0,0);first=false;}
+window.addEventListener('hashchange',route);route();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dripping Wet Mobile Detailing | La Porte, TX</title>
+<meta name="description" content="Mobile interior and exterior detailing in La Porte, TX and surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+dd{overflow-wrap:anywhere}
+
+:root{--blue:#0a5cff;--dark:#04102b;--ice:#eef4ff;--lime:#d3ff3a;--mute:#44506b;--d:"Bowlby One","Arial Black",Impact,sans-serif;--b:"Outfit",system-ui,sans-serif}
+body{background:#fff;color:var(--dark);font:400 1.08rem/1.55 var(--b)}
+:focus-visible{outline:3px solid #ff3d7f;outline-offset:3px}
+.w{max-width:1200px;margin:auto;padding-inline:20px}
+.ribbon{background:var(--lime);text-align:center;font:600 .82rem/1.35 var(--b);padding:.6rem 16px}
+header{background:var(--blue);color:#fff;position:relative;z-index:3}
+header .w{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem 2rem;padding-block:1.1rem}
+.brand{display:flex;gap:.6rem;align-items:center;text-decoration:none;font:400 1.05rem/1.05 var(--d);text-transform:uppercase}
+.brand svg{width:34px;flex:none}
+.links{display:flex;gap:.3rem}.links a{text-decoration:none;font-weight:600;padding:.55rem .85rem;border-radius:8px}
+.links a:hover{background:#0848cc}.links a[aria-current]{background:#fff;color:var(--blue)}
+.drips{display:block;width:100%;height:clamp(150px,24vw,300px);margin-top:-1px}
+.drips path{fill:var(--blue)}
+.d{transform-origin:50% 0;transform-box:fill-box;animation:ooze 2.4s cubic-bezier(.3,.9,.4,1) both,hang 7s ease-in-out 2.4s infinite alternate}
+.d:nth-of-type(2n){animation-duration:3.1s,9s}.d:nth-of-type(3n){animation-duration:1.9s,6s}
+@keyframes ooze{from{transform:scaleY(.12)}to{transform:none}}@keyframes hang{to{transform:scaleY(1.16)}}
+.fall{animation:fall 4.2s cubic-bezier(.6,0,.9,.5) 2.6s infinite both}
+@keyframes fall{0%,45%{transform:translateY(-60px);opacity:0}50%{opacity:1}100%{transform:translateY(170px);opacity:1}}
+h1,h2{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:-.02em}
+h1{font-size:clamp(2.9rem,12.2vw,10rem)}h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:clamp(2rem,5.4vw,4rem)}
+h3{font:700 1.4rem/1.2 var(--b)}
+.hero{overflow:hidden;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.hero .w{margin-top:clamp(-150px,-9vw,-20px);position:relative}
+.sub{display:grid;grid-template-columns:1.3fr auto;gap:1.5rem 3rem;align-items:end;margin-top:1.8rem}.sub p{font-size:1.25rem;max-width:44ch}
+.btn{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;font:700 1.1rem/1 var(--b);padding:1.15rem 1.5rem;border-radius:10px 10px 26px 10px;transition:border-radius .25s,background .25s}
+.btn:hover{border-radius:26px 10px 10px 10px;background:var(--blue)}
+.lists{display:grid;grid-template-columns:1fr 1fr}
+.lists>div{padding:clamp(2.5rem,6vw,5rem) max(20px,calc((100vw - 1200px)/2 + 20px))}
+.lists>div:first-child{background:var(--dark);color:#fff;padding-right:clamp(20px,5vw,70px)}
+.lists>div:last-child{background:var(--ice);padding-left:clamp(20px,5vw,70px)}
+.lists li{display:flex;gap:.8rem;align-items:center;font:600 clamp(1.15rem,2.1vw,1.5rem)/1.2 var(--b);padding:.95rem 0}
+.lists ul{margin-top:1.5rem}.lists svg{width:26px;flex:none}
+.lists div:first-child svg{fill:var(--lime)}.lists div:last-child svg{fill:var(--blue)}
+section{padding-block:clamp(3.2rem,8vw,6rem)}
+.steps{display:grid;gap:0;margin-top:2rem}
+.steps li{display:grid;grid-template-columns:5rem 1fr 1.5fr;gap:1.5rem;align-items:center;padding:1.3rem 0;border-top:3px solid var(--dark)}
+.steps b{font:400 2.6rem/1 var(--d);color:var(--blue)}.steps p{color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;padding-top:0}.facts p{margin-top:.8rem;color:var(--mute);max-width:42ch}
+.end{background:var(--blue);color:#fff;text-align:center;border-radius:0 0 50% 50%/0 0 60px 60px;margin-bottom:2rem}
+.end a.tel{display:block;font:400 clamp(2.1rem,9vw,7rem)/1 var(--d);text-decoration:none;margin:1.2rem 0;white-space:nowrap}
+.end p{font-size:1.15rem}
+.page{min-height:60vh}.page h1{font-size:clamp(2.3rem,8vw,6rem)}.page .lead{font-size:1.2rem;max-width:46ch;margin:1.4rem 0 1.8rem;color:var(--mute)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}.info div{background:var(--ice);padding:1.3rem;border-radius:6px 6px 24px 6px}
+.info dt{color:var(--mute);font-size:.95rem}.info dd{font:600 1.15rem/1.4 var(--b);margin-top:.25rem}
+footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;padding-block:1.5rem;font-size:.92rem;color:var(--mute)}
+@media(max-width:760px){header .w,.sub,.lists,.facts,.info{grid-template-columns:1fr}.links{margin-left:-.5rem;gap:0}.links a{padding:.55rem .65rem}.lists>div{padding-inline:20px!important}.steps li{grid-template-columns:3.4rem 1fr;gap:.3rem 1rem}.steps p{grid-column:2}.btn{justify-self:start}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Dripping Wet Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="w"><a class="brand" href="#home" aria-label="Dripping Wet Mobile Detailing home"><svg viewBox="0 0 34 44" aria-hidden="true"><path fill="#d3ff3a" d="M17 0c11 15 17 22 17 29a17 15 0 0 1-34 0C0 22 6 15 17 0z"/><path d="M9 30a8 7 0 0 0 8 7" fill="none" stroke="#04102b" stroke-width="3.500" stroke-linecap="round"/></svg><span>Dripping Wet<br>Mobile Detailing</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div class="view" id="view-home"><div class="hero"><svg class="drips" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-900-2h3000v14h-3000z"/><path class="d" d="M30 -2h64c-7 10-9 24-9 44V70a23.0 23.0 0 0 1-46 0V42c0-20-2-34-9-44z"/><path class="d" d="M110 -2h86c-7 10-9 24-9 44V130a34.0 34.0 0 0 1-68 0V42c0-20-2-34-9-44z"/><path class="d" d="M330 -2h56c-7 10-9 24-9 44V52a19.0 19.0 0 0 1-38 0V42c0-20-2-34-9-44z"/><path class="d" d="M440 -2h74c-7 10-9 24-9 44V92a28.0 28.0 0 0 1-56 0V42c0-20-2-34-9-44z"/><path class="d" d="M560 -2h60c-7 10-9 24-9 44V44a21.0 21.0 0 0 1-42 0V42c0-20-2-34-9-44z"/><path class="d" d="M690 -2h96c-7 10-9 24-9 44V150a39.0 39.0 0 0 1-78 0V42c0-20-2-34-9-44z"/><path class="d" d="M800 -2h58c-7 10-9 24-9 44V80a20.0 20.0 0 0 1-40 0V42c0-20-2-34-9-44z"/><path class="d" d="M905 -2h80c-7 10-9 24-9 44V120a31.0 31.0 0 0 1-62 0V42c0-20-2-34-9-44z"/><path class="d" d="M1000 -2h60c-7 10-9 24-9 44V56a21.0 21.0 0 0 1-42 0V42c0-20-2-34-9-44z"/><path class="d" d="M1080 -2h92c-7 10-9 24-9 44V190a37.0 37.0 0 0 1-74 0V42c0-20-2-34-9-44z"/><path class="fall" d="M1126 200c12 18 18 27 18 37a18 18 0 0 1-36 0c0-10 6-19 18-37z"/></svg><div class="w"><h1>Clean enough to look <em>wet</em></h1><div class="sub"><p>Mobile detailing for La Porte, TX and surrounding areas. Inside, outside, engine bay and wheels. We come to you.</p><a class="btn" href="tel:+17138395034">Call (713) 839-5034</a></div></div></div>
+<div class="lists"><div><h2>Inside</h2><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Interior shampooing</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Leather cleaning and conditioning</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Steam cleaning</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Headliner cleaning</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Stain removal</li></ul></div><div><h2>Outside</h2><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Exterior details</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Wheel polishing</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c6 8 9 12 9 15a9 7.500 0 0 1-18 0c0-3 3-7 9-15z"/></svg>Engine bays</li></ul><p style="margin-top:1.5rem;color:var(--mute)">Need something that isn’t listed? Call and ask.</p></div></div>
+<section><div class="w"><h2>Book it in three</h2><ol class="steps"><li><b>1</b><h3>Call or DM</h3><p>Reach us by phone or on Facebook to set an appointment.</p></li><li><b>2</b><h3>Tell us the mess</h3><p>Stains, leather, headliner, dull wheels. Say what you want fixed.</p></li><li><b>3</b><h3>We come to you</h3><p>The work happens at your place, so there’s no shop to sit in.</p></li></ol></div></section>
+<section class="w facts"><div><h2>Where</h2><p>La Porte, TX and surrounding areas. Call to check that your address is in range.</p></div><div><h2>When</h2><p>By appointment. Call or message us for hours and open times.</p></div></section>
+<section class="end"><div class="w"><h2>Book your detail</h2><a class="tel" href="tel:+17138395034">713 839 5034</a><p>Or <a href="https://www.facebook.com/61554758872428/" target="_blank" rel="noopener">send a DM on Facebook</a></p></div></section></div>
+<div class="view" id="view-work" hidden><section class="page"><div class="w"><h1>Our work, coming soon</h1><p class="lead">Before and after photos from La Porte are on the way. Until then, take a look at Facebook.</p><a class="btn" href="https://www.facebook.com/61554758872428/" target="_blank" rel="noopener">Open Facebook</a></div></section></div>
+<div class="view" id="view-pricing" hidden><section class="page"><div class="w"><h1>Pricing, coming soon</h1><p class="lead">Call with your vehicle and what it needs, and we’ll give you a quote.</p><a class="btn" href="tel:+17138395034">Call (713) 839-5034</a></div></section></div>
+<div class="view" id="view-contact" hidden><section class="page"><div class="w"><h1>Get in touch</h1><dl class="info"><div><dt>Phone</dt><dd><a href="tel:+17138395034">(713) 839-5034</a></dd></div><div><dt>Email</dt><dd><a href="mailto:Drippingwetdetailing@gmail.com">Drippingwetdetailing@gmail.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/61554758872428/" target="_blank" rel="noopener">Official page</a><br><a href="https://www.facebook.com/Drippingwetmobiledetailing/" target="_blank" rel="noopener">Drippingwetmobiledetailing</a></dd></div><div><dt>Service area</dt><dd>La Porte, TX and surrounding areas</dd></div><div><dt>Hours</dt><dd>By appointment. Call for hours.</dd></div><div><dt>Services</dt><dd>Interior and exterior details, engine bays, wheel polishing, stain removal, steam cleaning, leather, headliners</dd></div></dl></div></section></div>
+</main>
+<footer><div class="w"><span>© Dripping Wet Mobile Detailing, La Porte, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var keys=['home','work','pricing','contact'],first=true,base=document.title;
+function route(){var v=(location.hash||'#home').slice(1);if(keys.indexOf(v)<0)v='home';
+keys.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+document.title=(v==='home'?'':v.charAt(0).toUpperCase()+v.slice(1)+' | ')+base;
+if(!first)window.scrollTo(0,0);first=false;}
+window.addEventListener('hashchange',route);route();})();
+</script>
+</body>
+</html>

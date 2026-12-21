@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dale’s Deluxe Auto Detail | Victoria, TX</title>
+<meta name="description" content="Auto detailing in Victoria, TX with free pickup and delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Pacifico&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+dd{overflow-wrap:anywhere}
+
+:root{--navy:#14264d;--red:#b8231c;--cream:#fff6df;--butter:#ffd866;--sky:#a9d3e0;--mute:#4f5970;--d:"Alfa Slab One","Rockwell","Courier New",serif;--s:"Pacifico","Brush Script MT",cursive;--b:"Work Sans",system-ui,sans-serif}
+body{background:var(--cream);color:var(--navy);font:400 1.06rem/1.6 var(--b)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.w{max-width:1100px;margin:auto;padding-inline:20px}
+.ribbon{background:var(--navy);color:#fff;text-align:center;font:600 .82rem/1.35 var(--b);padding:.6rem 16px}
+header{border-bottom:4px solid var(--navy)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:0 1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;padding-block:.8rem;font:400 1.1rem/1.1 var(--d)}.brand svg{width:48px}
+.links{display:flex}.links a{display:flex;align-items:center;text-decoration:none;font-weight:600;padding:.8rem 1rem;border-left:2px solid var(--navy)}.links a:last-child{border-right:2px solid var(--navy)}
+.links a:hover{background:var(--butter)}.links a[aria-current]{background:var(--red);color:#fff}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.4vw,4.1rem)}h2{font-size:clamp(1.8rem,4.2vw,2.9rem)}h3{font-size:1.35rem}
+.hero{position:relative;overflow:hidden;background:var(--sky)}
+.rays{position:absolute;left:73%;top:50%;width:2400px;height:2400px;margin:-1200px;background:repeating-conic-gradient(#ffffff70 0 7.500deg,transparent 0 15deg);animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr minmax(0,470px);gap:2.5rem;align-items:center;padding-block:clamp(2.2rem,6vw,4.500rem)}
+.hero p{font-size:1.17rem;margin:1.2rem 0 1.6rem;max-width:38ch}
+.sign{width:100%;filter:drop-shadow(9px 11px 0 #14264d55);animation:swing 6s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes swing{from{transform:rotate(-1.300deg)}to{transform:rotate(1.300deg)}}
+.bulb{fill:#fff3bd;animation:chase 1.2s steps(1) infinite}.b1{animation-delay:-.4s}.b2{animation-delay:-.8s}
+@keyframes chase{0%{fill:#fff}34%{fill:#c98f2b}}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:700 1.05rem/1 var(--b);padding:1.1rem 1.4rem;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+section{padding-block:clamp(3rem,7vw,5rem)}
+.tix{display:grid;grid-template-columns:1.4fr 1fr;gap:1.3rem;margin-top:2rem}
+.tix li{border:3px solid var(--navy);padding:1.7rem;background:#fff}.tix li:nth-child(1){background:var(--butter);grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px}
+.tix li:nth-child(1) h3{font-size:clamp(1.8rem,4vw,2.700rem)}.tix p{margin-top:.5rem}
+.save{background:var(--red);color:#fff}.save .w{display:grid;grid-template-columns:auto 1fr;gap:1rem 3rem;align-items:center}
+.save .big{font:400 clamp(2.6rem,7vw,4.700rem)/1.15 var(--s);color:var(--butter)}
+.save p{font-size:1.15rem;max-width:46ch}
+.checks{height:28px;background:repeating-conic-gradient(var(--navy) 0 25%,#fff 0 50%) 0 0/28px 28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem;counter-reset:s}
+.steps li{counter-increment:s}.steps li::before{content:counter(s);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--navy);color:var(--butter);font:400 1.6rem/1 var(--d);margin-bottom:1rem}.steps p,.two p{margin-top:.5rem;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-top:0}
+.end{background:var(--navy);color:#fff}.end .tel{display:block;font:400 clamp(2.1rem,8vw,5.200rem)/1 var(--d);color:var(--butter);text-decoration:none;margin:1.200rem 0;white-space:nowrap}
+.page{min-height:56vh}.page .lead{font-size:1.15rem;max-width:46ch;margin:1.200rem 0 1.700rem;color:var(--mute)}
+.info{border:3px solid var(--navy);background:#fff;margin-top:1.800rem}.info div{display:grid;grid-template-columns:12rem 1fr}.info div+div{border-top:2px solid var(--navy)}
+.info dt{font-weight:700;background:var(--butter);padding:1rem}.info dd{padding:1rem}
+footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;padding-block:1.500rem;font-size:.92rem}
+@media(max-width:800px){.hero .w,.tix,.save .w,.steps,.two,.info div{grid-template-columns:1fr}.rays{left:50%;top:75%}.two{gap:2rem}.links{width:100%;border-top:2px solid var(--navy)}.links a{flex:1;justify-content:center;padding:.75rem .3rem}.links a:first-child{border-left:0}.links a:last-child{border-right:0}.brand{padding-block:.8rem}.info dd{padding-block:.7rem 1rem}.info dt{padding-block:.6rem}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Dale’s Deluxe Auto Detail by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="w"><a class="brand" href="#home" aria-label="Dale’s Deluxe Auto Detail home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b8231c" stroke="#14264d" stroke-width="3" stroke-linejoin="round" d="M24 5l5.600 12.600 13.700 1.400-10.300 9.200 3 13.500L24 34.700 12 41.700l3-13.500L4.700 19l13.700-1.400z"/><path fill="none" stroke="#fff6df" stroke-width="3" d="M20 18v13h3a6.500 6.500 0 0 0 0-13z"/></svg><span>Dale’s Deluxe<br>Auto Detail</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div class="view" id="view-home"><div class="hero"><div class="rays"></div><div class="w"><div><h1>Making vehicles look new again</h1><p>Expert, quality detailing in Victoria, Texas, with free pickup and delivery.</p><a class="btn" href="tel:+13616523098">Call or text (361) 652-3098</a></div><svg class="sign" viewBox="0 0 500 380" role="img" aria-label="Dale’s Deluxe Auto Detail sign, Victoria, Texas"><rect x="12" y="12" width="476" height="296" rx="26" fill="#b8231c" stroke="#14264d" stroke-width="6"/><rect x="60" y="60" width="380" height="200" rx="12" fill="#fff6df" stroke="#14264d" stroke-width="4"/><circle class="bulb b0" cx="38.0" cy="38.0" r="7"/><circle class="bulb b1" cx="68.3" cy="38.0" r="7"/><circle class="bulb b2" cx="98.6" cy="38.0" r="7"/><circle class="bulb b0" cx="128.8" cy="38.0" r="7"/><circle class="bulb b1" cx="159.1" cy="38.0" r="7"/><circle class="bulb b2" cx="189.4" cy="38.0" r="7"/><circle class="bulb b0" cx="219.7" cy="38.0" r="7"/><circle class="bulb b1" cx="250.0" cy="38.0" r="7"/><circle class="bulb b2" cx="280.2" cy="38.0" r="7"/><circle class="bulb b0" cx="310.5" cy="38.0" r="7"/><circle class="bulb b1" cx="340.8" cy="38.0" r="7"/><circle class="bulb b2" cx="371.1" cy="38.0" r="7"/><circle class="bulb b0" cx="401.4" cy="38.0" r="7"/><circle class="bulb b1" cx="431.6" cy="38.0" r="7"/><circle class="bulb b2" cx="461.9" cy="38.0" r="7"/><circle class="bulb b0" cx="462.0" cy="68.5" r="7"/><circle class="bulb b1" cx="462.0" cy="99.0" r="7"/><circle class="bulb b2" cx="462.0" cy="129.5" r="7"/><circle class="bulb b0" cx="462.0" cy="160.0" r="7"/><circle class="bulb b1" cx="462.0" cy="190.5" r="7"/><circle class="bulb b2" cx="462.0" cy="221.0" r="7"/><circle class="bulb b0" cx="462.0" cy="251.5" r="7"/><circle class="bulb b1" cx="462.0" cy="282.0" r="7"/><circle class="bulb b2" cx="431.7" cy="282.0" r="7"/><circle class="bulb b0" cx="401.4" cy="282.0" r="7"/><circle class="bulb b1" cx="371.2" cy="282.0" r="7"/><circle class="bulb b2" cx="340.9" cy="282.0" r="7"/><circle class="bulb b0" cx="310.6" cy="282.0" r="7"/><circle class="bulb b1" cx="280.3" cy="282.0" r="7"/><circle class="bulb b2" cx="250.0" cy="282.0" r="7"/><circle class="bulb b0" cx="219.8" cy="282.0" r="7"/><circle class="bulb b1" cx="189.5" cy="282.0" r="7"/><circle class="bulb b2" cx="159.2" cy="282.0" r="7"/><circle class="bulb b0" cx="128.9" cy="282.0" r="7"/><circle class="bulb b1" cx="98.6" cy="282.0" r="7"/><circle class="bulb b2" cx="68.4" cy="282.0" r="7"/><circle class="bulb b0" cx="38.1" cy="282.0" r="7"/><circle class="bulb b1" cx="38.0" cy="251.5" r="7"/><circle class="bulb b2" cx="38.0" cy="221.0" r="7"/><circle class="bulb b0" cx="38.0" cy="190.5" r="7"/><circle class="bulb b1" cx="38.0" cy="160.0" r="7"/><circle class="bulb b2" cx="38.0" cy="129.5" r="7"/><circle class="bulb b0" cx="38.0" cy="99.0" r="7"/><circle class="bulb b1" cx="38.0" cy="68.5" r="7"/><text x="250" y="138" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs" font-size="70" fill="#b8231c" style="font-family:var(--s)">Dale’s</text><text x="250" y="200" text-anchor="middle" textLength="320" lengthAdjust="spacingAndGlyphs" font-size="54" fill="#14264d" style="font-family:var(--d)">DELUXE</text><text x="250" y="240" text-anchor="middle" textLength="240" lengthAdjust="spacingAndGlyphs" font-size="25" fill="#14264d" style="font-family:var(--d)">AUTO DETAIL</text><path fill="#ffd866" stroke="#14264d" stroke-width="5" d="M110 300h280l26 34-26 34H110l-26-34z"/><text x="250" y="343" text-anchor="middle" textLength="220" lengthAdjust="spacingAndGlyphs" font-size="25" fill="#14264d" style="font-family:var(--d)">VICTORIA, TEXAS</text></svg></div></div><div class="checks"></div>
+<section><div class="w"><h2>What we do</h2><ul class="tix"><li><h3>Full auto detailing</h3><p>Top notch detailing to make your vehicle look brand new again.</p></li><li><h3>Big trucks too</h3><p>Recent work includes a customer’s Dodge Ram 4500, fully detailed.</p></li><li><h3>Free pickup and delivery</h3><p>We get it, detail it and bring it back. Ask when you book.</p></li></ul></div></section>
+<section class="save"><div class="w"><div class="big">Thank you</div><div><h2>Veteran and senior citizen discounts</h2><p style="margin-top:.8rem">Mention it when you call, text or message to book your appointment.</p></div></div></section>
+<section><div class="w"><h2>How it works</h2><ol class="steps"><li><h3>Call, text or message</h3><p>Tell us about your vehicle and book your appointment.</p></li><li><h3>Hand it over</h3><p>Ask about free pickup when you set your time.</p></li><li><h3>Get it back clean</h3><p>We bring it back looking the way you remember it.</p></li></ol></div></section>
+<section class="w two"><div><h2>Hours</h2><p>By appointment. Call or text for hours.</p></div><div><h2>Service area</h2><p>Victoria, TX. Call or text to ask about pickup from your address.</p></div></section>
+<section class="end"><div class="w"><h2>Book your detail</h2><a class="tel" href="tel:+13616523098">(361) 652-3098</a><a class="btn" href="https://www.facebook.com/p/Dales-Deluxe-Auto-Detail-100067458428058/" target="_blank" rel="noopener">Message on Facebook</a></div></section></div>
+<div class="view" id="view-work" hidden><section class="page"><div class="w"><h1>Photos of our work are coming soon</h1><p class="lead">Before and after shots of customer vehicles will be posted here. You can see some on Facebook now.</p><a class="btn" href="https://www.facebook.com/p/Dales-Deluxe-Auto-Detail-100067458428058/" target="_blank" rel="noopener">Open Facebook</a></div></section></div>
+<div class="view" id="view-pricing" hidden><section class="page"><div class="w"><h1>Our price list is coming soon</h1><p class="lead">Call or text with your year, make and model for a quote. Ask about veteran and senior discounts.</p><a class="btn" href="tel:+13616523098">Call or text (361) 652-3098</a></div></section></div>
+<div class="view" id="view-contact" hidden><section class="page"><div class="w"><h1>Contact us</h1><dl class="info"><div><dt>Phone and text</dt><dd><a href="tel:+13616523098">(361) 652-3098</a></dd></div><div><dt>Email</dt><dd><a href="mailto:Shannonw77@gmail.com">Shannonw77@gmail.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Dales-Deluxe-Auto-Detail-100067458428058/" target="_blank" rel="noopener">Dale’s Deluxe Auto Detail</a></dd></div><div><dt>Location</dt><dd>Victoria, TX</dd></div><div><dt>Hours</dt><dd>By appointment. Call or text for hours.</dd></div><div><dt>Services</dt><dd>Full auto detailing, trucks, free pickup and delivery</dd></div><div><dt>Discounts</dt><dd>Veterans and senior citizens</dd></div></dl></div></section></div>
+</main>
+<footer><div class="w"><span>© Dale’s Deluxe Auto Detail, Victoria, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var keys=['home','work','pricing','contact'],first=true,base=document.title;
+function route(){var v=(location.hash||'#home').slice(1);if(keys.indexOf(v)<0)v='home';
+keys.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v;});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+document.title=(v==='home'?'':v.charAt(0).toUpperCase()+v.slice(1)+' | ')+base;
+if(!first)window.scrollTo(0,0);first=false;}
+window.addEventListener('hashchange',route);route();})();
+</script>
+</body>
+</html>
