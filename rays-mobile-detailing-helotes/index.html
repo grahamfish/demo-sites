@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ray&#39;s Mobile Detailing</title>
+<meta name="description" content="Mobile auto detailing in Helotes, Texas. Interior and exterior, done at your home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:400 1.02rem/1.6 var(--body);overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}a{color:inherit}h1,h2,h3,p,dl,ol,ul{margin:0}ol,ul{padding:0;list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;flex-wrap:wrap;padding-block:1.1rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}.brand svg{width:46px;height:46px;flex:none}
+.links{display:flex;flex-wrap:wrap}.links a{text-decoration:none;padding:.7rem .85rem;font-weight:600;font-size:.95rem;line-height:1}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:.7rem 1.4rem;text-decoration:none;font-weight:700;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.info>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.info dt{color:var(--muted);font-size:.92rem}.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.hours td{padding:.6rem 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right}.hours .today td{font-weight:700;color:var(--hot)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem;align-items:start}
+footer{padding-block:2rem;font-size:.9rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:2.5rem}.links{margin-inline:-.85rem}}
+@media(max-width:480px){.info>div{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+:root{--bg:#fff6df;--fg:#0e3a40;--muted:#4c6a6c;--line:#e3d3a8;--focus:#0e4a50;--hot:#c93520;--sun:#ffb81f;--red:#e4432d;--teal:#0e4a50;--sky:#8fd6cf;--body:"Nunito Sans",system-ui,sans-serif;--disp:"Bowlby One","Arial Black",system-ui,sans-serif}
+.ribbon{background:var(--teal);color:#fff6df;font-weight:600;font-size:.86rem;text-align:center;padding:.5rem 0}
+.brand span{font:400 1.12rem/1.1 var(--disp)}.links a{border-radius:99px}.links a[aria-current]{background:var(--teal);color:#fff6df}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.06;text-wrap:balance}h2{font-size:clamp(1.7rem,4vw,2.7rem)}h3{font-size:1.2rem}
+.hero{position:relative;overflow:hidden;background:var(--sky);min-height:600px;display:grid;align-items:start;padding:3.4rem 0 250px;text-align:center;border-block:6px solid var(--teal)}
+.rays{position:absolute;left:50%;bottom:-900px;width:2000px;height:2000px;margin-left:-1000px;border-radius:50%;background:repeating-conic-gradient(#ffd976 0 7.5deg,#fff0c0 7.5deg 15deg);animation:turn 90s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.disc{position:absolute;left:50%;bottom:-190px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:var(--sun);border:10px solid #fff6df}
+.hero .wrap{position:relative;z-index:3}.hero h1{font-size:clamp(2.2rem,6.4vw,4.9rem);max-width:14ch;margin-inline:auto;color:var(--teal)}.hero .lede{max-width:40ch;margin:1.1rem auto 1.6rem;font-size:1.15rem;font-weight:600}.hero .ctas{justify-content:center}
+.car{position:absolute;left:50%;bottom:0;width:min(560px,96vw);transform:translateX(-50%);z-index:2;display:block}.glint{animation:gl 4.5s ease-in-out infinite}@keyframes gl{0%,55%{transform:translateX(-160px)}85%,100%{transform:translateX(620px)}}
+.btn{border-radius:99px;border:3px solid var(--teal)}.b1{background:var(--red);color:#fff;border-color:var(--red);background:#c93520;border-color:#c93520}.b2{background:#fff6df;color:var(--teal)}
+.sec{padding:4.6rem 0}.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:2rem;border:4px solid var(--teal);border-radius:26px;overflow:hidden}.svc>div{padding:2.2rem}.svc>div:first-child{background:var(--sun)}.svc>div:last-child{background:var(--teal);color:#fff6df}.svc p{margin-top:.6rem;max-width:40ch}
+.fav{background:#c93520;color:#fff;padding:3.4rem 0}.fav .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}.fav h2{max-width:15ch}.yrs{display:flex;gap:.6rem;flex-wrap:wrap}.yrs li{font:400 1.05rem/1 var(--disp);background:var(--sun);color:var(--teal);width:76px;height:76px;border-radius:50%;display:grid;place-items:center}
+.steps{margin-top:1.6rem;display:grid;gap:1.3rem}.steps li{padding-left:1.4rem;border-left:8px solid var(--sun)}.steps h3{margin-bottom:.2rem}
+.call{background:var(--sun);text-align:center;padding:4rem 0;border-top:6px solid var(--teal)}.call .num{font:400 clamp(1.8rem,7vw,4.4rem)/1.1 var(--disp);display:block;text-decoration:none;margin:.8rem 0 1.4rem}.call .ctas{justify-content:center}
+.soon{background:var(--sky);border-block:6px solid var(--teal);text-align:center;padding:5.5rem 0;min-height:60vh}.soon h1{font-size:clamp(2.1rem,6vw,4.2rem);color:var(--teal)}.soon p{max-width:44ch;margin:1rem auto 1.8rem;font-size:1.12rem}.soon .tag{font-weight:800}.soon .ctas{justify-content:center}
+.ct h1{font-size:clamp(2.1rem,6vw,4rem);margin-bottom:1.6rem}footer{background:var(--teal);color:#d9efe9}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:200px;min-height:560px}.disc{width:300px;height:300px;margin-left:-150px;bottom:-100px}.sec{padding:3.4rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Ray&#39;s Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Ray&#39;s Mobile Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#e4432d" stroke-width="4" stroke-linecap="round"><path d="M24 3v6" transform="rotate(0 24 24)"/><path d="M24 3v6" transform="rotate(45 24 24)"/><path d="M24 3v6" transform="rotate(90 24 24)"/><path d="M24 3v6" transform="rotate(135 24 24)"/><path d="M24 3v6" transform="rotate(180 24 24)"/><path d="M24 3v6" transform="rotate(225 24 24)"/><path d="M24 3v6" transform="rotate(270 24 24)"/><path d="M24 3v6" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="12" fill="#ffb81f"/><path d="M20 30V18h5a3.6 3.6 0 0 1 0 7.4h-5m5 0 3.6 4.6" fill="none" stroke="#0e4a50" stroke-width="3"/></svg><span>Ray&#39;s Mobile Detailing</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div id="view-home"><section class="hero"><div class="rays"></div><div class="disc"></div><div class="wrap"><h1>Let a little Ray shine on your ride</h1><p class="lede">Mobile auto detailing in Helotes, inside and out, done right at your house.</p><div class="ctas"><a class="btn b1" href="tel:+12108319016">Call Ray</a><a class="btn b2" href="sms:+12108319016">Text Ray</a></div></div><svg class="car" viewBox="0 0 560 190" aria-hidden="true"><defs><clipPath id="bd"><path d="M36 150v-34q0-16 18-19l84-13 48-46q12-12 30-12h112q18 0 30 11l52 47 82 11q32 4 32 32v23z"/></clipPath></defs><path d="M36 150v-34q0-16 18-19l84-13 48-46q12-12 30-12h112q18 0 30 11l52 47 82 11q32 4 32 32v23z" fill="#e4432d"/><path d="M36 128h488v22H36z" fill="#fff6df"/><path d="M164 84l36-34q8-8 20-8h40v42zM274 42h50q12 0 20 8l36 34H274z" fill="#0e4a50"/><g clip-path="url(#bd)"><path class="glint" d="M60 0h34L34 190H0z" fill="#fff" opacity=".55"/></g><g><circle cx="138" cy="152" r="34" fill="#0b2c30"/><circle cx="138" cy="152" r="18" fill="#fff6df"/><circle cx="420" cy="152" r="34" fill="#0b2c30"/><circle cx="420" cy="152" r="18" fill="#fff6df"/></g><rect x="506" y="108" width="16" height="14" rx="5" fill="#ffd976"/></svg></section>
+<section class="sec"><div class="wrap"><h2>Two halves of a clean car</h2><div class="svc"><div><h3>The inside</h3><p>Interior detailing for the seats, floors and surfaces you see every time you drive.</p></div><div><h3>The outside</h3><p>Exterior detailing and a proper wash, so it looks good sitting in the driveway too.</p></div></div></div></section>
+<section class="fav"><div class="wrap"><h2>A Nextdoor Neighborhood Favorite, four years running</h2><ul class="yrs"><li>2022</li><li>2023</li><li>2024</li><li>2025</li></ul></div></section>
+<section class="sec"><div class="wrap two"><div><h2>You stay home. Ray does the driving.</h2><ol class="steps"><li><h3>Call or text</h3><p>Tell Ray what you drive and what shape it is in.</p></li><li><h3>Pick a day</h3><p>Monday through Saturday, 8 to 6.</p></li><li><h3>Ray pulls up</h3><p>He brings his own equipment and details the car where it is parked.</p></li></ol></div><div><h2 style="margin-bottom:1rem">Hours</h2><table class="hours" aria-label="Business hours"><tr data-day="Monday"><td>Monday</td><td>8 AM to 6 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>8 AM to 6 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>8 AM to 6 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>8 AM to 6 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>8 AM to 6 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>8 AM to 6 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>Closed</td></tr></table><p style="margin-top:1.4rem"><strong>Service area:</strong> based in Helotes, TX. Not sure if you are in range? Call or text and ask.</p></div></div></section>
+<section class="call"><div class="wrap"><h2>Ready for a shine?</h2><a class="num" href="tel:+12108319016">(210) 831-9016</a><div class="ctas"><a class="btn b1" href="tel:+12108319016">Call Ray</a><a class="btn b2" href="sms:+12108319016">Text Ray</a></div></div></section></div>
+<div id="view-work" hidden><section class="soon"><div class="wrap"><p class="tag" style="margin:0 0 .8rem">Coming soon</p><h1>Before and after gallery</h1><p>Photos of cars Ray has detailed around Helotes will be posted here.</p><div class="ctas"><a class="btn b1" href="tel:+12108319016">Call Ray</a><a class="btn b2" href="sms:+12108319016">Text Ray</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="soon"><div class="wrap"><p class="tag" style="margin:0 0 .8rem">Coming soon</p><h1>Prices</h1><p>Package prices are on the way. Until then, call or text Ray for a quote on your vehicle.</p><div class="ctas"><a class="btn b1" href="tel:+12108319016">Call Ray</a><a class="btn b2" href="sms:+12108319016">Text Ray</a></div></div></section></div>
+<div id="view-contact" hidden><section class="sec ct"><div class="wrap"><h1>Get hold of Ray</h1><div class="two"><dl class="info"><div><dt>Owner</dt><dd>Ray</dd></div><div><dt>Call or text</dt><dd><a href="tel:+12108319016">(210) 831-9016</a></dd></div><div><dt>Email</dt><dd><a href="mailto:rayp1426@gmail.com">rayp1426@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Helotes, TX 78023</dd></div><div><dt>Services</dt><dd>Mobile auto detailing, interior and exterior</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/RaysMobileDetailin/" target="_blank" rel="noopener">facebook.com/RaysMobileDetailin</a></dd></div></dl><div><h2 style="margin-bottom:.8rem">Hours</h2><table class="hours" aria-label="Business hours"><tr data-day="Monday"><td>Monday</td><td>8 AM to 6 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>8 AM to 6 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>8 AM to 6 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>8 AM to 6 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>8 AM to 6 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>8 AM to 6 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>Closed</td></tr></table></div></div></div></section></div>
+</main>
+<footer><div class="wrap"><span>Ray&#39;s Mobile Detailing, Helotes, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>(function(){var V=['home','work','pricing','contact'],first=true;
+function route(){var v=location.hash.slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(!first)window.scrollTo(0,0);first=false}
+addEventListener('hashchange',route);route();
+var d=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(r){r.classList.add('today')})})();</script>
+</body>
+</html>

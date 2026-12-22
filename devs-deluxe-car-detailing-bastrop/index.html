@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dev&#39;s Deluxe Car Detailing</title>
+<meta name="description" content="Mobile car detailing in Bastrop, La Grange, Smithville, Austin and surrounding areas. Free quotes by text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Limelight&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:400 1.02rem/1.6 var(--body);overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}a{color:inherit}h1,h2,h3,p,dl,ol,ul{margin:0}ol,ul{padding:0;list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;flex-wrap:wrap;padding-block:1.1rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}.brand svg{width:46px;height:46px;flex:none}
+.links{display:flex;flex-wrap:wrap}.links a{text-decoration:none;padding:.7rem .85rem;font-weight:600;font-size:.95rem;line-height:1}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:.7rem 1.4rem;text-decoration:none;font-weight:700;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.info>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.info dt{color:var(--muted);font-size:.92rem}.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.hours td{padding:.6rem 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right}.hours .today td{font-weight:700;color:var(--hot)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem;align-items:start}
+footer{padding-block:2rem;font-size:.9rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:2.5rem}.links{margin-inline:-.85rem}}
+@media(max-width:480px){.info>div{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+:root{--bg:#f6ecd6;--fg:#17291f;--muted:#586455;--line:#d3c39c;--focus:#a0701a;--hot:#8a5a0c;--green:#0f3b2c;--brass:#c99a3b;--mud:#6b4a2b;--body:"Karla",system-ui,sans-serif;--disp:"Limelight","Didot","Bodoni MT",Georgia,serif}
+.ribbon{background:#17291f;color:#f6ecd6;font-size:.86rem;text-align:center;padding:.5rem 0}
+.brand span{font:400 1.25rem/1.1 var(--disp)}.links a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--brass)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.08;text-wrap:balance}h2{font-size:clamp(1.9rem,4.4vw,3.1rem)}h3{font-size:1.35rem}
+.pane{position:relative;overflow:hidden;background:var(--green);color:#f6ecd6;border:3px solid var(--brass);outline:1px solid var(--brass);outline-offset:-12px}
+.lay{padding:clamp(2.6rem,7vw,5.5rem) clamp(1.6rem,6vw,5rem)}.lay h1{font-size:clamp(2.5rem,8vw,6rem);max-width:11ch}.lay .lede{font-size:1.18rem;max-width:42ch;margin:1.3rem 0 1.9rem}
+.fan{position:absolute;right:5%;bottom:11%;width:38%;max-width:400px}.mud{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 12% 24%,#4c331b 0 5%,transparent 5.4%),radial-gradient(circle at 34% 72%,#533820 0 7%,transparent 7.4%),radial-gradient(circle at 63% 30%,#4c331b 0 4%,transparent 4.4%),radial-gradient(circle at 82% 66%,#533820 0 8%,transparent 8.4%),radial-gradient(circle at 90% 14%,#5b3f24 0 5%,transparent 5.4%),#7a5733;clip-path:inset(0 0 0 100%);animation:wipe 2.6s .5s cubic-bezier(.6,.05,.3,1) backwards}
+@keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.blade{position:absolute;z-index:4;top:0;bottom:0;left:100%;width:16px;background:linear-gradient(90deg,#111,#111 5px,#c99a3b 5px);animation:slide 2.6s .5s cubic-bezier(.6,.05,.3,1) backwards}@keyframes slide{from{left:0}to{left:100%}}
+.btn{border-radius:0}.b1{background:var(--brass);color:#17291f}.b2{border:2px solid var(--brass);color:inherit}
+.sec{padding:4.8rem 0}.menu{max-width:820px;margin:0 auto}.menu h2{text-align:center;margin-bottom:1.8rem}.menu li{padding:1.3rem 0;border-top:1px solid var(--brass)}.menu li:last-child{border-bottom:1px solid var(--brass)}.menu p{color:var(--muted);max-width:60ch;margin-top:.25rem}
+.route{background:var(--green);color:#f6ecd6;padding:4.4rem 0}.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2.6rem;border-top:3px solid var(--brass)}.line li{position:relative;padding-top:1.4rem;font:400 clamp(1.2rem,2.6vw,1.9rem)/1.1 var(--disp)}.line li::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;background:var(--green);border:3px solid var(--brass);transform:rotate(45deg) scale(.8)}.route p{margin-top:1.6rem}
+.steps{margin-top:1.4rem}.steps li{padding:1rem 0;border-bottom:1px solid var(--line)}.steps b{font:400 1.15rem/1.2 var(--disp);display:block}
+.call{text-align:center;padding:0 0 5rem}.call .num{font:400 clamp(2.1rem,8vw,5rem)/1.1 var(--disp);display:block;text-decoration:none;margin:.7rem 0 1.4rem}.call .ctas{justify-content:center}
+.soon{padding:2rem 0 5rem;min-height:60vh}.soon .wrap{max-width:900px;text-align:center;border-block:3px double var(--brass);padding-block:4.5rem}.soon h1{font-size:clamp(2.3rem,7vw,4.6rem)}.soon p{max-width:44ch;margin:1rem auto 1.8rem;font-size:1.12rem}.soon .ctas{justify-content:center}.soon .tag{color:var(--hot);font-weight:700}
+.ct{padding-top:2.4rem}.ct h1{font-size:clamp(2.3rem,7vw,4.4rem);margin-bottom:1.6rem}footer{background:#17291f;color:#d9cfb4}
+@media(max-width:760px){.fan{display:none}.sec{padding:3.4rem 0}.ct{padding-top:1.6rem}.line{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--brass);margin-left:10px}.line li{padding:.7rem 0 .7rem 1.8rem}.line li::before{top:.9rem;left:-11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Dev&#39;s Deluxe Car Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header class="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Dev&#39;s Deluxe Car Detailing home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24z" fill="#0f3b2c" stroke="#c99a3b" stroke-width="2.5"/><path d="M18 14h5q10 0 10 10t-10 10h-5zM18 14v20" fill="none" stroke="#f6ecd6" stroke-width="3.2"/></svg><span>Dev&#39;s Deluxe Car Detailing</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div id="view-home"><section><div class="wrap"><div class="pane"><div class="lay"><h1>Let Dev do the dirty work</h1><p class="lede">Mobile car detailing based in Bastrop, on the road to La Grange, Smithville, Austin and the towns around them.</p><div class="ctas"><a class="btn b1" href="sms:+13252262865">Text for a free quote</a><a class="btn b2" href="tel:+13252262865">Call Dev</a></div></div><svg class="fan" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="#c99a3b" stroke-width="3"><path d="M160 300V40" transform="rotate(-90 160 300)"/><path d="M160 300V90" transform="rotate(-75 160 300)"/><path d="M160 300V40" transform="rotate(-60 160 300)"/><path d="M160 300V90" transform="rotate(-45 160 300)"/><path d="M160 300V40" transform="rotate(-30 160 300)"/><path d="M160 300V90" transform="rotate(-15 160 300)"/><path d="M160 300V40" transform="rotate(0 160 300)"/><path d="M160 300V90" transform="rotate(15 160 300)"/><path d="M160 300V40" transform="rotate(30 160 300)"/><path d="M160 300V90" transform="rotate(45 160 300)"/><path d="M160 300V40" transform="rotate(60 160 300)"/><path d="M160 300V90" transform="rotate(75 160 300)"/><path d="M160 300V40" transform="rotate(90 160 300)"/><path d="M20 300a140 140 0 0 1 280 0M60 300a100 100 0 0 1 200 0M0 300h320M20 312h280"/></g><path d="M110 300a50 50 0 0 1 100 0z" fill="#c99a3b"/></svg><div class="mud" aria-hidden="true"></div><div class="blade" aria-hidden="true"></div></div></div></section>
+<section class="sec"><div class="wrap menu"><h2>On the menu</h2><ul><li><h3>Mobile car detailing</h3><p>Dev comes to you. Say what is bothering you about the car, inside, outside or both.</p></li><li><h3>Free quotes</h3><p>Send a text with your vehicle and its condition. A quote costs nothing.</p></li><li><h3>Open every day</h3><p>Weekdays and weekends, 11 AM to 6 PM.</p></li></ul></div></section>
+<section class="route"><div class="wrap"><h2>Where Dev goes</h2><ul class="line"><li>Bastrop</li><li>Smithville</li><li>La Grange</li><li>Austin</li></ul><p>Plus any surrounding areas. If your town is not listed, text and ask.</p></div></section>
+<section class="sec"><div class="wrap two"><div><h2>How it works</h2><ol class="steps"><li><b>Text Dev</b>Your vehicle, your town, and what needs cleaning.</li><li><b>Get a free quote</b>Then choose a day that suits you.</li><li><b>Skip the drive</b>The detailing happens where your car already is.</li></ol></div><div><h2 style="margin-bottom:1rem">Hours</h2><table class="hours" aria-label="Business hours"><tr data-day="Monday"><td>Monday</td><td>11 AM to 6 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>11 AM to 6 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>11 AM to 6 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>11 AM to 6 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>11 AM to 6 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>11 AM to 6 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>11 AM to 6 PM</td></tr></table></div></div></section>
+<section class="call"><div class="wrap"><h2>One text gets it started</h2><a class="num" href="sms:+13252262865">(325) 226-2865</a><div class="ctas"><a class="btn b1" href="sms:+13252262865">Text for a free quote</a><a class="btn b2" href="tel:+13252262865">Call Dev</a></div></div></section></div>
+<div id="view-work" hidden><section class="soon"><div class="wrap"><p class="tag" style="margin:0 0 .8rem">Coming soon</p><h1>Before and after gallery</h1><p>Photos of Dev&#39;s own jobs around Bastrop will be shown here.</p><div class="ctas"><a class="btn b1" href="sms:+13252262865">Text for a free quote</a><a class="btn b2" href="tel:+13252262865">Call Dev</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="soon"><div class="wrap"><p class="tag" style="margin:0 0 .8rem">Coming soon</p><h1>The price list</h1><p>Prices will be posted here. For now, text your vehicle and its condition for a free quote.</p><div class="ctas"><a class="btn b1" href="sms:+13252262865">Text for a free quote</a><a class="btn b2" href="tel:+13252262865">Call Dev</a></div></div></section></div>
+<div id="view-contact" hidden><section class="sec ct"><div class="wrap"><h1>Talk to Dev</h1><div class="two"><dl class="info"><div><dt>Call or text</dt><dd><a href="tel:+13252262865">(325) 226-2865</a></dd></div><div><dt>Email</dt><dd><a href="mailto:devin.cooper.079@gmail.com">devin.cooper.079@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Bastrop, TX 78602</dd></div><div><dt>Service area</dt><dd>Bastrop, La Grange, Smithville, Austin and surrounding areas</dd></div><div><dt>Services</dt><dd>Mobile car detailing, free quotes</dd></div><div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/devs-deluxe-car-detailing-bastrop-tx/" target="_blank" rel="noopener">Dev&#39;s page on Nextdoor</a></dd></div></dl><div><h2 style="margin-bottom:.8rem">Hours</h2><table class="hours" aria-label="Business hours"><tr data-day="Monday"><td>Monday</td><td>11 AM to 6 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>11 AM to 6 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>11 AM to 6 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>11 AM to 6 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>11 AM to 6 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>11 AM to 6 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>11 AM to 6 PM</td></tr></table></div></div></div></section></div>
+</main>
+<footer><div class="wrap"><span>Dev&#39;s Deluxe Car Detailing, Bastrop, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>(function(){var V=['home','work','pricing','contact'],first=true;
+function route(){var v=location.hash.slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v});
+document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(!first)window.scrollTo(0,0);first=false}
+addEventListener('hashchange',route);route();
+var d=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(r){r.classList.add('today')})})();</script>
+</body>
+</html>
