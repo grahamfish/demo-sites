@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17303f">
+<title>Aves Auto Detailing | Mobile detailing in Laredo, TX</title>
+<meta name="description" content="Mobile detailing in Laredo, TX: full vehicle details, interiors, stain removal, spot treatments and motorcycles.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Yeseva+One&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+a{color:inherit}
+svg,canvas{display:block}
+.wrap{max-width:var(--w,1140px);margin-inline:auto;padding-inline:20px}
+:root{--clay:#c9482b;--sun:#f6c15b;--sand:#f7e7cb;--night:#17303f;--ink:#1b2b35;--muted:#5d5a52;--display:"Yeseva One",Georgia,serif;--body:"Cabin","Segoe UI",sans-serif;--w:1200px}
+body{background:var(--sand);color:var(--ink);font:400 1.1rem/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.ribbon{background:var(--night);color:var(--sand);text-align:center;font-size:.92rem;line-height:1.35;padding:.55rem 16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#a93420,var(--clay) 45%,#ee9a4d 88%,var(--sun));color:#fff6e6}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 2rem;padding-block:1.4rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.5rem/1 var(--display)}
+.brand svg{width:58px;height:40px}
+.links{display:flex;gap:.2rem 1.5rem;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;padding:.6rem 0;line-height:1.2;border-bottom:2px solid transparent}
+.links a:hover,.links a[aria-current]{border-color:currentColor}
+#hero-home{min-height:min(680px,calc(100svh - 120px));padding-block:clamp(2rem,7vh,5rem) 210px;pointer-events:none}
+#hero-home a{pointer-events:auto}
+h1{font-size:clamp(3.3rem,10vw,8.2rem);line-height:.92;max-width:9ch}
+#hero-home p{font-size:1.32rem;line-height:1.45;max-width:32ch;margin:1.4rem 0 1.8rem}
+#hero-sub{padding-block:1.6rem 5.5rem}#hero-sub h1{font-size:clamp(2.8rem,7vw,5rem);max-width:none}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.6rem 1.7rem;font:700 1.1rem/1.1 var(--body);text-decoration:none;background:var(--night);color:#fff6e6;transition:background .2s}
+.btn:hover{background:#25506a}.btn.alt{background:#fff6e6;color:var(--night)}.btn.alt:hover{background:var(--sun)}
+main section{padding-block:clamp(3.8rem,9vw,7rem)}
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,6rem)}
+.svc>div p{color:var(--muted);font-size:1.2rem;margin-top:1.2rem;max-width:34ch}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:.2rem 1.4rem;align-items:center;padding:1.35rem 0;border-bottom:1px solid #cdb78e}
+.list li:first-child{padding-top:0}
+.list svg{width:62px;height:46px;grid-row:span 2;fill:none;stroke:var(--clay);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.list h3{font-size:1.75rem}.list p{color:var(--muted)}
+.dark{background:var(--night);color:var(--sand)}
+.flight{list-style:none;padding:0;margin-top:3rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}
+.flight li:nth-child(1){margin-top:7rem}.flight li:nth-child(2){margin-top:3.5rem}
+.flight svg{width:64px;height:28px;fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;margin-bottom:.9rem}
+.flight h3{font-size:1.7rem;margin-bottom:.4rem}
+.es{background:var(--sun)}
+.es .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem 5rem;align-items:end}
+.es p{font-size:1.22rem;margin-top:1rem;max-width:42ch}
+.tel{font:400 clamp(2.1rem,5.4vw,3.6rem)/1.1 var(--display);text-decoration:none;white-space:nowrap}
+.es .btn{margin-top:1.1rem}
+.lead{font-size:1.24rem;color:var(--muted);max-width:50ch;margin:1.1rem 0 1.8rem}
+.contact{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(1.5rem,6vw,5rem)}
+dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid #cdb78e}
+dt{color:var(--muted)}dd{font-size:1.2rem;font-weight:600;overflow-wrap:anywhere}dd a{color:#a5341c}
+footer{background:var(--night);color:var(--sand);padding-block:1.8rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
+@media(max-width:760px){.svc,.es .wrap,.contact,.flight{grid-template-columns:minmax(0,1fr)}.flight li:nth-child(n){margin-top:0}.links{width:100%;justify-content:space-between;gap:.5rem}#hero-home{min-height:0;padding-bottom:300px}dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Aves Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="wrap">
+<div class="bar"><a class="brand" href="#home"><svg viewBox="0 0 58 40" fill="none" stroke="#fff6e6" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12c11-8 20 2 25 16C34 14 43 4 54 12"/><path d="M18 34h22" stroke="#f6c15b"/></svg>Aves Auto Detailing</a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div>
+<div id="hero-home"><h1>Let your ride fly again.</h1><p>Mobile detailing in Laredo that brings back that fresh, clean feel.</p><div class="ctas"><a class="btn" href="https://avesautodetailing.square.site/" target="_blank" rel="noopener">Book online</a><a class="btn alt" href="tel:+19563272361">Call (956) 327-2361</a></div></div>
+<div id="hero-sub" hidden><h1 id="sub-title">Our work</h1></div></div></header>
+<main>
+<div id="view-home">
+<section><div class="wrap svc"><div><h2>What we clean</h2><p>Dust, mud, coffee, whatever the week left behind. Choose the whole vehicle or just the part that needs it.</p></div>
+<ul class="list">
+<li><svg viewBox="0 0 62 46" aria-hidden="true"><path d="M5 33v-9l10-3 9-12h18l9 12 6 3v9h-6M17 33h27"/><circle cx="12" cy="34" r="5.5"/><circle cx="49" cy="34" r="5.5"/><path d="M33 9v12M17 21h33"/></svg><h3>Full vehicle detail</h3><p>Inside and outside, start to finish.</p></li>
+<li><svg viewBox="0 0 62 46" aria-hidden="true"><path d="M20 5c6-2 11 0 12 6l4 17H18L15 13c-1-4 1-7 5-8zM16 28h26c5 0 6 4 5 8H18c-4 0-5-5-2-8zM22 36v6M42 36v6"/></svg><h3>Interior details</h3><p>For the seats, floors and surfaces you live with every day.</p></li>
+<li><svg viewBox="0 0 62 46" aria-hidden="true"><path d="M31 4c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z"/><path d="M25 28a6 6 0 0 0 6 6"/></svg><h3>Stain removal</h3><p>Point out the spills and we'll go after them.</p></li>
+<li><svg viewBox="0 0 62 46" aria-hidden="true"><circle cx="28" cy="20" r="14"/><path d="M38 30l13 12M28 12v16M20 20h16"/></svg><h3>Spot treatments</h3><p>One trouble area, handled without a full detail.</p></li>
+<li><svg viewBox="0 0 62 46" aria-hidden="true"><circle cx="13" cy="32" r="9"/><circle cx="49" cy="32" r="9"/><path d="M13 32l9-14h16l-7 14H13M38 18l-4-9h8M38 18l11 14M11 14h13"/></svg><h3>Motorcycle detail</h3><p>Two wheels get the same attention as four.</p></li>
+</ul></div></section>
+<section class="dark"><div class="wrap"><h2>Easy from takeoff</h2><ol class="flight"><li><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M3 6c12-6 22 2 29 16C39 8 49 0 61 6"/></svg><h3>Book it</h3><p>Pick a time on the booking page, or call or text.</p></li><li><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M3 6c12-6 22 2 29 16C39 8 49 0 61 6"/></svg><h3>We come to you</h3><p>Mobile detailing in Laredo, so your day keeps moving.</p></li><li><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M3 6c12-6 22 2 29 16C39 8 49 0 61 6"/></svg><h3>Enjoy the drive</h3><p>Get back in a vehicle that feels fresh and clean.</p></li></ol></div></section>
+<section class="es"><div class="wrap"><div><h2>Laredo, let's get it clean</h2><p>Tell us what you drive and what shape it's in. Muddy trucks welcome. Call or text for hours and a quote.</p></div><div><a class="tel" href="tel:+19563272361">(956) 327-2361</a><br><a class="btn" href="https://avesautodetailing.square.site/" target="_blank" rel="noopener">Book online</a></div></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap"><h2>Coming soon: before and after</h2><p class="lead">A gallery of Laredo trucks, cars and motorcycles is on the way. For now, the latest jobs are on Facebook.</p><a class="btn" href="https://www.facebook.com/people/Aves-Auto-Detailing/100083333252946/" target="_blank" rel="noopener">See Aves on Facebook</a></div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap"><h2>Coming soon: packages and prices</h2><p class="lead">Call or text with your year, make and model for a quote while this page is being put together.</p><div class="ctas"><a class="btn" href="tel:+19563272361">Call (956) 327-2361</a><a class="btn alt" href="sms:+19563272361">Send a text</a></div></div></section></div>
+<div id="view-contact" hidden><section><div class="wrap contact"><h2>Reach Aves</h2><dl><div><dt>Call or text</dt><dd><a href="tel:+19563272361">(956) 327-2361</a></dd></div><div><dt>Email</dt><dd><a href="mailto:avesautodetailing9914@gmail.com">avesautodetailing9914@gmail.com</a></dd></div><div><dt>Book online</dt><dd><a href="https://avesautodetailing.square.site/" target="_blank" rel="noopener">avesautodetailing.square.site</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Aves-Auto-Detailing/100083333252946/" target="_blank" rel="noopener">Aves Auto Detailing</a></dd></div><div><dt>Based in</dt><dd>Laredo, TX 78043</dd></div><div><dt>Service area</dt><dd>Mobile in Laredo</dd></div><div><dt>Hours</dt><dd>Call or text for hours</dd></div><div><dt>Services</dt><dd>Full vehicle detail, interior details, stain removal, spot treatments, motorcycle detail</dd></div></dl></div></section></div>
+</main>
+<footer><div class="wrap"><span>Aves Auto Detailing, Laredo, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,home=true,onroute=function(){};
+function stage(c,draw,build){var x=c.getContext('2d'),S={W:0,H:0},raf=0,vis=true,t0=0;
+function fit(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);S.W=r.width;S.H=r.height;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);if(S.W&&build)build(S)}
+function loop(t){raf=0;if(S.W){draw(x,S,t)}if(!still&&vis)raf=requestAnimationFrame(loop)}
+function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+new ResizeObserver(function(){var r=c.getBoundingClientRect();if(Math.abs(r.width-S.W)>1||Math.abs(r.height-S.H)>1){fit();kick()}}).observe(c);
+new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis)kick()}).observe(c);
+fit();kick();return {kick:kick,fit:fit,S:S}}
+
+var birds=[],ptr=null,hero=$('.hero');
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top}});
+hero.addEventListener('pointerleave',function(){ptr=null});
+function ground(p,W,H){return H-46-Math.sin(p*.004+1)*16-Math.sin(p*.011)*6}
+stage($('#sky'),function(x,S,t){var W=S.W,H=S.H,sm=W<760;t=t||0;x.clearRect(0,0,W,H);
+var sx=W*(sm?.7:.74),sr=home?(sm?95:Math.min(170,W*.14)):62,sy=H-(home?sr*.95:52);
+var g=x.createRadialGradient(sx,sy,sr*.3,sx,sy,sr*2.4);g.addColorStop(0,'rgba(255,238,190,.75)');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='#ffe9b8';x.beginPath();x.arc(sx,sy,sr,0,7);x.fill();
+x.fillStyle='#b4472d';x.beginPath();x.moveTo(0,H);[[0,70],[.1,72],[.13,118],[.29,118],[.33,66],[.5,58],[.62,60],[.65,96],[.76,96],[.8,52],[1,60]].forEach(function(p){x.lineTo(p[0]*W,H-p[1]*(home?1.05:.5))});x.lineTo(W,H);x.fill();
+x.fillStyle='#17303f';x.beginPath();x.moveTo(0,H);for(var p=0;p<=W+10;p+=10)x.lineTo(p,ground(p,W,H));x.lineTo(W,H);x.fill();
+if(home){(sm?[[.1,.8],[.9,1]]:[[.07,.9],[.9,1.35],[.97,.8],[.52,.7]]).forEach(function(c){cactus(x,c[0]*W,ground(c[0]*W,W,H)+8,c[1])})}
+var mx=home?(sm?W*.5:W*.7):W*.8,my=home?(sm?H-250:H*.4):H*.42;
+birds.forEach(function(b,i){if(!home&&i>8)return;var ax=0,ay=0,cx=0,cy=0,vx=0,vy=0,n=0;
+ birds.forEach(function(o){if(o===b)return;var dx=o.x-b.x,dy=o.y-b.y,d=dx*dx+dy*dy;if(d<12000){n++;cx+=dx;cy+=dy;vx+=o.vx;vy+=o.vy;if(d<1500){ax-=dx*.0035;ay-=dy*.0035}}});
+ if(n){ax+=cx/n*.0004+(vx/n-b.vx)*.03;ay+=cy/n*.0004+(vy/n-b.vy)*.03}
+ var ox=mx+Math.cos(t*.0003)*W*(home?(sm?.3:.2):.08),oy=my+Math.sin(t*.0005)*(home?(sm?40:H*.2):12);ax+=(ox-b.x)*.00012;ay+=(oy-b.y)*.00022;
+ if(ptr){var qx=b.x-ptr.x,qy=b.y-ptr.y,q=qx*qx+qy*qy;if(q<16000&&q>1){ax+=qx/q*22;ay+=qy/q*22}}
+ b.vx+=ax;b.vy+=ay;var s=Math.hypot(b.vx,b.vy)||1,m=Math.max(.9,Math.min(2.3,s));b.vx*=m/s;b.vy*=m/s;b.vy*=.985;
+ if(!still){b.x+=b.vx;b.y+=b.vy}
+ var f=Math.sin(t*.011*b.f+b.p),z=b.z*(sm?.8:1),an=Math.atan2(b.vy,Math.abs(b.vx))*.5*(b.vx<0?-1:1);
+ if(!home&&(b.y<112||b.x<W*.56))return;x.save();x.translate(b.x,b.y);x.rotate(an);x.strokeStyle=b.c;x.lineWidth=2.6*z;x.lineCap='round';x.lineJoin='round';
+ x.beginPath();x.moveTo(-17*z,-8*f*z-3);x.quadraticCurveTo(-8*z,-9*z*(.4+f*.5),0,2*z);x.quadraticCurveTo(8*z,-9*z*(.4+f*.5),17*z,-8*f*z-3);x.stroke();x.restore()});
+},function(S){var n=S.W<760?16:34;birds=[];for(var i=0;i<n;i++)birds.push({x:S.W*((home?.45:.7)+Math.random()*(home?.5:.25)),y:S.H*(S.W<760&&home?.7:.15)+Math.random()*S.H*(S.W<760?.12:.4),vx:-1-Math.random(),vy:Math.random()-.5,f:.7+Math.random()*.6,p:Math.random()*7,z:.6+Math.random()*.75,c:Math.random()<.22?'#ffe9b8':'#17303f'})});
+function cactus(x,X,Y,k){x.strokeStyle='#17303f';x.lineCap='round';x.lineJoin='round';x.lineWidth=15*k;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-92*k);x.stroke();x.lineWidth=10*k;x.beginPath();x.moveTo(X,Y-36*k);x.lineTo(X-24*k,Y-36*k);x.lineTo(X-24*k,Y-64*k);x.moveTo(X,Y-48*k);x.lineTo(X+22*k,Y-48*k);x.lineTo(X+22*k,Y-80*k);x.stroke()}
+var names={work:'Our work',pricing:'Pricing',contact:'Contact'},first=true;
+function route(){
+  var v=location.hash.slice(1);if(!names[v])v='home';home=v==='home';
+  ['home','work','pricing','contact'].forEach(function(k){$('#view-'+k).hidden=k!==v});
+  $('#hero-home').hidden=!home;$('#hero-sub').hidden=home;if(!home)$('#sub-title').textContent=names[v];
+  document.body.classList.toggle('sub',!home);
+  all('[data-nav]').forEach(function(a){a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!first)scrollTo(0,0);first=false;onroute();
+}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

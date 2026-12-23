@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e2f2a">
+<title>Uthersyde Detailing, LLC | Corpus Christi, TX</title>
+<meta name="description" content="Detailing, paint correction and ceramic coatings in Corpus Christi and the Coastal Bend.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Hind:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+a{color:inherit}
+svg,canvas{display:block}
+.wrap{max-width:var(--w,1140px);margin-inline:auto;padding-inline:20px}
+:root{--pat:#0e2f2a;--pat2:#184a42;--cop:#c26a35;--glow:#f0a36b;--bone:#f4ede1;--ink:#14231f;--muted:#53625c;--display:"Abril Fatface",Georgia,serif;--body:"Hind","Segoe UI",sans-serif;--w:1180px}
+body{background:var(--bone);color:var(--ink);font:400 1.08rem/1.62 var(--body)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.ribbon{background:var(--glow);color:#2a1206;text-align:center;font-size:.92rem;font-weight:600;line-height:1.35;padding:.55rem 16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
+.hero{background:var(--pat);color:var(--bone)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 2rem;padding-block:1.2rem}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;font:400 1.35rem/1.05 var(--display)}
+.brand svg{width:44px;height:44px}
+.links{display:flex;flex-wrap:wrap;gap:.3rem}
+.links a{text-decoration:none;font-weight:500;padding:.55rem .95rem;line-height:1.3;border:1px solid transparent}
+.links a:hover{border-color:#4b7a70}.links a[aria-current]{border-color:var(--glow);color:var(--glow)}
+.compare{position:relative;height:min(520px,62svh);min-height:340px;touch-action:pan-y;cursor:ew-resize;overflow:hidden;user-select:none;-webkit-user-select:none}
+.compare canvas{position:absolute;inset:0;width:100%;height:100%}
+.compare h1{position:absolute;inset:auto 0 0 0;pointer-events:none;font-size:clamp(2.9rem,9.6vw,8.6rem);line-height:.95;padding:0 20px 1.4rem;text-shadow:0 2px 30px rgba(5,20,17,.55);text-align:center}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid var(--glow);outline-offset:-3px}
+.under{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:1.4rem 3rem;align-items:center;padding-block:2rem 2.6rem}
+.under p{font-size:1.25rem;line-height:1.5;max-width:50ch}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.65rem 1.6rem .55rem;font:600 1.08rem/1.1 var(--body);text-decoration:none;background:var(--glow);color:#2a1206;transition:background .2s}
+.btn:hover{background:#ffbd8d}.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.alt:hover{background:rgba(240,163,107,.14)}
+#hero-sub{padding-block:2.6rem 3.4rem}#hero-sub h1{font-size:clamp(2.8rem,8vw,5.4rem)}
+main section{padding-block:clamp(3.8rem,8vw,6.5rem)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2.8rem;gap:3px;background:var(--bone)}
+.trio article{padding:2rem 1.8rem 2.2rem;color:var(--bone);background:var(--pat2);min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
+.trio article:nth-child(2){background:#8d4a24}.trio article:nth-child(3){background:var(--pat)}
+.trio svg{width:100%;max-width:190px;height:96px;margin-bottom:auto;fill:none;stroke:var(--glow);stroke-width:2;stroke-linecap:round}
+.trio article:nth-child(2) svg{stroke:#ffd9bd}
+.trio h3{font-size:1.9rem;margin:1.6rem 0 .5rem}
+.towns{background:var(--pat);color:var(--bone)}
+.towns ul{list-style:none;padding:0;margin-top:2rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;font:400 clamp(1.7rem,4.6vw,3.3rem)/1.25 var(--display)}
+.towns li:nth-child(odd){color:var(--glow)}
+.towns p{margin-top:1.8rem;max-width:46ch}
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem)}
+.how ol{padding:0;margin:0;list-style:none;counter-reset:n}
+.how li{counter-increment:n;display:grid;grid-template-columns:3.4rem minmax(0,1fr);padding-bottom:1.8rem}
+.how li::before{content:counter(n);font:400 2.6rem/1 var(--display);color:var(--cop);grid-row:span 2}
+.how li h3{font-size:1.55rem;margin-bottom:.3rem}.how li p{color:var(--muted)}
+.copper{background:var(--cop);background:linear-gradient(100deg,#8d4a24,#c26a35 45%,#a55628);color:#fff7ee}
+.copper .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.6rem}
+.copper .btn{background:var(--pat);color:var(--bone)}.copper .btn:hover{background:var(--pat2)}
+.tel{display:block;font:400 clamp(2.2rem,6.6vw,4.2rem)/1.1 var(--display);text-decoration:none;white-space:nowrap}
+.lead{font-size:1.22rem;color:var(--muted);max-width:52ch;margin:1.1rem 0 1.8rem}
+dl{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
+dl div{padding:1.1rem 0;border-top:1px solid #c9bfae}
+dt{color:var(--muted)}dd{font-size:1.2rem;font-weight:500;overflow-wrap:anywhere}dd a{color:#8d4419}
+footer{background:var(--pat);color:#b9cbc3;padding-block:1.8rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
+@media(max-width:760px){.trio,.how,.under,dl{grid-template-columns:minmax(0,1fr)}.trio article{min-height:260px}.links{width:100%;justify-content:space-between;gap:0}.links a{padding-inline:.6rem}.compare{height:46svh}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Uthersyde Detailing LLC by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="hero"><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2a20 20 0 0 0 0 40z" fill="#3f8073"/><path d="M22 2a20 20 0 0 1 0 40z" fill="#f0a36b"/><path d="M13 13v11a9 9 0 0 0 9 9" fill="none" stroke="#0e2f2a" stroke-width="4"/><path d="M31 13v11a9 9 0 0 1-9 9" fill="none" stroke="#0e2f2a" stroke-width="4"/></svg><span>Uthersyde<br>Detailing, LLC</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div>
+<div id="hero-home"><div class="compare"><canvas id="paint" aria-hidden="true"></canvas><h1>See the Uthersyde.</h1><input id="cut" type="range" min="4" max="96" value="42" aria-label="Slide to compare dull paint with polished paint"></div>
+<div class="wrap under"><p>Detailing, paint correction and ceramic coatings in Corpus Christi and the towns around the bay.</p><div class="ctas"><a class="btn" href="tel:+13616962576">Call (361) 696-2576</a><a class="btn alt" href="#contact">Contact us</a></div></div></div>
+<div id="hero-sub" class="wrap" hidden><h1 id="sub-title">Our work</h1></div></header>
+<main>
+<div id="view-home">
+<section><div class="wrap"><h2>Three ways to bring it back</h2><div class="trio">
+<article><svg viewBox="0 0 190 96" aria-hidden="true"><path d="M8 66V50l28-8 26-28h58l30 28 30 8v16h-14M46 66h92"/><circle cx="31" cy="68" r="14"/><circle cx="153" cy="68" r="14"/><path d="M92 14v28M44 42h104"/></svg><h3>Detailing</h3><p>Quality detailing to enhance how your vehicle looks.</p></article>
+<article><svg viewBox="0 0 190 96" aria-hidden="true"><path d="M50 48a22 22 0 1 1 22 22M58 48a14 14 0 1 1 14 14M40 48a32 32 0 1 1 32 32M30 48a42 42 0 0 1 42-42"/><path d="M118 88L150 8M134 88L166 8"/></svg><h3>Paint correction</h3><p>For swirls, haze and dull spots in the finish.</p></article>
+<article><svg viewBox="0 0 190 96" aria-hidden="true"><path d="M6 78h178M6 88h178"/><path d="M28 66c0-16 28-16 28 0zM78 66c0-26 44-26 44 0zM144 66c0-12 20-12 20 0z"/><path d="M96 20v16M42 28v10M154 30v10"/></svg><h3>Ceramic coatings</h3><p>A protective layer over paint you want to keep looking good.</p></article></div></div></section>
+<section class="towns"><div class="wrap"><h2>Around the Coastal Bend</h2><ul><li>Corpus Christi</li><li>Portland</li><li>Aransas Pass</li><li>Port Aransas</li><li>Flour Bluff</li><li>Robstown</li><li>Odem</li><li>Banquete</li></ul><p>Somewhere nearby that isn't listed? Call and ask.</p></div></section>
+<section><div class="wrap how"><h2>Start with a quick call</h2><ol><li><h3>Tell us about the vehicle</h3><p>Year, make, model and what you'd like fixed.</p></li><li><h3>Choose the work</h3><p>A detail, paint correction, a ceramic coating or a mix.</p></li><li><h3>Set a time</h3><p>Call, text or email to get on the schedule.</p></li></ol></div></section>
+<section class="copper" style="padding-block:3.4rem"><div class="wrap"><a class="tel" href="tel:+13616962576">(361) 696-2576</a><div class="ctas"><a class="btn" href="mailto:uthersydedetailingllc@gmail.com">Send an email</a></div></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap"><h2>Coming soon: both sides of the job</h2><p class="lead">Before and after photos of details, corrections and coatings will be posted here.</p><a class="btn" href="#contact">Get in touch</a></div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap"><h2>Coming soon: pricing</h2><p class="lead">Paint condition and vehicle size make a big difference. Call or text for a quote on yours.</p><a class="btn" href="tel:+13616962576">Call (361) 696-2576</a></div></section></div>
+<div id="view-contact" hidden><section><div class="wrap"><h2>Talk to Uthersyde</h2><dl><div><dt>Phone</dt><dd><a href="tel:+13616962576">(361) 696-2576</a></dd></div><div><dt>Email</dt><dd><a href="mailto:uthersydedetailingllc@gmail.com">uthersydedetailingllc@gmail.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Uthersyde-Detailing-LLC/61565750720240/" target="_blank" rel="noopener">Uthersyde Detailing LLC</a></dd></div><div><dt>Based in</dt><dd>Corpus Christi, TX</dd></div><div><dt>Service area</dt><dd>Corpus Christi, Portland, Aransas Pass, Port Aransas, Flour Bluff, Robstown, Odem and Banquete</dd></div><div><dt>Services</dt><dd>Detailing, paint correction, ceramic coatings</dd></div><div><dt>Hours</dt><dd>Call or text for hours</dd></div></dl></div></section></div>
+</main>
+<footer><div class="wrap"><span>Uthersyde Detailing, LLC, Corpus Christi, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,home=true,onroute=function(){};
+function stage(c,draw,build){var x=c.getContext('2d'),S={W:0,H:0},raf=0,vis=true,t0=0;
+function fit(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);S.W=r.width;S.H=r.height;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);if(S.W&&build)build(S)}
+function loop(t){raf=0;if(S.W){draw(x,S,t)}if(!still&&vis)raf=requestAnimationFrame(loop)}
+function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+new ResizeObserver(function(){var r=c.getBoundingClientRect();if(Math.abs(r.width-S.W)>1||Math.abs(r.height-S.H)>1){fit();kick()}}).observe(c);
+new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis)kick()}).observe(c);
+fit();kick();return {kick:kick,fit:fit,S:S}}
+
+var cut=$('#cut'),pos=.42,touched=false,sw=[],dots=[];
+cut.addEventListener('input',function(){touched=true;pos=cut.value/100;if(still)st.kick()});
+var st=stage($('#paint'),function(x,S,t){var W=S.W,H=S.H;t=t||0;
+if(!touched&&!still)pos=.46+Math.sin(t*.0005)*.2;var X=W*pos;
+var lx=W*(.5+Math.sin(t*.00035)*.28),ly=H*.34;
+// dull, oxidised side
+x.fillStyle='#2d655a';x.fillRect(0,0,W,H);dots.forEach(function(d){x.fillStyle=d.c;x.beginPath();x.ellipse(d.x,d.y,d.r,d.r*.7,d.a,0,7);x.fill()});
+// swirl marks show as arcs centred on the light
+x.lineCap='round';var dx=X*(.5+Math.sin(t*.0004)*.12);sw.forEach(function(s){var a=s.a;x.strokeStyle='rgba(222,244,234,'+(s.o*Math.max(.1,1-s.d/(Math.max(W*.4,H*.8))))+')';x.lineWidth=s.w;x.beginPath();x.ellipse(dx,ly,s.d,s.d*.8,0,a,a+s.l);x.stroke()});
+var g=x.createRadialGradient(dx,ly,0,dx,ly,H*.6);g.addColorStop(0,'rgba(225,245,235,.5)');g.addColorStop(1,'rgba(225,245,235,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+// polished copper side
+x.save();x.beginPath();x.rect(X,0,W-X,H);x.clip();
+g=x.createLinearGradient(0,0,W*.25,H);g.addColorStop(0,'#5d2a12');g.addColorStop(.32,'#c8703a');g.addColorStop(.5,'#f3ac77');g.addColorStop(.58,'#b95f2d');g.addColorStop(1,'#401a0a');x.fillStyle=g;x.fillRect(X,0,W-X,H);
+for(var i=0;i<7;i++){var y=H*(.14+i*.12);x.strokeStyle='rgba(255,226,200,'+(.32-i*.035)+')';x.lineWidth=1.4+i*.5;x.beginPath();for(var p=X;p<=W+10;p+=10){var yy=y+Math.sin(p*.0042+i*.42+t*.00025)*H*.075+Math.sin(p*.0015+1)*H*.05;p===X?x.moveTo(p,yy):x.lineTo(p,yy)}x.stroke()}
+g=x.createRadialGradient(lx,ly,0,lx,ly,H*.36);g.addColorStop(0,'rgba(255,250,240,1)');g.addColorStop(.09,'rgba(255,240,220,.9)');g.addColorStop(.2,'rgba(255,214,176,.35)');g.addColorStop(1,'rgba(255,200,150,0)');x.fillStyle=g;x.fillRect(X,0,W-X,H);x.restore();
+g=x.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'rgba(8,26,22,0)');g.addColorStop(1,'rgba(8,26,22,.82)');x.fillStyle=g;x.fillRect(0,H*.5,W,H*.5);
+x.fillStyle='#f4ede1';x.fillRect(X-1.5,0,3,H);x.beginPath();x.arc(X,H*.4,25,0,7);x.fill();x.strokeStyle='#0e2f2a';x.lineWidth=3;x.lineJoin='round';x.beginPath();x.moveTo(X-6,H*.4-7);x.lineTo(X-13,H*.4);x.lineTo(X-6,H*.4+7);x.moveTo(X+6,H*.4-7);x.lineTo(X+13,H*.4);x.lineTo(X+6,H*.4+7);x.stroke();
+},function(S){sw=[];dots=[];var i,R=Math.max(S.W,S.H);for(i=0;i<620;i++)sw.push({a:Math.random()*6.28,d:10+Math.pow(Math.random(),.8)*R*.55,l:.05+Math.random()*.4,o:.15+Math.random()*.6,w:.5+Math.random()});
+for(i=0;i<46;i++)dots.push({x:Math.random()*S.W,y:Math.random()*S.H,r:60+Math.random()*160,a:Math.random()*3,c:['rgba(98,160,143,.10)','rgba(20,60,52,.14)','rgba(150,190,170,.07)','rgba(150,90,50,.08)'][i%4]})});
+var names={work:'Our work',pricing:'Pricing',contact:'Contact'},first=true;
+function route(){
+  var v=location.hash.slice(1);if(!names[v])v='home';home=v==='home';
+  ['home','work','pricing','contact'].forEach(function(k){$('#view-'+k).hidden=k!==v});
+  $('#hero-home').hidden=!home;$('#hero-sub').hidden=home;if(!home)$('#sub-title').textContent=names[v];
+  document.body.classList.toggle('sub',!home);
+  all('[data-nav]').forEach(function(a){a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!first)scrollTo(0,0);first=false;onroute();
+}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

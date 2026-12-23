@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a2015">
+<title>Squeaky Clean Auto Detail, LLC | Kerrville, TX</title>
+<meta name="description" content="Kerrville detailing shop with mobile car wash, on-site detailing, RV wash and fleet washing.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Livvic:wght@500;600;700&family=Titan+One&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+a{color:inherit}
+svg,canvas{display:block}
+.wrap{max-width:var(--w,1140px);margin-inline:auto;padding-inline:20px}
+:root{--tom:#cf3f27;--brown:#3a2015;--cream:#fff3dc;--butter:#ffdf9e;--sage:#7d8f55;--olive:#4d5f33;--muted:#6e5444;--display:"Titan One","Arial Black",sans-serif;--body:"Livvic","Segoe UI",sans-serif;--w:1120px}
+body{background:var(--cream);color:var(--brown);font:500 1.1rem/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px;border-radius:8px}
+.ribbon{background:var(--brown);color:var(--cream);text-align:center;font-size:.93rem;line-height:1.35;padding:.55rem 16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffd58a,#ffe9bf 55%,#fff3dc)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.hero .wrap{position:relative;pointer-events:none}.hero a{pointer-events:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding-top:1.3rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.3rem/1 var(--display)}
+.brand svg{width:54px;height:54px}.brand small{display:block;font:600 .95rem/1.3 var(--body)}
+.links{display:flex;background:var(--brown);color:var(--cream);border-radius:999px;padding:5px}
+.links a{text-decoration:none;font-weight:600;line-height:1.2;padding:.65rem 1.05rem;border-radius:999px}
+.links a:hover{background:#5b3828}.links a[aria-current]{background:var(--butter);color:var(--brown)}
+#hero-home{padding-block:clamp(2.4rem,7vh,4.6rem) clamp(230px,30vw,340px)}
+h1{font-size:clamp(3rem,10.4vw,8.4rem);line-height:.9;color:var(--tom);letter-spacing:-.01em}
+#hero-home p{font-size:1.32rem;line-height:1.4;max-width:36ch;margin:1.3rem 0 1.6rem;font-weight:600}
+#hero-sub{padding-block:2.4rem 8rem}#hero-sub h1{font-size:clamp(2.8rem,8vw,5rem)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.6rem 1.6rem;border-radius:999px;background:var(--tom);color:#fff;font:700 1.1rem/1.1 var(--body);text-decoration:none;transition:background .2s}
+.btn:hover{background:#a92f1a}.btn.alt{background:#fff;color:var(--brown)}.btn.alt:hover{background:var(--butter)}
+main section{padding-block:clamp(3.4rem,8vw,6rem)}
+.where{background:var(--olive);color:var(--cream);padding-top:1.5rem!important}
+.sw{display:inline-flex;background:#36441f;border-radius:999px;padding:6px;margin:1.6rem 0 2rem}
+.sw button{border:0;background:none;color:var(--cream);font:700 1.12rem/1.1 var(--body);min-height:48px;padding:.6rem 1.4rem;border-radius:999px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--butter);color:var(--brown)}
+.sw button:focus-visible{outline-color:#fff}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.cards article{background:var(--cream);color:var(--brown);border-radius:28px;padding:1.7rem;display:grid;grid-template-columns:86px minmax(0,1fr);gap:1.3rem;align-items:center}
+.cards svg{width:86px;height:86px}
+.cards h3{font-size:1.5rem;margin-bottom:.3rem}.cards p{color:var(--muted);line-height:1.4}
+.pane{min-height:250px}
+.fleet .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.fleet p{font-size:1.2rem;color:var(--muted);margin:1rem 0 1.6rem;max-width:42ch}
+.fleet svg{width:100%;height:auto}
+.go{background:var(--butter)}
+.go ol{list-style:none;padding:0;margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.go li{border-radius:28px;background:#fff8ea;padding:1.8rem}
+.go li h3{font-size:1.45rem;margin-bottom:.5rem;color:var(--tom)}
+.ring{text-align:center}
+.tel{display:block;font:400 clamp(2.3rem,8.4vw,5.6rem)/1.1 var(--display);color:var(--tom);text-decoration:none;white-space:nowrap;margin:.6rem 0}
+.lead{font-size:1.24rem;color:var(--muted);max-width:50ch;margin:1rem 0 1.8rem}
+.card{background:#fff8ea;border-radius:30px;padding:clamp(1.4rem,4vw,2.8rem)}
+dl{margin-top:1.2rem}dl div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:2px dotted #dcc39a}dl div:last-child{border:0}
+dt{color:var(--muted)}dd{font-size:1.16rem;font-weight:600;overflow-wrap:anywhere}dd a{color:#b03520}
+footer{background:var(--brown);color:var(--butter);padding-block:1.8rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
+@media(max-width:760px){.cards,.go ol,.fleet .wrap{grid-template-columns:minmax(0,1fr)}.links{width:100%;justify-content:space-between}.links a{padding:.65rem .8rem}dl div{grid-template-columns:minmax(0,1fr);gap:0}.cards article{grid-template-columns:70px minmax(0,1fr);padding:1.3rem}.cards svg{width:70px;height:70px}#hero-home{padding-bottom:270px}.pane{min-height:0}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Squeaky Clean Auto Detail, LLC by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="hero"><canvas id="suds" aria-hidden="true"></canvas><div class="wrap">
+<div class="top"><a class="brand" href="#home"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="24" cy="30" r="21" fill="#cf3f27"/><circle cx="43" cy="12" r="9" fill="#7d8f55"/><path d="M12 25a13 13 0 0 1 10-8M39 9a5 5 0 0 1 4-2" fill="none" stroke="#fff3dc" stroke-width="3.4" stroke-linecap="round"/><path d="M13 35l3-4 4-1 3-4h7l4 4 3 1v5z" fill="#fff3dc"/></svg><span>Squeaky Clean<small>Auto Detail, LLC</small></span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div>
+<div id="hero-home"><h1>So clean it squeaks.</h1><p>Kerrville's Squeaky Clean is a detailing shop and a mobile wash. Bring it in, or have us come out.</p><div class="ctas"><a class="btn" href="tel:+18304967700">Call (830) 496-7700</a><a class="btn alt" href="#contact">Contact details</a></div></div>
+<div id="hero-sub" hidden><h1 id="sub-title">Our work</h1></div></div></header>
+<main>
+<div id="view-home">
+<section class="where"><div class="wrap"><h2>Your place or ours?</h2>
+<div class="sw" role="group" aria-label="Where should we clean it?"><button type="button" aria-pressed="true" data-p="you">We come to you</button><button type="button" aria-pressed="false" data-p="shop">At the shop</button></div>
+<div class="pane" id="p-you"><div class="cards">
+<article><svg viewBox="0 0 86 86" fill="none" stroke="#3a2015" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="43" r="41" fill="#ffdf9e" stroke="none"/><path d="M17 52v-9l9-3 9-11h18l9 11 8 3v9h-5M31 52h23"/><circle cx="25" cy="53" r="5.5" fill="#fff3dc"/><circle cx="60" cy="53" r="5.5" fill="#fff3dc"/><circle cx="28" cy="20" r="5"/><circle cx="40" cy="14" r="3"/></svg><div><h3>Mobile car wash</h3><p>A wash without the drive across town.</p></div></article>
+<article><svg viewBox="0 0 86 86" fill="none" stroke="#3a2015" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="43" r="41" fill="#ffdf9e" stroke="none"/><path d="M43 16c2 16 9 23 25 26-16 3-23 10-25 27-2-17-9-24-25-27 16-3 23-10 25-26z" fill="#fff3dc"/></svg><div><h3>Complete on-site detailing</h3><p>The full detail, done where you're parked.</p></div></article>
+<article><svg viewBox="0 0 86 86" fill="none" stroke="#3a2015" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="43" r="41" fill="#ffdf9e" stroke="none"/><path d="M22 57h-6V28h40l7 13 8 4v12h-5M33 57h22M22 35h12v9H22zM42 57V35h8v22"/><circle cx="27" cy="58" r="5.5" fill="#fff3dc"/><circle cx="60" cy="58" r="5.5" fill="#fff3dc"/></svg><div><h3>RV wash</h3><p>For rigs that are easier to wash where they sit.</p></div></article>
+<article><svg viewBox="0 0 86 86" fill="none" stroke="#3a2015" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="43" r="41" fill="#ffdf9e" stroke="none"/><path d="M20 56h-5V29h34v27H31M49 37h12l9 10v9h-4"/><circle cx="25" cy="57" r="5.5" fill="#fff3dc"/><circle cx="60" cy="57" r="5.5" fill="#fff3dc"/></svg><div><h3>Fleet washing</h3><p>Company trucks and vans, cleaned on site.</p></div></article></div></div>
+<div class="pane" id="p-shop" hidden><div class="cards"><article><svg viewBox="0 0 86 86" fill="none" stroke="#3a2015" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="43" r="41" fill="#ffdf9e" stroke="none"/><path d="M43 16c2 16 9 23 25 26-16 3-23 10-25 27-2-17-9-24-25-27 16-3 23-10 25-26z" fill="#fff3dc"/></svg><div><h3>Auto detailing</h3><p>Bring your car or truck to the shop in Kerrville. Call first to set a time and get directions.</p></div></article></div></div>
+</div></section>
+<section class="fleet"><div class="wrap"><svg viewBox="0 0 520 250" fill="none" stroke="#3a2015" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 222h520" stroke="#7d8f55"/><g fill="#fff8ea"><path d="M40 200H20V84h180l34 50 32 12v54h-20z"/><path d="M302 200h-14V128h104v72z"/><path d="M392 150h48l40 26v24h-88z"/></g><path d="M44 104h50v36H44zM122 200v-96h36v96M190 104l22 32h22" /><path d="M416 150v26h50"/><g fill="#cf3f27"><circle cx="72" cy="204" r="18"/><circle cx="222" cy="204" r="18"/><circle cx="326" cy="204" r="16"/><circle cx="446" cy="204" r="16"/></g><g stroke="#cf3f27" stroke-width="4"><circle cx="270" cy="60" r="18"/><circle cx="312" cy="34" r="9"/><circle cx="350" cy="82" r="13"/><circle cx="236" cy="28" r="7"/></g></svg><div><h2>Big rigs, whole fleets</h2><p>One RV or a row of work trucks: tell us how many, how big and where they're parked, and we'll talk through a plan.</p><a class="btn" href="tel:+18304967700">Ask about RV or fleet washing</a></div></div></section>
+<section class="go"><div class="wrap"><h2>Three easy steps</h2><ol><li><h3>Call us</h3><p>Say what you drive and what it needs.</p></li><li><h3>Pick a spot</h3><p>Our Kerrville shop, or your home, work or campsite.</p></li><li><h3>Listen for the squeak</h3><p>We wash and detail. You enjoy the clean.</p></li></ol></div></section>
+<section class="ring"><div class="wrap"><h2>Give us a ring</h2><a class="tel" href="tel:+18304967700">(830) 496-7700</a><p>Call for hours, quotes and service area around Kerrville.</p></div></section>
+</div>
+<div id="view-work" hidden><section><div class="wrap"><h2>Coming soon: the before and after</h2><p class="lead">Cars, trucks, RVs and fleets, dirty and then squeaky. Photos are on the way.</p><a class="btn" href="https://www.facebook.com/people/Squeaky-Clean-Auto-DetailLLC/100063689630537/" target="_blank" rel="noopener">See us on Facebook</a></div></section></div>
+<div id="view-pricing" hidden><section><div class="wrap"><h2>Coming soon: prices</h2><p class="lead">Call for a quote on a wash, a detail, an RV or a fleet while we get this page ready.</p><a class="btn" href="tel:+18304967700">Call (830) 496-7700</a></div></section></div>
+<div id="view-contact" hidden><section><div class="wrap"><div class="card"><h2>Say hello</h2><dl><div><dt>Phone</dt><dd><a href="tel:+18304967700">(830) 496-7700</a></dd></div><div><dt>Email</dt><dd><a href="mailto:thewashtrailer20@gmail.com">thewashtrailer20@gmail.com</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Squeaky-Clean-Auto-DetailLLC/100063689630537/" target="_blank" rel="noopener">Squeaky Clean Auto Detail, LLC</a></dd></div><div><dt>Online</dt><dd><a href="https://squeakycleanautodetail.my.canva.site" target="_blank" rel="noopener">squeakycleanautodetail.my.canva.site</a></dd></div><div><dt>Based in</dt><dd>Kerrville, TX. Call for shop directions.</dd></div><div><dt>Service area</dt><dd>Kerrville and nearby. Call to check your location.</dd></div><div><dt>Hours</dt><dd>Call for hours</dd></div><div><dt>Services</dt><dd>Auto detailing, mobile car wash, complete on-site detailing, RV wash, fleet washing</dd></div></dl></div></div></section></div>
+</main>
+<footer><div class="wrap"><span>Squeaky Clean Auto Detail, LLC, Kerrville, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,home=true,onroute=function(){};
+function stage(c,draw,build){var x=c.getContext('2d'),S={W:0,H:0},raf=0,vis=true,t0=0;
+function fit(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);S.W=r.width;S.H=r.height;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);if(S.W&&build)build(S)}
+function loop(t){raf=0;if(S.W){draw(x,S,t)}if(!still&&vis)raf=requestAnimationFrame(loop)}
+function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+new ResizeObserver(function(){var r=c.getBoundingClientRect();if(Math.abs(r.width-S.W)>1||Math.abs(r.height-S.H)>1){fit();kick()}}).observe(c);
+new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis)kick()}).observe(c);
+fit();kick();return {kick:kick,fit:fit,S:S}}
+
+all('.sw button').forEach(function(b){b.addEventListener('click',function(){all('.sw button').forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);$('#p-'+o.dataset.p).hidden=!on})})});
+var bub=[],pops=[],c=$('#suds');
+function mk(S,any){var r=10+Math.pow(Math.random(),2.2)*(S.W<760?38:70);return {x:S.W*(.3+Math.random()*.75),y:any?Math.random()*S.H:S.H+r,r:r,v:.18+Math.random()*.4,p:Math.random()*7,h:Math.random()}}
+function hill(x,S,y,a,f,p,col){x.fillStyle=col;x.beginPath();x.moveTo(0,S.H);for(var i=0;i<=S.W+12;i+=12)x.lineTo(i,S.H-y-Math.sin(i*f+p)*a-Math.sin(i*f*2.3+p*2)*a*.35);x.lineTo(S.W+12,S.H);x.fill()}
+var st=stage(c,function(x,S,t){t=t||0;x.clearRect(0,0,S.W,S.H);var k=home?(S.W<760?.8:1.1):.4,f=S.W<760?.011:.0052;
+hill(x,S,165*k,24*k,f*.8,1,'#d9c98a');hill(x,S,118*k,24*k,f,3.2,'#a9b06c');
+hill(x,S,72*k,20*k,f*1.2,5.1,'#7d8f55');
+if(home)van(x,S.W<760?S.W*.62:S.W*.68,S.H-(S.W<760?42:54),S.W<760?.62:1.08,t);
+hill(x,S,30*k,12*k,f*1.1,.6,'#4d5f33');
+bub.forEach(function(b,i){if(!still){b.y-=b.v*(1+20/b.r);b.x+=Math.sin(t*.0008+b.p)*.3}if(b.y<-b.r-10)bub[i]=mk(S);var w=1+Math.sin(t*.002+b.p)*.03;
+var g=x.createRadialGradient(b.x-b.r*.3,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.7,'rgba(255,255,255,.12)');g.addColorStop(1,b.h<.5?'rgba(207,63,39,.30)':'rgba(125,143,85,.38)');
+x.fillStyle=g;x.beginPath();x.ellipse(b.x,b.y,b.r*w,b.r/w,0,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=1.6;x.stroke();x.lineWidth=Math.max(1.6,b.r*.07);x.lineCap='round';x.beginPath();x.arc(b.x,b.y,b.r*.72,3.5,4.5);x.stroke()});
+pops=pops.filter(function(p){p.a+=.05;x.strokeStyle='rgba(207,63,39,'+Math.max(0,1-p.a)+')';x.lineWidth=3;for(var i=0;i<9;i++){var q=i*.698;x.beginPath();x.moveTo(p.x+Math.cos(q)*p.r*(.7+p.a*.4),p.y+Math.sin(q)*p.r*(.7+p.a*.4));x.lineTo(p.x+Math.cos(q)*p.r*(.85+p.a*.7),p.y+Math.sin(q)*p.r*(.85+p.a*.7));x.stroke()}return p.a<1});
+},function(S){bub=[];for(var i=0,n=S.W<760?15:30;i<n;i++)bub.push(mk(S,true))});
+c.addEventListener('click',function(e){var r=c.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;for(var i=bub.length-1;i>=0;i--){var b=bub[i];if(Math.hypot(b.x-X,b.y-Y)<b.r+6){pops.push({x:b.x,y:b.y,r:b.r,a:0});bub[i]=mk(st.S);if(still)st.kick();break}}});
+function van(x,X,Y,k,t){x.save();x.translate(X,Y+Math.sin(t*.004)*.8);x.scale(k,k);x.lineJoin='round';x.lineCap='round';x.strokeStyle='#3a2015';x.lineWidth=5;
+x.fillStyle='#cf3f27';x.beginPath();x.moveTo(-128,0);x.lineTo(-128,-86);x.quadraticCurveTo(-128,-104,-110,-104);x.lineTo(44,-104);x.quadraticCurveTo(62,-104,74,-88);x.lineTo(98,-54);x.lineTo(128,-44);x.quadraticCurveTo(138,-40,138,-28);x.lineTo(138,0);x.closePath();x.fill();x.stroke();
+x.fillStyle='#fff3dc';x.beginPath();x.moveTo(26,-88);x.lineTo(46,-88);x.quadraticCurveTo(56,-88,62,-80);x.lineTo(80,-54);x.lineTo(26,-54);x.closePath();x.fill();x.stroke();
+x.beginPath();x.moveTo(12,-104);x.lineTo(12,0);x.stroke();
+x.lineWidth=4;[[-86,-52,20],[-52,-66,11],[-46,-38,8]].forEach(function(b){x.beginPath();x.arc(b[0],b[1],b[2],0,7);x.fill();x.stroke()});
+x.lineWidth=5;[-78,86].forEach(function(w){x.fillStyle='#3a2015';x.beginPath();x.arc(w,2,25,0,7);x.fill();x.fillStyle='#ffdf9e';x.beginPath();x.arc(w,2,10,0,7);x.fill()});x.restore()}
+var names={work:'Our work',pricing:'Pricing',contact:'Contact'},first=true;
+function route(){
+  var v=location.hash.slice(1);if(!names[v])v='home';home=v==='home';
+  ['home','work','pricing','contact'].forEach(function(k){$('#view-'+k).hidden=k!==v});
+  $('#hero-home').hidden=!home;$('#hero-sub').hidden=home;if(!home)$('#sub-title').textContent=names[v];
+  document.body.classList.toggle('sub',!home);
+  all('[data-nav]').forEach(function(a){a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!first)scrollTo(0,0);first=false;onroute();
+}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
