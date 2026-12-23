@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lexurious Auto Detail</title>
+<meta name="description" content="Mobile car detailing for all of Houston, Texas and surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);color-scheme:light}
+footer{margin-top:auto}[hidden]{display:none!important}a{color:inherit}h1,h2,h3,p,dl,dd,ul,ol{margin:0}ul,ol{padding:0;list-style:none}svg{display:block}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+h1,h2,h3{text-wrap:balance}.fine{font-size:.9rem;opacity:.8}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ribbon{font:600 .82rem/1.35 var(--body);text-align:center;padding:.6rem 18px;background:var(--rib);color:var(--ribfg)}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}.links a{text-decoration:none;font-weight:600;font-size:.95rem;line-height:1;padding:.8rem .85rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.4rem;font:700 1rem/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.compose{display:grid;gap:1rem}.compose label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+.compose select,.compose input{width:100%;min-height:50px;font:500 1rem/1.2 var(--body);padding:.7rem .8rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--r,0)}
+.compose output{display:block;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.info>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:600;font-size:.92rem;opacity:.75}.info dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.info>div{grid-template-columns:minmax(0,1fr);gap:.1rem}.links a{padding:.75rem .6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:#e3f6f7;--ink:#350f42;--pink:#cf0f66;--lime:#d8f24a;--line:#b4d9dc;--focus:#cf0f66;--rib:#d8f24a;--ribfg:#350f42;--r:16px;--disp:"Alfa Slab One",Rockwell,serif;--body:"DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.3rem/1 var(--disp)}.brand svg{width:44px;height:44px}.brand b{font-weight:400;color:var(--pink)}
+.links{background:#fff;border-radius:16px;padding:.3rem}.links a{border-radius:12px}.links a:hover{background:var(--bg)}.links a[aria-current]{background:var(--pink);color:#fff}
+.btn{border-radius:16px}.pink{background:var(--pink);color:#fff}.pink:hover{background:#a90a52}.white{background:#fff}.white:hover{background:var(--lime)}
+.hero{padding-block:1.2rem clamp(3rem,7vw,5.5rem)}
+.hero h1{font-size:clamp(2.5rem,7.6vw,5.7rem);max-width:12ch}
+.hrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;margin-bottom:2rem}@media(max-width:800px){.hrow{grid-template-columns:minmax(0,1fr)}}
+.hrow p{font-size:1.15rem;margin-bottom:1.2rem}
+.panel{position:relative;height:clamp(195px,40vw,470px);border-radius:28px;overflow:hidden;background:var(--pink);touch-action:pan-y;cursor:grab}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}.panel canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{margin-top:.8rem;font-size:.95rem;font-weight:500}
+.sec{padding-block:clamp(3.5rem,8vw,6.5rem)}.sec h2{font-size:clamp(2rem,5vw,3.5rem)}.lead{max-width:54ch;margin-top:1.1rem}
+.plum{background:var(--ink);color:#fff}.plum h2{color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,5rem);align-items:start}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps li{padding:1.3rem 0;border-top:2px solid rgba(255,255,255,.25)}.steps li:first-child{border:0;padding-top:0}.steps h3{font-size:1.4rem;margin-bottom:.35rem}
+.compose{background:#fff;padding:clamp(1.3rem,4vw,2.2rem);border-radius:28px}.compose output{background:var(--lime);padding:1.1rem;border-radius:16px 16px 16px 4px;font-weight:500}
+.quote{font:400 clamp(1.6rem,4.4vw,3.1rem)/1.2 var(--disp);max-width:24ch;color:var(--pink);text-wrap:balance}
+.pg{min-height:62vh;padding-block:3rem 6rem}.pg h1{font-size:clamp(2.5rem,7.6vw,5.2rem);max-width:12ch}.pg .btns{margin-top:1.6rem}
+.foamline{height:46px;background:radial-gradient(circle at 24px 46px,#fff 26px,transparent 27px) 0 0/48px 46px repeat-x,radial-gradient(circle at 12px 40px,#c4eaec 24px,transparent 25px) 0 0/62px 46px repeat-x}
+.wh{background:#fff}footer{background:#fff;padding-block:1.8rem;font-size:.92rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Lexurious Auto Detail by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#350f42"/><path d="M12 9h11v5h-2v14h7v-5h6v12H12v-5h3V14h-3z" fill="#d8f24a"/><circle cx="33" cy="12" r="4.5" fill="#cf0f66"/></svg><span><b>Lexurious</b><br>Auto Detail</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div id="view-home">
+<section class="hero"><div class="wrap"><div class="hrow"><h1>There's a nice car under there.</h1><div><p>Mobile car detailing for all of Houston and the surrounding areas.</p><div class="btns"><a class="btn pink" href="tel:+18326413387">Call (832) 641-3387</a><a class="btn white" href="#contact">Book a detail</a></div></div></div>
+<div class="panel" id="panel"><svg viewBox="0 0 1100 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2ba8"/><stop offset=".5" stop-color="#541868"/><stop offset="1" stop-color="#2b0a36"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8fdbe2"/></linearGradient></defs>
+<rect width="1100" height="470" fill="#ff5c9d"/><circle cx="550" cy="235" r="300" fill="#ff86b6"/><circle cx="550" cy="235" r="200" fill="#ffaccd"/><rect y="372" width="1100" height="98" fill="#cf0f66"/><ellipse cx="550" cy="382" rx="390" ry="16" fill="#8f0745"/>
+<path d="M172 350q-20-4-20-32v-40q2-34 44-44l136-28 92-74q18-14 46-14h140q30 0 52 18l88 74 118 22q58 10 66 52l8 44q2 22-24 22z" fill="url(#bd)"/>
+<path d="M366 206l78-60q12-9 30-9h70v69zM564 137h44q20 0 34 11l68 58H564z" fill="url(#gl)"/>
+<path d="M190 252q180-34 380-24t340 10" fill="none" stroke="#e9b3ff" stroke-width="9" stroke-linecap="round" opacity=".85"/><path d="M886 262l52 12q4 20-16 22l-36-4z" fill="#d8f24a"/><path d="M160 268l34-6v28h-38z" fill="#ff3b6b"/><path d="M572 246h42" stroke="#e9b3ff" stroke-width="7" stroke-linecap="round"/>
+<g><circle cx="300" cy="342" r="58" fill="#1c0624"/><circle cx="300" cy="342" r="35" fill="#e3f6f7"/><circle cx="300" cy="342" r="11" fill="#350f42"/><circle cx="792" cy="342" r="58" fill="#1c0624"/><circle cx="792" cy="342" r="35" fill="#e3f6f7"/><circle cx="792" cy="342" r="11" fill="#350f42"/></g>
+<g fill="#fff"><path d="M700 96l7 20 20 7-20 7-7 20-7-20-20-7 20-7zM250 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM918 170l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/></g></svg><canvas id="foam" aria-hidden="true"></canvas></div><p class="tip">Go ahead, drag across the foam to rinse it.</p></div></section>
+<section class="sec wh"><div class="wrap"><p class="quote">We'll put in the hours it takes to get your car right.</p><p class="lead">The best possible car care is what we aim for. Some cars take several hours, and we'd rather spend them than leave the job half done.</p></div></section>
+<section class="sec plum"><div class="wrap two"><div><h2>We drive to you</h2><p class="lead">No waiting room and no ride home to arrange. Your car stays where it is and the detail comes to it.</p></div>
+<ol class="steps"><li><h3>Send us the car</h3><p>By text, that is. Make, model and a few photos of the inside and outside.</p></li><li><h3>Settle the time and place</h3><p>Tell us which part of Houston you're in. Not sure we reach you? Ask.</p></li><li><h3>Walk out to it clean</h3><p>Look it over with us before we pack up.</p></li></ol></div></section>
+<section class="sec"><div class="wrap two"><div><h2>Start with a text</h2><p class="lead">Fill this in, tap send, and attach your photos.</p><p class="lead"><strong>Hours:</strong> call or text for hours.<br><strong>Area:</strong> Houston and surrounding areas.</p></div>
+<form class="compose" data-phone="+18326413387" data-email="lexuriousautodetail1@gmail.com" data-tpl="Hi Lexurious, can you detail my {car}? I'm in {area} and it's {state}.">
+<label>Your car<input name="car" data-empty="car" placeholder="2019 Lexus ES" autocomplete="off"></label><label>Part of town<input name="area" data-empty="Houston" placeholder="Neighborhood or ZIP" autocomplete="off"></label>
+<label>How bad is it?<select name="state"><option>just due for a detail</option><option>pretty dirty</option><option>a disaster, honestly</option></select></label><output></output>
+<div class="btns"><a class="btn pink" data-send="sms" href="sms:+18326413387">Text it</a><a class="btn white" style="border:2px solid" data-send="mail" href="mailto:lexuriousautodetail1@gmail.com">Email it</a></div></form></div></section>
+</div>
+<div id="view-work" hidden><section class="pg"><div class="wrap"><h1>Photos coming soon</h1><p class="lead">A before and after gallery is on its way. Until then, you can find us on TikTok and Facebook.</p><div class="btns"><a class="btn pink" href="https://tiktok.com/@LexuriousAutoDetail" target="_blank" rel="noopener">Open TikTok</a><a class="btn white" href="https://www.facebook.com/people/Lexurious-Auto-Detail/61556553582419/" target="_blank" rel="noopener">Open Facebook</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="pg"><div class="wrap"><h1>Prices coming soon</h1><p class="lead">Text a couple of photos and we'll quote your car as it sits today.</p><div class="btns"><a class="btn pink" href="sms:+18326413387">Text for a quote</a><a class="btn white" href="tel:+18326413387">Call (832) 641-3387</a></div></div></section></div>
+<div id="view-contact" hidden><section class="pg"><div class="wrap two"><div><h1>Book your detail</h1><p class="lead">Call, text or email. Photos of the car help.</p><div class="btns"><a class="btn pink" href="tel:+18326413387">Call now</a><a class="btn white" href="sms:+18326413387">Text</a></div></div>
+<dl class="info"><div><dt>Phone</dt><dd><a href="tel:+18326413387">(832) 641-3387</a></dd></div><div><dt>Email</dt><dd><a href="mailto:lexuriousautodetail1@gmail.com">lexuriousautodetail1@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Houston, Texas</dd></div><div><dt>Service area</dt><dd>All of Houston and surrounding areas</dd></div><div><dt>Service</dt><dd>Mobile car detailing</dd></div><div><dt>Hours</dt><dd>Call or text for hours</dd></div><div><dt>TikTok</dt><dd><a href="https://tiktok.com/@LexuriousAutoDetail" target="_blank" rel="noopener">@LexuriousAutoDetail</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Lexurious-Auto-Detail/61556553582419/" target="_blank" rel="noopener">Lexurious Auto Detail</a></dd></div></dl></div></section></div>
+</main><div class="foamline" aria-hidden="true"></div><footer><div class="wrap"><span>Lexurious Auto Detail, Houston, Texas</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var V=['home','work','pricing','contact'],first=true;
+function route(){var v=(location.hash||'#home').slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v});
+document.querySelectorAll('[data-nav]').forEach(function(a){a.getAttribute('data-nav')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(!first)window.scrollTo(0,0);first=false;window.dispatchEvent(new Event('viewchange'))}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('form.compose').forEach(function(f){
+function up(){var t=f.getAttribute('data-tpl');f.querySelectorAll('[name]').forEach(function(i){t=t.replace('{'+i.name+'}',i.value.trim()||i.getAttribute('data-empty')||'')});
+f.querySelector('output').textContent=t;
+f.querySelectorAll('[data-send]').forEach(function(a){var b=encodeURIComponent(t);a.href=a.getAttribute('data-send')==='sms'?'sms:'+f.dataset.phone+'?&body='+b:'mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Detailing request')+'&body='+b})}
+f.addEventListener('input',up);f.addEventListener('submit',function(e){e.preventDefault()});up()});
+})();
+(function(){var p=document.getElementById('panel'),c=document.getElementById('foam'),x=c.getContext('2d'),W=0,H,d,still=matchMedia('(prefers-reduced-motion:reduce)').matches,B=[],hold=0,start=0,last=null,vis=true;
+function blob(b,k){var r=b[2]*k;x.globalAlpha=1;var g=x.createRadialGradient(b[0]-r*.3,b[1]-r*.35,r*.1,b[0],b[1],r);g.addColorStop(0,'#fff');g.addColorStop(.75,'#f3fcfd');g.addColorStop(1,'#c9e9ee');x.fillStyle=g;x.beginPath();x.arc(b[0],b[1],r,0,7);x.fill()}
+function size(){var r=p.getBoundingClientRect();if(!r.width||(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1))return;d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+B=[];var n=Math.round(W*H/520);for(var i=0;i<n;i++)B.push([Math.random()*W,Math.random()*H,9+Math.random()*24,Math.random()]);fill();start=performance.now()}
+function fill(){x.globalCompositeOperation='source-over';B.forEach(function(b){blob(b,1)})}
+function wipe(x0,y0,x1,y1,w){x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=w;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();x.globalCompositeOperation='source-over'}
+function at(u){var rows=3,k=Math.min(rows-.0001,u*rows),r=Math.floor(k),f=k-r;f=f*f*(3-2*f);return[(r%2?1-f:f)*(W+120)-60,H*(r+.5)/rows]}
+var prev=null,phase=0;function loop(n){if(W&&vis&&!hold){var t=(n-start)/1000;
+if(phase==0&&t>.9){var u=Math.min(1,(t-.9)/4.2),q=at(u);if(prev&&Math.abs(prev[1]-q[1])<2)wipe(prev[0],prev[1],q[0],q[1],H/3+16);prev=q;if(u==1){phase=1;start=n;prev=null}}
+else if(phase==1&&t>5){phase=2;start=n}
+else if(phase==2){var m=Math.floor(t/2.6*B.length);x.globalCompositeOperation='source-over';for(var i=blobI;i<m&&i<B.length;i++)blob(B[i],1);blobI=m;if(m>=B.length){phase=0;blobI=0;start=n}}}
+requestAnimationFrame(loop)}var blobI=0;
+function pos(e){var r=p.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+p.addEventListener('pointerdown',function(e){hold=1;last=pos(e);wipe(last[0],last[1],last[0]+.1,last[1],80)});
+addEventListener('pointermove',function(e){if(hold){var q=pos(e);wipe(last[0],last[1],q[0],q[1],80);last=q}});
+function up(){if(hold){hold=0;phase=1;start=performance.now();prev=null;blobI=0}}addEventListener('pointerup',up);addEventListener('pointercancel',up);
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(p);
+addEventListener('resize',size);addEventListener('viewchange',size);size();
+if(still){wipe(W*.3,H/2,W*1.1,H/2,H*1.1)}else requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A&amp;B Mobile Auto Detailing</title>
+<meta name="description" content="Mobile auto detailing based in Manvel, Texas. We come to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);color-scheme:light}
+footer{margin-top:auto}[hidden]{display:none!important}a{color:inherit}h1,h2,h3,p,dl,dd,ul,ol{margin:0}ul,ol{padding:0;list-style:none}svg{display:block}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+h1,h2,h3{text-wrap:balance}.fine{font-size:.9rem;opacity:.8}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ribbon{font:600 .82rem/1.35 var(--body);text-align:center;padding:.6rem 18px;background:var(--rib);color:var(--ribfg)}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}.links a{text-decoration:none;font-weight:600;font-size:.95rem;line-height:1;padding:.8rem .85rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.4rem;font:700 1rem/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.compose{display:grid;gap:1rem}.compose label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+.compose select,.compose input{width:100%;min-height:50px;font:500 1rem/1.2 var(--body);padding:.7rem .8rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--r,0)}
+.compose output{display:block;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.info>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:600;font-size:.92rem;opacity:.75}.info dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.info>div{grid-template-columns:minmax(0,1fr);gap:.1rem}.links a{padding:.75rem .6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:#fff;--ink:#0b1b4d;--blue:#1747d1;--yel:#ffd428;--line:#cbd5f2;--focus:#e0390b;--rib:#0b1b4d;--ribfg:#fff;--r:0;--disp:"Bungee",Impact,sans-serif;--body:"Rubik",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1}
+.top{background:var(--blue);color:#fff}.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:0 1.5rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;padding-block:.7rem;font-weight:700;line-height:1.15}.brand svg{width:88px;height:44px}
+.links{align-items:stretch;gap:0}.links a{display:flex;align-items:center;min-height:48px;padding-inline:1rem}.links a:hover{background:#0f37ab}.links a[aria-current]{background:var(--yel);color:var(--ink)}
+.btn{border-radius:6px}.bl{background:var(--blue);color:#fff}.bl:hover{background:#0f37ab}.wt{background:#fff}.wt:hover{background:#eaf0ff}.ye{background:var(--yel)}
+.hero{position:relative;background:var(--yel);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-block:clamp(2.2rem,5vw,4rem) 0}
+.hero h1{font-size:clamp(2.6rem,9.5vw,7rem);line-height:.92}.hero h1 span{color:var(--blue)}
+.hero p{max-width:36ch;margin:1.3rem 0 1.4rem;font-size:1.2rem;font-weight:500;line-height:1.45}
+.map{display:block;width:100%;height:auto;margin-top:-3.5vw}.map.m{display:none}
+@media(max-width:700px){.map{margin-top:1rem}.map.d{display:none}.map.m{display:block}.links{margin-inline:-18px;width:calc(100% + 36px)}.links a{flex:1;justify-content:center;padding-inline:.2rem}.brand svg{width:72px;height:36px}}
+.sec{padding-block:clamp(3.5rem,8vw,6.5rem)}.sec h2{font-size:clamp(1.8rem,5vw,3.6rem);color:var(--blue)}.lead{max-width:54ch;margin-top:1.1rem}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ab>div{padding:clamp(2.5rem,7vw,6rem) clamp(18px,6vw,5.5rem)}.ab .l{font:400 clamp(6rem,19vw,15rem)/.8 var(--disp);display:block}.ab h2{font-size:clamp(1.6rem,3.6vw,2.6rem);margin-top:1.6rem}.ab p{margin-top:.8rem;max-width:36ch}
+.ab .a{background:var(--ink);color:#fff}.ab .a .l{color:var(--yel)}.ab .b{background:var(--blue);color:#fff}
+@media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,5rem);align-items:start}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.compose output{background:#eaf0ff;padding:1.1rem}
+main,body>div{flex:none}.water{background:var(--blue);color:#fff;position:relative}.water h2{color:var(--yel)}.water .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
+.wave{display:block;height:44px;background:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44' preserveAspectRatio='none'%3E%3Cpath d='M0 26Q40 0 80 26T160 26V44H0z'/%3E%3C/svg%3E") 0 0/160px 44px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44' preserveAspectRatio='none'%3E%3Cpath d='M0 26Q40 0 80 26T160 26V44H0z'/%3E%3C/svg%3E") 0 0/160px 44px repeat-x;margin-bottom:-1px;animation:sw 5s linear infinite}@keyframes sw{to{-webkit-mask-position:160px 0;mask-position:160px 0}}
+.pg{background:var(--yel);min-height:64vh;padding-block:clamp(3rem,8vw,6rem)}.pg.w{background:#fff}.pg h1{font-size:clamp(2.3rem,8vw,5.6rem);line-height:.95}.pg .btns{margin-top:1.6rem}
+footer{background:var(--ink);color:#fff;padding-block:1.8rem;font-size:.92rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for A&amp;B Mobile Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 88 44" aria-hidden="true"><path d="M0 44L15 0h14l15 44H31l-2-7H15l-2 7zM18 26h8l-4-13z" fill="#ffd428" fill-rule="evenodd"/><path d="M52 0h20q13 0 13 12 0 6-5 9 8 3 8 11 0 12-15 12H52zM64 10v7h6q4 0 4-3.500T70 10zM64 26v8h7q5 0 5-4t-5-4z" fill="#fff" fill-rule="evenodd"/><path d="M44 17c4 5 5 7 5 9.500a5 5 0 0 1-10 0c0-2.500 1-4.500 5-9.500z" fill="#6fd3ff"/></svg><span>Mobile Auto<br>Detailing</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div id="view-home">
+<section class="hero"><div class="wrap"><h1>We're A.<br><span>You're B.</span></h1><p>A&amp;B Mobile Auto Detailing drives out from Manvel, Texas and details your vehicle where it sits.</p><div class="btns"><a class="btn bl" href="tel:+19364075460">Call (936) 407-5460</a><a class="btn wt" href="#contact">All contact details</a></div></div><svg class="map d" viewBox="0 0 1200 380" aria-hidden="true"><path d="M-40 300 C120 300 150 330 280 325 S470 180 620 190 S800 330 930 325 S1080 300 1240 300" fill="none" stroke="#0b1b4d" stroke-width="42" stroke-linecap="round"/><path d="M-40 300 C120 300 150 330 280 325 S470 180 620 190 S800 330 930 325 S1080 300 1240 300" fill="none" stroke="#a5773a" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 23"/><path class="wet" d="M-40 300 C120 300 150 330 280 325 S470 180 620 190 S800 330 930 325 S1080 300 1240 300" fill="none" stroke="#39b6f5" stroke-width="32" stroke-linecap="round"/><g class="drops"></g><g transform="translate(110 282)"><ellipse cy="4" rx="26" ry="7" fill="#0b1b4d" opacity=".25"/><path d="M0 0C-12-26-44-44-44-78a44 44 0 0 1 88 0C44-44 12-26 0 0z" fill="#fff" stroke="#0b1b4d" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="52" fill="#1747d1">A</text></g><g transform="translate(1018 302)"><path d="M0 0v-58l46-38 46 38V0z" fill="#fff" stroke="#0b1b4d" stroke-width="5" stroke-linejoin="round"/><path d="M-10-54L46-100l56 46" fill="none" stroke="#e0390b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="-40" width="44" height="40" fill="#1747d1"/><path d="M24-27h44M24-14h44" stroke="#fff" stroke-width="3"/></g><g transform="translate(950 302)"><ellipse cy="4" rx="26" ry="7" fill="#0b1b4d" opacity=".25"/><path d="M0 0C-12-26-44-44-44-78a44 44 0 0 1 88 0C44-44 12-26 0 0z" fill="#1747d1" stroke="#0b1b4d" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="52" fill="#ffd428">B</text></g><g class="van"><g transform="translate(-62 -74)"><path d="M4 62V16Q4 8 12 8h66q6 0 10 5l16 20 14 6q6 2 6 9v14z" fill="#fff" stroke="#0b1b4d" stroke-width="5" stroke-linejoin="round"/><path d="M76 17h4l14 18H76z" fill="#8fdcff" stroke="#0b1b4d" stroke-width="4" stroke-linejoin="round"/><path d="M36 18c8 10 11 14 11 20a11 11 0 0 1-22 0c0-6 3-10 11-20z" fill="#1747d1"/><circle cx="30" cy="63" r="12" fill="#0b1b4d"/><circle cx="30" cy="63" r="5" fill="#fff"/><circle cx="96" cy="63" r="12" fill="#0b1b4d"/><circle cx="96" cy="63" r="5" fill="#fff"/></g></g></svg><svg class="map m" viewBox="0 -62 390 392" aria-hidden="true"><path d="M-30 90 C60 90 180 60 270 100 S350 190 220 200 S30 230 80 275 S250 300 420 290" fill="none" stroke="#0b1b4d" stroke-width="42" stroke-linecap="round"/><path d="M-30 90 C60 90 180 60 270 100 S350 190 220 200 S30 230 80 275 S250 300 420 290" fill="none" stroke="#a5773a" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 23"/><path class="wet" d="M-30 90 C60 90 180 60 270 100 S350 190 220 200 S30 230 80 275 S250 300 420 290" fill="none" stroke="#39b6f5" stroke-width="32" stroke-linecap="round"/><g class="drops"></g><g transform="translate(60 72)"><ellipse cy="4" rx="26" ry="7" fill="#0b1b4d" opacity=".25"/><path d="M0 0C-12-26-44-44-44-78a44 44 0 0 1 88 0C44-44 12-26 0 0z" fill="#fff" stroke="#0b1b4d" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="52" fill="#1747d1">A</text></g><g transform="translate(288 274)"><path d="M0 0v-58l46-38 46 38V0z" fill="#fff" stroke="#0b1b4d" stroke-width="5" stroke-linejoin="round"/><path d="M-10-54L46-100l56 46" fill="none" stroke="#e0390b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="-40" width="44" height="40" fill="#1747d1"/><path d="M24-27h44M24-14h44" stroke="#fff" stroke-width="3"/></g><g transform="translate(236 274)"><ellipse cy="4" rx="26" ry="7" fill="#0b1b4d" opacity=".25"/><path d="M0 0C-12-26-44-44-44-78a44 44 0 0 1 88 0C44-44 12-26 0 0z" fill="#1747d1" stroke="#0b1b4d" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="52" fill="#ffd428">B</text></g><g class="van"><g transform="translate(-62 -74)"><path d="M4 62V16Q4 8 12 8h66q6 0 10 5l16 20 14 6q6 2 6 9v14z" fill="#fff" stroke="#0b1b4d" stroke-width="5" stroke-linejoin="round"/><path d="M76 17h4l14 18H76z" fill="#8fdcff" stroke="#0b1b4d" stroke-width="4" stroke-linejoin="round"/><path d="M36 18c8 10 11 14 11 20a11 11 0 0 1-22 0c0-6 3-10 11-20z" fill="#1747d1"/><circle cx="30" cy="63" r="12" fill="#0b1b4d"/><circle cx="30" cy="63" r="5" fill="#fff"/><circle cx="96" cy="63" r="12" fill="#0b1b4d"/><circle cx="96" cy="63" r="5" fill="#fff"/></g></g></svg></section>
+<section class="ab"><div class="a"><span class="l" aria-hidden="true">A</span><h2>We do the driving</h2><p>We're a mobile detailing service, so the trip is on our side. You don't drop anything off.</p></div><div class="b"><span class="l" aria-hidden="true">B</span><h2>You stay put</h2><p>At home or at work, just tell us where the vehicle will be and how to get to it.</p></div></section>
+<section class="sec"><div class="wrap two"><div><h2>Give us point B</h2><p class="lead">Tell us where you are and what needs detailing. Your text writes itself, and we'll answer with a time and a quote.</p><p class="lead"><strong>Hours:</strong> call or text for hours.<br><strong>Area:</strong> Manvel, Texas and nearby. Ask if we cover your address.</p></div>
+<form class="compose" data-phone="+19364075460" data-email="fieldsalex70@gmail.com" data-tpl="Hi A&amp;B, I need my {veh} detailed. Point B is {where}. {when} works for me. What would it cost?">
+<label>What needs detailing?<input name="veh" data-empty="vehicle" placeholder="F-150, Camry, Tahoe" autocomplete="off"></label><label>Where is point B?<input name="where" data-empty="Manvel" placeholder="Town or neighborhood" autocomplete="off"></label><label>When?<select name="when"><option>Any day</option><option>A weekday</option><option>The weekend</option></select></label><output></output>
+<div class="btns"><a class="btn bl" data-send="sms" href="sms:+19364075460">Text A&amp;B</a><a class="btn wt" style="border:2px solid" data-send="mail" href="mailto:fieldsalex70@gmail.com">Email instead</a></div></form></div></section>
+<div class="wave" aria-hidden="true"></div><section class="sec water"><div class="wrap"><div><h2>We take pride in happy clients</h2><p class="lead">If something doesn't look right to you, tell us while we're still there.</p></div><a class="btn ye" style="color:var(--ink)" href="tel:+19364075460">Call (936) 407-5460</a></div></section>
+</div>
+<div id="view-work" hidden><section class="pg"><div class="wrap"><h1>Before &amp; after, coming soon</h1><p class="lead">Every job has an A and a B. Photos of both will go here.</p><div class="btns"><a class="btn bl" href="#contact">Get in touch</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="pg"><div class="wrap"><h1>Prices coming soon</h1><p class="lead">Call or text with your vehicle and location and we'll give you a quote.</p><div class="btns"><a class="btn bl" href="tel:+19364075460">Call (936) 407-5460</a><a class="btn wt" href="sms:+19364075460">Text for a quote</a></div></div></section></div>
+<div id="view-contact" hidden><section class="pg w"><div class="wrap two"><div><h1 style="color:var(--blue)">Get A to come to B</h1><p class="lead">Call, text or email with your vehicle and where it's parked.</p></div>
+<dl class="info"><div><dt>Phone</dt><dd><a href="tel:+19364075460">(936) 407-5460</a></dd></div><div><dt>Email</dt><dd><a href="mailto:fieldsalex70@gmail.com">fieldsalex70@gmail.com</a></dd></div><div><dt>Based in</dt><dd>Manvel, Texas</dd></div><div><dt>Service area</dt><dd>Manvel and nearby. We come to you.</dd></div><div><dt>Service</dt><dd>Mobile auto detailing</dd></div><div><dt>Hours</dt><dd>Call or text for hours</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/AB-Mobile-Auto-Detailing/100084985866683/" target="_blank" rel="noopener">A&amp;B Mobile Auto Detailing</a></dd></div></dl></div></section></div>
+</main><footer><div class="wrap"><span>A&amp;B Mobile Auto Detailing, Manvel, Texas</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var V=['home','work','pricing','contact'],first=true;
+function route(){var v=(location.hash||'#home').slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v});
+document.querySelectorAll('[data-nav]').forEach(function(a){a.getAttribute('data-nav')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(!first)window.scrollTo(0,0);first=false;window.dispatchEvent(new Event('viewchange'))}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('form.compose').forEach(function(f){
+function up(){var t=f.getAttribute('data-tpl');f.querySelectorAll('[name]').forEach(function(i){t=t.replace('{'+i.name+'}',i.value.trim()||i.getAttribute('data-empty')||'')});
+f.querySelector('output').textContent=t;
+f.querySelectorAll('[data-send]').forEach(function(a){var b=encodeURIComponent(t);a.href=a.getAttribute('data-send')==='sms'?'sms:'+f.dataset.phone+'?&body='+b:'mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Detailing request')+'&body='+b})}
+f.addEventListener('input',up);f.addEventListener('submit',function(e){e.preventDefault()});up()});
+})();
+(function(){var still=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
+document.querySelectorAll('.map').forEach(function(m){var w=m.querySelector('.wet'),v=m.querySelector('.van'),g=m.querySelector('.drops'),L=w.getTotalLength(),wide=m.classList.contains('d'),end=wide?.66:.8,k=wide?1:.62,D=[],t0=null;
+w.style.strokeDasharray=L+' '+L;
+for(var i=0;i<16;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('fill',i%3?'#fff':'#1747d1');g.appendChild(c);D.push([c,i/16,Math.random()])}
+function put(u,n){var s=L*u,p=w.getPointAtLength(s),q=w.getPointAtLength(Math.min(L,s+4)),o=w.getPointAtLength(Math.max(0,s-4)),flip=q.x<o.x?-1:1,a=Math.atan2(q.y-o.y,(q.x-o.x)*flip)*180/Math.PI;a=Math.max(-35,Math.min(35,a));
+v.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+flip*k+' '+k+') rotate('+a+')');w.style.strokeDashoffset=L-s;
+D.forEach(function(d){var f=(n/900+d[1])%1,on=n>0&&u<end;d[0].setAttribute('r',on?(1-f)*7*k+1:0);d[0].setAttribute('cx',p.x-flip*(50+f*70*(.6+d[2]))*k);d[0].setAttribute('cy',p.y-(18+Math.sin(f*3.14)*46*d[2]-f*14)*k)})}
+if(still){put(end,0);return}
+function loop(n){if(m.getClientRects().length){if(t0===null)t0=n;var t=((n-t0)/1000)%10,u=Math.min(1,t/5.500);u=u*u*(3-2*u)*end;if(t>8.600)u=end+(1-end)*Math.pow((t-8.600)/1.400,2);put(Math.max(.002,u),n)}requestAnimationFrame(loop)}requestAnimationFrame(loop)})})();
+</script>
+</body>
+</html>

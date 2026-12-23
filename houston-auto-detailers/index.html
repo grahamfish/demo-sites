@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Houston Auto Detailers</title>
+<meta name="description" content="Luxury auto detailing by appointment at private residences, high-rises and condominiums in Houston, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);color-scheme:light}
+footer{margin-top:auto}[hidden]{display:none!important}a{color:inherit}h1,h2,h3,p,dl,dd,ul,ol{margin:0}ul,ol{padding:0;list-style:none}svg{display:block}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+h1,h2,h3{text-wrap:balance}.fine{font-size:.9rem;opacity:.8}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ribbon{font:600 .82rem/1.35 var(--body);text-align:center;padding:.6rem 18px;background:var(--rib);color:var(--ribfg)}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}.links a{text-decoration:none;font-weight:600;font-size:.95rem;line-height:1;padding:.8rem .85rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.4rem;font:700 1rem/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.compose{display:grid;gap:1rem}.compose label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+.compose select,.compose input{width:100%;min-height:50px;font:500 1rem/1.2 var(--body);padding:.7rem .8rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--r,0)}
+.compose output{display:block;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.info>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:600;font-size:.92rem;opacity:.75}.info dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.info>div{grid-template-columns:minmax(0,1fr);gap:.1rem}.links a{padding:.75rem .6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:#f6f3ee;--ink:#17233d;--coral:#b93a1c;--sky:#cfe0ea;--line:#cfcac0;--focus:#b93a1c;--rib:#17233d;--ribfg:#fff;--r:2px;--disp:"Big Shoulders Display","Arial Narrow",sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:.95}
+.top{position:absolute;left:0;right:0;z-index:5}.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1.5rem;padding-block:1.1rem;max-width:1140px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.5rem/.9 var(--disp)}.brand svg{width:40px;height:48px}
+.links a{border-bottom:3px solid transparent;padding-inline:.3rem;margin-inline:.45rem}.links a:hover,.links a[aria-current]{border-color:var(--coral)}
+.btn{border-radius:2px}.dark{background:var(--ink);color:#fff}.dark:hover{background:#26385f}.out{border:2px solid var(--ink);background:var(--bg)}.out:hover{background:#fff}
+.hero{position:relative;min-height:min(880px,calc(100vh - 40px));display:flex;background:#f8dcc6;overflow:hidden}
+#city{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;max-width:1140px;padding-block:8.2rem 20rem}
+.hero h1{font-size:clamp(3.4rem,10.5vw,8.6rem);font-weight:900;line-height:.88;max-width:9ch}
+.hero p{font-size:1.18rem;max-width:36ch;margin:1.9rem 0 1.6rem;font-weight:500}
+.sec{padding-block:clamp(4rem,9vw,7.5rem)}.sec h2{font-size:clamp(2.7rem,7vw,5.2rem)}
+.lead{max-width:52ch;margin-top:1.1rem}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(.8rem,2vw,1.6rem);margin-top:3rem;border-bottom:6px solid var(--ink)}
+.bldg{position:relative;color:#fff;padding:1.4rem;display:flex;flex-direction:column;justify-content:flex-end;background-color:var(--ink);background-image:repeating-linear-gradient(90deg,transparent 0 16px,var(--w) 16px 28px,transparent 28px 34px),linear-gradient(var(--w),var(--w));background-size:100% 100%;min-height:270px;overflow:hidden;background:var(--c)}
+.bldg::before{content:"";position:absolute;inset:18px 18px auto;height:calc(100% - 215px);background:repeating-linear-gradient(0deg,var(--c) 0 12px,transparent 12px 30px),repeating-linear-gradient(90deg,var(--c) 0 10px,#ffd7a8 10px 26px)}
+.bldg h3{font-size:clamp(1.8rem,3.4vw,2.7rem);position:relative}.bldg p{position:relative;margin-top:.5rem;min-height:6.4em}
+.b1{--c:#a8351a;height:330px}.b2{--c:#2c5872;height:440px}.b3{--c:#17233d;height:580px}
+@media(max-width:760px){.blocks{grid-template-columns:minmax(0,1fr);border:0}.bldg{height:auto;min-height:0;padding-top:110px}.bldg::before{height:72px}.bldg p{min-height:0}}
+.white{background:#fff}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ask{margin-top:2rem}.ask li{padding:1rem 0;border-top:1px solid var(--line)}.ask b{display:block;font:800 1.55rem/1.1 var(--disp)}
+.compose select,.compose input{border-width:0 0 2px;background:var(--bg)}.compose output{border-left:0;background:var(--sky);padding:1.1rem}
+.pg{padding-top:9.5rem;min-height:72vh}.pg h1{font-size:clamp(3.2rem,10vw,7.4rem);line-height:.86;max-width:10ch}
+.pg.soon{background:linear-gradient(#cfe0ea,#f8dcc6 75%,#f6b48c)}.pg .btns{margin-top:1.6rem}
+footer{background:var(--ink);color:#fff;padding-block:2rem;font-size:.92rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+@media(max-width:560px){.links{margin-left:-.75rem}.hero .wrap{padding-top:9.4rem;padding-bottom:17rem}.pg{padding-top:10.5rem}}
+
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Houston Auto Detailers by Lakestate Digital. This is a draft, not the final site.</div>
+<div style="position:relative"><header class="top"><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 46V14h11v13h14V4h11v42H27V36H13v10z" fill="#17233d"/><path d="M27 4h11v6H27zM2 14h11v5H2z" fill="#b93a1c"/></svg><span>Houston Auto<br>Detailers</span></a><nav class="links" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main>
+<div id="view-home">
+<section class="hero"><canvas id="city" aria-hidden="true"></canvas><div class="wrap"><h1>Detailed where you park.</h1><p>Luxury auto detailing for Houston's private residences, high-rises and condominiums. By appointment.</p>
+<div class="btns"><a class="btn dark" href="mailto:Houstonautodetailers@gmail.com">Email to book</a><a class="btn out" href="tel:+13463686441">(346) 368-6441</a></div></div></section>
+<section class="sec"><div class="wrap"><h2>Your building, your bay</h2><p class="lead">You live upstairs, your car lives in the garage. We set the appointment around both.</p>
+<div class="blocks"><article class="bldg b1"><h3>Private residences</h3><p>Your garage or driveway, at a time you choose.</p></article><article class="bldg b2"><h3>Condominiums</h3><p>Tell us about guest parking and any association rules when you book.</p></article><article class="bldg b3"><h3>High-rises</h3><p>Send your garage level, space number and what the front desk needs from us.</p></article></div></div></section>
+<section class="sec white"><div class="wrap two"><div><h2>Request an appointment</h2><p class="lead">Three details get you a useful answer. Fill them in and your email is written.</p>
+<ul class="ask"><li><b>What you drive</b>Year, make and model help us plan the work.</li><li><b>Where it's parked</b>Building type and neighborhood are enough to start.</li><li><b>When it's free</b>Appointments only. Call or text for hours.</li></ul></div>
+<form class="compose" data-phone="+13463686441" data-email="Houstonautodetailers@gmail.com" data-tpl="Hello, I'd like to book a detail for my {car}. It's parked at a {place}. Best time: {time}.">
+<label>Vehicle<input name="car" data-empty="car" placeholder="Year, make and model" autocomplete="off"></label>
+<label>Parked at<select name="place"><option>private residence</option><option>high-rise</option><option>condominium</option></select></label>
+<label>Preferred time<input name="time" data-empty="flexible" placeholder="Thursday afternoon" autocomplete="off"></label>
+<output></output><div class="btns"><a class="btn dark" data-send="mail" href="mailto:Houstonautodetailers@gmail.com">Open in email</a><a class="btn out" data-send="sms" href="sms:+13463686441">Send as text</a></div></form></div></section>
+</div>
+<div id="view-work" hidden><section class="pg soon"><div class="wrap"><h1>Gallery coming soon</h1><p class="lead">Finished cars from Houston garages and driveways will be shown here. You can also find us on Instagram.</p><div class="btns"><a class="btn dark" href="https://www.instagram.com/houstonautodetailers" target="_blank" rel="noopener">Open Instagram</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="pg soon"><div class="wrap"><h1>Pricing coming soon</h1><p class="lead">Send your vehicle and its condition for a quote by phone, text or email.</p><div class="btns"><a class="btn dark" href="mailto:Houstonautodetailers@gmail.com">Ask for a quote</a><a class="btn out" href="tel:+13463686441">(346) 368-6441</a></div></div></section></div>
+<div id="view-contact" hidden><section class="pg" style="padding-bottom:5rem"><div class="wrap two"><div><h1>Inquiries and bookings</h1><p class="lead">Email is listed first for bookings. Calls and texts work too.</p></div>
+<dl class="info"><div><dt>Email</dt><dd><a href="mailto:Houstonautodetailers@gmail.com">Houstonautodetailers@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+13463686441">(346) 368-6441</a></dd></div><div><dt>Based in</dt><dd>Houston, TX 77056</dd></div><div><dt>We work at</dt><dd>Private residences, high-rises and condominiums</dd></div><div><dt>Service</dt><dd>Luxury auto detailing</dd></div><div><dt>Hours</dt><dd>By appointment. Call or text for hours.</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/houstonautodetailers" target="_blank" rel="noopener">@houstonautodetailers</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Houston-Auto-Detailers/100041317316152/" target="_blank" rel="noopener">Houston Auto Detailers</a></dd></div></dl></div></section></div>
+</main></div><footer><div class="wrap"><span>Houston Auto Detailers, Houston, Texas</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var V=['home','work','pricing','contact'],first=true;
+function route(){var v=(location.hash||'#home').slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('view-'+k).hidden=k!==v});
+document.querySelectorAll('[data-nav]').forEach(function(a){a.getAttribute('data-nav')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(!first)window.scrollTo(0,0);first=false;window.dispatchEvent(new Event('viewchange'))}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('form.compose').forEach(function(f){
+function up(){var t=f.getAttribute('data-tpl');f.querySelectorAll('[name]').forEach(function(i){t=t.replace('{'+i.name+'}',i.value.trim()||i.getAttribute('data-empty')||'')});
+f.querySelector('output').textContent=t;
+f.querySelectorAll('[data-send]').forEach(function(a){var b=encodeURIComponent(t);a.href=a.getAttribute('data-send')==='sms'?'sms:'+f.dataset.phone+'?&body='+b:'mailto:'+f.dataset.email+'?subject='+encodeURIComponent('Detailing request')+'&body='+b})}
+f.addEventListener('input',up);f.addEventListener('submit',function(e){e.preventDefault()});up()});
+})();
+(function(){var c=document.getElementById('city'),x=c.getContext('2d'),o=document.createElement('canvas'),g=o.getContext('2d'),W=0,H,d,B=[],F=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now(),vis=true;
+var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+function size(){var r=c.getBoundingClientRect();if(!r.width)return;d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;c.width=o.width=Math.round(W*d);c.height=o.height=Math.round(H*d);
+s=7;B=[];F=[];var X=-10,hz=H*.86,m=H*(W<700?.25:.4);while(X<W){var w=26+rnd()*44,p=X/W,k=W<700?.55+.45*Math.sin(p*3.1):.22+.78*Math.pow(Math.max(0,Math.sin((p-.18)*3.3)),1.4);B.push([X,w,m*(.2+k*(.45+rnd()*.55)),Math.floor(rnd()*3)]);X+=w-3}
+X=-10;while(X<W){var w2=40+rnd()*70;F.push([X,w2,m*(.08+rnd()*.16)]);X+=w2-2}if(still)draw(performance.now()+9e3)}
+function draw(n){if(W&&vis){var t=(n-t0)/1000,hz=H*.86,rise=Math.min(1,t/5);rise=1-Math.pow(1-rise,3);g.setTransform(d,0,0,d,0,0);
+var k=g.createLinearGradient(0,0,0,hz);k.addColorStop(0,'#c9dfeb');k.addColorStop(.5,'#f3e3d6');k.addColorStop(1,'#ffae7c');g.fillStyle=k;g.fillRect(0,0,W,H);
+var R=Math.min(W*.17,H*.2),sx=W*(W<700?.7:.71),sy=hz+R*.6-rise*(W<700?H*.21:H*.42);
+var q=g.createRadialGradient(sx,sy,R*.6,sx,sy,R*3);q.addColorStop(0,'rgba(255,214,140,.75)');q.addColorStop(1,'rgba(255,214,140,0)');g.fillStyle=q;g.fillRect(0,0,W,hz);g.fillStyle='#ff7d4d';g.beginPath();g.arc(sx,sy,R,0,7);g.fill();
+B.forEach(function(b){var top=hz-b[2];g.fillStyle=['#5f7f98','#4b6a86','#6f8ea3'][b[3]];g.fillRect(b[0],top,b[1],b[2]);if(b[3]==1){g.fillRect(b[0]+b[1]*.25,top-10,b[1]*.5,11);g.fillRect(b[0]+b[1]/2-1,top-30,2,22)}
+g.fillStyle='rgba(255,226,180,.6)';for(var yy=top+9;yy<hz-8;yy+=12)for(var xx=b[0]+6;xx<b[0]+b[1]-8;xx+=9)if(((xx*13+yy*7)|0)%5<2+rise)g.fillRect(xx,yy,4,5)});
+g.fillStyle='#17233d';F.forEach(function(b){g.fillRect(b[0],hz-b[2],b[1],b[2]+1)});
+x.setTransform(1,0,0,1,0,0);x.drawImage(o,0,0);var hp=Math.round(hz*d),st=Math.max(2,Math.round(2*d));
+for(var y=hp;y<c.height;y+=st){var e=(y-hp)/(c.height-hp),src=Math.max(0,hp-(y-hp)*2.6-2),off=Math.sin(y*.16/d+t*1.9)*(2+e*15)*d+Math.sin(y*.05/d-t)*(e*9)*d;x.drawImage(o,0,src,c.width,st,off-30*d,y,c.width+60*d,st)}
+x.fillStyle='rgba(23,35,61,.28)';x.fillRect(0,hp,c.width,c.height-hp)}
+if(!still)requestAnimationFrame(draw)}
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
+addEventListener('resize',size);addEventListener('viewchange',size);size();if(!still)requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>

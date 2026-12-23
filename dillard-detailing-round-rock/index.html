@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dillard Detailing | Mobile detailing in Round Rock, TX</title>
+<meta name="description" content="Full service mobile detailing for cars, trucks, motorcycles, boats and RVs. Based in Round Rock, traveling across Central Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caprasimo&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23efb04a'/%3E%3C/svg%3E">
+<style>
+:root{--garnet:#4a0f2a;--garnet-2:#66183a;--night:#2c0819;--stone:#f4e8d3;--stone-2:#e9d8bb;--paper:#fbf5ea;--gold:#efb04a;--juniper:#1d4d45;--ink:#2f1420;--muted:#6b4c55;
+--display:"Caprasimo",Georgia,serif;--body:"Alegreya Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.16rem/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:20px}
+.ribbon{background:var(--gold);color:var(--night);text-align:center;font:700 .95rem/1.35 var(--body);padding:.55rem 16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.05}
+p{margin:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--stone);background:linear-gradient(180deg,var(--night),var(--garnet) 60%,var(--garnet-2))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.4rem;padding-block:1.3rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.35rem/1 var(--display)}
+.brand svg{width:46px;height:46px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:.2rem}
+.links a{text-decoration:none;font-weight:700;font-size:1.08rem;line-height:1;padding:.75rem .85rem;border-bottom:3px solid transparent}
+.links a:hover{border-color:rgba(244,232,211,.4)}
+.links a[aria-current]{border-color:var(--gold);color:var(--gold)}
+.home-hero{padding-block:clamp(3rem,8vw,6.5rem) clamp(4rem,9vw,7.5rem);max-width:600px}
+h1{font-size:clamp(2.9rem,7.2vw,5.3rem);line-height:.98}
+.lede{font-size:1.32rem;line-height:1.45;margin:1.5rem 0 2rem;max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.5rem;border-radius:999px;font:800 1.12rem/1.1 var(--body);text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:var(--night)}.gold:hover{background:#ffc566}
+.line{border:2px solid currentColor}.line:hover{background:rgba(244,232,211,.12)}
+.sub-hero{padding-block:2.6rem 4.2rem}
+.sub-hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+
+section{padding-block:clamp(3.6rem,8vw,6rem)}
+.intro{color:var(--muted);max-width:56ch;margin-top:1rem;font-size:1.22rem}
+
+/* vehicle picker */
+.picker{margin-top:2.4rem;display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--stone);border-radius:26px;overflow:hidden}
+.tabs{display:flex;flex-direction:column;background:var(--stone-2)}
+.tabs button{display:flex;align-items:center;gap:.9rem;flex:1;min-height:76px;border:0;background:none;color:var(--ink);text-align:left;font:800 1.18rem/1.1 var(--body);padding:.8rem 1.3rem;cursor:pointer}
+.tabs svg{width:44px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:hover{background:rgba(74,15,42,.08)}
+.tabs button[aria-selected=true]{background:var(--garnet);color:var(--stone)}
+.tabs button[aria-selected=true] svg{color:var(--gold)}
+.tabs button:focus-visible{outline-offset:-5px}
+.panel{padding:clamp(1.5rem,4vw,2.8rem)}
+.panel h3{font-size:1.8rem;line-height:1.1;margin-bottom:1.2rem}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem}
+.levels b{display:block;font-weight:800;font-size:1.2rem;color:var(--garnet)}
+.levels p{color:var(--muted);line-height:1.4}
+.ticks{list-style:none;margin:0;padding:0;columns:2;column-gap:2rem}
+.ticks li{break-inside:avoid;padding:.55rem 0 .55rem 1.9rem;position:relative;font-weight:500;font-size:1.2rem;line-height:1.3}
+.ticks li::before{content:"";position:absolute;left:0;top:.85em;width:1rem;height:1rem;border-radius:50%;background:var(--gold);box-shadow:inset -3px -3px 0 rgba(74,15,42,.22)}
+.note{margin-top:1.5rem;color:var(--muted);font-size:1.08rem}
+
+/* how */
+.how{background:var(--juniper);color:var(--stone)}
+.how ol{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}
+.how li h3{font-size:1.5rem;line-height:1.15;margin-bottom:.5rem;color:var(--gold)}
+
+/* hours + area */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.4rem,6vw,5rem)}
+.two>*{min-width:0}
+table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:1.2rem;font-variant-numeric:tabular-nums}
+th,td{padding:.62rem 0;border-bottom:1px solid var(--stone-2);text-align:left;font-weight:500}
+td{text-align:right}
+tr.today th,tr.today td{font-weight:800;color:var(--garnet)}
+tr.off td{color:var(--muted)}
+.area p{margin-top:1.1rem;font-size:1.22rem}
+
+.call{background:var(--garnet);color:var(--stone)}
+.call .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:2rem}
+.big{display:block;font:400 clamp(2.3rem,7vw,4.6rem)/1.05 var(--display);color:var(--gold);text-decoration:none;margin-top:.7rem;white-space:nowrap}
+
+/* soon */
+.soon>*{max-width:680px}
+.soon svg{width:150px;height:auto;margin-bottom:1.6rem;display:block}
+.soon .ctas{margin-top:2rem}
+.dark-line{color:var(--garnet)}.dark-line:hover{background:rgba(74,15,42,.08)}
+
+dl{margin:1.6rem 0 0}
+dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--stone-2)}
+dt{color:var(--muted);font-weight:700}
+dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+dd a{color:var(--garnet);font-weight:800;text-underline-offset:3px}
+
+footer{background:var(--night);color:var(--stone-2);padding-block:2rem;font-size:1.05rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+
+@media(max-width:820px){
+.home-hero{padding-block:2.2rem 330px}
+.picker{grid-template-columns:minmax(0,1fr)}
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tabs button{min-height:62px;padding:.7rem 1rem;font-size:1.08rem;gap:.6rem}
+.tabs button:first-child{grid-column:1/-1}
+.how ol,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+.levels{grid-template-columns:minmax(0,1fr)}.ticks{columns:1}
+dl div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+.links{width:100%;justify-content:space-between}.links a{padding-inline:.3rem}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Dillard Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+
+<header class="hero">
+  <canvas id="creek" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="18" fill="#efb04a"/><path d="M8 17c10 4 21-3 32 1M7 25c11 4 23-3 34 0" fill="none" stroke="#4a0f2a" stroke-width="2.4" stroke-linecap="round"/><path d="M2 35c7-6 13 5 22 0s15 5 22 0M6 42c6-4 11 4 18 0s12 4 18 0" fill="none" stroke="#f4e8d3" stroke-width="3" stroke-linecap="round"/></svg>
+        Dillard Detailing
+      </a>
+      <div class="links">
+        <a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+    <div class="home-hero" id="hero-home">
+      <h1>Wheels, wakes and open road.</h1>
+      <p class="lede">Full service mobile detailing for cars, trucks, motorcycles, boats and RVs. Based in Round Rock. We travel to you across Central Texas.</p>
+      <div class="ctas">
+        <a class="btn gold" href="https://square.site/book/8XDSWEFMGA8CM/dillard-detailing-round-rock-tx" target="_blank" rel="noopener">Book online</a>
+        <a class="btn line" href="tel:+15124848191">Call (512) 484-8191</a>
+      </div>
+    </div>
+    <div class="sub-hero" id="hero-sub" hidden><h1 id="sub-title">Our work</h1></div>
+  </div>
+</header>
+
+<main>
+<div id="view-home">
+  <section>
+    <div class="wrap">
+      <h2>What are we cleaning?</h2>
+      <p class="intro">Pick what you drive, ride, tow or float to see what goes into the detail.</p>
+      <div class="picker">
+        <div class="tabs" role="tablist" aria-label="Vehicle type">
+          <button role="tab" id="t-car" aria-controls="p-car" aria-selected="true"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M3 21v-6l7-2 6-7h13l6 7 6 2v6h-4M12 21h19"/><circle cx="9" cy="22" r="3.6"/><circle cx="34" cy="22" r="3.6"/><path d="M12 13h21M22 6v7"/></svg>Car or small SUV</button>
+          <button role="tab" id="t-truck" aria-controls="p-truck" aria-selected="false" tabindex="-1"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M5 21H2V11h18V5h11l5 7 6 2v7h-3M13 21h17M20 11h15"/><circle cx="9" cy="22" r="3.8"/><circle cx="34" cy="22" r="3.8"/></svg>Truck, SUV or minivan</button>
+          <button role="tab" id="t-moto" aria-controls="p-moto" aria-selected="false" tabindex="-1"><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="9" cy="21" r="6"/><circle cx="35" cy="21" r="6"/><path d="M9 21l7-9h11l-5 9H9M27 12l-3-6h5M27 12l8 9M8 10h9"/></svg>Motorcycle</button>
+          <button role="tab" id="t-boat" aria-controls="p-boat" aria-selected="false" tabindex="-1"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M3 14h38c-2 5-5 8-9 8H9c-3 0-5-4-6-8zM14 14l4-8h8M22 6v8M2 27c5-3 8 2 13 0s8 2 13 0 8 2 13 0"/></svg>Boat</button>
+          <button role="tab" id="t-rv" aria-controls="p-rv" aria-selected="false" tabindex="-1"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M6 23H2V4h30l5 9 5 2v8h-4M14 23h16M7 9h8v5H7zM20 23V9h6v14M32 13h5"/><circle cx="10" cy="23" r="3.6"/><circle cx="34" cy="23" r="3.6"/></svg>RV</button>
+        </div>
+        <div>
+          <div class="panel" role="tabpanel" id="p-car" aria-labelledby="t-car" tabindex="0">
+            <h3>Cars and small SUVs</h3>
+            <div class="levels">
+              <div><b>Basic wash</b><p>Wash, vacuum, windows, tire shine, rims and tires.</p></div>
+              <div><b>Full detail</b><p>Interior and exterior together, in Standard or Ultimate.</p></div>
+              <div><b>Interior Standard</b><p>Vacuum, shampooed carpets and seats, vents, cup holders, door panels and seat belts.</p></div>
+              <div><b>Interior Ultimate</b><p>Everything in Standard, plus the roof liner and leather conditioning for the seats.</p></div>
+              <div><b>Exterior Standard</b><p>Windows, door jambs, tire shine, rims and tires, and hand wax.</p></div>
+              <div><b>Exterior Ultimate</b><p>Standard with a high quality wax, plus engine and undercarriage cleaning.</p></div>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-truck" aria-labelledby="t-truck" tabindex="0" hidden>
+            <h3>Trucks, bigger SUVs and minivans</h3>
+            <ul class="ticks"><li>Basic wash</li><li>Interior Standard</li><li>Interior Ultimate</li><li>Exterior Standard</li><li>Exterior Ultimate</li><li>Full Detail Standard</li><li>Full Detail Ultimate</li></ul>
+            <p class="note">Same choice of levels as a car, set up for a larger vehicle. Ask what each one includes for yours.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="p-moto" aria-labelledby="t-moto" tabindex="0" hidden>
+            <h3>Motorcycles</h3>
+            <ul class="ticks"><li>Hand wash and dry</li><li>Tire shine</li><li>Rims and tires cleaned</li></ul>
+            <p class="note">Extra gear, bags or a special request? Bring it up in your free consultation.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="p-boat" aria-labelledby="t-boat" tabindex="0" hidden>
+            <h3>Boats</h3>
+            <ul class="ticks"><li>Hand wash and dry</li><li>Carpet vacuumed</li><li>Windows cleaned</li><li>Vents and cup holders</li><li>Door panels and jambs</li><li>Belts and fixtures</li></ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p-rv" aria-labelledby="t-rv" tabindex="0" hidden>
+            <h3>RVs</h3>
+            <ul class="ticks"><li>Hand wash and dry</li><li>Carpet vacuumed</li><li>Windows cleaned</li><li>Vents and cup holders</li><li>Door panels and jambs</li><li>Seat belts and fixtures</li><li>Tire shine</li><li>Rims and tires cleaned</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>From first call to clean</h2>
+      <ol>
+        <li><h3>1. Talk it through</h3><p>Start with a free consultation about your make and model, special requests and the details that matter to you.</p></li>
+        <li><h3>2. Pick a time</h3><p>Book online or by phone, Monday through Saturday.</p></li>
+        <li><h3>3. We travel to you</h3><p>The detail happens at your location in Central Texas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours" aria-label="Business hours"><tbody>
+          <tr data-d="1"><th scope="row">Monday</th><td>8 AM to 7 PM</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>8 AM to 7 PM</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>8 AM to 7 PM</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>8 AM to 7 PM</td></tr><tr data-d="5"><th scope="row">Friday</th><td>8 AM to 7 PM</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>8 AM to 7 PM</td></tr><tr data-d="0" class="off"><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody></table>
+      </div>
+      <div class="area">
+        <h2>Round Rock and Central Texas</h2>
+        <p>Dillard Detailing is based in Round Rock and travels to customers in Central Texas.</p>
+        <p>Boat on a trailer? RV in storage? Call and tell us where it is, and we'll let you know if we can get there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="call">
+    <div class="wrap">
+      <div><h2>Ready for a detail?</h2><a class="big" href="tel:+15124848191">(512) 484-8191</a></div>
+      <div class="ctas"><a class="btn gold" href="https://square.site/book/8XDSWEFMGA8CM/dillard-detailing-round-rock-tx" target="_blank" rel="noopener">Book online</a><a class="btn line" href="#contact">All contact details</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-work" hidden>
+  <section><div class="wrap soon">
+    <svg viewBox="0 0 150 90" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="4"><circle cx="75" cy="42" r="34" fill="#efb04a"/><path d="M44 34c20 8 42-6 62 1M42 50c22 8 46-6 66 0" stroke="#4a0f2a"/><path d="M5 70c18-12 32 9 52 0s34 9 50 0 24 6 38 0M22 84c14-8 26 7 42 0s28 7 42 0 14 3 22 0" stroke="#1d4d45"/></svg>
+    <h2>Coming soon: before and after</h2>
+    <p class="intro">A gallery of cars, trucks, bikes, boats and RVs detailed around Round Rock and Central Texas is on the way.</p>
+    <div class="ctas"><a class="btn gold" href="#contact">Get in touch</a></div>
+  </div></section>
+</div>
+
+<div id="view-pricing" hidden>
+  <section><div class="wrap soon">
+    <svg viewBox="0 0 150 90" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M18 12h78l34 33-34 33H18z" fill="#efb04a" stroke="#4a0f2a"/><circle cx="100" cy="45" r="6" fill="#fbf5ea" stroke="#4a0f2a"/><path d="M34 34h42M34 48h42M34 62h26" stroke="#4a0f2a"/></svg>
+    <h2>Coming soon: packages and pricing</h2>
+    <p class="intro">Until the full menu is posted here, call or text for a quote. Have your make, model and size handy.</p>
+    <div class="ctas"><a class="btn gold" href="tel:+15124848191">Call (512) 484-8191</a><a class="btn line dark-line" href="sms:+15124848191">Send a text</a></div>
+  </div></section>
+</div>
+
+<div id="view-contact" hidden>
+  <section><div class="wrap two">
+    <div>
+      <h2>Reach Dillard Detailing</h2>
+      <dl>
+        <div><dt>Phone</dt><dd><a href="tel:+15124848191">(512) 484-8191</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@dillarddetailing.com">info@dillarddetailing.com</a></dd></div>
+        <div><dt>Book online</dt><dd><a href="https://square.site/book/8XDSWEFMGA8CM/dillard-detailing-round-rock-tx" target="_blank" rel="noopener">Square booking page</a></dd></div>
+        <div><dt>Book with</dt><dd>Lawrence Dillard</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/dillarddetailingtx" target="_blank" rel="noopener">dillarddetailingtx</a></dd></div>
+        <div><dt>Mail</dt><dd>PO Box 1875, Round Rock, TX 78681</dd></div>
+        <div><dt>Service area</dt><dd>Round Rock and Central Texas. We travel to your location.</dd></div>
+        <div><dt>We detail</dt><dd>Cars, trucks, SUVs, minivans, motorcycles, boats and RVs</dd></div>
+      </dl>
+    </div>
+    <div><h2>Hours</h2><div id="hours-copy"></div></div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>Dillard Detailing, Round Rock, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+$('#hours-copy').appendChild($('.hours').cloneNode(true));
+var day=new Date().getDay();all('tr[data-d="'+day+'"]').forEach(function(r){r.classList.add('today')});
+
+// tabs
+var tabs=all('[role=tab]');
+function pick(t,f){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});
+b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],1)}})});
+
+// Creek: streamlines of ideal flow around a round rock.
+var c=$('#creek'),x=c.getContext('2d'),W,H,lines=[],rock,home=true,raf=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function build(){
+  var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  var small=W<=820,R=!home?Math.min(H*.2,52):small?Math.min(W*.27,112):Math.min(W*.15,H*.27,205);
+  rock={x:!home?W*(small?.82:.78):small?W*.6:Math.min(W*.76,W/2+350),y:!home?H-R*1.25:small?H-178:H*.56,R:R};
+  lines=[];var gap=small?15:19,top=!home?H*.5:small?H-345:0;
+  for(var y0=top-gap/2;y0<H+gap;y0+=gap){
+    var k=y0-rock.y;if(Math.abs(k)<.5)k=.5;
+    var p=[],yy=k;
+    for(var px=-20;px<=W+20;px+=6){
+      var X=px-rock.x;
+      // solve psi = y(1-R^2/r^2) = k by Newton from the previous point
+      for(var n=0;n<6;n++){var q=X*X+yy*yy,f=yy*(1-R*R/q)-k,g=1-R*R/q+2*R*R*yy*yy/(q*q);yy-=f/g}
+      var s=k<0?-1:1,m=Math.sqrt(Math.max(0,(R+1)*(R+1)-X*X));if(yy*s<m)yy=s*m+s*.5;
+      var far=Math.min(1,Math.max(0,(Math.hypot(X,yy)-R)/(R*1.6)));
+      p.push([px,rock.y+yy+far*Math.sin(px*.008+y0*.011)*9]);
+    }
+    lines.push({p:p,o:Math.random()*400,v:.35+Math.random()*.55,w:Math.random()<.22,top:small&&home?Math.max(0,Math.min(1,(y0-top)/90)):home?Math.max(0,Math.min(1,(y0-70)/90)):1});
+  }
+}
+function path(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1])}
+function draw(t){
+  x.clearRect(0,0,W,H);x.lineCap='round';
+  var wide=W>820||!home,g=x.createLinearGradient(0,0,W,0),h=x.createLinearGradient(0,0,W,0);
+  g.addColorStop(0,'rgba(244,232,211,'+(wide?.03:.2)+')');g.addColorStop(wide?.5:.3,'rgba(244,232,211,'+(wide?.08:.24)+')');g.addColorStop(1,'rgba(244,232,211,.34)');
+  h.addColorStop(0,'rgba(239,176,74,'+(wide?0:.7)+')');h.addColorStop(wide?.52:.3,'rgba(239,176,74,'+(wide?.12:.85)+')');h.addColorStop(wide?.7:1,'rgba(255,196,102,.95)');
+  lines.forEach(function(l){
+    x.globalAlpha=l.top;path(l.p);x.setLineDash([]);x.lineWidth=1.2;x.strokeStyle=g;x.stroke();
+    x.setLineDash(l.w?[90,330]:[26,394]);x.lineDashOffset=-(l.o+t*.06*l.v);x.lineWidth=l.w?3:2;x.strokeStyle=h;x.stroke();
+  });
+  x.globalAlpha=1;x.setLineDash([]);
+  var R=rock.R,s=x.createRadialGradient(rock.x-R*.4,rock.y-R*.45,R*.1,rock.x,rock.y,R);
+  s.addColorStop(0,'#ffe2a6');s.addColorStop(.5,'#efb04a');s.addColorStop(1,'#b8662f');
+  x.save();x.beginPath();x.arc(rock.x,rock.y,R-3,0,7);x.fillStyle=s;x.fill();x.clip();
+  x.strokeStyle='rgba(74,15,42,.55)';x.lineWidth=Math.max(1.5,R*.016);
+  for(var i=-4;i<=4;i++){x.beginPath();for(var a=-R;a<=R;a+=6){var yy=rock.y+i*R*.21+Math.sin(a/R*2.6+i*.8)*R*.055;a===-R?x.moveTo(rock.x+a,yy):x.lineTo(rock.x+a,yy)}x.stroke()}
+  x.restore();
+}
+function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+function start(){cancelAnimationFrame(raf);build();if(still)draw(0);else raf=requestAnimationFrame(loop)}
+
+var names={work:'Our work',pricing:'Pricing',contact:'Contact'},first=true;
+function route(){
+  var v=location.hash.slice(1);if(!names[v])v='home';home=v==='home';
+  ['home','work','pricing','contact'].forEach(function(k){$('#view-'+k).hidden=k!==v});
+  $('#hero-home').hidden=!home;$('#hero-sub').hidden=home;if(!home)$('#sub-title').textContent=names[v];
+  all('[data-nav]').forEach(function(a){a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!first)scrollTo(0,0);first=false;start();
+}
+addEventListener('hashchange',route);route();
+new ResizeObserver(function(){var r=c.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)start()}).observe($('.hero'));
+})();
+</script>
+</body>
+</html>
