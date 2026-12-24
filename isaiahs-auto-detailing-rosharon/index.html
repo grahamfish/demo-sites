@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Isaiah's Auto Detailing | Mobile detailing in Rosharon, TX</title>
+<meta name="description" content="Mobile paint correction, ceramic coatings, interior and exterior detailing from Rosharon, TX, across Houston and surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Look: oxblood car paint under an inspection light, foam-pad yellow, cool shop-grey page. */
+:root{--paint:#6f0f1f;--paint-deep:#27060d;--pad:#f4c531;--page:#e9ecee;--card:#fff;--ink:#1d1215;--soft:#5b5055;--rule:#cdd2d6;--display:"Krona One","Arial Black",sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pad);outline-offset:3px}
+main :focus-visible{outline-color:var(--paint)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+p{margin:0}
+.ribbon{background:var(--pad);color:var(--ink);font-weight:600;font-size:.85rem;line-height:1.35;text-align:center;padding:.55rem 0}
+
+header{background:var(--paint-deep);color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font:400 1.05rem/1.15 var(--display);display:block}
+.brand small{font:500 .82rem/1.2 var(--body);color:#dcb9bf}
+nav{display:flex;gap:.2rem}
+nav a{text-decoration:none;font-weight:600;font-size:.98rem;padding:.65rem .8rem;border-bottom:3px solid transparent;color:#efd9dc}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;border-color:var(--pad)}
+
+/* Hero: full-bleed paint panel */
+.panel{position:relative;overflow:hidden;color:#fff;background:var(--paint);min-height:600px;display:flex;align-items:flex-end}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel .copy{position:relative;width:100%;padding-block:3rem 2rem;pointer-events:none}
+.panel .copy a,.panel .copy input{pointer-events:auto}
+h1{font-size:clamp(1.85rem,5.1vw,3.9rem);line-height:1.1;max-width:15ch}
+.lede{font-size:1.15rem;max-width:44ch;margin:1.1rem 0 1.6rem;color:#fbecee}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:.7rem 1.35rem;font-weight:700;text-decoration:none;border-radius:3px;background:var(--pad);color:var(--ink);transition:background .2s}
+.btn:hover{background:#ffd95c}
+.btn.alt{background:rgba(39,6,13,.6);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
+.btn.alt:hover{background:var(--paint-deep)}
+.buff{margin-top:2.4rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;font-size:.92rem;font-weight:600}
+.buff input{width:100%;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize}
+.buff input::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+.buff input::-moz-range-track{height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+.buff input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;background:radial-gradient(circle,var(--paint-deep) 0 18%,var(--pad) 20%);border:0}
+.buff input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,var(--paint-deep) 0 18%,var(--pad) 20%);border:0}
+.buff small{grid-column:1/-1;font-weight:400;color:#f0d6da}
+
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+h2{font-size:clamp(1.45rem,3.3vw,2.3rem);line-height:1.2}
+.sub{color:var(--soft);max-width:56ch;margin-top:.9rem}
+.svc{margin-top:2.5rem;border-top:2px solid var(--ink)}
+.svc article{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.25fr);gap:1.5rem 2rem;align-items:center;padding-block:1.4rem;border-bottom:1px solid var(--rule)}
+.svc h3{font-size:1.2rem;line-height:1.3}
+.svc p{color:var(--soft)}
+.chip{height:72px;border-radius:3px;overflow:hidden;background:var(--paint)}
+.chip svg{display:block;width:100%;height:100%}
+
+.how{background:var(--card)}
+.how .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3rem}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:3.2rem 1fr;padding-block:1.2rem;border-top:1px solid var(--rule)}
+ol li:first-child{border:0;padding-top:0}
+ol li::before{content:counter(n);font:400 1.7rem/1.2 var(--display);color:var(--paint)}
+ol b{display:block;font-size:1.15rem}
+ol span{color:var(--soft)}
+
+.where .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.where p{margin-top:1rem;color:var(--soft);max-width:44ch}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}
+th,td{padding:.7rem 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
+td{text-align:right}
+.today th,.today td{font-weight:700;color:var(--paint)}
+
+.end{background:var(--paint);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.8rem}
+.num{display:inline-block;font:400 clamp(1.6rem,5.4vw,3rem)/1.2 var(--display);text-decoration:none;margin-top:.5rem}
+
+.soon{min-height:56vh;display:grid;align-content:center}
+.soon .tag{display:inline-block;justify-self:start;background:var(--pad);font-weight:700;padding:.3rem .8rem;border-radius:3px;margin-bottom:1.2rem}
+.soon h1,.contact h1{font-size:clamp(1.7rem,4.6vw,3.2rem)}
+.soon .sub{margin-bottom:1.8rem}
+.contact .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3.5rem;margin-top:2.5rem}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding-block:.95rem;border-bottom:1px solid var(--rule)}
+dt{color:var(--soft)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+dd a{color:var(--paint);text-underline-offset:3px}
+footer{background:var(--paint-deep);color:#e4c9ce;font-size:.92rem;padding-block:1.6rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+@media(max-width:760px){
+ .how .wrap,.where .wrap,.contact .cols{grid-template-columns:minmax(0,1fr);gap:2.2rem}
+ .svc article{grid-template-columns:76px minmax(0,1fr);gap:.4rem 1.1rem}
+ .svc p{grid-column:2}.svc .chip{grid-row:1/3;height:100%;min-height:76px}
+ nav{width:100%;justify-content:space-between}nav a{padding-inline:.35rem}
+ .panel{min-height:620px}
+ dl div{grid-template-columns:1fr;gap:.1rem}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap">Website preview made for Isaiah's Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f4c531"/><path d="M24 5a19 19 0 0 1 19 19M24 43A19 19 0 0 1 5 24" fill="none" stroke="#6f0f1f" stroke-width="3" stroke-linecap="round"/><path d="M18 13h12v5h-3v12h3v5H18v-5h3V18h-3z" fill="#27060d"/></svg>
+      <span><b>Isaiah's</b><small>Auto Detailing</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<div data-view="home">
+  <div class="panel">
+    <canvas id="paint" aria-hidden="true"></canvas>
+    <div class="wrap copy">
+      <h1>Swirls out. Gloss back.</h1>
+      <p class="lede">Mobile paint correction, ceramic coatings and full detailing. Based in Rosharon, coming to you across Houston and surrounding areas.</p>
+      <div class="ctas"><a class="btn" href="tel:+18329290631">Call (832) 929-0631</a><a class="btn alt" href="sms:+18329290631">Send a text</a></div>
+      <div class="buff"><label for="pad">Swirled</label><input id="pad" type="range" min="0" max="100" value="50" aria-label="Drag to polish the paint illustration"><span>Corrected</span><small>Drag the pad to polish the panel. Illustration only, not a customer's car.</small></div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2>What we detail</h2>
+    <p class="sub">Pick one, or ask about combining them.</p>
+    <div class="svc">
+      <article><div class="chip"><svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".5"><path d="M10 40a26 26 0 0 1 26-26M16 44a22 22 0 0 0 20 18M24 36a13 13 0 0 1 13-12M4 26a36 36 0 0 1 18-20M28 46a13 13 0 0 0 14 3"/></g><path d="M60 0h60v72H60z" fill="#8d1529"/><path d="M78 0h12L72 72H60z" fill="#fff" fill-opacity=".45"/></svg></div><h3>Paint correction</h3><p>Machine polishing to reduce swirls and light scratches in the clear coat.</p></article>
+      <article><div class="chip"><svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".75"><circle cx="26" cy="24" r="10"/><circle cx="58" cy="46" r="14"/><circle cx="90" cy="22" r="8"/><circle cx="98" cy="54" r="6"/><circle cx="22" cy="56" r="5"/><circle cx="60" cy="14" r="5"/></g></svg></div><h3>Ceramic coatings</h3><p>A protective layer over clean, prepped paint that helps water bead and roll off.</p></article>
+      <article><div class="chip" style="background:#3a3236"><svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#f4c531" stroke-width="1.6" stroke-dasharray="5 4"><path d="M0 18q60 14 120 0M0 54q60-14 120 0M40 0v72M80 0v72"/></g></svg></div><h3>Interior detail</h3><p>Seats, carpets, dash and the places crumbs hide, cleaned at your home or work.</p></article>
+      <article><div class="chip" style="background:#8f9ba3"><svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="70" r="50" fill="#1d1215"/><circle cx="60" cy="70" r="34" fill="#d5dbdf"/><g stroke="#1d1215" stroke-width="5"><path d="M60 70V38M60 70L32 52M60 70l28-18"/></g></svg></div><h3>Exterior detail</h3><p>Paint, wheels and glass washed and brought back to a clean finish.</p></article>
+    </div>
+  </div></section>
+
+  <section class="how"><div class="wrap">
+    <div><h2>You stay put. The detail comes to you.</h2></div>
+    <ol>
+      <li><div><b>Call or text</b><span>Share your vehicle, where it's parked and what bothers you about it.</span></div></li>
+      <li><div><b>Agree on the job</b><span>Get a quote and settle on a day that works.</span></div></li>
+      <li><div><b>Get it detailed on site</b><span>The work happens where your vehicle is. No drop-off.</span></div></li>
+    </ol>
+  </div></section>
+
+  <section class="where"><div class="wrap">
+    <div><h2>Rosharon and around Houston</h2><p>Based in Rosharon, TX, with mobile detailing throughout Houston and surrounding areas. Not sure if you're in range? Send your ZIP code and ask.</p></div>
+    <div><h2>Hours</h2><table class="hrs"></table></div>
+  </div></section>
+
+  <section class="end"><div class="wrap">
+    <div><h2>Ready for a cleaner car?</h2><a class="num" href="tel:+18329290631">(832) 929-0631</a></div>
+    <a class="btn" href="#contact">See contact details</a>
+  </div></section>
+</div>
+
+<div data-view="work" hidden><section class="soon wrap">
+  <span class="tag">Coming soon</span><h1>Before and after gallery</h1>
+  <p class="sub">Photos of real jobs will go here: corrected paint, coated panels and cleaned interiors.</p>
+  <div class="ctas"><a class="btn" href="sms:+18329290631">Text to ask about recent work</a></div>
+</section></div>
+
+<div data-view="pricing" hidden><section class="soon wrap">
+  <span class="tag">Coming soon</span><h1>Packages and prices</h1>
+  <p class="sub">A full price list is on the way. For now, call or text with your vehicle and the service you want for a quote.</p>
+  <div class="ctas"><a class="btn" href="tel:+18329290631">Call (832) 929-0631</a></div>
+</section></div>
+
+<div data-view="contact" hidden><section class="contact"><div class="wrap">
+  <h1>Get in touch</h1><p class="sub">Call or text with your vehicle, your area and what you'd like done.</p>
+  <div class="cols">
+    <dl>
+      <div><dt>Phone</dt><dd><a href="tel:+18329290631">(832) 929-0631</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:Isaiahmaciel17@gmail.com">Isaiahmaciel17@gmail.com</a></dd></div>
+      <div><dt>Based in</dt><dd>Rosharon, TX</dd></div>
+      <div><dt>Service area</dt><dd>Houston and surrounding areas, mobile service</dd></div>
+      <div><dt>Services</dt><dd>Paint correction, ceramic coatings, interior detail, exterior detail</dd></div>
+      <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/isaiahs-auto-detailing-rosharon-tx/" target="_blank" rel="noopener">Isaiah's auto detailing on Nextdoor</a></dd></div>
+    </dl>
+    <div><h2>Hours</h2><table class="hrs"></table></div>
+  </div>
+</div></section></div>
+</main>
+<footer><div class="wrap"><span>Isaiah's Auto Detailing, Rosharon, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<script>
+(function(){
+  var days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],t=(new Date().getDay()+6)%7;
+  document.querySelectorAll('.hrs').forEach(function(el){el.innerHTML=days.map(function(d,i){return '<tr'+(i===t?' class="today"':'')+'><th scope="row">'+d+'</th><td>'+(i<5?'8 AM':'9 AM')+' to 7 PM</td></tr>'}).join('')});
+
+  var cv=document.getElementById('paint'),c=cv.getContext('2d'),pad=document.getElementById('pad'),W,H,lx,ly,marks=[],spin=0;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var i=0;i<900;i++)marks.push([rnd(),rnd()*6.283,.05+rnd()*.3,.12+rnd()*.5,.5+rnd()*.9]);
+  function size(){var r=cv.getBoundingClientRect();if(!r.width)return;var d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}
+  function draw(){
+    if(!W)return;
+    var b=pad.getBoundingClientRect(),x=b.left-cv.getBoundingClientRect().left+16+(b.width-32)*pad.value/100;lx=W*(W<700?.36:.64);ly=H*(W<700?.2:.34);var R=Math.max(W*.42,300);
+    var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#8a1529');g.addColorStop(.55,'#6f0f1f');g.addColorStop(1,'#2f0710');c.fillStyle=g;c.fillRect(0,0,W,H);
+    // corrected side: crisp inspection lamp reflection
+    c.save();c.beginPath();c.rect(0,0,x,H);c.clip();
+    g=c.createRadialGradient(lx,ly,0,lx,ly,R*.9);g.addColorStop(0,'rgba(255,190,190,.55)');g.addColorStop(.35,'rgba(230,60,85,.3)');g.addColorStop(1,'rgba(230,60,85,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.fillStyle='#fff';for(var k=-1;k<2;k++){c.beginPath();c.ellipse(lx+k*30,ly,11,24,.25,0,7);c.fill()}
+    c.restore();
+    // swirled side: hazy glare plus circular scratches around the lamp
+    c.save();c.beginPath();c.rect(x,0,W-x,H);c.clip();
+    c.fillStyle='rgba(190,170,175,.16)';c.fillRect(0,0,W,H);
+    g=c.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,'rgba(255,240,240,.75)');g.addColorStop(.25,'rgba(240,190,195,.32)');g.addColorStop(1,'rgba(240,190,195,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    marks.forEach(function(m){var r=14+Math.pow(m[0],.8)*R*1.15;c.strokeStyle='rgba(255,238,238,'+m[3]*(1-m[0]*.75)+')';c.lineWidth=m[4];c.beginPath();c.arc(lx,ly,r,m[1],m[1]+m[2]);c.stroke()});
+    c.restore();
+    // foam pad riding the edge
+    var pr=W<700?38:58,py=ly;c.save();c.translate(x,py);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.arc(5,8,pr,0,7);c.fill();c.fillStyle='#f4c531';c.beginPath();c.arc(0,0,pr,0,7);c.fill();
+    c.rotate(spin);c.strokeStyle='#cf9f14';c.lineWidth=3;for(k=0;k<8;k++){c.rotate(Math.PI/4);c.beginPath();c.moveTo(pr*.42,0);c.quadraticCurveTo(pr*.7,8,pr*.9,0);c.stroke()}
+    c.fillStyle='#27060d';c.beginPath();c.arc(0,0,pr*.24,0,7);c.fill();c.restore();
+    // keep copy readable
+    g=c.createLinearGradient(0,H*(W<700?.25:.3),0,H);g.addColorStop(0,'rgba(39,6,13,0)');g.addColorStop(.45,'rgba(39,6,13,.68)');g.addColorStop(1,'rgba(39,6,13,.88)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  }
+  var touched=false;
+  pad.addEventListener('input',function(){touched=true;spin=pad.value/6;draw()});
+  addEventListener('resize',size);
+  if(!still){pad.value=4;var s=null;requestAnimationFrame(function f(n){if(touched)return;s=s||n;var p=Math.min((n-s)/2600,1),e=1-Math.pow(1-p,3);pad.value=4+e*(innerWidth<700?74:82);spin=e*14;draw();if(p<1)requestAnimationFrame(f)})}
+  else pad.value=84;
+
+  var names={home:"Isaiah's Auto Detailing | Mobile detailing in Rosharon, TX",work:"Work | Isaiah's Auto Detailing",pricing:"Pricing | Isaiah's Auto Detailing",contact:"Contact | Isaiah's Auto Detailing"};
+  function route(){var v=location.hash.slice(1);if(!names[v])v='home';
+    document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.dataset.view!==v});
+    document.querySelectorAll('nav a').forEach(function(a){a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    document.title=names[v];scrollTo(0,0);if(v==='home')size()}
+  addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

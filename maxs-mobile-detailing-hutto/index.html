@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Max's Mobile Detailing | Hutto, TX</title>
+<meta name="description" content="Max comes to your driveway in Hutto, TX and details your vehicle, so you don't have to leave the house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--sky:#bfe3de;--sky2:#e9f4ec;--pine:#12372f;--pine2:#1c5044;--red:#c93a22;--butter:#ffd15c;--paper:#fbf8ef;--muted:#4c645d;--line:#d5ddd0;--d:"Bowlby One",Impact,sans-serif;--b:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--pine);font:400 1.06rem/1.6 var(--b)}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+.ribbon{background:var(--pine);color:#fff;text-align:center;font-weight:600;font-size:.82rem;line-height:1.35;padding:.6rem 16px}
+header{background:var(--sky)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.8rem 1.5rem;flex-wrap:wrap;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.05rem/1.05 var(--d)}
+.brand svg{width:50px;height:50px;flex:none}
+.brand small{display:block;font:600 .82rem/1.4 var(--b)}
+nav{display:flex;gap:.3rem 1.3rem}
+nav a{text-decoration:none;font-weight:600;padding:.55rem 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--pine)}nav a[aria-current]{border-color:var(--red)}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.35rem,5.4vw,4.3rem);line-height:1.02}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.1}
+h3{font-size:1.2rem;line-height:1.2}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.9rem 1.35rem;border-radius:8px;border:2px solid var(--pine);line-height:1.2}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#a92d18;border-color:#a92d18}
+.btn.g:hover{background:var(--pine);color:#fff}
+/* hero */
+.hero{background:linear-gradient(var(--sky),var(--sky2));overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:2.5rem;align-items:end}
+.copy{padding-block:2.6rem 4rem;align-self:center}
+.copy p{font-size:1.2rem;max-width:36ch;margin:1.2rem 0 0}
+.scene{display:block;width:100%;height:auto;overflow:visible}
+.door{animation:up 2.2s cubic-bezier(.6,0,.2,1) .35s both}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-196px)}}
+.dust{animation:wipe 2.4s ease-in-out 2.3s both}
+@keyframes wipe{from{transform:translateX(0)}to{transform:translateX(470px)}}
+.mitt{animation:mitt 2.4s ease-in-out 2.3s both}
+@keyframes mitt{0%{transform:translate(0,0);opacity:0}6%{opacity:1}25%{transform:translate(105px,46px)}50%{transform:translate(210px,-20px)}75%{transform:translate(315px,46px)}94%{opacity:1}100%{transform:translate(420px,0);opacity:0}}
+.glint{transform-box:fill-box;transform-origin:center;animation:gl 3.6s ease-in-out 4.6s infinite both}
+.glint.b{animation-delay:5.6s}
+@keyframes gl{0%,60%,100%{transform:scale(0)}25%{transform:scale(1)}}
+/* the driveway */
+.drive{background:#c9ccc4;border-top:4px solid var(--pine)}
+.slabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.slabs>div{padding:2.6rem 2rem 2.8rem;border-left:3px solid #aeb3a9}
+.slabs>div:last-child{border-right:3px solid #aeb3a9}
+.slabs p{margin:.6rem 0 0}
+section{padding-block:5rem}
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem 4rem;align-items:start}
+.story blockquote{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.45;font-weight:500}
+.story cite{display:block;font-style:normal;font-size:1rem;color:var(--muted);margin-top:1rem}
+.hrs{background:var(--pine);color:#fff}
+.hrs .top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem 3rem;margin-bottom:2.2rem}
+.hrs .top p{margin:0;max-width:40ch;color:#cfe3da}
+.day{display:grid;grid-template-columns:10.5rem 1fr 11rem;gap:1.2rem;align-items:center;padding:.5rem 0}
+.day b{font-weight:600}.day span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.trk{height:20px;background:var(--pine2);border-radius:4px;overflow:hidden}
+.trk i{display:block;height:100%;background:var(--sky);border-radius:4px}
+.day.now b,.day.now span:last-child{color:var(--butter)}.day.now .trk i{background:var(--butter)}
+.area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 4rem;align-items:center}
+.area p{margin:1rem 0 0;max-width:48ch}
+.call{background:var(--butter);border-radius:14px;padding:2.2rem}
+.num{font:400 clamp(1.6rem,3.6vw,2.4rem)/1.1 var(--d);text-decoration:none;display:inline-block;margin-top:.8rem;white-space:nowrap}
+.call .btns{margin-top:1.2rem}
+/* sub pages */
+.sub{background:linear-gradient(var(--sky),var(--sky2));padding-block:2.6rem 3.4rem;border-bottom:4px solid var(--pine)}
+.sub p{margin:.9rem 0 0;font-size:1.15rem;max-width:52ch}
+.soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center}
+.soon p{max-width:46ch}
+.frame{aspect-ratio:4/3;border:3px solid var(--pine);border-radius:8px;background:repeating-linear-gradient(#fff 0 58px,#dfe6da 58px 62px);display:grid;place-items:center}
+.frame span{background:var(--red);color:#fff;font:400 1.4rem/1 var(--d);padding:1rem 1.3rem;border-radius:6px}
+.con{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3rem 4rem}
+dl{margin:0}dl>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted);font-weight:600}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ht{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}.ht td{padding:.6rem 0;border-bottom:1px solid var(--line)}.ht td+td{text-align:right}
+footer{background:var(--pine);color:#cfe3da;padding-block:1.8rem;font-size:.92rem;border-top:1px solid var(--pine2)}
+footer .w{display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap}
+@media(max-width:820px){
+.hg,.story,.area,.soon,.con{grid-template-columns:minmax(0,1fr)}
+.hg{gap:0}.copy{padding-block:1.6rem 1.8rem}.copy p{font-size:1.1rem}
+.slabs{grid-template-columns:1fr}.slabs>div{padding:1.6rem 0;border:0!important}.slabs>div+div{border-top:3px solid #aeb3a9!important}
+section{padding-block:3.5rem}
+.day{grid-template-columns:1fr auto;gap:.3rem 1rem}.day .trk{grid-column:1/-1;grid-row:2;height:12px}
+.soon{gap:2rem}}
+@media(max-width:420px){dl>div{grid-template-columns:1fr;gap:.1rem}.call{padding:1.6rem}}
+@media(prefers-reduced-motion:reduce){.door,.dust,.mitt,.glint{animation:none}.door{transform:translateY(-196px)}.dust,.mitt{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Max's Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="w bar">
+<a class="brand" href="#home" aria-label="Max's Mobile Detailing home">
+<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M3 22 25 4l22 18v24H3z" fill="#12372f"/><path d="M12 42V24l13 11 13-11v18" fill="none" stroke="#ffd15c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<span>Max's<small>Mobile Detailing</small></span></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div id="v-home">
+<div class="hero"><div class="w hg">
+<div class="copy"><h1>Your driveway is the detail shop.</h1>
+<p>Max comes to you in Hutto, TX and details your vehicle while you stay home.</p>
+<div class="btns"><a class="btn p" href="sms:+17372357752">Text Max</a><a class="btn g" href="tel:+17372357752">Call (737) 235-7752</a></div></div>
+<svg class="scene" viewBox="0 0 600 430" role="img" aria-label="Illustration of a garage door opening on a freshly cleaned car">
+<defs>
+<clipPath id="open"><rect x="70" y="190" width="460" height="196"/></clipPath>
+<clipPath id="car"><path id="carp" d="M92 338c0-26 8-38 34-43l52-9 46-41c10-9 20-13 34-13h92c18 0 30 5 42 17l36 37 48 9c22 4 32 16 32 38v12c0 6-4 10-10 10H102c-6 0-10-4-10-10z"/></clipPath>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee6a4d"/><stop offset=".5" stop-color="#c93a22"/><stop offset="1" stop-color="#8d2413"/></linearGradient>
+</defs>
+<path d="M0 430V150L300 12l300 138v280z" fill="#fbf8ef"/>
+<path d="M-14 160 300 14l314 146" fill="none" stroke="#12372f" stroke-width="20" stroke-linejoin="round"/>
+<g stroke="#dfe6da" stroke-width="3"><path d="M190 90h220M130 118h340M72 146h456"/></g>
+<rect x="56" y="176" width="488" height="214" fill="#12372f"/>
+<rect x="70" y="190" width="460" height="196" fill="#24584c"/>
+<g clip-path="url(#open)">
+<path d="M70 190h460v18H70z" fill="#ffd15c" opacity=".35"/>
+<path d="M96 232h58M96 262h58M446 232h58M446 262h58" stroke="#12372f" stroke-width="6"/>
+<rect x="102" y="214" width="16" height="16" fill="#bfe3de"/><rect x="124" y="210" width="12" height="20" fill="#ffd15c"/><rect x="458" y="244" width="22" height="16" fill="#bfe3de"/><rect x="484" y="212" width="14" height="18" fill="#fbf8ef"/>
+</g>
+<path d="M0 386h600v44H0z" fill="#c9ccc4"/><path d="M200 386l-26 44M400 386l26 44" stroke="#aeb3a9" stroke-width="3"/>
+<ellipse cx="298" cy="384" rx="222" ry="9" fill="#12372f" opacity=".35"/>
+<use href="#carp" fill="url(#pt)"/>
+<path d="M206 287l34-31c7-6 13-8 22-8h32v39zM306 248h42c12 0 20 3 28 11l27 28h-97z" fill="#12372f"/>
+<path d="M222 283l31-28h16l-28 28zM318 283V252h14v31z" fill="#bfe3de" opacity=".55"/>
+<path d="M112 316h376" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+<path d="M300 292v52" stroke="#8d2413" stroke-width="2.5"/><path d="M316 304h20M216 304h20" stroke="#fbf8ef" stroke-width="4" stroke-linecap="round"/>
+<path d="M474 306l24 5c5 2 7 6 7 12h-24z" fill="#fff3cf"/><path d="M94 322h16v14H92z" fill="#ffd15c"/>
+<g clip-path="url(#car)"><g class="dust"><rect x="88" y="225" width="430" height="140" fill="#8c7653" opacity=".82"/><g fill="#5e4c31" opacity=".6"><circle cx="150" cy="330" r="15"/><circle cx="182" cy="344" r="9"/><circle cx="260" cy="322" r="12"/><circle cx="340" cy="340" r="17"/><circle cx="430" cy="322" r="13"/><circle cx="466" cy="342" r="9"/><circle cx="310" cy="262" r="9"/></g></g></g>
+<g fill="#12372f"><circle cx="172" cy="354" r="32"/><circle cx="424" cy="354" r="32"/></g><g fill="#e4ebe6"><circle cx="172" cy="354" r="18"/><circle cx="424" cy="354" r="18"/></g><g fill="#12372f"><circle cx="172" cy="354" r="6"/><circle cx="424" cy="354" r="6"/></g>
+<g class="mitt"><rect x="72" y="270" width="44" height="50" rx="18" fill="#ffd15c" stroke="#12372f" stroke-width="4"/><path d="M80 308h28" stroke="#12372f" stroke-width="4"/></g>
+<g fill="#fff"><path class="glint" d="M262 218l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path class="glint b" d="M470 280l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/></g>
+<g clip-path="url(#open)"><g class="door"><rect x="70" y="190" width="460" height="196" fill="#fff"/><g stroke="#c3d1c8" stroke-width="4"><path d="M70 239h460M70 288h460M70 337h460"/></g><g fill="#bfe3de" stroke="#c3d1c8" stroke-width="3"><rect x="92" y="200" width="88" height="28"/><rect x="201" y="200" width="88" height="28"/><rect x="311" y="200" width="88" height="28"/><rect x="420" y="200" width="88" height="28"/></g></g></g>
+</svg></div></div>
+<div class="drive"><div class="w slabs">
+<div><h3>Message Max</h3><p>Call or text with the vehicle you have and what it needs.</p></div>
+<div><h3>Leave it parked</h3><p>Max comes to your driveway, so there's no drop-off.</p></div>
+<div><h3>Stay in the house</h3><p>Your vehicle gets detailed right where it sits.</p></div>
+</div></div>
+<section><div class="w story"><h2>Why Max started detailing</h2>
+<blockquote>“I started my mobile detailing business as I was tired of working for someone else.”<cite>Max, on the business's Nextdoor page</cite></blockquote></div></section>
+<section class="hrs"><div class="w"><div class="top"><h2>Open seven days</h2><p>Early starts every day, and until 7 PM on weekdays.</p></div><div id="days"></div></div></section>
+<section><div class="w area"><div><h2>Based in Hutto</h2><p>Mobile vehicle detailing in Hutto, TX. If you live outside town, send Max your location and ask about a visit.</p></div>
+<div class="call"><h3>Get your vehicle on the schedule</h3><a class="num" href="tel:+17372357752">(737) 235-7752</a><div class="btns"><a class="btn p" href="sms:+17372357752">Text Max</a><a class="btn g" href="#contact">All contact info</a></div></div></div></section>
+</div>
+<div id="v-work" hidden><div class="sub"><div class="w"><h1>Work</h1><p>Before and after photos from real driveways.</p></div></div>
+<section><div class="w soon"><div class="frame"><span>Coming soon</span></div><div><h2>The gallery is on its way</h2><p>Max's own before and after photos will go here. To see recent jobs now, text and ask.</p><div class="btns"><a class="btn p" href="sms:+17372357752">Text Max</a></div></div></div></section></div>
+<div id="v-pricing" hidden><div class="sub"><div class="w"><h1>Pricing</h1><p>Call or text for a quote on your vehicle.</p></div></div>
+<section><div class="w soon"><div><h2>Price list coming soon</h2><p>Until it's posted, tell Max the make, model and condition of your vehicle to get a quote.</p><div class="btns"><a class="btn p" href="sms:+17372357752">Text for a quote</a><a class="btn g" href="tel:+17372357752">Call Max</a></div></div><div class="frame"><span>Coming soon</span></div></div></section></div>
+<div id="v-contact" hidden><div class="sub"><div class="w"><h1>Contact Max</h1><p>Call, text or email to set up a detail in your driveway.</p></div></div>
+<section><div class="w con"><div><h2>Reach Max directly</h2><dl style="margin-top:1rem">
+<div><dt>Owner</dt><dd>Max</dd></div>
+<div><dt>Call or text</dt><dd><a href="tel:+17372357752">(737) 235-7752</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:Maxsmobiledetailing91@gmail.com">Maxsmobiledetailing91@gmail.com</a></dd></div>
+<div><dt>Based in</dt><dd>Hutto, TX 78634</dd></div>
+<div><dt>Service</dt><dd>Mobile vehicle detailing in your driveway</dd></div>
+<div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/maxs-mobile-detailing-hutto-tx/" target="_blank" rel="noopener">Max's Mobile Detailing on Nextdoor</a></dd></div>
+</dl></div><div><h2>Hours</h2><table class="ht"><tbody id="ht"></tbody></table></div></div></section></div>
+</main>
+<footer><div class="w"><span>Max's Mobile Detailing, Hutto, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var D=[['Sunday',15,'3:00 PM'],['Monday',19,'7:00 PM'],['Tuesday',19,'7:00 PM'],['Wednesday',19,'7:00 PM'],['Thursday',19,'7:00 PM'],['Friday',19,'7:00 PM'],['Saturday',16,'4:00 PM']],t=new Date().getDay(),a='',b='';
+[1,2,3,4,5,6,0].forEach(function(i){var d=D[i],h='7:00 AM – '+d[2];
+a+='<div class="day'+(i===t?' now':'')+'"><b>'+d[0]+(i===t?' (today)':'')+'</b><span class="trk" aria-hidden="true"><i style="width:'+((d[1]-7)/12*100)+'%"></i></span><span>'+h+'</span></div>';
+b+='<tr><td>'+d[0]+'</td><td>'+h+'</td></tr>'});
+document.getElementById('days').innerHTML=a;document.getElementById('ht').innerHTML=b;
+var V=['home','work','pricing','contact'],first=true;
+function r(){var v=location.hash.slice(1);if(V.indexOf(v)<0)v='home';
+V.forEach(function(k){document.getElementById('v-'+k).hidden=k!==v;var l=document.querySelector('nav a[href="#'+k+'"]');k===v?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current')});
+document.title=(v==='home'?'':v[0].toUpperCase()+v.slice(1)+' | ')+"Max's Mobile Detailing | Hutto, TX";
+if(!first)scrollTo(0,0);first=false}
+addEventListener('hashchange',r);r();
+})();
+</script>
+</body></html>
