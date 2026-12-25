@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quality Queen Mobile Detailing | Burnet, TX</title>
+<meta name="description" content="Locally owned mobile auto detailing for Burnet, Kingsland and the Highland Lakes community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+:root{--plum:#3b1238;--plum2:#5a1f55;--rose:#c2255c;--lake:#0f6b73;--pale:#e4f1f0;--card:#fffdfa;--ink:#2a1128;--mute:#6a5268;--gold:#f4b942;--line:#dccfda;--serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--card);color:var(--ink);font:400 1.06rem/1.6 var(--sans)}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+.ribbon{background:var(--plum);color:#fff;text-align:center;font-size:.84rem;font-weight:500;line-height:1.4;padding:.6rem 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:42px;height:56px;flex:none}
+.brand b{display:block;font:400 1.35rem/1.05 var(--serif)}
+.brand span span{font-size:.86rem;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+nav a{text-decoration:none;font-weight:600;padding:.6rem 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a[aria-current]{border-color:var(--rose)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,6.4vw,4.7rem);line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12}
+h3{font-size:1.3rem;line-height:1.25}
+p{margin:0}
+.btn{display:inline-block;background:var(--rose);color:#fff;font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:8px;transition:background .2s}
+.btn:hover{background:#a11848}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.on-dark .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.on-dark .btn.alt:hover{background:#fff;color:var(--plum)}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+/* hero: a queen of drops dealt over the lake */
+.hero{position:relative;background:var(--pale);overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;padding-top:4rem;padding-bottom:9rem}
+.hero p{font-size:1.2rem;max-width:36ch;margin:1.4rem 0 2rem;color:#4a3047}
+.water{position:absolute;left:0;right:0;bottom:0;width:100%;height:170px;display:block}
+.water .w{animation:drift 14s ease-in-out infinite alternate}
+.water .w2{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.deal{position:relative;width:min(290px,72vw);margin:0 auto;aspect-ratio:5/7}
+.deal svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 22px rgba(59,18,56,.25))}
+.deal .c1{transform:rotate(-13deg) translateX(-9%)}
+.deal .c2{transform:rotate(5deg)}
+.anim .deal .c1{animation:d1 1s cubic-bezier(.2,.8,.2,1) both}
+.anim .deal .c2{animation:d2 1s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes d1{from{transform:translate(40%,-30%) rotate(30deg);opacity:0}}
+@keyframes d2{from{transform:translate(60%,-40%) rotate(50deg);opacity:0}}
+.glint{animation:glint 5s 1.4s ease-in-out infinite}
+@keyframes glint{0%{transform:translateX(-260px)}35%,100%{transform:translateX(420px)}}
+section{padding:5rem 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:start}
+.about p+p{margin-top:1rem}
+.lead{color:var(--mute);max-width:60ch}
+.how{background:var(--plum);color:#fff}
+.how ol{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.how li{background:var(--card);color:var(--ink);border-radius:12px;padding:1.3rem 1.4rem 1.8rem;min-height:210px;display:flex;flex-direction:column}
+.how li svg{width:26px;height:32px;margin-bottom:auto}
+.how li h3{margin:2rem 0 .4rem}
+.how li p{color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem}
+.facts p{color:var(--mute);margin-top:.8rem;max-width:46ch}
+.end{background:var(--lake);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center}
+.tel{font:400 clamp(1.9rem,6vw,3.2rem)/1.1 var(--serif);text-decoration:none;display:inline-block;margin-top:.6rem}
+.page{padding-top:4.5rem;padding-bottom:6rem}
+.soon{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.soon svg{width:170px;height:238px;transform:rotate(-6deg);filter:drop-shadow(0 10px 16px rgba(59,18,56,.2))}
+.soon p{margin:1rem 0 1.8rem;color:var(--mute);max-width:52ch}
+.tag{font-weight:700;color:var(--rose);margin-bottom:.5rem}
+dl{margin:2.4rem 0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:190px 1fr;gap:.2rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-weight:600}
+dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+dd a{color:#a11848;font-weight:700}
+footer{background:var(--plum);color:#e9dce7;font-size:.93rem;padding:1.8rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+@media(max-width:780px){
+.hero .wrap{grid-template-columns:1fr;gap:2.6rem;padding-top:2.6rem;padding-bottom:10rem}
+.deal{width:200px}
+.about,.facts,.how ol{grid-template-columns:1fr}.how li{min-height:0}
+section{padding:3.8rem 0}.soon{grid-template-columns:1fr;gap:2rem}.soon svg{width:120px;height:168px}
+dl div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.glint{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="drop" viewBox="0 0 26 32"><path d="M13 1C18 9 24 14 24 20a11 11 0 0 1-22 0C2 14 8 9 13 1z"/></symbol>
+<symbol id="crown" viewBox="0 0 120 84"><path d="M10 66 2 20l28 18L60 4l30 34 28-18-8 46z"/><rect x="10" y="72" width="100" height="10" rx="3"/></symbol>
+</defs></svg>
+<div class="ribbon"><div class="wrap">Website preview made for Quality Queen Mobile Detailing by Lakestate Digital. This is a draft, not the final site.</div></div>
+<header><div class="wrap">
+<a class="brand" href="#home" aria-label="Quality Queen Mobile Detailing, home">
+<svg viewBox="0 0 42 56" aria-hidden="true"><rect x="1" y="1" width="40" height="54" rx="6" fill="#3b1238"/><use href="#crown" x="8" y="9" width="26" height="18" fill="#f4b942"/><use href="#drop" x="13" y="29" width="16" height="20" fill="#fff"/></svg>
+<span><b>Quality Queen</b><span>Mobile Detailing</span></span></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div id="v-home">
+<div class="hero"><div class="wrap">
+<div><h1>Your car gets the royal treatment.</h1>
+<p>Locally owned mobile detailing for Burnet, Kingsland and the Highland Lakes community.</p>
+<div class="row"><a class="btn" href="tel:+15122654633">Call (512) 265-4633</a><a class="btn alt" href="sms:+15122654633">Send a text</a></div></div>
+<div class="deal" aria-hidden="true">
+<svg class="c1" viewBox="0 0 250 350"><rect width="250" height="350" rx="18" fill="#0f6b73"/><rect x="14" y="14" width="222" height="322" rx="10" fill="none" stroke="#e4f1f0" stroke-width="3"/></svg>
+<svg class="c2" viewBox="0 0 250 350"><defs><clipPath id="cc"><rect width="250" height="350" rx="18"/></clipPath></defs><g clip-path="url(#cc)"><rect width="250" height="350" fill="#fffdfa"/>
+<g id="corner"><text x="18" y="50" font-family="Young Serif,Georgia,serif" font-size="42" fill="#c2255c">Q</text><use href="#drop" x="22" y="60" width="24" height="30" fill="#c2255c"/></g>
+<use href="#corner" transform="rotate(180 125 175)"/>
+<use href="#crown" x="65" y="76" width="120" height="84" fill="#f4b942"/>
+<path d="M46 232v-20c0-8 5-13 13-15l25-5 20-20c4-4 8-6 14-6h30c6 0 11 2 15 6l19 20 13 3c8 2 13 8 13 16v21z" fill="#3b1238"/>
+<path d="M97 192l14-14c2-2 4-3 7-3h8v17zM133 175h13c3 0 6 1 8 3l13 14h-34z" fill="#e4f1f0"/>
+<circle cx="80" cy="232" r="17" fill="#2a1128" stroke="#fffdfa" stroke-width="5"/><circle cx="173" cy="232" r="17" fill="#2a1128" stroke="#fffdfa" stroke-width="5"/>
+<path d="M54 262q14-9 28 0t28 0 28 0 28 0" fill="none" stroke="#0f6b73" stroke-width="5" stroke-linecap="round"/>
+<path class="glint" d="M0-20h50L-40 370h-50z" fill="#fff" opacity=".45" transform="translate(-200)"/></g></svg>
+</div></div>
+<svg class="water" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path d="M-100 80Q80 10 260 62T640 40t380 18 300-20v140H-100z" fill="#a9d0cf"/><path class="w" d="M-100 100q75-26 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0v90H-100z" fill="#3f949a"/><path class="w w2" d="M-100 132q60-18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0v60H-100z" fill="#0f6b73"/></svg>
+</div>
+<section><div class="wrap about"><h2>Mobile auto detailing, close to home</h2>
+<div class="lead"><p>Quality Queen is locally owned and operated out of Kingsland, serving the Highland Lakes community.</p><p>It is a mobile service, so there is no shop to drive to. Say what you drive, where it is and what bothers you most about it, and ask what a detail would include.</p></div></div></section>
+<section class="how"><div class="wrap"><h2>How it works</h2><ol>
+<li><svg aria-hidden="true" fill="#c2255c"><use href="#drop"/></svg><h3>Call or text</h3><p>Share your vehicle, your location and the kind of clean you want.</p></li>
+<li><svg aria-hidden="true" fill="#0f6b73"><use href="#drop"/></svg><h3>Agree the details</h3><p>Get a quote and settle on a day that suits you both.</p></li>
+<li><svg aria-hidden="true" fill="#f4b942"><use href="#drop"/></svg><h3>Get it cleaned</h3><p>The detailing comes to you. Then enjoy the drive.</p></li></ol></div></section>
+<section><div class="wrap facts"><div><h2>Hours</h2><p>Call or text for availability.</p></div><div><h2>Service area</h2><p>Burnet, Kingsland and the Highland Lakes community. If you are not sure you are in range, just ask.</p></div></div></section>
+<section class="end on-dark"><div class="wrap"><div><h2>Ready to book a detail?</h2><a class="tel" href="tel:+15122654633">(512) 265-4633</a></div><div class="row"><a class="btn alt" href="sms:+15122654633">Send a text</a><a class="btn alt" href="mailto:qualityqueen2023@gmail.com">Send an email</a></div></div></section>
+</div>
+<div id="v-work" hidden><div class="wrap page soon"><svg viewBox="0 0 250 350" aria-hidden="true"><rect width="250" height="350" rx="18" fill="#0f6b73"/><rect x="14" y="14" width="222" height="322" rx="10" fill="none" stroke="#e4f1f0" stroke-width="4"/><use href="#crown" x="65" y="130" width="120" height="84" fill="#f4b942"/></svg><div><p class="tag">Coming soon</p><h1>Before and after</h1><p>A gallery of real Quality Queen details is on the way. Until then, you can see photos on the Facebook page.</p><div class="row"><a class="btn" href="https://www.facebook.com/100090544372032/" target="_blank" rel="noopener">See Facebook photos</a></div></div></div></div>
+<div id="v-pricing" hidden><div class="wrap page soon"><svg viewBox="0 0 250 350" aria-hidden="true"><rect width="250" height="350" rx="18" fill="#c2255c"/><rect x="14" y="14" width="222" height="322" rx="10" fill="none" stroke="#fff" stroke-width="4"/><use href="#drop" x="80" y="120" width="90" height="110" fill="#fff"/></svg><div><p class="tag">Coming soon</p><h1>Pricing</h1><p>Prices will be listed here soon. For now, call or text with your vehicle and its condition to get a quote.</p><div class="row"><a class="btn" href="tel:+15122654633">Call for a quote</a><a class="btn alt" href="sms:+15122654633">Text for a quote</a></div></div></div></div>
+<div id="v-contact" hidden><div class="wrap page"><h1>Contact</h1><dl>
+<div><dt>Phone</dt><dd><a href="tel:+15122654633">(512) 265-4633</a></dd></div>
+<div><dt>Text</dt><dd><a href="sms:+15122654633">Text (512) 265-4633</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:qualityqueen2023@gmail.com">qualityqueen2023@gmail.com</a></dd></div>
+<div><dt>Location</dt><dd>Burnet, TX. Operated out of Kingsland.</dd></div>
+<div><dt>Service area</dt><dd>The Highland Lakes community</dd></div>
+<div><dt>Service</dt><dd>Mobile auto detailing</dd></div>
+<div><dt>Hours</dt><dd>Call or text for availability</dd></div>
+<div><dt>Facebook</dt><dd><a href="https://www.facebook.com/100090544372032/" target="_blank" rel="noopener">Quality Queen Mobile Detailing</a></dd></div>
+</dl><div class="row"><a class="btn" href="tel:+15122654633">Call now</a><a class="btn alt" href="sms:+15122654633">Send a text</a></div></div></div>
+</main>
+<footer><div class="wrap"><span>Quality Queen Mobile Detailing, Burnet, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var P=['home','work','pricing','contact'],first=true;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');
+function go(){var v=location.hash.slice(1);if(P.indexOf(v)<0)v='home';
+P.forEach(function(p){document.getElementById('v-'+p).hidden=p!==v});
+document.querySelectorAll('nav a').forEach(function(a){if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(!first)scrollTo(0,0);first=false}
+addEventListener('hashchange',go);go();
+})();
+</script>
+</body>
+</html>
