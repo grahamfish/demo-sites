@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>J&amp;M Express Auto Detailing | Georgetown, TX</title>
+<meta name="description" content="Mobile auto detailing in Georgetown, TX and all surrounding areas. Inside and out, at your home, seven days a week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,700;0,900;1,900&display=swap">
+<style>
+/* "The Express Line": a transit map where the last stop is always your driveway. */
+:root{--paper:#fbf6ea;--card:#fffdf7;--ink:#12281f;--muted:#53645b;--line:#ded5bf;--red:#c8281e;--green:#1d5c43;--gold:#f0b429;--font:"Overpass","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 var(--font)}
+[hidden]{display:none!important}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:clamp(18px,4vw,36px)}
+.ribbon{background:var(--ink);color:#fbf6ea;text-align:center;font-size:.82rem;line-height:1.35;padding:.6rem 16px}
+.bar{border-bottom:3px solid var(--ink);background:var(--card)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.5rem;padding-block:.9rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:64px;height:44px;flex:none}
+.brand b{display:block;font-weight:900;font-style:italic;font-size:1.25rem;line-height:1.05}
+.brand small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:.2rem}
+.nav a{font-weight:700;font-size:.95rem;line-height:1;text-decoration:none;padding:.85rem .8rem .75rem;border-bottom:4px solid transparent}
+.nav a:hover{border-color:var(--gold)}.nav a[aria-current]{border-color:var(--red);color:var(--red)}
+h1,h2{font-weight:900;font-style:italic;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.7rem,7.6vw,5.6rem);line-height:.95;max-width:13ch}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.02}
+h3{font-weight:900;font-size:1.25rem;line-height:1.2;margin:0 0 .35rem}
+.hero{padding-block:clamp(2.4rem,6vw,4.5rem) 0;overflow:hidden}
+.hero p{font-size:1.2rem;max-width:44ch;margin:1.3rem 0 1.7rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;font-weight:700;line-height:1;text-decoration:none;padding:1.1rem 1.4rem .95rem;border-radius:999px;border:3px solid var(--red);background:var(--red);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:transparent;border-color:var(--ink);color:var(--ink)}
+.map{display:block;width:100%;height:auto;margin-top:clamp(1.5rem,4vw,2.5rem)}
+.map text{font:700 17px var(--font);fill:var(--ink)}
+.map.tall{display:none}
+.track{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.car{offset-rotate:0deg;animation:ride 11s cubic-bezier(.45,0,.55,1) 1.6s infinite both}
+.wide .car{offset-path:path("M60 210 H300 L380 130 H640 L720 210 H930")}
+.tall .car{offset-path:path("M50 40 V150 L100 200 V310 L50 360 V440")}
+@keyframes ride{0%,6%{offset-distance:0%}82%,100%{offset-distance:100%}}
+section{padding-block:clamp(3.2rem,7vw,5.5rem)}
+.intro{color:var(--muted);max-width:56ch;margin:.9rem 0 2.2rem}
+.levels{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);background:var(--card)}
+.level{padding:clamp(1.4rem,3vw,2.2rem)}.level+.level{border-left:3px solid var(--ink)}
+.level .num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:1.7rem;line-height:1;padding-top:.3rem;margin-bottom:1rem}
+.level:nth-child(2) .num{background:var(--green)}
+.level p{margin:0;color:var(--muted)}
+.stops{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+.stops li{position:relative;padding:.95rem 0 .95rem 2.6rem;border-left:8px solid var(--gold);margin-left:10px}
+.stops li:before{content:"";position:absolute;left:-17px;top:1.2rem;width:16px;height:16px;border-radius:50%;background:var(--paper);border:5px solid var(--ink)}
+.stops b{font-weight:900}.stops span{display:block;color:var(--muted)}
+.green{background:var(--green);color:#fbf6ea}
+.green .intro{color:#d3e3d9}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
+.how div{border-top:8px solid var(--gold);padding-top:1.1rem}.how p{margin:0;color:#d3e3d9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+.big{text-wrap:balance;font-weight:900;font-style:italic;font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1;letter-spacing:-.03em;color:var(--red);margin:1rem 0 .7rem}
+.two p{max-width:46ch}
+.end{border-top:3px solid var(--ink);background:var(--gold)}
+.end .wrap{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:center}
+.end p{margin:.6rem 0 0;max-width:44ch}
+.soon{min-height:56vh;display:grid;align-content:center}
+.soon .wrap{width:100%}
+.soon svg{width:min(100%,520px);height:auto;margin-bottom:1.8rem}
+.soon h1{font-size:clamp(2.5rem,6.5vw,4.6rem)}.soon p{max-width:50ch;font-size:1.15rem;margin:1.1rem 0 1.7rem}
+dl{margin:2.2rem 0 0;border-top:3px solid var(--ink)}
+dl div{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700;color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}dd a{color:var(--red)}
+footer{border-top:3px solid var(--ink);padding-block:1.8rem;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+.rise{transition:opacity .6s,transform .6s}.rise.wait{opacity:0;transform:translateY(16px)}
+@media(max-width:720px){.wide{display:none!important}.map.tall{display:block;max-width:340px}.levels,.stops,.how,.two{grid-template-columns:1fr}.level+.level{border-left:0;border-top:3px solid var(--ink)}dl div{grid-template-columns:1fr;gap:.1rem}.nav{margin-inline:-.8rem}}
+@media(prefers-reduced-motion:reduce){.draw,.car{animation:none}.car{offset-distance:100%}.btn,.rise{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for J&amp;M Express Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home" aria-label="J&amp;M Express Auto Detailing, home">
+    <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M12 2h50L52 42H2z" fill="#c8281e"/><text x="31" y="30" text-anchor="middle" font-family="Overpass,Arial,sans-serif" font-weight="900" font-style="italic" font-size="21" fill="#fff">J&amp;M</text></svg>
+    <span><b>J&amp;M Express</b><small>Auto Detailing</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav>
+</div></header>
+<main>
+<div id="view-home">
+  <div class="hero"><div class="wrap">
+    <h1>Next stop, your driveway.</h1>
+    <p>Mobile detailing for Georgetown and all surrounding areas. No need to drive anywhere, because we come to you and treat your vehicle inside and out.</p>
+    <div class="cta"><a class="btn" href="tel:+15129661767">Call (512) 966-1767</a><a class="btn alt" href="sms:+15129661767">Text for a free quote</a></div>
+    <svg class="map wide" viewBox="0 66 1080 204" role="img" aria-label="Route map: you call, we drive to you, inside, outside, done in your driveway">
+      <path class="track draw" pathLength="1" d="M60 210 H300 L380 130 H640 L720 210 H1010" stroke="#c8281e"/>
+      <g fill="#fbf6ea" stroke="#12281f" stroke-width="6"><circle cx="60" cy="210" r="13"/><circle cx="260" cy="210" r="13"/><circle cx="430" cy="130" r="13"/><circle cx="610" cy="130" r="13"/></g>
+      <path d="M985 214v-26l27-22 27 22v26z" fill="#1d5c43" stroke="#12281f" stroke-width="6" stroke-linejoin="round"/>
+      <text x="28" y="256">You call</text><text x="198" y="256">We drive to you</text><text x="405" y="176">Inside</text><text x="580" y="176">Outside</text><text x="952" y="256">Your driveway</text>
+      <g class="car"><g transform="translate(-36 -47)"><path d="M4 30c0-8 5-10 12-11L25 7c2-3 4-4 8-4h13c4 0 7 1 9 4l7 12c6 1 9 4 9 11v6H4z" fill="#f0b429" stroke="#12281f" stroke-width="4" stroke-linejoin="round"/><path d="M24 19l6-9h7v9zM42 10h7l6 9H42z" fill="#fbf6ea"/><circle cx="19" cy="37" r="7" fill="#12281f"/><circle cx="56" cy="37" r="7" fill="#12281f"/></g></g>
+    </svg>
+    <svg class="map tall" viewBox="0 0 340 480" role="img" aria-label="Route map: you call, we drive to you, inside, outside, done in your driveway">
+      <path class="track draw" pathLength="1" d="M50 40 V150 L100 200 V310 L50 360 V440" stroke="#c8281e"/>
+      <g fill="#fbf6ea" stroke="#12281f" stroke-width="6"><circle cx="50" cy="40" r="13"/><circle cx="50" cy="130" r="13"/><circle cx="100" cy="215" r="13"/><circle cx="100" cy="300" r="13"/></g>
+      <path d="M23 456v-26l27-22 27 22v26z" fill="#1d5c43" stroke="#12281f" stroke-width="6" stroke-linejoin="round"/>
+      <text x="100" y="46">You call</text><text x="100" y="136">We drive to you</text><text x="150" y="221">Inside</text><text x="150" y="306">Outside</text><text x="100" y="444">Your driveway</text>
+      <g class="car"><g transform="translate(-36 -24)"><path d="M4 30c0-8 5-10 12-11L25 7c2-3 4-4 8-4h13c4 0 7 1 9 4l7 12c6 1 9 4 9 11v6H4z" fill="#f0b429" stroke="#12281f" stroke-width="4" stroke-linejoin="round"/><path d="M24 19l6-9h7v9zM42 10h7l6 9H42z" fill="#fbf6ea"/><circle cx="19" cy="37" r="7" fill="#12281f"/><circle cx="56" cy="37" r="7" fill="#12281f"/></g></g>
+    </svg>
+  </div></div>
+  <section><div class="wrap">
+    <h2 class="rise">Two packages, plus the extras your car needs</h2>
+    <p class="intro rise">Tell us what you drive and what shape it is in. We will point you to the right level and give you a free quote.</p>
+    <div class="levels rise">
+      <div class="level"><div class="num">1</div><h3>Level 1 Detail Package</h3><p>Our regular run. Good for a one time refresh, or every few months to keep your vehicle in shape.</p></div>
+      <div class="level"><div class="num">2</div><h3>Level 2 Detail Package</h3><p>The next step up from Level 1. Ask us which one fits your vehicle and what each includes.</p></div>
+    </div>
+    <ul class="stops">
+      <li class="rise"><b>Wax</b><span>Added to your detail for shine on the paint.</span></li>
+      <li class="rise"><b>Leather conditioner</b><span>For leather seats that need some care.</span></li>
+      <li class="rise"><b>Stain removal</b><span>Spots and spills on cloth seats.</span></li>
+      <li class="rise"><b>Maintenance details</b><span>Monthly or every few months, on a schedule.</span></li>
+    </ul>
+  </div></section>
+  <section class="green"><div class="wrap">
+    <h2 class="rise">How a detail runs</h2>
+    <div class="how">
+      <div class="rise"><h3>Get a quote</h3><p>Call or text with your vehicle and what you want done. Quotes are free.</p></div>
+      <div class="rise"><h3>Pick a day</h3><p>We are open every day of the week, so choose the time that suits you.</p></div>
+      <div class="rise"><h3>Stay home</h3><p>We come to you and detail your vehicle right where it is parked.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap two">
+    <div class="rise"><h2>Hours</h2><div class="big">8:00&nbsp;AM to 8:30&nbsp;PM</div><p>Monday through Sunday. Evenings and weekends are on the schedule too.</p></div>
+    <div class="rise"><h2>Service area</h2><div class="big">Georgetown</div><p>And all surrounding areas. Not sure if you are on our route? Send a text and ask.</p></div>
+  </div></section>
+  <section class="end"><div class="wrap"><div><h2>Get on our schedule</h2><p>One time detail or regular maintenance, we have got you covered.</p></div><div class="cta"><a class="btn" href="tel:+15129661767">Call (512) 966-1767</a><a class="btn alt" href="#contact">All contact details</a></div></div></section>
+</div>
+<div id="view-work" hidden><section class="soon"><div class="wrap">
+  <svg viewBox="0 0 520 60" aria-hidden="true"><path d="M20 30H500" stroke="#c8281e" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 26"/><circle cx="24" cy="30" r="14" fill="#fbf6ea" stroke="#12281f" stroke-width="6"/><circle cx="496" cy="30" r="14" fill="#f0b429" stroke="#12281f" stroke-width="6"/></svg>
+  <h1>Before and after photos, coming soon</h1><p>A gallery of real J&amp;M Express details from around Georgetown is on the way.</p><div class="cta"><a class="btn" href="#contact">Book a detail</a></div></div></section></div>
+<div id="view-pricing" hidden><section class="soon"><div class="wrap">
+  <svg viewBox="0 0 520 90" aria-hidden="true"><path d="M8 8h504v24a13 13 0 0 0 0 26v24H8V58a13 13 0 0 0 0-26z" fill="#fffdf7" stroke="#12281f" stroke-width="5"/><path d="M390 14v64" stroke="#12281f" stroke-width="4" stroke-dasharray="8 8"/><path d="M40 34h180M40 56h110" stroke="#c8281e" stroke-width="9" stroke-linecap="round"/><circle cx="450" cy="45" r="19" fill="#1d5c43"/></svg>
+  <h1>Prices, coming soon</h1><p>Level 1 and Level 2 pricing will be listed here. Until then, call or text for a free quote on your vehicle.</p><div class="cta"><a class="btn" href="sms:+15129661767">Text for a free quote</a><a class="btn alt" href="tel:+15129661767">Call us</a></div></div></section></div>
+<div id="view-contact" hidden><section><div class="wrap">
+  <h1>Call, text or email</h1>
+  <dl>
+    <div><dt>Phone</dt><dd><a href="tel:+15129661767">(512) 966-1767</a></dd></div>
+    <div><dt>Text</dt><dd><a href="sms:+15129661767">Text (512) 966-1767</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:jacob.77b@icloud.com">jacob.77b@icloud.com</a></dd></div>
+    <div><dt>Based in</dt><dd>Georgetown, TX 78626</dd></div>
+    <div><dt>Service area</dt><dd>Georgetown and all surrounding areas. We come to you.</dd></div>
+    <div><dt>Hours</dt><dd>Monday to Sunday, 8:00 AM to 8:30 PM</dd></div>
+    <div><dt>Services</dt><dd>Level 1 and Level 2 detail packages, wax, leather conditioner, stain removal, maintenance details</dd></div>
+    <div><dt>Nextdoor</dt><dd><a href="https://nextdoor.com/pages/jm-automotive-detailing-and-lawn-care-georgetown-tx/" target="_blank" rel="noopener">J&amp;M Express on Nextdoor</a><br>Neighborhood Favorite in 2024 and 2025</dd></div>
+  </dl>
+</div></section></div>
+</main>
+<footer><div class="wrap"><span>J&amp;M Express Auto Detailing, Georgetown, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+  var d=document,views=['home','work','pricing','contact'],first=true;
+  function route(){
+    var v=(location.hash||'#home').slice(1); if(views.indexOf(v)<0)v='home';
+    views.forEach(function(k){d.getElementById('view-'+k).hidden=k!==v;});
+    d.querySelectorAll('[data-nav]').forEach(function(a){a.getAttribute('data-nav')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+    if(!first)window.scrollTo(0,0); first=false;
+  }
+  addEventListener('hashchange',route); route();
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm&&'IntersectionObserver' in window){
+    var els=[].slice.call(d.querySelectorAll('.rise'));
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');io.observe(el);}});
+    setTimeout(function(){els.forEach(function(el){el.classList.remove('wait');});},4000);
+  }
+})();
+</script>
+</body>
+</html>
