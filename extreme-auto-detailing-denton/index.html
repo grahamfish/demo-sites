@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extreme Auto Detailing LLC | Denton, TX</title>
+<meta name="description" content="Ceramic coatings, paint correction and detailing in Denton, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700;800&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#19070b;--panel:#260b12;--red:#b3122b;--hot:#ff5a4d;--ivory:#fbeee6;--soft:#d9b9b4;--line:#4b1c26;--display:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif;--body:"Saira",system-ui,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ivory);font:400 1.02rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.ribbon{background:var(--ivory);color:#2a0a10;text-align:center;font:600 .82rem/1.35 var(--body);padding:.6rem 16px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;line-height:.92;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3.6rem,11vw,8.4rem)}h2{font-size:clamp(2.5rem,6vw,4.4rem)}h3{font-size:1.75rem;font-weight:700;line-height:1}
+p{margin:.9rem 0 0;max-width:58ch}
+/* hero panel: swirl marks on one side of the inspection light, corrected paint on the other */
+.hero{position:relative;background:#7d0d1f;overflow:hidden;isolation:isolate}
+.paint{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 72% 30%,#d3263f,#8c1024 55%,#4d0814)}
+.swirl{position:absolute;inset:0;clip-path:inset(0 0 0 58%);animation:cut 12s ease-in-out infinite alternate}
+.swirl svg{width:100%;height:100%;display:block}
+.lamp{position:absolute;top:0;bottom:0;left:58%;width:4px;background:#fff;box-shadow:0 0 30px 8px rgba(255,235,225,.55);animation:move 12s ease-in-out infinite alternate}
+@keyframes cut{from{clip-path:inset(0 0 0 58%)}to{clip-path:inset(0 0 0 94%)}}
+@keyframes move{from{left:58%}to{left:94%}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 2rem;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font:800 1.7rem/.9 var(--display);text-transform:uppercase}
+.brand svg{width:46px;height:46px;flex:none}
+nav{display:flex;flex-wrap:wrap;background:rgba(25,7,11,.72)}
+nav a{padding:.75rem 1rem;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1}
+nav a:hover{background:rgba(255,255,255,.1)}nav a[aria-current=page]{background:var(--ivory);color:#2a0a10}
+.in{padding-block:clamp(4rem,11vw,8rem) clamp(3rem,6vw,5rem)}
+.in p{font-size:1.2rem;max-width:40ch}
+.sub{padding-block:3.5rem 2.5rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;background:var(--ivory);color:#2a0a10;font-weight:600;text-decoration:none;padding:1rem 1.5rem;line-height:1.1;transition:background .2s}
+.btn:hover{background:#fff}.btn.o{background:rgba(25,7,11,.6);color:#fff;box-shadow:inset 0 0 0 2px var(--ivory)}.btn.o:hover{background:#19070b}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.lead article{background:var(--panel);padding:clamp(1.6rem,4vw,3rem)}
+.lead h2{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.lead p,.menu p{color:var(--soft)}
+.menu{columns:2;column-gap:4rem;margin-top:2.5rem}
+.menu div{break-inside:avoid;padding:1.2rem 0;border-top:1px solid var(--line)}
+.menu p{margin-top:.4rem}
+.who{background:var(--ivory);color:#2a0a10}
+.who .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem 4rem;align-items:start}
+.who ul{margin:0;padding:0;list-style:none}.who li{padding:.8rem 0;border-bottom:1px solid #dcc3ba;font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;margin-top:2.2rem}
+.flow p{color:var(--soft)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
+dl{margin:1.4rem 0 0}dl div{display:grid;grid-template-columns:8rem 1fr;gap:.2rem 1rem;padding:.85rem 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.call{background:var(--red)}
+.num{display:inline-block;font:800 clamp(3.2rem,10vw,7rem)/1 var(--display);text-decoration:none;margin-top:.6rem}
+.soon{min-height:46vh}
+footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--soft);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(max-width:800px){.lead,.who .wrap,.flow,.info{grid-template-columns:1fr}.menu{columns:1}.swirl{opacity:.6;animation-name:cutm}.lamp{animation-name:movem;bottom:72%}.swirl{clip-path:inset(0 0 72% 60%)}.lamp{left:60%}.in{padding-top:7.5rem}}
+@keyframes cutm{from{clip-path:inset(0 0 72% 60%)}to{clip-path:inset(0 0 72% 92%)}}
+@keyframes movem{from{left:60%}to{left:92%}}
+@media(max-width:480px){dl div{grid-template-columns:1fr}nav a{padding:.75rem .8rem}}
+@media(prefers-reduced-motion:reduce){.swirl,.lamp{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Extreme Auto Detailing LLC by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="hero">
+<div class="paint" aria-hidden="true"><div class="swirl"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><g id="sw" fill="none" stroke="#ffd9d2" stroke-width="1.1"></g></svg></div><div class="lamp"></div></div>
+<div class="wrap"><div class="bar">
+<a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l20 11v22L24 46 4 35V13z" fill="#19070b"/><path d="M14 14h8l4 7 4-7h6l-7 11 7 10h-8l-4-6-4 6h-6l7-10z" fill="#fbeee6"/><path d="M30 14h6l-14 21h-6z" fill="#ff5a4d"/></svg><span>Extreme<br>Auto Detailing</span></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav></div>
+<div class="in" data-home><h1>Swirls out.<br>Shine in.</h1><p>Ceramic coatings, paint correction and full detailing in Denton, done by owner-operator Jeremy.</p><div class="ctas"><a class="btn" href="https://square.site/book/FPKKYP0BCE1GQ/extreme-auto-detailing-llc-denton-tx" target="_blank" rel="noopener">Book online</a><a class="btn o" href="tel:+19403311090">Call (940) 331-1090</a></div></div>
+<div class="sub" data-sub hidden><h1 id="t">Our work</h1></div>
+</div></header>
+<main>
+<div id="v-home">
+<section><div class="wrap"><div class="lead"><article><h2>Paint correction</h2><p>Swirl marks, scratches, oxidation and holograms are machine polished out in stages, so the paint itself looks right before anything goes over it.</p></article><article><h2>Ceramic coating</h2><p>Ceramic Pro, Pearl Nano and SPS Graphene coatings, with options for paint, wheels, glass, trim and interior surfaces.</p></article></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Everything else we do</h2><div class="menu">
+<div><h3>Full detail</h3><p>Inside and out, with clay, wax, rim polishing and leather conditioning.</p></div>
+<div><h3>Exterior detail</h3><p>Standard foam bath and hand wash, or a deluxe detail with iron removal, clay bar and spray wax.</p></div>
+<div><h3>Premium hand wash</h3><p>A careful wash by hand when you don't need the full treatment.</p></div>
+<div><h3>Paint protection film</h3><p>Clear film to help guard your paint.</p></div>
+<div><h3>Motorcycles</h3><p>Foam wash, engine cleaning, chrome polishing and leather protection.</p></div>
+<div><h3>Boats</h3><p>Boat details, interior cleaning and gel coat polishing.</p></div>
+<div><h3>Engine bay and undercarriage</h3><p>Engine bay cleaning, undercarriage detailing and rubberized undercoating.</p></div>
+<div><h3>Fixes and touch-ups</h3><p>Headlight restoration, touch-up paint, overspray removal and vinyl wrap removal.</p></div>
+</div></div></section>
+<section class="who"><div class="wrap"><div><h2>Meet Jeremy</h2><p>Jeremy owns the shop and works on the cars. These credentials are listed on the shop's booking page.</p></div><ul><li>Certified paint correction and ceramic coating specialist</li><li>Certified Ceramic Pro, Pearl Nano, X-Kote and SPS Graphene installer</li><li>Authorized Glassparency installer</li><li>IDA member</li></ul></div></section>
+<section><div class="wrap"><h2>How it works</h2><div class="flow"><div><h3>Start with a consultation</h3><p>Not sure what your paint needs? A free consultation is on the booking page.</p></div><div><h3>Pick a day</h3><p>Book online or call. The shop is open Monday through Saturday.</p></div><div><h3>Bring it to the shop</h3><p>Drop off on South Woodrow Lane in Denton and let Jeremy get to work.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap info"><div><h2>Hours</h2><dl><div><dt>Mon to Sat</dt><dd>9 AM to 6 PM</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl></div><div><h2>Find us</h2><p>215 S. Woodrow Ln, Suite E<br>Denton, TX 76205</p><p style="color:var(--soft)">Serving Denton drivers. Coming from farther out? Call ahead and ask.</p></div></div></section>
+<section class="call"><div class="wrap"><h2>Talk to the shop</h2><a class="num" href="tel:+19403311090">(940) 331-1090</a><div class="ctas"><a class="btn" href="https://square.site/book/FPKKYP0BCE1GQ/extreme-auto-detailing-llc-denton-tx" target="_blank" rel="noopener">Book online</a><a class="btn o" href="mailto:extremeautodetailin@gmail.com">Send an email</a></div></div></section>
+</div>
+<div id="v-work" hidden><section class="soon"><div class="wrap"><h2>Coming soon</h2><p>A before and after gallery is on the way, with corrected paint, coated cars, bikes and boats from the shop.</p><div class="ctas"><a class="btn" href="#contact">Contact the shop</a></div></div></section></div>
+<div id="v-pricing" hidden><section class="soon"><div class="wrap"><h2>Coming soon</h2><p>A full price list will live here. Until then, call or text for a quote on your vehicle.</p><div class="ctas"><a class="btn" href="tel:+19403311090">Call (940) 331-1090</a><a class="btn o" href="sms:+19403311090">Send a text</a></div></div></section></div>
+<div id="v-contact" hidden><section><div class="wrap info"><div><h2>Reach us</h2><dl><div><dt>Owner</dt><dd>Jeremy</dd></div><div><dt>Phone</dt><dd><a href="tel:+19403311090">(940) 331-1090</a></dd></div><div><dt>Email</dt><dd><a href="mailto:extremeautodetailin@gmail.com">extremeautodetailin@gmail.com</a></dd></div><div><dt>Book online</dt><dd><a href="https://square.site/book/FPKKYP0BCE1GQ/extreme-auto-detailing-llc-denton-tx" target="_blank" rel="noopener">Square booking page</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/extremeautodetailin" target="_blank" rel="noopener">extremeautodetailin</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/extremeautodetailin" target="_blank" rel="noopener">@extremeautodetailin</a></dd></div></dl></div>
+<div><h2>Visit</h2><dl><div><dt>Shop</dt><dd>215 S. Woodrow Ln, Suite E, Denton, TX 76205</dd></div><div><dt>Mon to Sat</dt><dd>9 AM to 6 PM</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Services</dt><dd>Paint correction, ceramic coating, paint protection film, full and exterior details, hand wash, motorcycles, boats, engine bays, headlight restoration</dd></div></dl></div></div></section></div>
+</main>
+<footer><div class="wrap"><span>Extreme Auto Detailing LLC, Denton, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){
+var k=['home','work','pricing','contact'],names={work:'Our work',pricing:'Pricing',contact:'Contact'},first=true;
+function r(){var v=location.hash.slice(1);if(k.indexOf(v)<0)v='home';k.forEach(function(x){document.getElementById('v-'+x).hidden=x!==v;var a=document.querySelector('nav a[href="#'+x+'"]');if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.querySelector('[data-home]').hidden=v!=='home';document.querySelector('[data-sub]').hidden=v==='home';if(names[v])document.getElementById('t').textContent=names[v];if(!first)scrollTo(0,0);first=false}
+addEventListener('hashchange',r);r();
+// Fine circular scratches, brightest near the inspection light
+var g=document.getElementById('sw'),h='',s=7;function n(){s=(s*16807)%2147483647;return s/2147483647}
+for(var i=0;i<230;i++){var R=20+n()*430,a=n()*6.28,b=a+.25+n()*.8,cx=850+n()*40,cy=310+n()*40;h+='<path opacity="'+(.75-R/750).toFixed(2)+'" d="M'+(cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1)+'A'+R.toFixed(1)+' '+R.toFixed(1)+' 0 0 1 '+(cx+R*Math.cos(b)).toFixed(1)+' '+(cy+R*Math.sin(b)).toFixed(1)+'"/>'}
+g.innerHTML=h;
+})();
+</script>
+</body></html>

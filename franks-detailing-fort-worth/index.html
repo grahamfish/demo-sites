@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frank's Detailing | Fort Worth, TX</title>
+<meta name="description" content="Mobile auto detailing, paint protection film and ceramic coatings in Fort Worth and Dallas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--green:#0e3b2e;--green2:#17543f;--cream:#f7f1e1;--paper:#fffdf6;--butter:#ffd667;--ink:#14231d;--muted:#52635b;--line:#d9d3be;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Instrument Sans",system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid #d2691e;outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:20px}
+.ribbon{background:var(--green);color:#fff;text-align:center;font:600 .82rem/1.35 var(--body);padding:.6rem 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.8rem 2rem;flex-wrap:wrap;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.35rem/1 var(--display);letter-spacing:-.02em;color:var(--green)}
+.brand svg{width:44px;height:44px}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+nav a{text-decoration:none;font-weight:600;padding:.55rem 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a[aria-current=page]{border-color:var(--green)}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.6vw,5rem);font-weight:800;color:var(--green)}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:750;color:var(--green)}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{margin:.8rem 0 0;max-width:60ch}
+.btn{display:inline-block;padding:.95rem 1.4rem;border-radius:8px;font-weight:700;line-height:1.1;text-decoration:none;background:var(--green);color:#fff;transition:background .2s}
+.btn:hover{background:var(--green2)}
+.btn.alt{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.alt:hover{background:#ece4cb}
+.btn.y{background:var(--butter);color:var(--ink)}.btn.y:hover{background:#ffe08c}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+/* hero: text above a wide car, film laying across it */
+.hero{padding-top:2.6rem;overflow:hidden}
+.hero-top{display:grid;grid-template-columns:1.35fr 1fr;gap:2rem 3rem;align-items:end}
+.hero-top p{font-size:1.15rem;margin:0}
+.stage{position:relative;margin-top:2rem;background:var(--butter)}
+.stage svg{display:block;width:100%;max-width:1240px;margin:0 auto;height:auto}
+.film{animation:lay 9s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes lay{0%{transform:translateX(-760px)}38%,72%{transform:none}100%{transform:translateX(900px)}}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;background:var(--green);color:#fff;padding:1rem 20px;justify-content:center;font-weight:600}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+/* services as an ordered level list */
+.levels{margin-top:2.5rem;border-top:2px solid var(--green)}
+.lv{display:grid;grid-template-columns:17rem 1fr;gap:.4rem 2.5rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.lv p{margin:0;color:var(--muted)}
+.film-sec{background:var(--green);color:#e4eee6}
+.film-sec h2,.film-sec h3{color:#fff}
+.film-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 2rem}
+.cover h3{color:var(--butter)}.cover p{margin-top:.4rem;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem;padding:0;list-style:none}
+.steps li{background:var(--paper);border-radius:14px;padding:1.6rem}
+.steps p{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
+table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-variant-numeric:tabular-nums}
+td{padding:.65rem 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.off td{color:var(--muted)}.off td:last-child{font-weight:400}
+.book{background:var(--butter);padding-block:clamp(3rem,6vw,4.5rem)}
+.big{display:inline-block;font:800 clamp(2rem,6vw,3.6rem)/1.1 var(--display);letter-spacing:-.03em;color:var(--green);text-decoration:none;margin-top:1rem}
+.soon{min-height:58vh;display:grid;align-content:center}
+.soon .tag{justify-self:start;background:var(--butter);font-weight:700;padding:.35rem .8rem;border-radius:6px;margin-bottom:1.2rem}
+dl{margin:1.6rem 0 0;border-top:2px solid var(--green)}
+dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:.2rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere;min-width:0}
+footer{background:var(--green);color:#d5e3da;padding-block:2rem;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(max-width:800px){.hero-top,.film-grid,.two,.steps{grid-template-columns:1fr}.lv{grid-template-columns:1fr}.stage svg{width:150%;margin-left:-25%}}
+@media(max-width:480px){.cover,dl div{grid-template-columns:1fr}nav{gap:.2rem 1.2rem}}
+@media(prefers-reduced-motion:reduce){.film{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for Frank's Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+<header><div class="wrap">
+<a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0e3b2e"/><path d="M14 38V10h21v7H22v5h11v7H22v9z" fill="#fff"/><path d="M35 10v7h-7z" fill="#ffd667"/></svg>Frank's Detailing</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div id="v-home">
+<div class="hero">
+<div class="wrap hero-top"><h1>Clean it. Coat it. Wrap it in film.</h1>
+<div><p>Mobile detailing, ceramic coatings and paint protection film, brought to your door in Fort Worth and Dallas.</p>
+<div class="ctas"><a class="btn" href="https://square.site/book/XXV9916ZMZ6B6/frank-s-detailing-fort-worth-tx" target="_blank" rel="noopener">Book online</a><a class="btn alt" href="tel:+19404524949">(940) 452-4949</a></div></div></div>
+<div class="stage"><svg viewBox="0 0 1200 380" role="img" aria-label="Illustration of a green coupe with a sheet of clear film being laid over its paint">
+<defs><clipPath id="body"><path d="M120 278c-6-40 8-70 60-82l170-24c70-52 140-84 250-84 120 0 190 34 262 88 90 8 170 22 204 52 18 16 20 36 14 56l-30 12H140z"/></clipPath></defs>
+<rect y="312" width="1200" height="68" fill="#f0bf43"/><ellipse cx="600" cy="318" rx="500" ry="12" fill="#c89a2a"/>
+<g clip-path="url(#body)"><path fill="#17543f" d="M100 60h1000v250H100z"/><path fill="#1f6b51" d="M100 60h1000v148c-300-26-700-26-1000 10z"/>
+<g class="film"><path d="M130 60h620l-90 260H40z" fill="#fff" opacity=".22"/><path d="M700 60h50l-90 260h-50z" fill="#fff" opacity=".6"/><path d="M330 60h70l-90 260h-70z" fill="#fff" opacity=".2"/></g></g>
+<path d="M392 176c52-40 112-66 198-68v72zM612 108c96 0 160 26 220 72l-220 2z" fill="#0b241c"/><path d="M470 176l70-62h26l-66 62zM690 181l-46-72h22l52 73z" fill="#fff" opacity=".18"/>
+<path d="M600 184v104M612 214h44" stroke="#0e3b2e" stroke-width="4" stroke-linecap="round"/>
+<path d="M1018 214c30 4 48 12 56 26l-50-4z" fill="#fff6d6"/><path d="M130 218l50-6-6 20-46 6z" fill="#d9482b"/>
+<g fill="#14231d"><circle cx="300" cy="284" r="54"/><circle cx="890" cy="284" r="54"/></g><g fill="#e9e4d2"><circle cx="300" cy="284" r="33"/><circle cx="890" cy="284" r="33"/></g>
+<g stroke="#14231d" stroke-width="7"><path d="M300 252v64M268 284h64M278 262l44 44M322 262l-44 44M890 252v64M858 284h64M868 262l44 44M912 262l-44 44"/></g></svg></div>
+<div class="key"><span>Mobile detailing</span><span>CQuartz UK ceramic coating</span><span>XPEL paint protection film</span></div>
+</div>
+<section><div class="wrap"><h2>Pick how far you want to take it</h2><p>From a regular clean to corrected and coated paint. Start wherever your car is today.</p>
+<div class="levels">
+<div class="lv"><h3>Entry level detail</h3><p>Exterior hand wash, wheels and tires, interior vacuum and wipe-down, windows and spray wax. Also available as a monthly maintenance program.</p></div>
+<div class="lv"><h3>Level 1: Protection</h3><p>Iron decontamination, clay bar and paint sealant outside. Carpet, upholstery and headliner shampoo plus interior conditioning inside.</p></div>
+<div class="lv"><h3>Level 2: Protection and gloss</h3><p>Everything in Level 1, then a one-step paint correction and two coats of CQuartz UK ceramic coating.</p></div>
+<div class="lv"><h3>Level 3: Perfection</h3><p>Everything in Level 1, with a two-step compound and polish before the ceramic coating goes on.</p></div>
+<div class="lv"><h3>Add-ons</h3><p>Ceramic wheel coating, glass window coating and headlight restoration.</p></div>
+</div></div></section>
+<section class="film-sec"><div class="wrap film-grid"><div><h2>Paint protection film, by coverage</h2><p>Clear XPEL film goes over the paint that takes the hits. Choose how much of the car you want covered.</p><div class="ctas"><a class="btn y" href="#contact">Ask about film</a></div></div>
+<div class="cover"><div><h3>Partial front</h3><p>Front bumper, headlights, mirrors and the leading section of the hood and fenders.</p></div><div><h3>Full front</h3><p>The entire hood, bumper, front fenders, headlights, mirrors and A-pillars.</p></div><div><h3>Track package</h3><p>Full front areas plus the lower rocker panels and part of the roof.</p></div><div><h3>Full car</h3><p>Every painted surface covered, front to back.</p></div></div></div></section>
+<section><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Choose a service</h3><p>Pick a detail, coating or film package on the booking page, or call to talk it through.</p></li><li><h3>Pick a time</h3><p>Open five days a week, from 6 in the morning until 8 at night.</p></li><li><h3>Get your car done</h3><p>Frank's brings the detailing to your door in Fort Worth or Dallas.</p></li></ol></div></section>
+<section style="padding-top:0"><div class="wrap two"><div><h2>Hours</h2><table aria-label="Business hours"><tr><td>Monday</td><td>6 AM to 8 PM</td></tr><tr class="off"><td>Tuesday</td><td>Closed</td></tr><tr><td>Wednesday</td><td>6 AM to 8 PM</td></tr><tr class="off"><td>Thursday</td><td>Closed</td></tr><tr><td>Friday</td><td>6 AM to 8 PM</td></tr><tr><td>Saturday</td><td>6 AM to 8 PM</td></tr><tr><td>Sunday</td><td>6 AM to 8 PM</td></tr></table></div><div><h2>Where we go</h2><p>Based in Fort Worth, serving Fort Worth and Dallas. Somewhere in between or nearby? Call and ask.</p></div></div></section>
+<div class="book"><div class="wrap"><h2>Ready to book?</h2><a class="big" href="tel:+19404524949">(940) 452-4949</a><div class="ctas"><a class="btn" href="https://square.site/book/XXV9916ZMZ6B6/frank-s-detailing-fort-worth-tx" target="_blank" rel="noopener">Book online</a><a class="btn alt" href="mailto:dfwfranksdetailing@gmail.com">Send an email</a></div></div></div>
+</div>
+<div id="v-work" hidden><section class="wrap soon"><span class="tag">Coming soon</span><h1>Our work</h1><p>A before and after gallery is on the way: details, paint correction, coatings and film installs.</p><div class="ctas"><a class="btn" href="#contact">Get in touch</a></div></section></div>
+<div id="v-pricing" hidden><section class="wrap soon"><span class="tag">Coming soon</span><h1>Pricing</h1><p>A full price list will live here. Until then, call or text for a quote on your vehicle.</p><div class="ctas"><a class="btn" href="tel:+19404524949">Call (940) 452-4949</a><a class="btn alt" href="sms:+19404524949">Send a text</a></div></section></div>
+<div id="v-contact" hidden><section><div class="wrap"><h1>Contact</h1><div class="two" style="margin-top:1.5rem"><div><dl><div><dt>Ask for</dt><dd>Frank Jackson</dd></div><div><dt>Phone</dt><dd><a href="tel:+19404524949">(940) 452-4949</a></dd></div><div><dt>Email</dt><dd><a href="mailto:dfwfranksdetailing@gmail.com">dfwfranksdetailing@gmail.com</a></dd></div><div><dt>Book online</dt><dd><a href="https://square.site/book/XXV9916ZMZ6B6/frank-s-detailing-fort-worth-tx" target="_blank" rel="noopener">Square booking page</a></dd></div><div><dt>Based in</dt><dd>Fort Worth, TX 76119</dd></div><div><dt>Service area</dt><dd>Fort Worth and Dallas</dd></div></dl></div>
+<div><dl><div><dt>Open</dt><dd>Monday, Wednesday, Friday, Saturday and Sunday, 6 AM to 8 PM</dd></div><div><dt>Closed</dt><dd>Tuesday and Thursday</dd></div><div><dt>Services</dt><dd>Mobile detailing, monthly maintenance, paint correction, ceramic coating, paint protection film, wheel and glass coating, headlight restoration</dd></div></dl></div></div></div></section></div>
+</main>
+<footer><div class="wrap"><span>Frank's Detailing, Fort Worth, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){var k=['home','work','pricing','contact'],first=true;function r(){var v=location.hash.slice(1);if(k.indexOf(v)<0)v='home';k.forEach(function(x){document.getElementById('v-'+x).hidden=x!==v;var a=document.querySelector('nav a[href="#'+x+'"]');if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(!first)scrollTo(0,0);first=false}addEventListener('hashchange',r);r()})();
+</script>
+</body></html>
