@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>360 Mobile Detail | El Paso, TX</title>
+<meta name="description" content="Mobile auto detailing in El Paso, Texas. Interior, exterior, or the full 360.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+<style>
+@property --a { syntax: "<angle>"; inherits: true; initial-value: 20deg; }
+:root { --teal:#0a4f52; --deep:#073a3d; --cream:#faf4e6; --sand:#eadfc6; --gold:#f6b92f; --ink:#10282a; --soft:#4b6263; --d:"Unbounded","Arial Black",sans-serif; --b:"Figtree",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--cream); color:var(--ink); font:400 1.05rem/1.6 var(--b); }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.w { max-width:1140px; margin:0 auto; padding:0 20px; }
+.ribbon { background:var(--ink); color:var(--cream); text-align:center; font-size:.82rem; line-height:1.4; padding:.55rem 16px; }
+.top { background:var(--teal); color:var(--cream); }
+.nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.8rem 1.5rem; padding-top:1.2rem; padding-bottom:1.2rem; }
+.logo { display:flex; align-items:center; gap:.7rem; text-decoration:none; }
+.logo svg { width:50px; height:50px; flex:none; }
+.logo b { font:700 .95rem/1.15 var(--d); display:block; }
+.links { display:flex; gap:1.3rem; }
+.links a { text-decoration:none; font-weight:600; font-size:.97rem; padding:.45rem 0; border-bottom:3px solid transparent; }
+.links a:hover { border-color:rgba(250,244,230,.4); }
+.links a[aria-current] { border-color:var(--gold); }
+/* hero */
+.hero { background:var(--teal); color:var(--cream); overflow:hidden; }
+.hero .w { display:grid; grid-template-columns:1fr 480px; gap:2rem; align-items:center; padding-top:2rem; padding-bottom:4.5rem; }
+h1,h2,h3 { font-family:var(--d); text-wrap:balance; margin:0; }
+h1 { font-weight:800; font-size:clamp(2.1rem,4.5vw,3.55rem); line-height:1.1; letter-spacing:-.025em; }
+h1 em { font-style:normal; color:var(--gold); }
+.hero p { font-size:1.18rem; max-width:40ch; margin:1.4rem 0 2rem; color:#dcebe6; }
+.btns { display:flex; flex-wrap:wrap; gap:.8rem; }
+.btn { display:inline-block; font-weight:700; text-decoration:none; padding:.95rem 1.5rem; border-radius:999px; background:var(--gold); color:#241a02; transition:transform .15s; }
+.btn:hover { transform:translateY(-2px); }
+.btn.line { background:transparent; color:inherit; box-shadow:inset 0 0 0 2px currentColor; }
+/* dial */
+.dial { position:relative; width:100%; max-width:480px; aspect-ratio:1; margin:0 auto; animation:turn 14s linear infinite; }
+@keyframes turn { to { --a:380deg; } }
+.dial > * { position:absolute; inset:0; width:100%; height:100%; }
+.dial .glow { border-radius:50%; background:conic-gradient(from var(--a), rgba(246,185,47,0) 0 62%, rgba(246,185,47,.5) 99.5%, rgba(246,185,47,0) 100%); inset:7%; width:86%; height:86%; }
+.dial .clean { -webkit-mask:conic-gradient(from var(--a), transparent 0 35%, #000 42% 100%); mask:conic-gradient(from var(--a), transparent 0 35%, #000 42% 100%); }
+.dial .hand { transform:rotate(var(--a)); }
+/* sections */
+section { padding:5rem 0; }
+h2 { font-weight:700; font-size:clamp(1.55rem,3.3vw,2.35rem); line-height:1.18; letter-spacing:-.02em; }
+.lead { max-width:58ch; color:var(--soft); margin:1rem 0 2.4rem; }
+.pick { display:grid; grid-template-columns:1.25fr 1fr; gap:1.2rem; }
+.card { border-radius:28px; padding:2rem; background:var(--sand); }
+.card h3 { font-weight:700; font-size:1.2rem; line-height:1.25; }
+.card p { margin:.7rem 0 0; }
+.main { background:var(--teal); color:var(--cream); grid-row:span 3; padding:2.4rem; }
+.main h3 { font-size:1.55rem; color:var(--gold); }
+.main ul { list-style:none; margin:1.5rem 0 0; padding:0; }
+.main li { padding:.72rem 0 .72rem 2.1rem; border-top:1px solid rgba(250,244,230,.2); position:relative; }
+.main li::before { content:""; position:absolute; left:.1rem; top:1.02rem; width:1rem; height:1rem; border:3px solid var(--gold); border-right-color:transparent; border-radius:50%; transform:rotate(45deg); }
+.how { background:var(--sand); }
+.how ol { list-style:none; margin:2.4rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.how li svg { width:62px; height:62px; display:block; margin-bottom:1rem; }
+.how h3 { font-size:1.05rem; font-weight:700; line-height:1.3; }
+.how li p { margin:.5rem 0 0; color:var(--soft); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:start; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { padding:.72rem 0; border-bottom:1px solid #d8caa9; text-align:left; font-weight:500; }
+td { text-align:right; }
+.off { color:#64583c; }
+.call { background:var(--gold); color:#241a02; }
+.call .w { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.6rem; }
+.call .btn { background:var(--ink); color:var(--cream); }
+.call .btn.line { background:transparent; color:#241a02; }
+.soon { text-align:center; min-height:52vh; display:grid; place-items:center; }
+.soon svg { width:130px; height:130px; }
+.soon .lead { margin:1rem auto 2rem; max-width:46ch; }
+.soon .btns { justify-content:center; }
+dl { margin:2rem 0 0; }
+dl div { display:grid; grid-template-columns:8rem 1fr; gap:1rem; padding:.85rem 0; border-bottom:1px solid #d8caa9; }
+dt { color:var(--soft); font-weight:600; }
+dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+footer { background:var(--deep); color:#bcd3cf; font-size:.92rem; padding:1.8rem 0; }
+footer .w { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 2rem; }
+@media (max-width:900px) {
+  .hero .w { grid-template-columns:1fr; padding-top:1rem; padding-bottom:3rem; }
+  .dial { max-width:340px; }
+  .pick,.two,.how ol { grid-template-columns:1fr; }
+  section { padding:3.6rem 0; }
+}
+@media (max-width:480px) { dl div { grid-template-columns:1fr; gap:.1rem; } .links { gap:1.15rem; } .main { padding:1.7rem; } }
+@media (prefers-reduced-motion:reduce) { .dial { animation:none; --a:140deg; } .btn { transition:none; } }
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for 360 Mobile Detail by Lakestate Digital. This is a draft, not the final site.</div>
+<header class="top"><div class="w nav">
+  <a class="logo" href="#home" aria-label="360 Mobile Detail home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 15A26 26 0 1 0 58 32" fill="none" stroke="#f6b92f" stroke-width="6" stroke-linecap="round"/><path d="M43 17l13 2-2-13z" fill="#f6b92f"/><path d="M17 38v-5l4-2 4-7h14l4 7 4 2v5z" fill="#faf4e6"/><circle cx="24" cy="39" r="4" fill="#0a4f52" stroke="#faf4e6" stroke-width="2.5"/><circle cx="40" cy="39" r="4" fill="#0a4f52" stroke="#faf4e6" stroke-width="2.5"/></svg>
+    <b>360 Mobile<br>Detail</b>
+  </a>
+  <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div id="v-home">
+  <div class="hero"><div class="w">
+    <div>
+      <h1>Every side.<br>Every seat.<br><em>The full 360.</em></h1>
+      <p>Mobile detailing in El Paso. Get the inside, the outside, or go all the way around with the 360 Signature Detail.</p>
+      <div class="btns"><a class="btn" href="https://square.site/book/ECX1J3DRSG3NV/360-mobile-detail-el-paso-tx" target="_blank" rel="noopener">Book online</a><a class="btn line" href="tel:+19158880717">(915) 888-0717</a></div>
+    </div>
+    <div class="dial" aria-hidden="true">
+      <div class="glow"></div>
+      <svg viewBox="0 0 480 480"><circle cx="240" cy="240" r="226" fill="none" stroke="#faf4e6" stroke-opacity=".55" stroke-width="12" pathLength="360" stroke-dasharray="1 9"/><circle cx="240" cy="240" r="205" fill="none" stroke="#faf4e6" stroke-opacity=".25" stroke-width="2"/></svg>
+      <svg viewBox="0 0 480 480"><use href="#car" style="--body:#b39a6b;--hi:#bfa87c;--gl:#8d7a55;--ln:#98824f"/><g fill="#8a7344"><circle cx="205" cy="130" r="7"/><circle cx="270" cy="155" r="5"/><circle cx="222" cy="232" r="9"/><circle cx="262" cy="262" r="6"/><circle cx="203" cy="345" r="8"/><circle cx="272" cy="365" r="5"/><circle cx="246" cy="112" r="4"/></g></svg>
+      <svg class="clean" viewBox="0 0 480 480"><use href="#car" style="--body:#faf4e6;--hi:#ffffff;--gl:#0d2f33;--ln:#cfc4a8"/><path d="M196 196l22-20 4 0-26 26z M200 300l14-14 5 0-19 20z" fill="#fff" opacity=".5"/></svg>
+      <svg class="hand" viewBox="0 0 480 480"><line x1="240" y1="96" x2="240" y2="35" stroke="#f6b92f" stroke-width="4"/><circle cx="240" cy="24" r="15" fill="#f6b92f"/></svg>
+    </div>
+  </div></div>
+
+  <section><div class="w">
+    <h2>Pick how far around you want to go</h2>
+    <p class="lead">Each one comes in options on the booking page, so you can match it to your vehicle.</p>
+    <div class="pick">
+      <div class="card main"><h3>360 Signature Detail</h3><p>Interior and exterior together.</p>
+        <ul><li>Wash and hand dry</li><li>Detailed rims and tire shine</li><li>Wax</li><li>Interior and exterior windows</li><li>Door jambs</li><li>Plastics steam cleaned and polished: dashboard, steering wheel, radio area, cup holders and door cubbies</li><li>Entire vehicle vacuumed</li><li>Finished with car scent</li></ul></div>
+      <div class="card"><h3>Exterior only</h3><p>For when the inside is fine but the outside isn't.</p></div>
+      <div class="card"><h3>Interior only</h3><p>For when the cabin is the part that needs help.</p></div>
+      <div class="card"><h3>Shampoo add-ons</h3><p>Add shampooing to your detail when a vacuum won't do it.</p></div>
+    </div>
+  </div></section>
+
+  <section class="how"><div class="w">
+    <h2>How booking works</h2>
+    <ol>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="7"/><path d="M32 5a27 27 0 0 1 23.4 40.5" fill="none" stroke="#0a4f52" stroke-width="7"/></svg><h3>Choose your detail</h3><p>Signature, exterior only or interior only. Heavy pet hair or deep stains? Mention it up front.</p></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="7"/><path d="M32 5a27 27 0 1 1-23.4 40.5" fill="none" stroke="#0a4f52" stroke-width="7"/></svg><h3>Reserve your time</h3><p>Book online. A deposit holds your appointment, and the details are on the booking page.</p></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#0a4f52" stroke-width="7"/><path d="M21 33l8 8 15-17" fill="none" stroke="#0a4f52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Plans changed?</h3><p>You can reschedule once per booking with at least an hour's notice.</p></li>
+    </ol>
+  </div></section>
+
+  <section><div class="w two">
+    <div><h2>Hours</h2><table style="margin-top:1.4rem"><tbody><tr><th scope="row">Monday to Wednesday</th><td>8:30 AM to 1:00 PM</td></tr><tr><th scope="row">Thursday to Saturday</th><td>9:00 AM to 5:00 PM</td></tr><tr class="off"><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table></div>
+    <div><h2>El Paso, Texas</h2><p class="lead" style="margin-bottom:0">360 Mobile Detail works in El Paso. Not sure if your part of town is covered? Call or text and ask before you book.</p></div>
+  </div></section>
+
+  <section class="call"><div class="w"><h2>Ready to go around?</h2><div class="btns"><a class="btn" href="tel:+19158880717">Call (915) 888-0717</a><a class="btn line" href="sms:+19158880717">Send a text</a></div></div></section>
+</div>
+
+<div id="v-work"><section class="soon"><div class="w">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#0a4f52" stroke-width="5" pathLength="360" stroke-dasharray="2 10"/><path d="M14 42V24h8l4-5h12l4 5h8v18z" fill="#0a4f52"/><circle cx="32" cy="32" r="6.5" fill="#f6b92f"/></svg>
+  <h2>Our work: coming soon</h2><p class="lead">A before and after gallery is on the way. Until then, find 360 Mobile Detail on Instagram and Facebook.</p>
+  <div class="btns"><a class="btn" href="https://www.instagram.com/_360detailing" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="https://www.facebook.com/Mobile360Detailing" target="_blank" rel="noopener">Facebook</a></div>
+</div></section></div>
+
+<div id="v-pricing"><section class="soon"><div class="w">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#0a4f52" stroke-width="5" pathLength="360" stroke-dasharray="2 10"/><path d="M20 24h24M20 33h24M20 42h14" stroke="#0a4f52" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="42" r="3.5" fill="#f6b92f"/></svg>
+  <h2>Pricing: coming soon</h2><p class="lead">The price depends on your vehicle and the shape it's in. Call or text with what you drive and get a quote.</p>
+  <div class="btns"><a class="btn" href="tel:+19158880717">Call (915) 888-0717</a><a class="btn line" href="sms:+19158880717">Send a text</a></div>
+</div></section></div>
+
+<div id="v-contact"><section><div class="w two">
+  <div><h2>Contact 360 Mobile Detail</h2>
+    <dl><div><dt>Phone</dt><dd><a href="tel:+19158880717">(915) 888-0717</a></dd></div><div><dt>Text</dt><dd><a href="sms:+19158880717">Send a text</a></dd></div><div><dt>Email</dt><dd><a href="mailto:360mobiledetailep@gmail.com">360mobiledetailep@gmail.com</a></dd></div><div><dt>Team</dt><dd>Aaron Garcia and Annette De La Rosa</dd></div><div><dt>Area</dt><dd>El Paso, TX</dd></div><div><dt>Book</dt><dd><a href="https://square.site/book/ECX1J3DRSG3NV/360-mobile-detail-el-paso-tx" target="_blank" rel="noopener">Online booking page</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/Mobile360Detailing" target="_blank" rel="noopener">Mobile360Detailing</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/_360detailing" target="_blank" rel="noopener">_360detailing</a></dd></div></dl></div>
+  <div class="card"><h3>Hours</h3><table style="margin-top:.8rem"><tbody><tr><th scope="row">Mon to Wed</th><td>8:30 AM to 1:00 PM</td></tr><tr><th scope="row">Thu to Sat</th><td>9:00 AM to 5:00 PM</td></tr><tr class="off"><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table>
+    <h3 style="margin-top:2rem">Services</h3><p>360 Signature Detail, exterior only, interior only, and shampoo add-ons.</p></div>
+</div></section></div>
+</main>
+<footer><div class="w"><span>360 Mobile Detail, El Paso, TX</span><span>Preview designed by Lakestate Digital</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="car">
+  <g fill="#0b1f21"><rect x="160" y="128" width="16" height="52" rx="6"/><rect x="304" y="128" width="16" height="52" rx="6"/><rect x="160" y="308" width="16" height="52" rx="6"/><rect x="304" y="308" width="16" height="52" rx="6"/></g>
+  <path d="M240 74c44 0 66 12 70 42l4 74v128l-4 58c-3 24-26 32-70 32s-67-8-70-32l-4-58V190l4-74c4-30 26-42 70-42z" style="fill:var(--body)"/>
+  <path d="M166 200l-16 6v10l16-2zM314 200l16 6v10l-16-2z" style="fill:var(--body)"/>
+  <path d="M186 188c30-16 78-16 108 0l-9 42c-28-9-62-9-90 0z" style="fill:var(--gl)"/>
+  <path d="M195 236c28-8 62-8 90 0v72c-28 7-62 7-90 0z" style="fill:var(--hi)"/>
+  <path d="M195 314c28 7 62 7 90 0l7 32c-30 12-74 12-104 0z" style="fill:var(--gl)"/>
+  <path d="M179 202l10 34v72l-9 32zM301 202l-10 34v72l9 32z" style="fill:var(--gl)"/>
+  <path d="M206 98c-6 22-9 46-9 72M274 98c6 22 9 46 9 72" fill="none" stroke-width="3" style="stroke:var(--ln)"/>
+  <path d="M181 104l18-12M299 104l-18-12" stroke="#f6b92f" stroke-width="7" stroke-linecap="round"/><path d="M182 392l20 7M298 392l-20 7" stroke="#c8402f" stroke-width="7" stroke-linecap="round"/>
+</g></defs></svg>
+<script>
+(function(){var v=['home','work','pricing','contact'];function go(){var h=location.hash.slice(1);if(v.indexOf(h)<0)h='home';v.forEach(function(k){document.getElementById('v-'+k).hidden=k!==h;});document.querySelectorAll('.links a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);}addEventListener('hashchange',go);go();})();
+</script>
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>J & J's Mobile Auto Detailing | DFW</title>
+<meta name="description" content="Local mobile auto detailing in the DFW area. Hand washes, interior details, seat and carpet cleaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{--cream:#fff5e1;--paper:#fffcf5;--ink:#15382d;--soft:#47655a;--coral:#f2603a;--rust:#b23a17;--sun:#ffc53d;--mint:#bfe5d3;--line:#15382d;
+--disp:"Bowlby One","Arial Black",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 1.06rem/1.6 var(--body)}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.4vw,2.9rem)}
+p{margin:0}
+.ribbon{background:var(--ink);color:var(--cream);text-align:center;font-size:.82rem;line-height:1.35;padding:.6rem 18px}
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:58px;height:58px;flex:none}
+.brand b{display:block;font:400 1.35rem/1 var(--disp)}
+.brand small{display:block;font-weight:700;font-size:.82rem;line-height:1.3;color:var(--soft);margin-top:.2rem}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;padding:.5rem .85rem;border-radius:10px;border:2px solid transparent}
+nav a:hover{border-color:var(--ink)}
+nav a[aria-current]{background:var(--ink);color:var(--cream)}
+/* hero */
+.hero{background:var(--mint);border-block:3px solid var(--line);overflow:hidden}
+.hero .wrap{padding-top:clamp(2.2rem,5vw,3.8rem);text-align:center}
+h1{font-size:clamp(2.5rem,7.6vw,5.6rem)}
+.hero .lede{max-width:44ch;margin:1.2rem auto 1.6rem;font-size:1.16rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .btns{justify-content:center}
+.btn{display:inline-block;text-decoration:none;font-weight:800;line-height:1.2;padding:.95rem 1.35rem;border-radius:14px;border:3px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(5px);box-shadow:none}
+.btn.main{background:var(--sun)}
+.scene{display:block;width:min(900px,118%);margin:1.4rem 50% 0;transform:translateX(-50%);height:auto;overflow:visible}
+.clean{animation:wipe 9s ease-in-out infinite}
+.blade{animation:blade 9s ease-in-out infinite}
+@keyframes wipe{0%,8%{clip-path:inset(0 100% 0 0)}48%,82%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes blade{0%,8%{transform:translateX(0);opacity:1}48%{transform:translateX(900px);opacity:1}52%,82%{transform:translateX(900px);opacity:0}100%{transform:translateX(0);opacity:1}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw 9s infinite}
+@keyframes tw{0%,46%{transform:scale(0)}54%{transform:scale(1.15)}60%,80%{transform:scale(1)}86%,100%{transform:scale(0)}}
+/* sections */
+section{padding-block:clamp(3rem,7vw,5.2rem)}
+.menu{display:grid;grid-template-columns:1fr 1.55fr;gap:2rem 4rem;align-items:start}
+.menu>div>p{margin-top:1rem;color:var(--soft);max-width:36ch}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.2rem;padding:1.25rem 0;border-bottom:3px dotted var(--ink)}
+.list li:first-child{padding-top:0}
+.list h3{font-size:1.28rem}
+.list p{grid-column:1;color:var(--soft)}
+.tag{align-self:start;background:var(--coral);color:var(--ink);font-weight:800;font-size:.84rem;line-height:1;padding:.45rem .65rem;border-radius:8px}
+.two{background:var(--coral);border-block:3px solid var(--line)}
+.two .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.two p{margin:1rem 0 1.5rem;max-width:42ch;font-size:1.12rem}
+.two svg{width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:2rem}
+.steps h3{font-size:1.2rem;margin-bottom:.5rem}
+.steps div{border-top:6px solid var(--ink);padding-top:1.1rem}
+.steps p{color:var(--soft)}
+.info{background:var(--paper);border-block:3px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;align-items:start}
+table{width:100%;border-collapse:collapse;margin-top:1.2rem;font-variant-numeric:tabular-nums}
+td{padding:.75rem 0;border-bottom:2px solid var(--mint)}
+td:last-child{text-align:right;font-weight:700}
+.cols p{margin-top:1.1rem;color:var(--soft);max-width:46ch}
+.call{text-align:center}
+.num{display:inline-block;font:400 clamp(2rem,7.6vw,4.6rem)/1.1 var(--disp);margin:1rem 0 1.5rem;text-decoration:none;white-space:nowrap}
+.num:hover{color:var(--rust)}
+.call .btns{justify-content:center}
+/* inner pages */
+.page{background:var(--mint);border-block:3px solid var(--line);padding-block:clamp(2rem,5vw,3.4rem)}
+.page h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+.soon{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.soon svg{width:100%;height:auto;max-width:440px;justify-self:center}
+.soon p{margin:1rem 0 1.6rem;color:var(--soft);max-width:46ch}
+dl{margin:1.2rem 0 0}
+dl div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:2px solid var(--mint)}
+dt{font-weight:800}
+dd{margin:0;overflow-wrap:anywhere}
+dd a{font-weight:700;text-underline-offset:3px}
+footer{background:var(--ink);color:var(--cream);padding-block:1.8rem;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(max-width:800px){.menu,.two .wrap,.cols,.soon,.steps{grid-template-columns:1fr}.soon{gap:1.6rem}.soon svg{max-width:300px}}
+@media(max-width:480px){nav{width:100%;justify-content:space-between;gap:0}nav a{padding:.5rem .65rem}dl div{grid-template-columns:1fr;gap:.1rem}.list li{grid-template-columns:1fr}.tag{justify-self:start;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.clean,.blade,.spark{animation:none}.clean{clip-path:inset(0 45% 0 0)}.blade{transform:translateX(495px)}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Website preview made for J &amp; J's Mobile Auto Detailing by Lakestate Digital. This is a draft, not the final site.</div>
+
+<header class="wrap top">
+  <a class="brand" href="#home" aria-label="J and J's Mobile Auto Detailing home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#ffc53d" stroke="#15382d" stroke-width="4"/><path d="M28 15v23a8 8 0 0 1-16 0" fill="none" stroke="#15382d" stroke-width="7" stroke-linecap="round"/><path d="M50 15v23a8 8 0 0 1-16 0" fill="none" stroke="#f2603a" stroke-width="7" stroke-linecap="round"/><path d="M12 54q5-4 10 0t10 0 10 0 10 0" fill="none" stroke="#15382d" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <span><b>J &amp; J's</b><small>Mobile Auto Detailing</small></span>
+  </a>
+  <nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#work" data-nav="work">Work</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#contact" data-nav="contact">Contact</a></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="car" viewBox="0 0 640 230" overflow="visible">
+  <path d="M28 168c-10-34 2-62 40-70l86-14c34-36 70-62 124-64h94c50 2 84 28 122 66l74 12c36 8 50 32 46 70z" style="fill:var(--c1)" stroke="#15382d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M182 86c26-26 54-42 96-43h28v43z M326 43h44c36 2 62 20 88 43H326z" style="fill:var(--c2)" stroke="#15382d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M316 90v76M160 90l-6 30" fill="none" stroke="#15382d" stroke-width="4"/>
+  <path d="M338 108h30M184 108h30" stroke="#15382d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M584 112h22q6 12 6 22h-24z" style="fill:var(--c3)" stroke="#15382d" stroke-width="4"/>
+  <path d="M30 118h22v24H26z" style="fill:var(--c4)" stroke="#15382d" stroke-width="4"/>
+  <g stroke="#15382d" stroke-width="6"><circle cx="150" cy="172" r="45" fill="#26322e"/><circle cx="498" cy="172" r="45" fill="#26322e"/><circle cx="150" cy="172" r="23" style="fill:var(--c5)"/><circle cx="498" cy="172" r="23" style="fill:var(--c5)"/></g>
+</symbol></defs></svg>
+
+<main>
+<div id="v-home">
+  <div class="hero"><div class="wrap">
+    <h1>Your local mobile detailer in DFW</h1>
+    <p class="lede">Hand washes, interior details, and seat and carpet cleaning for cars, trucks, SUVs and vans.</p>
+    <div class="btns"><a class="btn main" href="https://square.site/book/K8YQJ0FV0EJ6N/j-j-s-mobile-auto-detailing" target="_blank" rel="noopener">Book online</a><a class="btn" href="sms:+16822512880">Text (682) 251-2880</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 900 290" role="img" aria-label="Illustration of a dusty car being wiped clean">
+      <path d="M-900 262h2700v28H-900z" fill="#15382d"/>
+      <g style="--c1:#b59a78;--c2:#a9a48f;--c3:#cbb78c;--c4:#9a6a50;--c5:#8f8a78"><use href="#car" x="130" y="42" width="640" height="230"/>
+        <g fill="#7d6343" opacity=".75"><ellipse cx="215" cy="186" rx="22" ry="8"/><ellipse cx="395" cy="196" rx="46" ry="10"/><ellipse cx="575" cy="165" rx="30" ry="9"/><circle cx="330" cy="160" r="7"/><circle cx="480" cy="178" r="8"/><circle cx="690" cy="188" r="7"/><circle cx="205" cy="160" r="6"/></g></g>
+      <g class="clean"><path d="M0 0h900v262H0z" fill="#bfe5d3"/><g style="--c1:#f2603a;--c2:#e9fbff;--c3:#ffc53d;--c4:#b23a17;--c5:#fffcf5"><use href="#car" x="130" y="42" width="640" height="230"/><path d="M186 152q18-10 56-15M640 145l46 9" fill="none" stroke="#fffcf5" stroke-width="7" stroke-linecap="round"/></g>
+        <g fill="#fffcf5" stroke="#15382d" stroke-width="4" stroke-linejoin="round"><path class="spark" d="M120 60l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path class="spark" d="M790 70l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/><path class="spark" d="M620 18l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g></g>
+      <g class="blade"><path d="M-5 16h10v244H-5z" fill="#15382d"/><path d="M5 20h9v236H5z" fill="#ffc53d"/></g>
+    </svg>
+  </div>
+
+  <section><div class="wrap menu">
+    <div><h2>What we do</h2><p>Every service can be booked online. The final price can change with the condition of the vehicle, so send a message if yours needs extra work.</p></div>
+    <ul class="list">
+      <li><h3>Interior detail &amp; wash</h3><span class="tag">Most popular</span><p>A full interior detail plus an exterior wash, with wheels, tires and windows cleaned. For cars, small SUVs, larger SUVs and vans.</p></li>
+      <li><h3>Interior detail only</h3><p>Vacuum, surfaces wiped down with UV protection, leather care, vents and compartments cleaned.</p></li>
+      <li><h3>Seat and carpet cleaning</h3><p>Seats and carpets shampooed, then odor protection and fragrance added.</p></li>
+      <li><h3>Basic hand wash and vacuum</h3><p>An exterior hand wash and a vacuum for your car or truck.</p></li>
+    </ul>
+  </div></section>
+
+  <div class="two"><section><div class="wrap">
+    <div><h2>Two vehicles, one visit</h2><p>The two vehicle special covers the interiors of both: vacuum, wipe down, leather conditioning, vents and compartments. Both vehicles need to be at the same location.</p><a class="btn main" href="https://square.site/book/K8YQJ0FV0EJ6N/j-j-s-mobile-auto-detailing" target="_blank" rel="noopener">Book the special</a></div>
+    <svg viewBox="0 0 560 300" aria-hidden="true"><g style="--c1:#bfe5d3;--c2:#fffcf5;--c3:#ffc53d;--c4:#b23a17;--c5:#fffcf5"><use href="#car" x="150" y="10" width="400" height="144"/></g><path d="M150 141h410" stroke="#15382d" stroke-width="6" stroke-linecap="round"/><g style="--c1:#ffc53d;--c2:#fffcf5;--c3:#fffcf5;--c4:#b23a17;--c5:#fffcf5"><use href="#car" x="0" y="160" width="400" height="144"/></g><path d="M0 291h410" stroke="#15382d" stroke-width="6" stroke-linecap="round"/></svg>
+  </div></section></div>
+
+  <section><div class="wrap"><h2>How it works</h2><div class="steps">
+    <div><h3>Pick a service</h3><p>Choose a service and a time on the booking page, or call or text.</p></div>
+    <div><h3>We come to you</h3><p>We're mobile, and we work across the DFW area.</p></div>
+    <div><h3>Enjoy the clean</h3><p>Get back in a fresh vehicle without driving anywhere for it.</p></div>
+  </div></div></section>
+
+  <div class="info"><section><div class="wrap cols">
+    <div><h2>Hours</h2><table><tr><td>Monday to Saturday</td><td>9 AM to 5 PM</td></tr><tr><td>Sunday</td><td>8 AM to 5 PM</td></tr></table></div>
+    <div><h2>Service area</h2><p>We're a local mobile detailer in the Dallas-Fort Worth area. Not sure we reach your neighborhood? Call or text and ask.</p></div>
+  </div></section></div>
+
+  <section class="call"><div class="wrap"><h2>Ready for a clean car?</h2><a class="num" href="tel:+16822512880">(682) 251-2880</a><div class="btns"><a class="btn main" href="https://square.site/book/K8YQJ0FV0EJ6N/j-j-s-mobile-auto-detailing" target="_blank" rel="noopener">Book online</a><a class="btn" href="#contact">All contact details</a></div></div></section>
+</div>
+
+<div id="v-work">
+  <div class="page"><div class="wrap"><h1>Our work</h1></div></div>
+  <section><div class="wrap soon">
+    <svg viewBox="0 0 440 300" aria-hidden="true"><g stroke="#15382d" stroke-width="5"><rect x="24" y="46" width="230" height="170" rx="12" fill="#fffcf5" transform="rotate(-6 139 131)"/><rect x="44" y="64" width="190" height="112" rx="6" fill="#b59a78" transform="rotate(-6 139 131)"/><rect x="186" y="96" width="230" height="170" rx="12" fill="#fffcf5" transform="rotate(5 301 181)"/><rect x="206" y="114" width="190" height="112" rx="6" fill="#bfe5d3" transform="rotate(5 301 181)"/></g><path d="M300 132l9 27 27 9-27 9-9 27-9-27-27-9 27-9z" fill="#ffc53d" stroke="#15382d" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div><h2>Coming soon</h2><p>Before and after photos of real J &amp; J's jobs will go here. Until then, you can find us on Instagram.</p><div class="btns"><a class="btn main" href="https://www.instagram.com/JJS_MOBILE_AUTO_DETAIL" target="_blank" rel="noopener">See Instagram</a><a class="btn" href="#contact">Contact us</a></div></div>
+  </div></section>
+</div>
+
+<div id="v-pricing">
+  <div class="page"><div class="wrap"><h1>Pricing</h1></div></div>
+  <section><div class="wrap soon">
+    <svg viewBox="0 0 440 300" aria-hidden="true"><g stroke="#15382d" stroke-width="5" stroke-linejoin="round"><path d="M110 24h220v252l-22-16-22 16-22-16-22 16-22-16-22 16-22-16-22 16-22-16-22 16z" fill="#fffcf5"/><path d="M140 68h100M140 108h130M140 148h84M140 188h112" stroke-linecap="round" stroke-width="9"/><circle cx="322" cy="196" r="52" fill="#ffc53d"/></g><path d="M300 196l16 17 30-34" fill="none" stroke="#15382d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h2>Coming soon</h2><p>A full price list will go here. For now, call or text with your vehicle and what it needs, or see current services on the booking page. Prices can change with the vehicle's condition.</p><div class="btns"><a class="btn main" href="sms:+16822512880">Text for a quote</a><a class="btn" href="https://square.site/book/K8YQJ0FV0EJ6N/j-j-s-mobile-auto-detailing" target="_blank" rel="noopener">Booking page</a></div></div>
+  </div></section>
+</div>
+
+<div id="v-contact">
+  <div class="page"><div class="wrap"><h1>Contact</h1></div></div>
+  <section><div class="wrap cols">
+    <div><h2>Get in touch</h2><dl>
+      <div><dt>Phone</dt><dd><a href="tel:+16822512880">(682) 251-2880</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:quintana.jonathan@yahoo.com">quintana.jonathan@yahoo.com</a></dd></div>
+      <div><dt>Book online</dt><dd><a href="https://square.site/book/K8YQJ0FV0EJ6N/j-j-s-mobile-auto-detailing" target="_blank" rel="noopener">Square booking page</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/JJS_MOBILE_AUTO_DETAIL" target="_blank" rel="noopener">@JJS_MOBILE_AUTO_DETAIL</a></dd></div>
+      <div><dt>Service area</dt><dd>Dallas-Fort Worth area, mobile</dd></div>
+    </dl></div>
+    <div><h2>Hours</h2><table><tr><td>Monday to Saturday</td><td>9 AM to 5 PM</td></tr><tr><td>Sunday</td><td>8 AM to 5 PM</td></tr></table>
+      <h2 style="margin-top:2.4rem;font-size:1.5rem">Services</h2><p>Interior detail and wash, interior detail only, seat and carpet cleaning, basic hand wash and vacuum, and a two vehicle special.</p></div>
+  </div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>J &amp; J's Mobile Auto Detailing, DFW area</span><span>Preview designed by Lakestate Digital</span></div></footer>
+<script>
+(function(){var v=['home','work','pricing','contact'],first=true;
+function go(){var h=location.hash.slice(1);if(v.indexOf(h)<0)h='home';
+v.forEach(function(k){document.getElementById('v-'+k).hidden=k!==h;var a=document.querySelector('[data-nav='+k+']');if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(!first)scrollTo(0,0);first=false}
+addEventListener('hashchange',go);go()})();
+</script>
+</body>
+</html>
